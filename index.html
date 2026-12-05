@@ -6,18 +6,17 @@
   <title>Four2 • الصفحة الرئيسية</title>
   <link rel="stylesheet" href="styles.css" />
   <style>
-    /* ساحة المشاركة وقائمة المنتديات من قالب Four2 */
     .Blog-Box, .Os-collection-box {
       background: #E0E5EC;
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
       box-shadow: 10px 10px 20px #B8BFC9, -10px -10px 20px #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.7);
     }
 
     .Blog-Head, .Os-main-header {
-      border-bottom: 1px dashed rgba(0, 0, 0, 0.1);
+      border-bottom: 1px dashed rgba(0, 0, 0, 0.12);
       padding-bottom: 8px;
       margin-bottom: 8px;
     }
@@ -33,21 +32,21 @@
       color: #000000;
     }
 
-    .Blog-Card, .Os-sub-card {
+    .Blog-Card {
       background: #E0E5EC;
       border-radius: 6px;
       padding: 8px;
       margin: 6px 0;
       box-shadow: 4px 4px 8px #B8BFC9, -4px -4px 8px #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.6);
     }
 
     .Blog-Flat-Inset {
-      background: rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.5);
       border-radius: 6px;
       padding: 8px;
       margin-top: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.7);
+      border: 1px solid #FFFFFF;
     }
 
     .Blog-Tool, .Blog-Camera {
@@ -77,30 +76,19 @@
       font-size: 13px;
     }
 
-    .Os-icon-inner {
-      display: inline-block;
-      width: 34px;
-      height: 34px;
-      line-height: 34px;
-      text-align: center;
-      background: #E0E5EC;
-      border-radius: 6px;
-      color: #3498db;
-      margin-left: 8px;
-      box-shadow: inset 3px 3px 6px #B8BFC9, inset -3px -3px 6px #FFFFFF;
-    }
-
     .Blog-MsgText {
       color: #455a64;
       font-size: 13px;
       font-weight: bold;
       line-height: 1.6;
+      word-wrap: break-word;
     }
 
     .Blog-MsgText img {
       max-width: 100%;
       border-radius: 6px;
       margin-top: 6px;
+      display: block;
     }
   </style>
 </head>
@@ -108,14 +96,14 @@
   <div class="wrapper">
     <div id="site-header"></div>
 
-    <!-- أزرار الزائر (lov) -->
+    <!-- أزرار الزائر -->
     <div id="guestBox" class="glass-box" style="text-align:center;">
       <div style="margin:6px; font-weight:bold;">مرحباً بك في مجتمع Four2</div>
       <a href="sign-up.html" class="w-btn" style="display:inline-block; width:45%; margin:4px;">تسجيل</a>
       <a href="sign-in.html" class="w-btn btn-dark" style="display:inline-block; width:45%; margin:4px;">دخول</a>
     </div>
 
-    <!-- ساحة المشاركة (Blog-Box) للأعضاء -->
+    <!-- ساحة المشاركة للأعضاء -->
     <div id="wallCreatorBox" class="Blog-Box hidden">
       <div class="Blog-Head">
         <div class="Blog-Title">ساحة المشاركة <i class="fa fa-pencil-square"></i></div>
@@ -139,13 +127,13 @@
         </div>
 
         <div class="Blog-Flat-Inset">
-          <textarea id="wallMsg" class="w-textarea" style="box-shadow:none; background:transparent; border:none;" placeholder="اكتب رسالتك هنا..."></textarea>
+          <textarea id="wallMsg" class="w-textarea" style="box-shadow:none; background:transparent; border:none; margin:0;" placeholder="اكتب رسالتك هنا..."></textarea>
         </div>
 
         <input type="file" id="wallFile" style="display:none;" accept="image/*" onchange="uploadWallImg()" />
 
         <div style="margin-top:8px;">
-          <button type="button" onclick="postWall()" class="Blog-Btn-Send" style="float:left;">نشر <i class="fa fa-paper-plane"></i></button>
+          <button type="button" id="postWallBtn" onclick="postWall()" class="Blog-Btn-Send" style="float:left;">نشر <i class="fa fa-paper-plane"></i></button>
           <div id="wallCamBtn" class="Blog-Camera" onclick="document.getElementById('wallFile').click()"><i class="fa fa-camera"></i></div>
           <div class="clear"></div>
         </div>
@@ -162,44 +150,44 @@
       </div>
     </div>
 
-    <!-- قائمة المنتديات (Os-collection-box) -->
+    <!-- قائمة المنتديات والأقسام -->
     <div class="Os-collection-box">
       <div class="Os-main-header">
         <div class="Os-badge-white"><i class="fa fa-th-list"></i> قائمة المنتديات والأقسام</div>
       </div>
 
-      <a href="forum.html" class="Os-sub-card" style="display:block; color:#32383e;">
+      <a href="forum.html" class="Os-sub-card">
+        <span class="count-badge" id="cntTopics">0</span>
         <div class="Os-icon-inner"><i class="fa fa-comments"></i></div>
         <span>المنتديات العامة والمواضيع</span>
-        <span class="count-badge" id="cntTopics">0</span>
         <div class="clear"></div>
       </a>
 
-      <a href="chat.html" class="Os-sub-card" style="display:block; color:#32383e;">
+      <a href="chat.html" class="Os-sub-card">
+        <span class="count-badge">مباشر</span>
         <div class="Os-icon-inner"><i class="fa fa-comment-dots"></i></div>
         <span>غرفة الدردشة المباشرة</span>
-        <span class="count-badge">مباشر</span>
         <div class="clear"></div>
       </a>
 
-      <a href="pic.html" class="Os-sub-card" style="display:block; color:#32383e;">
+      <a href="pic.html" class="Os-sub-card">
+        <span class="count-badge" id="cntPics">0</span>
         <div class="Os-icon-inner"><i class="fa fa-images"></i></div>
         <span>معرض الصور والبطاقات 3D</span>
-        <span class="count-badge" id="cntPics">0</span>
         <div class="clear"></div>
       </a>
 
-      <a href="online.html" class="Os-sub-card" style="display:block; color:#32383e;">
+      <a href="online.html" class="Os-sub-card">
+        <span class="count-badge" id="cntOnline">0</span>
         <div class="Os-icon-inner"><i class="fa fa-users"></i></div>
         <span>المتواجدون الآن بالموقع</span>
-        <span class="count-badge" id="cntOnline">0</span>
         <div class="clear"></div>
       </a>
 
-      <a href="users.html" class="Os-sub-card" style="display:block; color:#32383e;">
+      <a href="users.html" class="Os-sub-card">
+        <span class="count-badge" id="cntUsers">0</span>
         <div class="Os-icon-inner"><i class="fa fa-address-book"></i></div>
         <span>قائمة الأعضاء المسجلين</span>
-        <span class="count-badge" id="cntUsers">0</span>
         <div class="clear"></div>
       </a>
     </div>
@@ -212,19 +200,30 @@
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
   <script src="layout.js"></script>
   <script>
-    let wallUser = null;
+    let wUid = null;
+    let wName = "عضو";
+    let wAvatar = DEFAULT_AVATAR;
 
     auth.onAuthStateChanged((user) => {
       if (user) {
+        wUid = user.uid;
+        wName = user.email ? user.email.split("@")[0] : "عضو";
         document.getElementById("guestBox").classList.add("hidden");
         document.getElementById("wallCreatorBox").classList.remove("hidden");
+
         db.ref("users/" + user.uid).on("value", (s) => {
-          wallUser = { uid: user.uid, ...(s.val() || { name: "عضو", avatar: DEFAULT_AVATAR }) };
+          const d = s.val();
+          if (d) {
+            if (d.name) wName = d.name;
+            if (d.avatar) wAvatar = d.avatar;
+          }
         });
       } else {
+        wUid = null;
         document.getElementById("guestBox").classList.remove("hidden");
         document.getElementById("wallCreatorBox").classList.add("hidden");
       }
+      loadWallPosts();
     });
 
     function wTag(o, c) {
@@ -247,31 +246,43 @@
       try {
         const url = await uploadToImgBB(f);
         document.getElementById("wallMsg").value += ` [img]${url}[/img] `;
+        showMsg("تم إرفاق الصورة!");
       } catch (e) {
-        showMsg("فشل رفع الصورة!", true);
+        showMsg(e.message, true);
       } finally {
         btn.innerHTML = `<i class="fa fa-camera"></i>`;
       }
     }
 
-    function postWall() {
-      if (!wallUser) return;
+    async function postWall() {
+      if (!wUid) return showMsg("يرجى تسجيل الدخول أولاً!", true);
       const txt = document.getElementById("wallMsg").value.trim();
+      const btn = document.getElementById("postWallBtn");
       if (!txt) return showMsg("اكتب شيئاً للنشر!", true);
 
-      const now = new Date();
-      const dateStr = now.toLocaleDateString("ar-IQ") + " " + now.getHours().toString().padStart(2, "0") + ":" + now.getMinutes().toString().padStart(2, "0");
+      btn.disabled = true;
+      btn.innerText = "جاري النشر...";
 
-      db.ref("wall").push({
-        uid: wallUser.uid,
-        author: wallUser.name,
-        avatar: wallUser.avatar || DEFAULT_AVATAR,
-        text: txt,
-        date: dateStr
-      }).then(() => {
+      try {
+        const now = new Date();
+        const dateStr = now.toLocaleDateString("ar-IQ") + " " + now.getHours().toString().padStart(2, "0") + ":" + now.getMinutes().toString().padStart(2, "0");
+
+        await db.ref("wall").push({
+          uid: wUid,
+          author: wName,
+          avatar: wAvatar,
+          text: txt,
+          date: dateStr
+        });
+
         document.getElementById("wallMsg").value = "";
-        showMsg("تم نشر مشاركتك!");
-      });
+        showMsg("تم نشر مشاركتك بنجاح!");
+      } catch (e) {
+        showMsg("خطأ في النشر (تأكد من تحديث Rules في Firebase): " + e.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `نشر <i class="fa fa-paper-plane"></i>`;
+      }
     }
 
     function delWall(k) {
@@ -288,37 +299,44 @@
         .replace(/\n/g, "<br>");
     }
 
-    db.ref("wall").limitToLast(12).on("value", (snap) => {
-      const box = document.getElementById("wallPostsList");
-      box.innerHTML = "";
-      const list = [];
-      snap.forEach((c) => list.unshift({ key: c.key, ...c.val() }));
+    let wallLoaded = false;
+    function loadWallPosts() {
+      if (wallLoaded) return;
+      wallLoaded = true;
 
-      if (!list.length) {
-        box.innerHTML = `<div class="Blog-Card" style="text-align:center;">لا توجد مشاركات بعد</div>`;
-        return;
-      }
+      db.ref("wall").limitToLast(15).on("value", (snap) => {
+        const box = document.getElementById("wallPostsList");
+        box.innerHTML = "";
+        const list = [];
+        snap.forEach((c) => list.unshift({ key: c.key, ...c.val() }));
 
-      list.forEach((w) => {
-        const canDel = wallUser && wallUser.uid === w.uid;
-        box.innerHTML += `
-          <div class="Blog-Card">
-            <div>
-              ${canDel ? `<a href="javascript:void(0)" onclick="delWall('${w.key}')" style="float:left; color:#ff5252; font-size:11px;">حذف</a>` : ""}
-              <img src="${w.avatar || DEFAULT_AVATAR}" class="avatar-sm" />
-              <a href="profile.html?uid=${w.uid}">${w.author}</a>
-              <div style="font-size:10px; color:#5a7d9a;">${w.date || ""}</div>
-              <div class="clear"></div>
+        if (!list.length) {
+          box.innerHTML = `<div class="Blog-Card" style="text-align:center;">لا توجد مشاركات بعد</div>`;
+          return;
+        }
+
+        list.forEach((w) => {
+          const canDel = wUid && wUid === w.uid;
+          box.innerHTML += `
+            <div class="Blog-Card">
+              <div>
+                ${canDel ? `<a href="javascript:void(0)" onclick="delWall('${w.key}')" style="float:left; color:#ff5252; font-size:11px;">حذف</a>` : ""}
+                <img src="${w.avatar || DEFAULT_AVATAR}" class="avatar-sm" />
+                <a href="profile.html?uid=${w.uid}">${w.author}</a>
+                <div style="font-size:10px; color:#5a7d9a;">${w.date || ""}</div>
+                <div class="clear"></div>
+              </div>
+              <div class="Blog-Flat-Inset">
+                <div class="Blog-MsgText">${formatWallText(w.text)}</div>
+              </div>
             </div>
-            <div class="Blog-Flat-Inset">
-              <div class="Blog-MsgText">${formatWallText(w.text)}</div>
-            </div>
-          </div>
-        `;
+          `;
+        });
+      }, (err) => {
+        document.getElementById("wallPostsList").innerHTML = `<div class="Blog-Card" style="color:#b91c1c; text-align:center;">خطأ: ${err.message}</div>`;
       });
-    });
+    }
 
-    // العدادات
     db.ref("topics").on("value", (s) => document.getElementById("cntTopics").innerText = s.numChildren());
     db.ref("pics").on("value", (s) => document.getElementById("cntPics").innerText = s.numChildren());
     db.ref("users").on("value", (s) => {
