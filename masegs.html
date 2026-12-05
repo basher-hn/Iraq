@@ -83,6 +83,12 @@
 
       db.ref("messages/" + meObj.uid).push(data);
       db.ref("messages/" + toUid).push(data).then(() => {
+        pushNotification(
+          toUid,
+          `رسالة خاصة جديدة من ${meObj.name}`,
+          "masegs.html",
+          "fas fa-envelope"
+        );
         document.getElementById("pmBody").value = "";
         showMsg("تم إرسال رسالتك الخاصة!");
       });
@@ -91,7 +97,6 @@
     function loadMyPms() {
       db.ref("messages/" + meObj.uid).on("value", (snap) => {
         const box = document.getElementById("pmInboxList");
-        box.innerHTML = "";
         const list = [];
         snap.forEach((c) => list.unshift(c.val()));
 
@@ -100,12 +105,13 @@
           return;
         }
 
+        let html = "";
         list.forEach((m) => {
           const isOut = m.fromUid === meObj.uid;
           const label = isOut ? `📤 صادر إلى: ${m.toName}` : `📥 وارد من: ${m.fromName}`;
           const replyTo = isOut ? m.toUid : m.fromUid;
 
-          box.innerHTML += `
+          html += `
             <div class="glass-box">
               <img src="${m.fromAvatar || DEFAULT_AVATAR}" class="avatar-sm" />
               <div style="font-size:12px; color:#3498db; font-weight:bold;">${label}</div>
@@ -118,6 +124,7 @@
             </div>
           `;
         });
+        box.innerHTML = html;
       });
     }
   </script>
