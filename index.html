@@ -6,30 +6,48 @@
   <title>Four2 • الصفحة الرئيسية</title>
   <link rel="stylesheet" href="styles.css?v=2" />
   <style>
-    /* 1. شريط المتواجدون الآن (نفس اللي عجبك تماماً) */
-    .live-bar-3d {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.8), rgba(224, 229, 236, 0.95));
+    /* الحاويات الزجاجية 3D اللامعة */
+    .h3d-panel {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.75) 0%, rgba(224, 229, 236, 0.94) 60%, rgba(210, 217, 226, 0.96) 100%);
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
-      border: 1px solid #FFFFFF;
-      box-shadow: 5px 5px 10px #B8BFC9, -5px -5px 10px #FFFFFF;
+      border-top: 1.5px solid #FFFFFF;
+      border-left: 1.5px solid #FFFFFF;
+      border-right: 1px solid #B8BFC9;
+      border-bottom: 1.5px solid #B8BFC9;
+      box-shadow: 7px 7px 15px #B8BFC9, -7px -7px 15px #FFFFFF;
     }
 
+    .h3d-gloss-bar {
+      background: linear-gradient(180deg, #5dade2 0%, #3498db 48%, #2980b9 52%, #2471a3 100%);
+      color: #FFFFFF;
+      padding: 8px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: bold;
+      border-top: 1px solid rgba(255, 255, 255, 0.85);
+      border-bottom: 1px solid #1b4f72;
+      box-shadow: 0 4px 10px rgba(52, 152, 219, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+
+    /* 1. شريط المتواجدون الآن */
     .live-badge-pulse {
       display: inline-block;
-      background: linear-gradient(135deg, #3498db, #2980b9);
+      background: linear-gradient(180deg, #5dade2 0%, #3498db 50%, #2980b9 100%);
       color: #FFFFFF;
-      padding: 3px 8px;
+      padding: 3px 10px;
       border-radius: 6px;
       font-size: 11px;
       font-weight: bold;
       margin-bottom: 6px;
-      box-shadow: 0 2px 6px rgba(52, 152, 219, 0.35);
+      border-top: 1px solid #FFFFFF;
+      box-shadow: 0 3px 7px rgba(52, 152, 219, 0.35);
     }
 
     .live-avatars-row {
-      background: rgba(255, 255, 255, 0.5);
+      background: rgba(255, 255, 255, 0.55);
       border-radius: 6px;
       padding: 6px;
       border: 1px solid #FFFFFF;
@@ -45,12 +63,12 @@
     }
 
     .live-user-chip img {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 6px;
       object-fit: cover;
       border: 2px solid #FFFFFF;
-      box-shadow: 2px 2px 5px #B8BFC9;
+      box-shadow: 3px 3px 6px #B8BFC9;
       display: block;
     }
 
@@ -63,38 +81,28 @@
       border-radius: 50%;
       background: #2ecc71;
       border: 2px solid #FFFFFF;
+      box-shadow: 0 0 5px #2ecc71;
     }
 
-    /* 2. بطاقة العضو الزجاجية بألوانك الأصلية */
-    .member-deck-3d {
-      background: #E0E5EC;
+    /* 2. بطاقة العضو الملكية 3D */
+    .deck-avatar-wrap {
+      position: relative;
+      width: 60px;
+      height: 60px;
+      padding: 2px;
+      background: linear-gradient(145deg, #ffffff, #cbd5e1);
       border-radius: 6px;
-      padding: 8px;
-      margin: 6px;
-      border: 1px solid #FFFFFF;
-      box-shadow: 8px 8px 16px #B8BFC9, -8px -8px 16px #FFFFFF;
-    }
-
-    .deck-header-gloss {
-      background: linear-gradient(145deg, #3498db, #2980b9);
-      color: #FFFFFF;
-      padding: 6px 8px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: bold;
-      margin-bottom: 8px;
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.6), 0 3px 8px rgba(52, 152, 219, 0.25);
-    }
-
-    .deck-avatar-3d {
-      width: 56px;
-      height: 56px;
-      border-radius: 6px;
-      object-fit: cover;
       float: right;
       margin-left: 8px;
-      border: 2px solid #FFFFFF;
       box-shadow: 4px 4px 8px #B8BFC9, -3px -3px 6px #FFFFFF;
+    }
+
+    .deck-avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      border-radius: 6px;
+      object-fit: cover;
+      display: block;
     }
 
     .deck-nav-table {
@@ -105,74 +113,91 @@
     }
 
     .deck-nav-cell {
-      width: 33.3%;
-      background: #E0E5EC;
+      width: 25%;
+      background: linear-gradient(180deg, #ffffff 0%, #e4e9f0 50%, #d5dde7 100%);
       border-radius: 6px;
-      padding: 6px;
+      padding: 6px 2px;
       text-align: center;
       border: 1px solid #FFFFFF;
-      box-shadow: 4px 4px 8px #B8BFC9, -4px -4px 8px #FFFFFF;
+      box-shadow: 3px 3px 6px #B8BFC9, -3px -3px 6px #FFFFFF;
     }
 
     .deck-nav-cell a {
       display: block;
       font-size: 11px;
-      color: #3498db;
+      font-weight: bold;
+      color: #2980b9;
     }
 
-    /* 3. شريط الأقسام الثلاثي المجسم 3D */
-    .sections-grid-table {
+    /* 3. وحدات الأقسام الرباعية 3D (2x2) */
+    .modules-grid-table {
       width: 100%;
       border-collapse: separate;
       border-spacing: 6px;
     }
 
-    .sec-box-3d {
-      width: 33.3%;
-      background: #E0E5EC;
+    .mod-card-3d {
+      width: 50%;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(224, 229, 236, 0.95));
       border-radius: 6px;
-      padding: 8px 4px;
-      text-align: center;
-      border: 1px solid #FFFFFF;
+      padding: 8px;
+      border-top: 1.5px solid #FFFFFF;
+      border-left: 1.5px solid #FFFFFF;
+      border-right: 1px solid #B8BFC9;
+      border-bottom: 1.5px solid #B8BFC9;
       box-shadow: 6px 6px 12px #B8BFC9, -6px -6px 12px #FFFFFF;
       cursor: pointer;
     }
 
-    .sec-icon-inset {
-      width: 36px;
-      height: 36px;
-      line-height: 36px;
-      margin: 0 auto 4px auto;
+    .mod-icon-3d {
+      float: right;
+      width: 40px;
+      height: 40px;
+      line-height: 40px;
+      text-align: center;
       border-radius: 6px;
-      background: #E0E5EC;
-      color: #3498db;
-      font-size: 15px;
-      box-shadow: inset 3px 3px 6px #B8BFC9, inset -3px -3px 6px #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.7);
+      background: linear-gradient(180deg, #5dade2 0%, #3498db 50%, #2980b9 100%);
+      color: #FFFFFF;
+      font-size: 16px;
+      margin-left: 8px;
+      border-top: 1px solid #FFFFFF;
+      box-shadow: 3px 3px 7px rgba(52, 152, 219, 0.35);
     }
 
-    .sec-title-txt {
+    .mod-title-txt {
       display: block;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: bold;
-      color: #455a64;
+      color: #32383e;
     }
 
-    .sec-cnt-pill {
+    .mod-cnt-pill {
       display: inline-block;
       margin-top: 3px;
-      background: rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.85);
       color: #3498db;
       padding: 1px 8px;
       border-radius: 6px;
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: bold;
       border: 1px solid #FFFFFF;
+      box-shadow: inset 1px 1px 3px #B8BFC9;
     }
 
-    /* 4. شريط أحدث الصور بالمعرض */
+    /* 4. أحدث مواضيع المنتدى بالرئيسية */
+    .home-topic-row {
+      background: rgba(255, 255, 255, 0.65);
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px 0;
+      border: 1px solid #FFFFFF;
+      border-right: 4px solid #3498db;
+      box-shadow: 3px 3px 6px #B8BFC9, -2px -2px 5px #FFFFFF;
+    }
+
+    /* 5. شريط أحدث الصور */
     .gallery-strip-inset {
-      background: #E0E5EC;
+      background: rgba(255, 255, 255, 0.5);
       border-radius: 6px;
       padding: 6px;
       margin-top: 6px;
@@ -192,18 +217,21 @@
       display: inline-block;
     }
 
-    /* 5. ساحة المشاركة والتفاعل */
+    /* 6. ساحة المشاركة والتفاعل المطورة */
     .wall-post-3d {
-      background: #E0E5EC;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.68), rgba(224, 229, 236, 0.95));
       border-radius: 6px;
       padding: 8px;
       margin: 6px 0;
-      border: 1px solid #FFFFFF;
+      border-top: 1.5px solid #FFFFFF;
+      border-left: 1.5px solid #FFFFFF;
+      border-right: 1px solid #B8BFC9;
+      border-bottom: 1.5px solid #B8BFC9;
       box-shadow: 5px 5px 10px #B8BFC9, -5px -5px 10px #FFFFFF;
     }
 
     .wall-inset-box {
-      background: rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.72);
       border-radius: 6px;
       padding: 8px;
       margin-top: 6px;
@@ -211,7 +239,8 @@
       box-shadow: inset 3px 3px 6px #B8BFC9, inset -3px -3px 6px #FFFFFF;
       font-size: 13px;
       font-weight: bold;
-      color: #455a64;
+      color: #334155;
+      line-height: 1.6;
       word-wrap: break-word;
     }
 
@@ -220,20 +249,39 @@
       border-radius: 6px;
       margin-top: 6px;
       display: block;
+      border: 1px solid #FFFFFF;
     }
 
     .tool-btn-3d {
       display: inline-block;
-      width: 34px;
-      height: 34px;
-      line-height: 34px;
+      width: 32px;
+      height: 32px;
+      line-height: 32px;
       text-align: center;
-      background: #E0E5EC;
+      background: linear-gradient(180deg, #ffffff 0%, #e0e5ec 100%);
       color: #3498db !important;
       border-radius: 6px;
       border: 1px solid #FFFFFF;
       box-shadow: 3px 3px 6px #B8BFC9, -3px -3px 6px #FFFFFF;
-      margin: 0 2px;
+      margin: 2px;
+      cursor: pointer;
+    }
+
+    .wall-mini-btn {
+      display: inline-block;
+      min-width: 28px;
+      height: 28px;
+      line-height: 28px;
+      padding: 0 6px;
+      text-align: center;
+      background: #E0E5EC;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: bold;
+      border: 1px solid #FFFFFF;
+      box-shadow: 2px 2px 5px #B8BFC9, -2px -2px 5px #FFFFFF;
+      margin-right: 3px;
+      cursor: pointer;
     }
   </style>
 </head>
@@ -243,9 +291,9 @@
     <div id="site-header"></div>
 
     <!-- 1. شريط المتواجدون الآن -->
-    <div class="live-bar-3d">
+    <div class="h3d-panel">
       <div class="live-badge-pulse">
-        <i class="fas fa-circle" style="font-size:8px;"></i> المتواجدون الآن (<span id="cntOnline">0</span>)
+        <i class="fas fa-circle" style="font-size:8px; color:#2ecc71;"></i> المتواجدون الآن (<span id="cntOnline">0</span>)
       </div>
       <a href="online.html" style="float:left; font-size:11px; margin-top:4px;">عرض الكل »</a>
       <div class="clear"></div>
@@ -255,29 +303,32 @@
     </div>
 
     <!-- 2. بطاقة الترحيب للزائر -->
-    <div id="guestWelcomeCard" class="member-deck-3d" style="text-align:center;">
-      <div class="deck-header-gloss">
+    <div id="guestWelcomeCard" class="h3d-panel" style="text-align:center;">
+      <div class="h3d-gloss-bar" style="margin-bottom:8px;">
         <i class="fas fa-crown"></i> أهلاً بك في مجتمع Four2
       </div>
       <div style="font-size:13px; font-weight:bold; margin:6px 0;">
-        سجّل دخولك الآن للمشاركة في الساحة، الدردشة المباشرة، ومعرض الصور 3D!
+        سجّل دخولك الآن للمشاركة في الساحة، الدردشة المباشرة، والمنتديات!
       </div>
       <a href="sign-up.html" class="w-btn" style="display:inline-block; width:46%; margin:4px;">إنشاء حساب</a>
       <a href="sign-in.html" class="w-btn btn-dark" style="display:inline-block; width:46%; margin:4px;">تسجيل الدخول</a>
     </div>
 
-    <!-- 2. بطاقة العضو الملكية بألوانك الأصلية -->
-    <div id="memberWelcomeCard" class="member-deck-3d hidden">
-      <div class="deck-header-gloss">
-        <i class="fas fa-gem"></i> لوحة العضو السريعة
+    <!-- 2. بطاقة العضو الملكية 3D -->
+    <div id="memberWelcomeCard" class="h3d-panel hidden">
+      <div class="h3d-gloss-bar" style="margin-bottom:8px;">
+        <i class="fas fa-gem"></i> لوحة التحكم السريعة
+        <span style="float:left; font-size:11px;"><i class="fas fa-user-group"></i> <span id="myHomeFriendsCnt">0</span></span>
+        <div class="clear"></div>
       </div>
       <div>
-        <a href="profile.html">
-          <img id="mCardAvatar" src="https://i.imgur.com/3VuCLtW.png" class="deck-avatar-3d" />
+        <a href="profile.html" class="deck-avatar-wrap">
+          <img id="mCardAvatar" src="https://i.imgur.com/3VuCLtW.png" />
+          <span class="live-dot-mini"></span>
         </a>
         <div style="padding-top:4px;">
-          <a href="profile.html" id="mCardName" style="font-size:15px; font-weight:bold; color:#455a64;">عضو مميز</a>
-          <div style="margin-top:3px;"><span class="rank-tag" id="mCardRank">عضو</span></div>
+          <a href="profile.html" id="mCardName" style="font-size:15px; font-weight:bold; color:#32383e;">عضو مميز</a>
+          <div style="margin-top:4px;"><span class="rank-tag" id="mCardRank">عضو</span></div>
         </div>
         <div class="clear"></div>
       </div>
@@ -291,61 +342,94 @@
             <a href="masegs.html"><i class="fas fa-envelope"></i> الرسائل</a>
           </td>
           <td class="deck-nav-cell">
+            <a href="users.html"><i class="fas fa-user-plus"></i> الأصدقاء</a>
+          </td>
+          <td class="deck-nav-cell">
             <a href="edit-profile.html"><i class="fas fa-gear"></i> الإعدادات</a>
           </td>
         </tr>
       </table>
     </div>
 
-    <!-- 3. أقسام الموقع الرئيسية (3 بطاقات متساوية) -->
-    <table class="sections-grid-table">
+    <!-- 3. أقسام الموقع الرئيسية 3D (2x2) -->
+    <table class="modules-grid-table">
       <tr>
-        <td class="sec-box-3d" onclick="location.href='chat.html'">
-          <div class="sec-icon-inset"><i class="fas fa-comments"></i></div>
-          <span class="sec-title-txt">الدردشة</span>
-          <span class="sec-cnt-pill" id="cntChat">0</span>
+        <td class="mod-card-3d" onclick="location.href='chat.html'">
+          <div class="mod-icon-3d"><i class="fas fa-comments"></i></div>
+          <span class="mod-title-txt">الدردشة</span>
+          <span class="mod-cnt-pill" id="cntChat">0</span>
+          <div class="clear"></div>
         </td>
-        <td class="sec-box-3d" onclick="location.href='forum.html'">
-          <div class="sec-icon-inset"><i class="fas fa-layer-group"></i></div>
-          <span class="sec-title-txt">المنتديات</span>
-          <span class="sec-cnt-pill" id="cntTopics">0</span>
+        <td class="mod-card-3d" onclick="location.href='forum.html'">
+          <div class="mod-icon-3d"><i class="fas fa-layer-group"></i></div>
+          <span class="mod-title-txt">المنتديات</span>
+          <span class="mod-cnt-pill" id="cntTopics">0</span>
+          <div class="clear"></div>
         </td>
-        <td class="sec-box-3d" onclick="location.href='users.html'">
-          <div class="sec-icon-inset"><i class="fas fa-users"></i></div>
-          <span class="sec-title-txt">الأعضاء</span>
-          <span class="sec-cnt-pill" id="cntUsers">0</span>
+      </tr>
+      <tr>
+        <td class="mod-card-3d" onclick="location.href='pic.html'">
+          <div class="mod-icon-3d"><i class="fas fa-cube"></i></div>
+          <span class="mod-title-txt">معرض 3D</span>
+          <span class="mod-cnt-pill" id="cntPics">0</span>
+          <div class="clear"></div>
+        </td>
+        <td class="mod-card-3d" onclick="location.href='users.html'">
+          <div class="mod-icon-3d"><i class="fas fa-users"></i></div>
+          <span class="mod-title-txt">الأعضاء</span>
+          <span class="mod-cnt-pill" id="cntUsers">0</span>
+          <div class="clear"></div>
         </td>
       </tr>
     </table>
 
-    <!-- 4. أحدث إضافات معرض الصور 3D -->
-    <div class="bar-title">
-      <i class="fas fa-images"></i> معرض الصور 3D (<span id="cntPics">0</span>)
-      <a href="pic.html" style="float:left; color:#FFFFFF; font-size:11px;">دخول المعرض »</a>
-      <div class="clear"></div>
+    <!-- 4. أحدث مواضيع المنتديات -->
+    <div class="h3d-panel">
+      <div class="h3d-gloss-bar" style="margin-bottom:6px;">
+        <i class="fas fa-newspaper"></i> أحدث مواضيع المنتدى
+        <a href="forum.html" style="float:left; color:#FFFFFF; font-size:11px;">الكل »</a>
+        <div class="clear"></div>
+      </div>
+      <div id="latestForumBox">
+        <div style="text-align:center; font-size:12px; color:#5a7d9a; padding:6px;">جاري تحميل المواضيع...</div>
+      </div>
     </div>
-    <div class="glass-box">
+
+    <!-- 5. أحدث إضافات معرض الصور 3D -->
+    <div class="h3d-panel">
+      <div class="h3d-gloss-bar">
+        <i class="fas fa-images"></i> أحدث إضافات المعرض
+        <a href="pic.html" style="float:left; color:#FFFFFF; font-size:11px;">دخول المعرض »</a>
+        <div class="clear"></div>
+      </div>
       <div class="gallery-strip-inset" id="latestPicsStrip">
         <span style="font-size:12px; color:#5a7d9a;">جاري تحميل الصور...</span>
       </div>
     </div>
 
-    <!-- 5. ساحة المشاركة والتفاعل -->
-    <div class="bar-title"><i class="fas fa-fire"></i> ساحة المشاركة والتفاعل (<span id="wallTotalCnt">0</span>)</div>
-
-    <div id="wallCreatorBox" class="glass-box hidden">
+    <!-- 6. ساحة المشاركة والتفاعل المطورة -->
+    <div id="wallCreatorBox" class="h3d-panel hidden">
+      <div class="h3d-gloss-bar" style="margin-bottom:6px;">
+        <i class="fas fa-pen-to-square"></i> نشر مشاركة في الساحة
+      </div>
       <div style="text-align:center; margin-bottom:6px;">
         <a href="javascript:wTag('[b]','[/b]')" class="tool-btn-3d"><i class="fas fa-bold"></i></a>
         <a href="javascript:wTag('[i]','[/i]')" class="tool-btn-3d"><i class="fas fa-italic"></i></a>
         <a href="javascript:wTag('[u]','[/u]')" class="tool-btn-3d"><i class="fas fa-underline"></i></a>
         <a href="javascript:document.getElementById('wallFile').click()" id="wallCamBtn" class="tool-btn-3d"><i class="fas fa-camera"></i></a>
+        <span class="tool-btn-3d" onclick="addWallEmoji('😊')">😊</span>
+        <span class="tool-btn-3d" onclick="addWallEmoji('❤️')">❤️</span>
+        <span class="tool-btn-3d" onclick="addWallEmoji('🔥')">🔥</span>
       </div>
       <input type="file" id="wallFile" style="display:none;" accept="image/*" onchange="uploadWallImg()" />
       <textarea id="wallMsg" class="w-textarea" placeholder="اكتب رسالتك أو مشاركتك هنا..."></textarea>
       <button type="button" id="postWallBtn" onclick="postWall()" class="w-btn">نشر الآن <i class="fas fa-paper-plane"></i></button>
     </div>
 
-    <div class="glass-box">
+    <div class="h3d-panel">
+      <div class="h3d-gloss-bar" style="margin-bottom:6px;">
+        <i class="fas fa-fire"></i> ساحة المشاركة والتفاعل (<span id="wallTotalCnt">0</span>)
+      </div>
       <div id="wallPostsList">
         <div class="wall-post-3d" style="text-align:center;">جاري تحميل المشاركات...</div>
       </div>
@@ -389,6 +473,11 @@
             }
           }
         });
+
+        db.ref("friends/" + user.uid).on("value", (fSnap) => {
+          const fEl = document.getElementById("myHomeFriendsCnt");
+          if (fEl) fEl.innerText = fSnap.numChildren() + " صديق";
+        });
       } else {
         wUid = null;
         document.getElementById("guestWelcomeCard").classList.remove("hidden");
@@ -404,6 +493,12 @@
       a.focus();
     }
 
+    function addWallEmoji(em) {
+      const a = document.getElementById("wallMsg");
+      a.value += " " + em + " ";
+      a.focus();
+    }
+
     async function uploadWallImg() {
       const f = document.getElementById("wallFile").files[0];
       if (!f) return;
@@ -411,7 +506,7 @@
       btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i>`;
       try {
         const url = await uploadToImgBB(f);
-        document.getElementById("wallMsg").value += ` [img]${url}[/img] `;
+        document.getElementById("wallMsg").value += `\n[img]${url}[/img]\n`;
         showMsg("تم إرفاق الصورة!");
       } catch (e) {
         showMsg(e.message, true);
@@ -440,6 +535,7 @@
           avatar: wAvatar,
           text: txt,
           date: dateStr,
+          likes: 0,
           ts: Date.now()
         });
 
@@ -451,6 +547,11 @@
         btn.disabled = false;
         btn.innerHTML = `نشر الآن <i class="fas fa-paper-plane"></i>`;
       }
+    }
+
+    function likeWallPost(k) {
+      if (!auth.currentUser) return showMsg("يرجى تسجيل الدخول للإعجاب!", true);
+      db.ref("wall/" + k + "/likes").transaction((v) => (v || 0) + 1);
     }
 
     function delWall(k) {
@@ -491,10 +592,15 @@
         html += `
           <div class="wall-post-3d">
             <div>
-              ${canDel ? `<a href="javascript:void(0)" onclick="delWall('${w.key}')" style="float:left; color:#e74c3c; font-size:11px;">حذف</a>` : ""}
+              <div style="float:left;">
+                <a href="javascript:void(0)" onclick="likeWallPost('${w.key}')" class="wall-mini-btn" style="color:#e74c3c;" title="إعجاب">
+                  <i class="fas fa-heart"></i> ${w.likes || 0}
+                </a>
+                ${canDel ? `<a href="javascript:void(0)" onclick="delWall('${w.key}')" class="wall-mini-btn" style="color:#e74c3c;" title="حذف"><i class="fas fa-trash"></i></a>` : ""}
+              </div>
               <img src="${w.avatar || DEFAULT_AVATAR}" class="avatar-sm" />
-              <a href="profile.html?uid=${w.uid || ''}">${w.author || "عضو"}</a>
-              <div style="font-size:10px; color:#5a7d9a;">${w.date || ""}</div>
+              <a href="profile.html?uid=${w.uid || ''}" style="font-size:13.5px; font-weight:bold; color:#32383e;">${w.author || "عضو"}</a>
+              <div style="font-size:10px; color:#5a7d9a;"><i class="fas fa-clock" style="color:#3498db;"></i> ${w.date || ""}</div>
               <div class="clear"></div>
             </div>
             <div class="wall-inset-box">${formatWallText(w.text)}</div>
@@ -527,7 +633,40 @@
     });
 
     db.ref("chat").on("value", (s) => document.getElementById("cntChat").innerText = s.numChildren());
-    db.ref("topics").on("value", (s) => document.getElementById("cntTopics").innerText = s.numChildren());
+
+    db.ref("topics").on("value", (s) => {
+      document.getElementById("cntTopics").innerText = s.numChildren();
+      const tBox = document.getElementById("latestForumBox");
+      const tArr = [];
+      s.forEach((c) => {
+        const v = c.val();
+        if (v && typeof v === "object") tArr.unshift({ id: c.key, ...v });
+      });
+
+      if (!tArr.length) {
+        tBox.innerHTML = `<div style="text-align:center; font-size:12px; color:#5a7d9a; padding:6px;">لا توجد مواضيع منشورة بعد</div>`;
+        return;
+      }
+
+      let tHtml = "";
+      tArr.slice(0, 3).forEach((t) => {
+        tHtml += `
+          <div class="home-topic-row">
+            <a href="topic.html?id=${t.id}" style="font-size:13px; font-weight:bold; color:#2980b9; display:block;">
+              ${t.title || t.subject || "موضوع"}
+            </a>
+            <div style="font-size:10.5px; color:#5a7d9a; margin-top:3px;">
+              <span><i class="fas fa-user" style="color:#3498db;"></i> ${t.author || "عضو"}</span>
+              <span style="margin-right:8px;"><i class="fas fa-eye" style="color:#3498db;"></i> ${t.views || 0}</span>
+              <span style="float:left;"><i class="fas fa-clock"></i> ${t.createdAt || t.date || ""}</span>
+              <div class="clear"></div>
+            </div>
+          </div>
+        `;
+      });
+      tBox.innerHTML = tHtml;
+    });
+
     db.ref("users").on("value", (s) => {
       document.getElementById("cntUsers").innerText = s.numChildren();
       const strip = document.getElementById("liveOnlineStrip");
