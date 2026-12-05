@@ -1,1 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تفاصيل الصورة • Four2</title>
+  <link rel="stylesheet" href="styles.css?v=2" />
+  <style>
+    .detail-row {
+      background: #E0E5EC;
+      margin: 6px 0;
+      padding: 8px;
+      border-radius: 6px;
+      font-size: 13px;
+      box-shadow: inset 3px 3px 6px #B8BFC9, inset -3px -3px 6px #FFFFFF;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div id="site-header"></div>
 
+    <div class="bar-title"><i class="fas fa-image"></i> تفاصيل الصورة</div>
+    <div class="glass-box" id="picDetailsContainer">
+      <div style="text-align:center;">جاري تحميل تفاصيل الصورة...</div>
+    </div>
+
+    <div class="bar-title"><i class="fas fa-share-alt"></i> روابط المشاركة</div>
+    <div class="glass-box" id="shareLinksBox"></div>
+
+    <div id="site-footer"></div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+  <script src="layout.js?v=2"></script>
+  <script>
+    const picId = getParam("id");
+    let meUid = null;
+
+    if (!picId) window.location.href = "pic.html";
+    db.ref("pics/" + picId + "/views").transaction((v) => (v || 0) + 1);
+
+    auth.onAuthStateChanged((u) => {
+      meUid = u ? u.uid : null;
+      loadPicDetails();
+    });
+
+    function loadPicDetails() {
+      db.ref("pics/" + picId).on("value", (snap) => {
+        const raw = snap.val();
+        const box = document.getElementById("picDetailsContainer");
+        if (!raw) {
+          box.innerHTML = `<div style="text-align:center;">الصورة غير موجودة أو تم حذفها.</div>`;
+          return;
+        }
+
+        const p = (typeof raw === "object") ? raw : { url: raw };
+        const imgUrl = p.url || p.image || p.img || p.display_url || "";
+        const shortId = picId.substring(picId.length - 6).toUpperCase();
+        const isOwner = meUid && (meUid === p.uid || !p.uid);
+
+        box.innerHTML = `
+          <a href="${imgUrl}" target="_blank">
+            <img src="${imgUrl}" style="width:100%; border-radius:6px; border:1px solid #FFFFFF; margin-bottom:8px;" />
+          </a>
+          <div class="detail-row"><b>رقم المعرف:</b> #${shortId}</div>
+          <div class="detail-row"><b>اسم الصورة:</b> ${p.title || "صورة مميزة"}</div>
+          <div class="detail-row"><b>الصيغة:</b> ${p.format || "JPG/PNG"}</div>
+          <div class="detail-row"><b>الحجم:</b> ${p.size || "غير محدد"}</div>
+          <div class="detail-row"><b>التاريخ:</b> ${p.date || ""}</div>
+          <div class="detail-row"><b>المشاهدات:</b> ${p.views || 0}</div>
+          <div class="detail-row"><b>مالك الصورة:</b> <a href="profile.html?uid=${p.uid || ''}">${p.author || "بشير"}</a></div>
+
+          <a href="${imgUrl}" target="_blank" download class="w-btn"><i class="fas fa-download"></i> تنزيل الصورة</a>
+          ${isOwner ? `<button type="button" onclick="deleteThisPic()" class="w-btn btn-red"><i class="fas fa-trash"></i> حذف الصورة</button>` : ""}
+          <a href="pic.html" class="w-btn btn-dark">العودة للمعرض</a>
+        `;
+
+        document.getElementById("shareLinksBox").innerHTML = `
+          <label style="font-size:11px;">رابط مباشر:</label>
+          <input type="text" class="w-input" readonly onclick="this.select()" value="${imgUrl}" />
+          <label style="font-size:11px;">كود المنتديات:</label>
+          <input type="text" class="w-input" readonly onclick="this.select()" value="[img]${imgUrl}[/img]" />
+          <label style="font-size:11px;">رابط مع صورة:</label>
+          <input type="text" class="w-input" readonly onclick="this.select()" value="[url=${imgUrl}][img]${imgUrl}[/img][/url]" />
+        `;
+      });
+    }
+
+    function deleteThisPic() {
+      if (confirm("هل أنت متأكد من حذف هذه الصورة؟")) {
+        db.ref("pics/" + picId).remove().then(() => {
+          window.location.href = "pic.html";
+        });
+      }
+    }
+  </script>
+</body>
+</html>
