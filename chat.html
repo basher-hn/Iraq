@@ -26,7 +26,7 @@
   <div class="wrapper">
     <div id="site-header"></div>
 
-    <div class="bar-title"><i class="fas fa-comments"></i> غرفة الدردشة العامة</div>
+    <div class="bar-title"><i class="fas fa-comments"></i> غرفة الدردشة العامة (<span id="chatTotalCnt">0</span>)</div>
 
     <div id="chatGuestNotice" class="glass-box" style="text-align:center;">
       يرجى <a href="sign-in.html">تسجيل الدخول</a> للمشاركة في الدردشة.
@@ -107,7 +107,7 @@
           text: txt,
           image: imgUrl,
           time: tStr,
-          ts: firebase.database.ServerValue.TIMESTAMP
+          ts: Date.now()
         });
 
         inp.value = "";
@@ -126,11 +126,17 @@
       }
     }
 
-    db.ref("chat").orderByKey().limitToLast(40).on("value", (snap) => {
+    db.ref("chat").on("value", (snap) => {
       const box = document.getElementById("chatFeedArea");
-      box.innerHTML = "";
       const msgs = [];
-      snap.forEach((c) => msgs.unshift({ key: c.key, ...c.val() }));
+      snap.forEach((c) => {
+        const val = c.val();
+        if (val && typeof val === "object") {
+          msgs.unshift({ key: c.key, ...val });
+        }
+      });
+
+      document.getElementById("chatTotalCnt").innerText = msgs.length;
 
       if (!msgs.length) {
         box.innerHTML = `<div class="glass-box" style="text-align:center;">لا توجد رسائل بعد، ابدأ المحادثة!</div>`;
@@ -138,13 +144,14 @@
       }
 
       const activeUid = auth.currentUser ? auth.currentUser.uid : chatUid;
-      msgs.forEach((m) => {
+      let html = "";
+      msgs.slice(0, 40).forEach((m) => {
         const canDel = activeUid && activeUid === m.uid;
-        box.innerHTML += `
+        html += `
           <div class="glass-box">
             ${canDel ? `<a href="javascript:void(0)" onclick="delChat('${m.key}')" style="float:left; color:#e74c3c; font-size:11px;">حذف</a>` : ""}
             <img src="${m.avatar || DEFAULT_AVATAR}" class="avatar-sm" />
-            <a href="profile.html?uid=${m.uid}">${m.author || "عضو"}</a>
+            <a href="profile.html?uid=${m.uid || ''}">${m.author || "عضو"}</a>
             <div style="font-size:10px; color:#64748b;">${m.time || ""}</div>
             <div class="clear"></div>
             <div class="chatbox-inset">
@@ -154,6 +161,7 @@
           </div>
         `;
       });
+      box.innerHTML = html;
     }, (err) => {
       document.getElementById("chatFeedArea").innerHTML =
         `<div class="glass-box" style="color:#b91c1c; text-align:center;">خطأ في الدردشة: ${err.message}</div>`;
