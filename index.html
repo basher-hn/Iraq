@@ -210,7 +210,8 @@
           author: wName,
           avatar: wAvatar,
           text: txt,
-          date: dateStr
+          date: dateStr,
+          ts: firebase.database.ServerValue.TIMESTAMP
         });
 
         document.getElementById("wallMsg").value = "";
@@ -237,7 +238,8 @@
         .replace(/\n/g, "<br>");
     }
 
-    db.ref("wall").limitToLast(15).on("value", (snap) => {
+    // استخدام orderByKey() يحل تعليق المنشور الثاني ويعرض كل المنشورات الجديدة فوراً
+    db.ref("wall").orderByKey().limitToLast(20).on("value", (snap) => {
       const box = document.getElementById("wallPostsList");
       box.innerHTML = "";
       const list = [];
