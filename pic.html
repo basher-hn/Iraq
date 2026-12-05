@@ -3,26 +3,175 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ألبوم الصور • OnChat</title>
+  <title>معرض الصور 3D • Four2</title>
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    .bashir-form-parent {
+      margin: 6px;
+      background: #E0E5EC;
+      border-radius: 6px;
+      box-shadow: 8px 8px 16px #B8BFC9, -8px -8px 16px #FFFFFF;
+      border: 1px solid #FFFFFF;
+      overflow: hidden;
+    }
+
+    .bashir-form-header {
+      background: linear-gradient(145deg, #3498db, #2980b9);
+      color: #ffffff;
+      padding: 8px;
+      font-size: 14px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .bashir-form-body {
+      padding: 8px;
+    }
+
+    .bashir-main-grid {
+      margin: 6px;
+      background: #E0E5EC;
+      border-radius: 6px;
+      box-shadow: 8px 8px 16px #B8BFC9, -8px -8px 16px #FFFFFF;
+      border: 1px solid #FFFFFF;
+      text-align: center;
+      padding: 8px 0;
+    }
+
+    .luxury-container {
+      display: inline-block;
+      padding: 6px;
+      vertical-align: top;
+    }
+
+    .premium-card {
+      width: 215px;
+      height: 260px;
+      perspective: 1200px;
+      cursor: pointer;
+    }
+
+    .card-content {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      transform-style: preserve-3d;
+    }
+
+    .premium-card.active .card-content {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 6px;
+      backface-visibility: hidden;
+      background: #E0E5EC;
+      box-shadow: 6px 6px 12px #B8BFC9, -6px -6px 12px #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      padding: 8px;
+    }
+
+    .img-wrapper {
+      width: 100%;
+      height: 100%;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 10px;
+      color: #3498db;
+      font-weight: bold;
+    }
+
+    .back-face {
+      transform: rotateY(180deg);
+    }
+
+    .row-item {
+      background: #E0E5EC;
+      margin: 6px 0;
+      padding: 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      color: #455a64;
+      text-align: right;
+      box-shadow: inset 4px 4px 8px #B8BFC9, inset -4px -4px 8px #FFFFFF;
+    }
+
+    .row-item i {
+      float: left;
+      margin-top: 3px;
+      color: #3498db;
+    }
+
+    .action-row {
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    .btn-royal {
+      display: inline-block;
+      width: 44px;
+      height: 44px;
+      line-height: 44px;
+      margin: 0 6px;
+      border-radius: 50%;
+      font-size: 17px;
+      text-align: center;
+    }
+
+    .download-link {
+      background: #3498db;
+      color: #ffffff !important;
+      box-shadow: 4px 4px 10px #B8BFC9, -2px -2px 10px #FFFFFF;
+    }
+
+    .delete-link {
+      background: #E0E5EC;
+      color: #e74c3c !important;
+      box-shadow: 4px 4px 10px #B8BFC9, -4px -4px 10px #FFFFFF;
+    }
+  </style>
 </head>
 <body>
   <div class="wrapper">
     <div id="site-header"></div>
 
-    <!-- رفع صورة جديدة -->
-    <div id="uploadPicBox" class="hidden">
-      <div class="bar-title">📤 رفع صورة جديدة للألبوم</div>
-      <div class="glass-box">
-        <input type="text" id="picTitle" class="w-input" placeholder="عنوان أو وصف للصورة..." />
+    <!-- نموذج رفع صورة -->
+    <div id="uploadFormPanel" class="bashir-form-parent hidden">
+      <div class="bashir-form-header">
+        تحميل ملف جديد <i class="fa fa-cloud-upload"></i>
+      </div>
+      <div class="bashir-form-body">
+        <label><b>اسم الصورة:</b></label>
+        <input type="text" id="picName" class="w-input" placeholder="اكتب اسم الصورة هنا..." />
+        <label><b>اختر الصورة:</b></label>
         <input type="file" id="picFile" class="w-input" accept="image/*" />
-        <button class="w-btn" id="upPicBtn" onclick="uploadGalleryPic()">رفع الصورة</button>
+        <button type="button" id="upBtn" class="w-btn" onclick="uploadNewPic()">رفع الصورة الآن</button>
       </div>
     </div>
 
-    <div class="bar-title">🖼️ أحدث الصور المرفوعة</div>
-    <div id="galleryList">
-      <div class="glass-box" style="text-align:center;">جاري تحميل الصور...</div>
+    <div class="bar-title"><i class="fa fa-images"></i> معرض الصور (اضغط على الصورة لقلبها 3D)</div>
+
+    <div class="bashir-main-grid" id="cardsGrid">
+      <div style="padding:12px;">جاري تحميل البطاقات...</div>
     </div>
 
     <div id="site-footer"></div>
@@ -34,71 +183,62 @@
   <script src="layout.js"></script>
   <script>
     let picUser = null;
+
     auth.onAuthStateChanged((user) => {
       if (user) {
-        document.getElementById("uploadPicBox").classList.remove("hidden");
-        db.ref("users/" + user.uid).once("value", (s) => {
+        document.getElementById("uploadFormPanel").classList.remove("hidden");
+        db.ref("users/" + user.uid).on("value", (s) => {
           picUser = { uid: user.uid, ...(s.val() || { name: "عضو" }) };
         });
       }
     });
 
-    async function uploadGalleryPic() {
+    async function uploadNewPic() {
       if (!picUser) return;
-      const title = document.getElementById("picTitle").value.trim() || "صورة بدون عنوان";
+      const title = document.getElementById("picName").value.trim() || "صورة مميزة";
       const file = document.getElementById("picFile").files[0];
-      const btn = document.getElementById("upPicBtn");
+      const btn = document.getElementById("upBtn");
 
-      if (!file) return showMsg("اختر صورة أولاً!", true);
+      if (!file) return showMsg("يرجى اختيار صورة أولاً!", true);
       btn.disabled = true;
       btn.innerText = "جاري الرفع...";
 
       try {
+        const sizeKB = Math.round(file.size / 1024) + " KB";
+        const ext = file.name.split(".").pop().toUpperCase();
         const url = await uploadToImgBB(file);
+
         await db.ref("pics").push({
           uid: picUser.uid,
           author: picUser.name,
           title: title,
           url: url,
+          size: sizeKB,
+          format: ext,
           date: new Date().toLocaleDateString("ar-IQ"),
           views: 0
         });
-        document.getElementById("picTitle").value = "";
+
+        document.getElementById("picName").value = "";
         document.getElementById("picFile").value = "";
-        showMsg("تم نشر الصورة في الألبوم!");
+        showMsg("تم رفع الصورة وإضافتها للمعرض!");
       } catch (e) {
         showMsg("فشل رفع الصورة!", true);
       } finally {
         btn.disabled = false;
-        btn.innerText = "رفع الصورة";
+        btn.innerText = "رفع الصورة الآن";
+      }
+    }
+
+    function delPic(e, key) {
+      e.stopPropagation();
+      if (confirm("ضلعي، متأكد من حذف هذه الصورة؟")) {
+        db.ref("pics/" + key).remove();
       }
     }
 
     db.ref("pics").on("value", (snap) => {
-      const box = document.getElementById("galleryList");
-      box.innerHTML = "";
+      const grid = document.getElementById("cardsGrid");
+      grid.innerHTML = "";
       const list = [];
-      snap.forEach((c) => list.unshift({ id: c.key, ...c.val() }));
-
-      if (!list.length) {
-        box.innerHTML = `<div class="glass-box" style="text-align:center;">لا توجد صور مرفوعة بعد</div>`;
-        return;
-      }
-
-      list.forEach((p) => {
-        box.innerHTML += `
-          <div class="glass-box" style="text-align:center;">
-            <a href="download-pic.html?id=${p.id}">
-              <img src="${p.url}" style="max-width:100%; max-height:240px; border-radius:6px; border:1px solid #cbd5e1;" />
-              <div style="margin-top:6px; font-size:14px;">🖼️ ${p.title}</div>
-            </a>
-            <div style="font-size:11px; color:#64748b; margin-top:4px;">
-              بواسطة: <a href="profile.html?uid=${p.uid}">${p.author}</a> | المشاهدات: ${p.views || 0}
-            </div>
-          </div>
-        `;
-      });
-    });
-  </script>
-</body>
-</html>
+      snap.forEach((c) => list.unshift({ id: c.key
