@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تعديل الموضوع • OnChat</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrapper">
+    <div id="site-header"></div>
+
+    <div class="bar-title">✏️ تعديل الموضوع</div>
+    <div class="glass-box">
+      <label>عنوان الموضوع:</label>
+      <input type="text" id="eTitle" class="w-input" />
+      <label>صورة الموضوع الحالية / رفع صورة جديدة:</label>
+      <div id="oldImgPreview" style="margin:6px 0;"></div>
+      <input type="file" id="eImg" class="w-input" accept="image/*" />
+      <label>نص الموضوع:</label>
+      <textarea id="eBody" class="w-textarea"></textarea>
+      <button class="w-btn" id="saveTopicBtn" onclick="saveTopicEdit()">حفظ التعديلات</button>
+      <a id="cancelEditLink" href="forum.html" class="w-btn btn-red">إلغاء ورجوع</a>
+    </div>
+
+    <div id="site-footer"></div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+  <script src="layout.js"></script>
+  <script>
+    const topicId = getParam("id");
+    let currentImageUrl = "";
+
+    if (!topicId) window.location.href = "forum.html";
+    document.getElementById("cancelEditLink").href = "topic.html?id=" + topicId;
+
+    db.ref("topics/" + topicId).once("value", (snap) => {
+      const t = snap.val();
+      if (!t) return;
+      document.getElementById("eTitle").value = t.title;
+      document.getElementById("eBody").value = t.body;
+      currentImageUrl = t.image || "";
+      if (currentImageUrl) {
+        document.getElementById("oldImgPreview").innerHTML = `<img src="${currentImageUrl}" style="max-width:120px; border-radius:6px;" />`;
+      }
+    });
+
+    async function saveTopicEdit() {
+      const title = document.getElementById("eTitle").value.trim();
+      const body = document.getElementById("eBody").value.trim();
+      const file = document.getElementById("eImg").files[0];
+      const btn = document.getElementById("saveTopicBtn");
+
+      if (!title || !body) return showMsg("لا تترك العنوان أو النص فارغاً!", true);
+      btn.disabled = true;
+      btn.innerText = "جاري الحفظ...";
+
+      try {
+        let finalImg = currentImageUrl;
+        if (file) finalImg = await uploadToImgBB(file);
+
+        await db.ref("topics/" + topicId).update({
+          title: title,
+          body: body,
+          image: finalImg
+        });
+        window.location.href = "topic.html?id=" + topicId;
+      } catch (e) {
+        showMsg("حدث خطأ أثناء التعديل!", true);
+        btn.disabled = false;
+        btn.innerText = "حفظ التعديلات";
+      }
+    }
+  </script>
+</body>
+</html>
