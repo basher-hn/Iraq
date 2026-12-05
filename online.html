@@ -3,16 +3,43 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>المتواجدون الآن • OnChat</title>
+  <title>المتواجدون الآن • Four2</title>
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    .online-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #2ecc71;
+      box-shadow: 0 0 6px #2ecc71;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .glass-rank-pill {
+      float: left;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: bold;
+      color: #34495e;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(220, 230, 240, 0.75) 100%);
+      border: 1px solid #FFFFFF;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    }
+  </style>
 </head>
 <body>
   <div class="wrapper">
     <div id="site-header"></div>
 
-    <div class="bar-title">🟢 المتواجدون الآن (<span id="onlineCount">0</span>)</div>
-    <div id="onlineListBox">
-      <div class="glass-box" style="text-align:center;">جاري فحص المتواجدين...</div>
+    <div class="glass-box">
+      <div class="dawon" style="margin:0 0 8px 0;">
+        (<span id="onlineNum">0</span>) المتواجدين الآن <i class="fa fa-users"></i>
+      </div>
+      <div id="onlineUsersList">
+        <div style="text-align:center; padding:8px;">جاري فحص المتواجدين...</div>
+      </div>
     </div>
 
     <div id="site-footer"></div>
@@ -24,7 +51,7 @@
   <script src="layout.js"></script>
   <script>
     db.ref("users").on("value", (snap) => {
-      const box = document.getElementById("onlineListBox");
+      const box = document.getElementById("onlineUsersList");
       box.innerHTML = "";
       const now = Date.now();
       let count = 0;
@@ -34,19 +61,22 @@
         if (u.lastSeen && (now - u.lastSeen) < 600000) {
           count++;
           box.innerHTML += `
-            <a href="profile.html?uid=${c.key}" class="wapka-row">
+            <div class="wapka-row" style="margin:6px 0;">
               <img src="${u.avatar || DEFAULT_AVATAR}" class="avatar-sm" />
-              <div style="color:#059669;">🟢 ${u.name}</div>
-              <div><span class="rank-tag">${u.rank || "عضو"}</span></div>
+              <span class="glass-rank-pill">${u.rank || "Member"}</span>
+              <a href="profile.html?uid=${c.key}">
+                <span class="online-dot"></span><b>${u.name}</b>
+              </a>
+              <div style="font-size:11px; color:#64748b;">${u.country || "العراق"}</div>
               <div class="clear"></div>
-            </a>
+            </div>
           `;
         }
       });
 
-      document.getElementById("onlineCount").innerText = count;
+      document.getElementById("onlineNum").innerText = count;
       if (count === 0) {
-        box.innerHTML = `<div class="glass-box" style="text-align:center;">لا يوجد أعضاء متصلون حالياً</div>`;
+        box.innerHTML = `<div style="text-align:center; padding:8px;">لا يوجد أعضاء متصلون حالياً</div>`;
       }
     });
   </script>
