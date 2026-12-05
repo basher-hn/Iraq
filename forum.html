@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المنتديات • OnChat</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrapper">
+    <div id="site-header"></div>
+
+    <!-- إضافة موضوع جديد -->
+    <div id="newTopicWrap" class="hidden">
+      <div class="bar-title">✍️ إضافة موضوع جديد</div>
+      <div class="glass-box">
+        <input type="text" id="tTitle" class="w-input" placeholder="عنوان الموضوع..." />
+        <textarea id="tBody" class="w-textarea" placeholder="اكتب نص الموضوع هنا..."></textarea>
+        <label style="font-size:12px;">إرفاق صورة للموضوع (اختياري):</label>
+        <input type="file" id="tImg" class="w-input" accept="image/*" />
+        <button class="w-btn" id="addTopicBtn" onclick="createTopic()">نشر الموضوع</button>
+      </div>
+    </div>
+
+    <!-- قائمة المواضيع الخارجية -->
+    <div class="bar-title">📝 مواضيع المنتدى</div>
+    <div id="topicsList">
+      <div class="glass-box" style="text-align:center;">جاري تحميل المواضيع...</div>
+    </div>
+
+    <div id="site-footer"></div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+  <script src="layout.js"></script>
+  <script>
+    let myUser = null;
+    auth.onAuthStateChanged((user) => {
+      if (user) {
+        document.getElementById("newTopicWrap").classList.remove("hidden");
+        db.ref("users/" + user.uid).once("value", (s) => {
+          myUser = { uid: user.uid, ...(s.val() || { name: "عضو", avatar: DEFAULT_AVATAR, rank: "عضو" }) };
+        });
+      }
+    });
+
+    async function createTopic() {
+      if (!myUser) return;
+      const title = document.getElementById("tTitle").value.trim();
+      const body = document.getElementById("tBody").value.trim();
+      const file = document.getElementById("tImg").files[0];
+      const btn = document.getElementById("addTopicBtn");
+
+      if (!title || !body) return showMsg("اكتب العنوان ونص الموضوع!", true);
+      btn.disabled = true;
+      btn.innerText = "جاري النشر...";
+
+      try {
+        let imgUrl = "";
+        if (file) imgUrl = await uploadToImgBB(file);
+        const nowStr = new Date().toLocaleDateString("ar-IQ") + " " + new Date().toLocaleTimeString("ar-IQ", { hour: "2-digit", minute: "2-digit" });
+
+        await db.ref("topics").push({
+          uid: myUser.uid,
+          author: myUser.name,
+          avatar: myUser.avatar || DEFAULT_AVATAR,
+          rank: myUser.rank || "عضو",
+          title: title,
+          body: body,
+          image: imgUrl,
+          createdAt: nowStr,
+          views: 0
+        });
+
+        document.getElementById("tTitle").value = "";
+        document.getElementById("tBody").value = "";
+        document.getElementById("tImg").value = "";
+        showMsg("تم نشر الموضوع بنجاح!");
+      } catch (e) {
+        showMsg("حدث خطأ أثناء النشر!", true);
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "نشر الموضوع";
+      }
+    }
+
+    db.ref("topics").on("value", (snap) => {
+      const box = document.getElementById("topicsList");
+      box.innerHTML = "";
+      const list = [];
+      snap.forEach((c) => list.unshift({ id: c.key, ...c.val() }));
+
+      if (!list.length) {
+        box.innerHTML = `<div class="glass-box" style="text-align:center;">لا توجد مواضيع منشورة بعد</div>`;
+        return;
+      }
+
+      list.forEach((t) => {
+        box.innerHTML += `
+          <a href="topic.html?id=${t.id}" class="wapka-row">
+            <div style="font-size:14px; color:#0284c7; margin-bottom:4px;">📌 ${t.title}</div>
+            <div style="font-size:11px; color:#475569; font-weight:normal;">
+              ✍️ الكاتب: <b>${t.author}</b> | 🕒 ${t.createdAt || ""} | 👁️ المشاهدات: <b>${t.views || 0}</b>
+            </div>
+          </a>
+        `;
+      });
+    });
+  </script>
+</body>
+</html>
