@@ -154,6 +154,11 @@
   <div class="wrapper">
     <div id="site-header"></div>
 
+    <!-- رسالة للزائر غير المسجل -->
+    <div id="picGuestMsg" class="glass-box" style="text-align:center;">
+      يرجى <a href="sign-in.html">تسجيل الدخول</a> لرفع الصور إلى المعرض.
+    </div>
+
     <!-- نموذج رفع صورة -->
     <div id="uploadFormPanel" class="bashir-form-parent hidden">
       <div class="bashir-form-header">
@@ -182,26 +187,36 @@
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
   <script src="layout.js"></script>
   <script>
-    let picUser = null;
+    let picUid = null;
+    let picAuthorName = "عضو";
 
     auth.onAuthStateChanged((user) => {
       if (user) {
+        picUid = user.uid;
+        picAuthorName = user.email ? user.email.split("@")[0] : "عضو";
+        document.getElementById("picGuestMsg").classList.add("hidden");
         document.getElementById("uploadFormPanel").classList.remove("hidden");
-        db.ref("users/" + user.uid).on("value", (s) => {
-          picUser = { uid: user.uid, ...(s.val() || { name: "عضو" }) };
+
+        db.ref("users/" + user.uid + "/name").on("value", (s) => {
+          if (s.val()) picAuthorName = s.val();
         });
+      } else {
+        picUid = null;
+        document.getElementById("picGuestMsg").classList.remove("hidden");
+        document.getElementById("uploadFormPanel").classList.add("hidden");
       }
+      startPicsListener();
     });
 
     async function uploadNewPic() {
-      if (!picUser) return;
+      if (!picUid) return showMsg("يرجى تسجيل الدخول أولاً!", true);
       const title = document.getElementById("picName").value.trim() || "صورة مميزة";
       const file = document.getElementById("picFile").files[0];
       const btn = document.getElementById("upBtn");
 
       if (!file) return showMsg("يرجى اختيار صورة أولاً!", true);
       btn.disabled = true;
-      btn.innerText = "جاري الرفع...";
+      btn.innerText = "جاري رفع الصورة...";
 
       try {
         const sizeKB = Math.round(file.size / 1024) + " KB";
@@ -209,8 +224,8 @@
         const url = await uploadToImgBB(file);
 
         await db.ref("pics").push({
-          uid: picUser.uid,
-          author: picUser.name,
+          uid: picUid,
+          author: picAuthorName,
           title: title,
           url: url,
           size: sizeKB,
@@ -221,9 +236,9 @@
 
         document.getElementById("picName").value = "";
         document.getElementById("picFile").value = "";
-        showMsg("تم رفع الصورة وإضافتها للمعرض!");
+        showMsg("تم رفع الصورة وإضافتها للمعرض بنجاح!");
       } catch (e) {
-        showMsg("فشل رفع الصورة!", true);
+        showMsg("فشل رفع الصورة: " + e.message, true);
       } finally {
         btn.disabled = false;
         btn.innerText = "رفع الصورة الآن";
@@ -237,8 +252,57 @@
       }
     }
 
-    db.ref("pics").on("value", (snap) => {
-      const grid = document.getElementById("cardsGrid");
-      grid.innerHTML = "";
-      const list = [];
-      snap.forEach((c) => list.unshift({ id: c.key
+    let picsStarted = false;
+    function startPicsListener() {
+      if (picsStarted) return;
+      picsStarted = true;
+
+      db.ref("pics").on("value", (snap) => {
+        const grid = document.getElementById("cardsGrid");
+        grid.innerHTML = "";
+        const list = [];
+        snap.forEach((c) => list.unshift({ id: c.key, ...c.val() }));
+
+        if (!list.length) {
+          grid.innerHTML = `<div style="padding:12px;">لا توجد صور مرفوعة بعد</div>`;
+          return;
+        }
+
+        list.forEach((p) => {
+          const canDel = picUid && picUid === p.uid;
+          grid.innerHTML += `
+            <div class="luxury-container">
+              <div class="premium-card" onclick="this.classList.toggle('active')">
+                <div class="card-content">
+                  <div class="card-face front-face">
+                    <div class="img-wrapper">
+                      <img src="${p.url}" alt="${p.title}" />
+                    </div>
+                    <div class="card-badge">${p.size || "IMG"}</div>
+                  </div>
+
+                  <div class="card-face back-face">
+                    <div class="row-item"><i class="fa fa-file-signature"></i> ${p.title}</div>
+                    <div class="row-item"><i class="fa fa-user"></i> ${p.author || "عضو"}</div>
+                    <div class="row-item"><i class="fa fa-calendar-check"></i> ${p.date || ""}</div>
+
+                    <div class="action-row">
+                      <a href="download-pic.html?id=${p.id}" onclick="event.stopPropagation()" class="btn-royal download-link" title="التفاصيل والتحميل">
+                        <i class="fa fa-download"></i>
+                      </a>
+                      ${canDel ? `<a href="javascript:void(0)" onclick="delPic(event,'${p.id}')" class="btn-royal delete-link" title="حذف"><i class="fa fa-trash"></i></a>` : ""}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+      }, (err) => {
+        document.getElementById("cardsGrid").innerHTML =
+          `<div style="padding:12px; color:#b91c1c;">تعذر تحميل الصور: ${err.message}</div>`;
+      });
+    }
+  </script>
+</body>
+</html>
