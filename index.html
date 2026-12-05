@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OnChat • بوابة الأعضاء والبروفايل</title>
+  <title>OnChat • مجتمع التواصل</title>
   <style>
     * {
       box-sizing: border-box;
@@ -12,7 +12,7 @@
 
     body {
       margin: 0;
-      padding: 15px;
+      padding: 10px;
       min-height: 100vh;
       background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f2942 100%);
       color: #f8fafc;
@@ -20,24 +20,10 @@
     }
 
     .main-container {
-      max-width: 440px;
-      margin: 20px auto;
+      max-width: 520px;
+      margin: 10px auto;
     }
 
-    .site-logo {
-      text-align: center;
-      margin: 6px;
-      padding: 8px;
-    }
-
-    .site-logo h1 {
-      margin: 6px;
-      font-size: 24px;
-      color: #38bdf8;
-      text-shadow: 0 2px 10px rgba(56, 189, 248, 0.5);
-    }
-
-    /* البطاقة الزجاجية ثلاثية الأبعاد */
     .glass-card {
       background: rgba(255, 255, 255, 0.08);
       backdrop-filter: blur(14px);
@@ -50,7 +36,45 @@
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.25);
     }
 
-    /* أزرار التبديل بين الدخول والتسجيل */
+    .site-logo {
+      text-align: center;
+    }
+
+    .site-logo h1 {
+      margin: 6px;
+      font-size: 22px;
+      color: #38bdf8;
+      text-shadow: 0 2px 10px rgba(56, 189, 248, 0.5);
+    }
+
+    /* شريط التنقل الرئيسي */
+    .nav-bar {
+      text-align: center;
+    }
+
+    .nav-btn {
+      display: inline-block;
+      width: 30%;
+      padding: 8px;
+      margin: 6px 1%;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-top: 1px solid rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.07);
+      color: #e2e8f0;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(180deg, #0284c7, #0369a1);
+      color: #ffffff;
+      border-top: 1px solid #7dd3fc;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.55);
+    }
+
     .tabs-bar {
       text-align: center;
       margin: 6px;
@@ -74,10 +98,8 @@
       background: linear-gradient(180deg, #0284c7, #0369a1);
       color: #ffffff;
       border-top: 1px solid #7dd3fc;
-      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.4);
     }
 
-    /* حقول الإدخال */
     .input-group {
       margin: 6px;
     }
@@ -89,7 +111,7 @@
       margin-bottom: 4px;
     }
 
-    .glass-input {
+    .glass-input, .glass-textarea {
       width: 100%;
       padding: 8px;
       border-radius: 6px;
@@ -102,12 +124,16 @@
       outline: none;
     }
 
-    .glass-input:focus {
+    .glass-textarea {
+      min-height: 75px;
+      resize: vertical;
+    }
+
+    .glass-input:focus, .glass-textarea:focus {
       border-color: #38bdf8;
       box-shadow: 0 0 8px rgba(56, 189, 248, 0.4), inset 0 2px 5px rgba(0, 0, 0, 0.4);
     }
 
-    /* الأزرار اللامعة ثلاثية الأبعاد */
     .btn-3d {
       display: block;
       width: calc(100% - 12px);
@@ -118,7 +144,7 @@
       border-top: 1px solid rgba(255, 255, 255, 0.45);
       background: linear-gradient(180deg, #10b981 0%, #059669 100%);
       color: #ffffff;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: bold;
       cursor: pointer;
       box-shadow: 0 4px 0 #047857, 0 6px 15px rgba(0, 0, 0, 0.4);
@@ -127,7 +153,12 @@
 
     .btn-3d:active {
       transform: translateY(2px);
-      box-shadow: 0 2px 0 #047857, 0 3px 8px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 2px 0 #047857;
+    }
+
+    .btn-blue {
+      background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 100%);
+      box-shadow: 0 4px 0 #0369a1, 0 6px 15px rgba(0, 0, 0, 0.4);
     }
 
     .btn-danger {
@@ -135,11 +166,103 @@
       box-shadow: 0 4px 0 #991b1b, 0 6px 15px rgba(0, 0, 0, 0.4);
     }
 
-    .btn-danger:active {
-      box-shadow: 0 2px 0 #991b1b;
+    /* تنسيق صندوق الدردشة */
+    .chat-box {
+      height: 360px;
+      overflow-y: auto;
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
     }
 
-    /* قسم البروفايل */
+    .chat-msg {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-top: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px 0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .chat-msg.my-msg {
+      background: rgba(2, 132, 199, 0.22);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .msg-header {
+      margin-bottom: 6px;
+      overflow: hidden;
+    }
+
+    .msg-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      object-fit: cover;
+      float: right;
+      margin-left: 8px;
+      border: 1px solid #38bdf8;
+    }
+
+    .msg-author {
+      font-weight: bold;
+      font-size: 13px;
+      color: #38bdf8;
+      display: block;
+    }
+
+    .msg-time {
+      font-size: 10px;
+      color: #94a3b8;
+    }
+
+    .msg-text {
+      clear: both;
+      font-size: 14px;
+      color: #f1f5f9;
+      padding-top: 4px;
+      word-wrap: break-word;
+    }
+
+    .msg-img {
+      max-width: 100%;
+      max-height: 220px;
+      border-radius: 6px;
+      margin-top: 6px;
+      display: block;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* تنسيق المنتدى والمنشورات */
+    .post-card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-top: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.35);
+    }
+
+    .post-title {
+      font-size: 16px;
+      font-weight: bold;
+      color: #38bdf8;
+      margin: 6px 0;
+    }
+
+    .post-body {
+      font-size: 14px;
+      color: #e2e8f0;
+      line-height: 1.5;
+      margin: 6px 0;
+      white-space: pre-wrap;
+    }
+
+    /* البروفايل */
     .profile-header {
       text-align: center;
       padding: 8px;
@@ -147,8 +270,8 @@
     }
 
     .avatar-box {
-      width: 105px;
-      height: 105px;
+      width: 100px;
+      height: 100px;
       margin: 6px auto;
       border-radius: 6px;
       padding: 4px;
@@ -166,15 +289,9 @@
     }
 
     .user-name {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: bold;
       color: #ffffff;
-      margin: 6px;
-    }
-
-    .user-email {
-      font-size: 12px;
-      color: #38bdf8;
       margin: 6px;
     }
 
@@ -198,13 +315,13 @@
     }
 
     .status-error {
-      background: rgba(239, 68, 68, 0.2);
+      background: rgba(239, 68, 68, 0.25);
       border: 1px solid #ef4444;
       color: #fca5a5;
     }
 
     .status-success {
-      background: rgba(16, 185, 129, 0.2);
+      background: rgba(16, 185, 129, 0.25);
       border: 1px solid #10b981;
       color: #6ee7b7;
     }
@@ -223,14 +340,13 @@
 
     <div id="statusBox" class="status-msg"></div>
 
-    <!-- قسم تسجيل الدخول وإنشاء الحساب -->
+    <!-- واجهة الدخول والتسجيل -->
     <div id="authSection" class="glass-card">
       <div class="tabs-bar">
-        <button id="tabLogin" class="tab-btn active" onclick="switchTab('login')">تسجيل الدخول</button>
-        <button id="tabRegister" class="tab-btn" onclick="switchTab('register')">حساب جديد</button>
+        <button id="tabLogin" class="tab-btn active" onclick="switchAuthTab('login')">تسجيل الدخول</button>
+        <button id="tabRegister" class="tab-btn" onclick="switchAuthTab('register')">حساب جديد</button>
       </div>
 
-      <!-- نموذج تسجيل الدخول -->
       <div id="loginForm">
         <div class="input-group">
           <label>البريد الإلكتروني</label>
@@ -243,10 +359,9 @@
         <button class="btn-3d" onclick="loginUser()">دخول للموقع</button>
       </div>
 
-      <!-- نموذج إنشاء حساب جديد -->
       <div id="registerForm" class="hidden">
         <div class="input-group">
-          <label>الاسم المستعار (يظهر بالبروفايل والشات)</label>
+          <label>الاسم المستعار</label>
           <input type="text" id="regName" class="glass-input" placeholder="مثال: بشير العراقي" />
         </div>
         <div class="input-group">
@@ -258,37 +373,88 @@
           <input type="password" id="regPass" class="glass-input" placeholder="••••••••" />
         </div>
         <div class="input-group">
-          <label>اختر صورة البروفايل من جهازك</label>
+          <label>اختر صورة البروفايل</label>
           <input type="file" id="regAvatar" class="glass-input" accept="image/*" />
         </div>
-        <button class="btn-3d" id="regBtn" onclick="registerUser()">إنشاء الحساب ورفع الصورة</button>
+        <button class="btn-3d" id="regBtn" onclick="registerUser()">إنشاء الحساب</button>
       </div>
     </div>
 
-    <!-- قسم بروفايل المشترك بعد الدخول -->
-    <div id="profileSection" class="glass-card hidden">
-      <div class="profile-header">
-        <div class="avatar-box">
-          <img id="profImg" src="https://i.ibb.co/4pDNDk1/avatar.png" alt="صورة العضو" />
+    <!-- واجهة الموقع بعد تسجيل الدخول -->
+    <div id="appSection" class="hidden">
+      <!-- أزرار التنقل -->
+      <div class="glass-card nav-bar">
+        <button id="navChat" class="nav-btn active" onclick="switchPage('chat')">💬 الدردشة</button>
+        <button id="navForum" class="nav-btn" onclick="switchPage('forum')">📝 المنتدى</button>
+        <button id="navProfile" class="nav-btn" onclick="switchPage('profile')">👤 بروفايلي</button>
+      </div>
+
+      <!-- 1. قسم الدردشة الفورية -->
+      <div id="pageChat" class="glass-card">
+        <div id="chatMessages" class="chat-box">
+          <div style="text-align:center; color:#94a3b8; padding:20px;">جاري تحميل الرسائل...</div>
         </div>
-        <div class="user-name" id="profName">جاري التحميل...</div>
-        <div class="user-email" id="profEmail"></div>
-        <div class="user-bio" id="profBio">عضو جديد في مجتمع OnChat</div>
+        <div class="input-group">
+          <input type="text" id="chatInput" class="glass-input" placeholder="اكتب رسالتك هنا..." />
+        </div>
+        <div class="input-group">
+          <label>إرفاق صورة بالدردشة (اختياري)</label>
+          <input type="file" id="chatImgInput" class="glass-input" accept="image/*" />
+        </div>
+        <button class="btn-3d btn-blue" id="sendChatBtn" onclick="sendChatMessage()">إرسال الرسالة</button>
       </div>
 
-      <div class="input-group">
-        <label>تحديث النبذة الشخصية</label>
-        <input type="text" id="newBioInput" class="glass-input" placeholder="اكتب نبذة قصيرة عنك..." />
-        <button class="btn-3d" onclick="updateBio()">حفظ النبذة</button>
+      <!-- 2. قسم المنتدى والمنشورات -->
+      <div id="pageForum" class="hidden">
+        <div class="glass-card">
+          <div class="input-group">
+            <label>عنوان الموضوع</label>
+            <input type="text" id="postTitle" class="glass-input" placeholder="اكتب عنواناً للمنشور..." />
+          </div>
+          <div class="input-group">
+            <label>محتوى المنشور</label>
+            <textarea id="postContent" class="glass-textarea" placeholder="اكتب تفاصيل موضوعك هنا..."></textarea>
+          </div>
+          <div class="input-group">
+            <label>إرفاق صورة مع المنشور (اختياري)</label>
+            <input type="file" id="postImgInput" class="glass-input" accept="image/*" />
+          </div>
+          <button class="btn-3d" id="publishPostBtn" onclick="publishPost()">نشر في المنتدى</button>
+        </div>
+
+        <div id="forumPostsList"></div>
       </div>
 
-      <div class="input-group">
-        <label>تغيير صورة البروفايل</label>
-        <input type="file" id="newAvatarInput" class="glass-input" accept="image/*" />
-        <button class="btn-3d" id="updateImgBtn" onclick="updateAvatar()">رفع وتحديث الصورة</button>
-      </div>
+      <!-- 3. قسم البروفايل الشخصي -->
+      <div id="pageProfile" class="glass-card hidden">
+        <div class="profile-header">
+          <div class="avatar-box">
+            <img id="profImg" src="https://i.ibb.co/4pDNDk1/avatar.png" alt="صورة العضو" />
+          </div>
+          <div class="user-name" id="profName">...</div>
+          <div class="user-bio" id="profBio">عضو في مجتمع OnChat</div>
+        </div>
 
-      <button class="btn-3d btn-danger" onclick="logoutUser()">تسجيل الخروج</button>
+        <div class="input-group">
+          <label>تحديث الاسم المستعار</label>
+          <input type="text" id="newNameInput" class="glass-input" placeholder="اكتب اسمك الجديد..." />
+          <button class="btn-3d" onclick="updateName()">حفظ الاسم</button>
+        </div>
+
+        <div class="input-group">
+          <label>تحديث النبذة الشخصية</label>
+          <input type="text" id="newBioInput" class="glass-input" placeholder="اكتب نبذة قصيرة عنك..." />
+          <button class="btn-3d" onclick="updateBio()">حفظ النبذة</button>
+        </div>
+
+        <div class="input-group">
+          <label>تغيير صورة البروفايل</label>
+          <input type="file" id="newAvatarInput" class="glass-input" accept="image/*" />
+          <button class="btn-3d" id="updateImgBtn" onclick="updateAvatar()">رفع وتحديث الصورة</button>
+        </div>
+
+        <button class="btn-3d btn-danger" onclick="logoutUser()">تسجيل الخروج</button>
+      </div>
     </div>
   </div>
 
@@ -298,7 +464,6 @@
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 
   <script>
-    // 1. إعدادات مشروعك الجديد (onchat-ef657)
     const firebaseConfig = {
       apiKey: "AIzaSyAcWT6udXyxaO-NX85N1v-PFTzVJ9---NM",
       authDomain: "onchat-ef657.firebaseapp.com",
@@ -313,10 +478,15 @@
     const auth = firebase.auth();
     const db = firebase.database();
 
-    // 2. مفتاح ImgBB الخاص بك
     const IMGBB_API_KEY = "7cf282429005f49c7c4bf1c9dd01859c";
+    const DEFAULT_AVATAR = "https://i.ibb.co/4pDNDk1/avatar.png";
 
-    // دالة إظهار التنبيهات
+    let currentUserData = {
+      name: "عضو",
+      avatar: DEFAULT_AVATAR
+    };
+    let listenersStarted = false;
+
     function showStatus(msg, isError = false) {
       const box = document.getElementById("statusBox");
       box.innerText = msg;
@@ -325,8 +495,7 @@
       setTimeout(() => { box.style.display = "none"; }, 5000);
     }
 
-    // التبديل بين تبويب الدخول والتسجيل
-    function switchTab(tab) {
+    function switchAuthTab(tab) {
       document.getElementById("statusBox").style.display = "none";
       if (tab === "login") {
         document.getElementById("loginForm").classList.remove("hidden");
@@ -341,7 +510,27 @@
       }
     }
 
-    // دالة رفع الصورة إلى ImgBB وإرجاع الرابط المباشر
+    function switchPage(page) {
+      document.getElementById("pageChat").classList.add("hidden");
+      document.getElementById("pageForum").classList.add("hidden");
+      document.getElementById("pageProfile").classList.add("hidden");
+
+      document.getElementById("navChat").classList.remove("active");
+      document.getElementById("navForum").classList.remove("active");
+      document.getElementById("navProfile").classList.remove("active");
+
+      if (page === "chat") {
+        document.getElementById("pageChat").classList.remove("hidden");
+        document.getElementById("navChat").classList.add("active");
+      } else if (page === "forum") {
+        document.getElementById("pageForum").classList.remove("hidden");
+        document.getElementById("navForum").classList.add("active");
+      } else if (page === "profile") {
+        document.getElementById("pageProfile").classList.remove("hidden");
+        document.getElementById("navProfile").classList.add("active");
+      }
+    }
+
     async function uploadToImgBB(file) {
       const formData = new FormData();
       formData.append("image", file);
@@ -353,11 +542,11 @@
       if (data.success) {
         return data.data.url;
       } else {
-        throw new Error("فشل رفع الصورة إلى ImgBB");
+        throw new Error("فشل رفع الصورة");
       }
     }
 
-    // إنشاء حساب جديد
+    // التسجيل والدخول
     async function registerUser() {
       const name = document.getElementById("regName").value.trim();
       const email = document.getElementById("regEmail").value.trim();
@@ -371,20 +560,17 @@
       }
 
       btn.disabled = true;
-      btn.innerText = "جاري إنشاء الحساب ورفع الصورة...";
+      btn.innerText = "جاري إنشاء الحساب...";
 
       try {
-        // 1. رفع الصورة إذا اختار العضو صورة
-        let avatarUrl = "https://i.ibb.co/4pDNDk1/avatar.png";
+        let avatarUrl = DEFAULT_AVATAR;
         if (fileInput.files.length > 0) {
           avatarUrl = await uploadToImgBB(fileInput.files[0]);
         }
 
-        // 2. إنشاء الحساب في Firebase Auth
         const userCredential = await auth.createUserWithEmailAndPassword(email, pass);
         const uid = userCredential.user.uid;
 
-        // 3. حفظ بيانات البروفايل في Realtime Database
         await db.ref("users/" + uid).set({
           name: name,
           email: email,
@@ -393,99 +579,244 @@
           joinedAt: Date.now()
         });
 
-        showStatus("تم إنشاء حسابك بنجاح!");
+        showStatus("تم إنشاء الحساب بنجاح!");
       } catch (error) {
         showStatus("خطأ: " + error.message, true);
       } finally {
         btn.disabled = false;
-        btn.innerText = "إنشاء الحساب ورفع الصورة";
+        btn.innerText = "إنشاء الحساب";
       }
     }
 
-    // تسجيل الدخول
     async function loginUser() {
       const email = document.getElementById("loginEmail").value.trim();
       const pass = document.getElementById("loginPass").value;
-
-      if (!email || !pass) {
-        showStatus("أدخل البريد الإلكتروني وكلمة المرور!", true);
-        return;
-      }
+      if (!email || !pass) return;
 
       try {
         await auth.signInWithEmailAndPassword(email, pass);
-        showStatus("تم تسجيل الدخول بنجاح!");
       } catch (error) {
-        showStatus("خطأ في الدخول: تأكد من الإيميل وكلمة المرور", true);
+        showStatus("خطأ: تأكد من البريد الإلكتروني وكلمة المرور", true);
       }
     }
 
-    // تحديث النبذة
+    function logoutUser() {
+      auth.signOut();
+    }
+
+    // تحديثات البروفايل
+    function updateName() {
+      const user = auth.currentUser;
+      const newName = document.getElementById("newNameInput").value.trim();
+      if (!user || !newName) return;
+      db.ref("users/" + user.uid + "/name").set(newName).then(() => {
+        document.getElementById("newNameInput").value = "";
+        showStatus("تم تحديث الاسم!");
+      });
+    }
+
     function updateBio() {
       const user = auth.currentUser;
       const newBio = document.getElementById("newBioInput").value.trim();
       if (!user || !newBio) return;
-
       db.ref("users/" + user.uid + "/bio").set(newBio).then(() => {
-        document.getElementById("profBio").innerText = newBio;
         document.getElementById("newBioInput").value = "";
-        showStatus("تم تحديث النبذة الشخصية!");
+        showStatus("تم تحديث النبذة!");
       });
     }
 
-    // تحديث الصورة الشخصية
     async function updateAvatar() {
       const user = auth.currentUser;
       const fileInput = document.getElementById("newAvatarInput");
       const btn = document.getElementById("updateImgBtn");
-
-      if (!user || fileInput.files.length === 0) {
-        showStatus("اختر صورة أولاً!", true);
-        return;
-      }
+      if (!user || fileInput.files.length === 0) return;
 
       btn.disabled = true;
-      btn.innerText = "جاري رفع الصورة الجديدة...";
-
+      btn.innerText = "جاري الرفع...";
       try {
         const newUrl = await uploadToImgBB(fileInput.files[0]);
         await db.ref("users/" + user.uid + "/avatar").set(newUrl);
-        document.getElementById("profImg").src = newUrl;
         fileInput.value = "";
-        showStatus("تم تحديث صورة البروفايل بنجاح!");
-      } catch (error) {
-        showStatus("حدث خطأ أثناء رفع الصورة!", true);
+        showStatus("تم تحديث الصورة!");
+      } catch (e) {
+        showStatus("فشل رفع الصورة", true);
       } finally {
         btn.disabled = false;
         btn.innerText = "رفع وتحديث الصورة";
       }
     }
 
-    // تسجيل الخروج
-    function logoutUser() {
-      auth.signOut();
+    // إرسال رسالة في الدردشة
+    async function sendChatMessage() {
+      const user = auth.currentUser;
+      const text = document.getElementById("chatInput").value.trim();
+      const fileInput = document.getElementById("chatImgInput");
+      const btn = document.getElementById("sendChatBtn");
+
+      if (!user || (!text && fileInput.files.length === 0)) return;
+
+      btn.disabled = true;
+      btn.innerText = "جاري الإرسال...";
+
+      try {
+        let imgUrl = "";
+        if (fileInput.files.length > 0) {
+          imgUrl = await uploadToImgBB(fileInput.files[0]);
+        }
+
+        await db.ref("chat").push({
+          uid: user.uid,
+          author: currentUserData.name,
+          avatar: currentUserData.avatar,
+          text: text,
+          image: imgUrl,
+          time: new Date().toLocaleTimeString("ar-IQ", { hour: "2-digit", minute: "2-digit" })
+        });
+
+        document.getElementById("chatInput").value = "";
+        fileInput.value = "";
+      } catch (e) {
+        showStatus("حدث خطأ أثناء الإرسال", true);
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "إرسال الرسالة";
+      }
     }
 
-    // مراقبة حالة تسجيل الدخول تلقائياً
+    // نشر موضوع في المنتدى
+    async function publishPost() {
+      const user = auth.currentUser;
+      const title = document.getElementById("postTitle").value.trim();
+      const content = document.getElementById("postContent").value.trim();
+      const fileInput = document.getElementById("postImgInput");
+      const btn = document.getElementById("publishPostBtn");
+
+      if (!user || !title || !content) {
+        showStatus("يرجى كتابة عنوان ومحتوى المنشور!", true);
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerText = "جاري النشر...";
+
+      try {
+        let imgUrl = "";
+        if (fileInput.files.length > 0) {
+          imgUrl = await uploadToImgBB(fileInput.files[0]);
+        }
+
+        await db.ref("posts").push({
+          uid: user.uid,
+          author: currentUserData.name,
+          avatar: currentUserData.avatar,
+          title: title,
+          content: content,
+          image: imgUrl,
+          date: new Date().toLocaleDateString("ar-IQ")
+        });
+
+        document.getElementById("postTitle").value = "";
+        document.getElementById("postContent").value = "";
+        fileInput.value = "";
+        showStatus("تم نشر موضوعك في المنتدى!");
+      } catch (e) {
+        showStatus("فشل نشر الموضوع", true);
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "نشر في المنتدى";
+      }
+    }
+
+    // تشغيل مستمعي الدردشة والمنتدى مرة واحدة بعد الدخول
+    function startRealtimeListeners(currentUid) {
+      if (listenersStarted) return;
+      listenersStarted = true;
+
+      // 1. الاستماع لرسائل الدردشة الفورية (آخر 50 رسالة)
+      const chatBox = document.getElementById("chatMessages");
+      chatBox.innerHTML = "";
+      db.ref("chat").limitToLast(50).on("child_added", (snapshot) => {
+        const msg = snapshot.val();
+        if (!msg) return;
+
+        const isMine = msg.uid === currentUid;
+        const div = document.createElement("div");
+        div.className = "chat-msg" + (isMine ? " my-msg" : "");
+        div.innerHTML = `
+          <div class="msg-header">
+            <img src="${msg.avatar || DEFAULT_AVATAR}" class="msg-avatar" />
+            <span class="msg-author">${msg.author}</span>
+            <span class="msg-time">${msg.time || ""}</span>
+          </div>
+          ${msg.text ? `<div class="msg-text">${msg.text}</div>` : ""}
+          ${msg.image ? `<img src="${msg.image}" class="msg-img" />` : ""}
+        `;
+        chatBox.appendChild(div);
+        chatBox.scrollTop = chatBox.scrollHeight;
+      });
+
+      // 2. الاستماع لمنشورات المنتدى
+      const postsList = document.getElementById("forumPostsList");
+      db.ref("posts").limitToLast(30).on("value", (snapshot) => {
+        postsList.innerHTML = "";
+        const posts = [];
+        snapshot.forEach((child) => {
+          posts.unshift(child.val());
+        });
+
+        if (posts.length === 0) {
+          postsList.innerHTML = `<div class="glass-card" style="text-align:center; color:#94a3b8;">لا توجد منشورات بعد، كن أول من ينشر!</div>`;
+          return;
+        }
+
+        posts.forEach((post) => {
+          const card = document.createElement("div");
+          card.className = "post-card";
+          card.innerHTML = `
+            <div class="msg-header">
+              <img src="${post.avatar || DEFAULT_AVATAR}" class="msg-avatar" />
+              <span class="msg-author">${post.author}</span>
+              <span class="msg-time">${post.date || ""}</span>
+            </div>
+            <div class="post-title">${post.title}</div>
+            <div class="post-body">${post.content}</div>
+            ${post.image ? `<img src="${post.image}" class="msg-img" />` : ""}
+          `;
+          postsList.appendChild(card);
+        });
+      });
+    }
+
+    // مراقبة حالة المستخدم
     auth.onAuthStateChanged((user) => {
       if (user) {
         document.getElementById("authSection").classList.add("hidden");
-        document.getElementById("profileSection").classList.remove("hidden");
+        document.getElementById("appSection").classList.remove("hidden");
 
-        db.ref("users/" + user.uid).once("value", (snapshot) => {
+        db.ref("users/" + user.uid).on("value", (snapshot) => {
           const data = snapshot.val();
           if (data) {
+            currentUserData.name = data.name;
+            currentUserData.avatar = data.avatar || DEFAULT_AVATAR;
             document.getElementById("profName").innerText = data.name;
-            document.getElementById("profEmail").innerText = data.email;
             document.getElementById("profBio").innerText = data.bio || "";
-            if (data.avatar) {
-              document.getElementById("profImg").src = data.avatar;
-            }
+            document.getElementById("profImg").src = currentUserData.avatar;
+          } else {
+            const fallbackName = user.email.split("@")[0];
+            currentUserData.name = fallbackName;
+            document.getElementById("profName").innerText = fallbackName;
+            db.ref("users/" + user.uid).set({
+              name: fallbackName,
+              email: user.email,
+              avatar: DEFAULT_AVATAR,
+              bio: "عضو جديد في مجتمع OnChat"
+            });
           }
+          startRealtimeListeners(user.uid);
         });
       } else {
         document.getElementById("authSection").classList.remove("hidden");
-        document.getElementById("profileSection").classList.add("hidden");
+        document.getElementById("appSection").classList.add("hidden");
       }
     });
   </script>
