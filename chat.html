@@ -106,7 +106,8 @@
           avatar: chatAvatar,
           text: txt,
           image: imgUrl,
-          time: tStr
+          time: tStr,
+          ts: firebase.database.ServerValue.TIMESTAMP
         });
 
         inp.value = "";
@@ -125,7 +126,7 @@
       }
     }
 
-    db.ref("chat").limitToLast(40).on("value", (snap) => {
+    db.ref("chat").orderByKey().limitToLast(40).on("value", (snap) => {
       const box = document.getElementById("chatFeedArea");
       box.innerHTML = "";
       const msgs = [];
