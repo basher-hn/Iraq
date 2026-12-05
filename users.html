@@ -1,1 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>قائمة الأعضاء • Four2</title>
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+  <div class="wrapper">
+    <div id="site-header"></div>
 
+    <div class="bar-title"><i class="fas fa-users"></i> قائمة الأعضاء المسجلين (<span id="allUsersCnt">0</span>)</div>
+    <div class="glass-box">
+      <input type="text" id="memberSearch" class="w-input" placeholder="ابحث باسم العضو..." onkeyup="searchMembers()" />
+    </div>
+
+    <div id="membersListArea">
+      <div class="glass-box" style="text-align:center;">جاري تحميل الأعضاء...</div>
+    </div>
+
+    <div id="site-footer"></div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+  <script src="layout.js?v=2"></script>
+  <script>
+    let allUsersArr = [];
+
+    db.ref("users").on("value", (snap) => {
+      document.getElementById("allUsersCnt").innerText = snap.numChildren();
+      allUsersArr = [];
+      snap.forEach((c) => allUsersArr.push({ uid: c.key, ...c.val() }));
+      drawMembers(allUsersArr);
+    });
+
+    function drawMembers(list) {
+      const box = document.getElementById("membersListArea");
+      box.innerHTML = "";
+      if (!list.length) {
+        box.innerHTML = `<div class="glass-box" style="text-align:center;">لا يوجد أعضاء مطابقون</div>`;
+        return;
+      }
+      list.forEach((u) => {
+        box.innerHTML += `
+          <a href="profile.html?uid=${u.uid}" class="wapka-row">
+            <img src="${u.avatar || DEFAULT_AVATAR}" class="avatar-sm" />
+            <div>${u.name}</div>
+            <div><span class="rank-tag">${u.rank || "عضو"}</span></div>
+            <div class="clear"></div>
+          </a>
+        `;
+      });
+    }
+
+    function searchMembers() {
+      const q = document.getElementById("memberSearch").value.trim().toLowerCase();
+      drawMembers(allUsersArr.filter((m) => (m.name || "").toLowerCase().includes(q)));
+    }
+  </script>
+</body>
+</html>
