@@ -147,6 +147,21 @@
     const targetUid = getParam("uid");
     const DEFAULT_COVER = "https://img.wapka.org/00gyo6.png";
 
+    function getCleanPicUrl(val) {
+      if (!val) return DEFAULT_AVATAR;
+      if (typeof val === "string" && val.startsWith("http")) return val;
+      if (typeof val === "object") {
+        const direct = val.url || val.image || val.img || val.link || val.src || val.photo || val.display_url;
+        if (direct && typeof direct === "string" && direct.startsWith("http")) return direct;
+        for (const k in val) {
+          if (typeof val[k] === "string" && val[k].startsWith("http") && !val[k].includes("avatar")) {
+            return val[k];
+          }
+        }
+      }
+      return DEFAULT_AVATAR;
+    }
+
     auth.onAuthStateChanged((user) => {
       const uidToLoad = targetUid || (user ? user.uid : null);
       if (!uidToLoad) {
@@ -235,34 +250,49 @@
             ${musicHtml}
           </div>
 
-          <div class="bar-title"><i class="fas fa-images"></i> صور ${u.name}</div>
+          <div class="bar-title"><i class="fas fa-images"></i> صور ${u.name} (<span id="userPicsCount">0</span>)</div>
           <div class="glass-box">
             <div class="Be-gallery-wrap" id="userPhotosBox">جاري تحميل الصور...</div>
           </div>
         `;
 
-        loadUserPhotos(uidToLoad);
+        loadUserPhotos(uidToLoad, u.name);
       });
     });
 
-    function loadUserPhotos(uid) {
-      db.ref("pics").orderByChild("uid").equalTo(uid).limitToLast(6).on("value", (snap) => {
+    function loadUserPhotos(uid, userName) {
+      db.ref("pics").on("value", (snap) => {
         const gBox = document.getElementById("userPhotosBox");
+        const cntEl = document.getElementById("userPicsCount");
         if (!gBox) return;
-        gBox.innerHTML = "";
-        if (!snap.exists()) {
+
+        const pics = [];
+        snap.forEach((c) => {
+          const raw = c.val();
+          const item = (typeof raw === "object" && raw !== null) ? raw : { url: raw };
+          if (item.uid === uid || (userName && item.author === userName) || !item.uid) {
+            pics.unshift({ id: c.key, ...item });
+          }
+        });
+
+        const latestSix = pics.slice(0, 6);
+        if (cntEl) cntEl.innerText = latestSix.length;
+
+        if (!latestSix.length) {
           gBox.innerHTML = `<div style="font-size:12px; color:#64748b; padding:8px;">لا توجد صور مرفوعة لهذا العضو بعد.</div>`;
           return;
         }
-        const pics = [];
-        snap.forEach((c) => pics.unshift({ id: c.key, ...c.val() }));
-        pics.forEach((p) => {
-          gBox.innerHTML += `
+
+        let html = "";
+        latestSix.forEach((p) => {
+          const imgSrc = getCleanPicUrl(p);
+          html += `
             <a href="download-pic.html?id=${p.id}" title="${p.title || 'صورة'}">
-              <img src="${p.url}" class="Be-gallery-img" />
+              <img src="${imgSrc}" class="Be-gallery-img" />
             </a>
           `;
         });
+        gBox.innerHTML = html;
       });
     }
   </script>
