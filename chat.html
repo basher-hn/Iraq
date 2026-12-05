@@ -3,31 +3,46 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>غرفة الدردشة • OnChat</title>
+  <title>غرفة الدردشة • Four2</title>
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    .chatbox-inset {
+      background: #E0E5EC;
+      line-height: 1.5em;
+      color: #455a64;
+      text-align: right;
+      border-radius: 6px;
+      margin: 6px 0 0 0;
+      padding: 8px;
+      border: 1px solid #FFFFFF;
+      box-shadow: inset 4px 4px 8px #B8BFC9, inset -4px -4px 8px #FFFFFF;
+      font-weight: bold;
+      font-size: 13px;
+    }
+  </style>
 </head>
 <body>
   <div class="wrapper">
     <div id="site-header"></div>
 
-    <div class="bar-title">💬 الدردشة الفورية العامة</div>
+    <div class="bar-title"><i class="fa fa-comments"></i> غرفة الدردشة العامة</div>
 
-    <!-- رسالة للزائر غير المسجل -->
-    <div id="chatGuestMsg" class="glass-box" style="text-align:center;">
-      يجب <a href="sign-in.html">تسجيل الدخول</a> للمشاركة في الدردشة.
+    <div id="chatGuestNotice" class="glass-box" style="text-align:center;">
+      يرجى <a href="sign-in.html">تسجيل الدخول</a> للمشاركة في الدردشة.
     </div>
 
-    <!-- صندوق الإرسال للعضو المسجل -->
-    <div id="chatFormWrap" class="glass-box hidden">
-      <input type="text" id="chatText" class="w-input" placeholder="اكتب رسالتك هنا..." onkeypress="if(event.key==='Enter') sendChat()" />
-      <label style="font-size:11px;">إرفاق صورة (اختياري):</label>
-      <input type="file" id="chatFile" class="w-input" accept="image/*" />
-      <button class="w-btn btn-blue" id="sendBtn" onclick="sendChat()">إرسال الرسالة</button>
+    <div id="chatSenderBox" class="glass-box hidden">
+      <input type="text" id="chatInput" class="w-input" placeholder="اكتب رسالتك هنا..." onkeypress="if(event.key==='Enter') sendChatNow()" />
+      <input type="file" id="chatImgInput" style="display:none;" accept="image/*" onchange="sendChatNow()" />
+      <div style="margin-top:6px;">
+        <button type="button" id="sendChatBtn" class="w-btn" style="display:inline-block; width:78%;" onclick="sendChatNow()">إرسال الرسالة <i class="fa fa-paper-plane"></i></button>
+        <button type="button" class="w-btn btn-dark" style="display:inline-block; width:19%; float:left;" onclick="document.getElementById('chatImgInput').click()"><i class="fa fa-camera"></i></button>
+        <div class="clear"></div>
+      </div>
     </div>
 
-    <!-- قائمة الرسائل -->
-    <div id="chatMessagesBox">
-      <div class="glass-box" style="text-align:center;">جاري تحميل الرسائل...</div>
+    <div id="chatFeedArea">
+      <div class="glass-box" style="text-align:center;">جاري تحميل الدردشة...</div>
     </div>
 
     <div id="site-footer"></div>
@@ -38,120 +53,99 @@
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
   <script src="layout.js"></script>
   <script>
-    let currentChatUid = null;
-    let currentChatName = "عضو";
-    let currentChatAvatar = DEFAULT_AVATAR;
+    let chatUid = null;
+    let chatName = "عضو";
+    let chatAvatar = DEFAULT_AVATAR;
 
     auth.onAuthStateChanged((user) => {
       if (user) {
-        currentChatUid = user.uid;
-        currentChatName = user.email ? user.email.split("@")[0] : "عضو";
-        document.getElementById("chatGuestMsg").classList.add("hidden");
-        document.getElementById("chatFormWrap").classList.remove("hidden");
-
+        chatUid = user.uid;
+        chatName = user.email ? user.email.split("@")[0] : "عضو";
+        document.getElementById("chatGuestNotice").classList.add("hidden");
+        document.getElementById("chatSenderBox").classList.remove("hidden");
         db.ref("users/" + user.uid).on("value", (s) => {
           const d = s.val();
           if (d) {
-            if (d.name) currentChatName = d.name;
-            if (d.avatar) currentChatAvatar = d.avatar;
+            if (d.name) chatName = d.name;
+            if (d.avatar) chatAvatar = d.avatar;
           }
         });
       } else {
-        currentChatUid = null;
-        document.getElementById("chatGuestMsg").classList.remove("hidden");
-        document.getElementById("chatFormWrap").classList.add("hidden");
+        chatUid = null;
+        document.getElementById("chatGuestNotice").classList.remove("hidden");
+        document.getElementById("chatSenderBox").classList.add("hidden");
       }
-      loadChatMessages();
     });
 
-    async function sendChat() {
-      if (!currentChatUid) return showMsg("يرجى تسجيل الدخول أولاً!", true);
-      const textInput = document.getElementById("chatText");
-      const fileInput = document.getElementById("chatFile");
-      const btn = document.getElementById("sendBtn");
+    async function sendChatNow() {
+      if (!chatUid) return;
+      const inp = document.getElementById("chatInput");
+      const fileInp = document.getElementById("chatImgInput");
+      const btn = document.getElementById("sendChatBtn");
+      const txt = inp.value.trim();
+      const file = fileInp.files[0];
 
-      const text = textInput.value.trim();
-      const file = fileInput.files[0];
-
-      if (!text && !file) return showMsg("اكتب رسالة أو اختر صورة!", true);
-
+      if (!txt && !file) return;
       btn.disabled = true;
       btn.innerText = "جاري الإرسال...";
 
       try {
-        let img = "";
-        if (file) {
-          img = await uploadToImgBB(file);
-        }
-
+        let imgUrl = "";
+        if (file) imgUrl = await uploadToImgBB(file);
         const now = new Date();
-        const time = now.getHours().toString().padStart(2, "0") + ":" + now.getMinutes().toString().padStart(2, "0");
+        const tStr = now.getHours().toString().padStart(2, "0") + ":" + now.getMinutes().toString().padStart(2, "0");
 
         await db.ref("chat").push({
-          uid: currentChatUid,
-          author: currentChatName,
-          avatar: currentChatAvatar,
-          text: text,
-          image: img,
-          time: time
+          uid: chatUid,
+          author: chatName,
+          avatar: chatAvatar,
+          text: txt,
+          image: imgUrl,
+          time: tStr
         });
 
-        textInput.value = "";
-        fileInput.value = "";
+        inp.value = "";
+        fileInp.value = "";
       } catch (e) {
-        showMsg("خطأ في الإرسال: " + e.message, true);
+        showMsg("تعذر الإرسال!", true);
       } finally {
         btn.disabled = false;
-        btn.innerText = "إرسال الرسالة";
+        btn.innerHTML = `إرسال الرسالة <i class="fa fa-paper-plane"></i>`;
       }
     }
 
-    function deleteChatMsg(key) {
-      if (confirm("حذف هذه الرسالة؟")) {
-        db.ref("chat/" + key).remove();
-      }
+    function delChat(k) {
+      if (confirm("حذف هذه الرسالة؟")) db.ref("chat/" + k).remove();
     }
 
-    let chatListenerActive = false;
-    function loadChatMessages() {
-      if (chatListenerActive) return;
-      chatListenerActive = true;
+    db.ref("chat").limitToLast(40).on("value", (snap) => {
+      const box = document.getElementById("chatFeedArea");
+      box.innerHTML = "";
+      const msgs = [];
+      snap.forEach((c) => msgs.unshift({ key: c.key, ...c.val() }));
 
-      db.ref("chat").limitToLast(40).on("value", (snap) => {
-        const box = document.getElementById("chatMessagesBox");
-        box.innerHTML = "";
-        const msgs = [];
-        snap.forEach((c) => {
-          msgs.unshift({ key: c.key, ...c.val() });
-        });
+      if (!msgs.length) {
+        box.innerHTML = `<div class="glass-box" style="text-align:center;">لا توجد رسائل بعد</div>`;
+        return;
+      }
 
-        if (!msgs.length) {
-          box.innerHTML = `<div class="glass-box" style="text-align:center;">لا توجد رسائل بعد، ابدأ المحادثة!</div>`;
-          return;
-        }
-
-        msgs.forEach((m) => {
-          const delBtn = (currentChatUid && m.uid === currentChatUid)
-            ? `<a href="javascript:void(0)" onclick="deleteChatMsg('${m.key}')" style="float:left; color:#dc2626; font-size:11px;">[حذف]</a>`
-            : "";
-
-          box.innerHTML += `
-            <div class="glass-box">
-              <img src="${m.avatar || DEFAULT_AVATAR}" class="avatar-sm" />
-              ${delBtn}
-              <a href="profile.html?uid=${m.uid}">${m.author || "عضو"}</a>
-              <span style="font-size:10px; color:#64748b;"> • ${m.time || ""}</span>
-              <div style="margin-top:4px; font-size:13px; word-wrap:break-word;">${m.text || ""}</div>
-              ${m.image ? `<img src="${m.image}" style="max-width:100%; max-height:200px; border-radius:6px; margin-top:6px; border:1px solid #cbd5e1;" />` : ""}
-              <div class="clear"></div>
+      msgs.forEach((m) => {
+        const canDel = chatUid && chatUid === m.uid;
+        box.innerHTML += `
+          <div class="glass-box">
+            ${canDel ? `<a href="javascript:void(0)" onclick="delChat('${m.key}')" style="float:left; color:#e74c3c; font-size:11px;">حذف</a>` : ""}
+            <img src="${m.avatar || DEFAULT_AVATAR}" class="avatar-sm" />
+            <a href="profile.html?uid=${m.uid}">${m.author || "عضو"}</a>
+            <div style="font-size:10px; color:#64748b;">${m.time || ""}</div>
+            <div class="clear"></div>
+            <div class="chatbox-inset">
+              ${m.text || ""}
+              ${m.image ? `<img src="${m.image}" style="display:block; max-width:100%; max-height:200px; border-radius:6px; margin-top:6px;" />` : ""}
             </div>
-          `;
-        });
-      }, (error) => {
-        document.getElementById("chatMessagesBox").innerHTML =
-          `<div class="glass-box" style="color:#b91c1c; text-align:center;">تعذر تحميل الدردشة: ${error.message}</div>`;
+          </div>
+        `;
       });
-    }
+    });
   </script>
 </body>
 </html>
