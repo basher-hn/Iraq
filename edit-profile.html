@@ -5,42 +5,242 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>إعدادات الحساب • Four2</title>
   <link rel="stylesheet" href="styles.css?v=2" />
+  <style>
+    .ep3d-panel {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.75) 0%, rgba(224, 229, 236, 0.94) 60%, rgba(210, 217, 226, 0.96) 100%);
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      border-top: 1.5px solid #FFFFFF;
+      border-left: 1.5px solid #FFFFFF;
+      border-right: 1px solid #B8BFC9;
+      border-bottom: 1.5px solid #B8BFC9;
+      box-shadow: 7px 7px 15px #B8BFC9, -7px -7px 15px #FFFFFF;
+    }
+
+    .ep3d-gloss-bar {
+      background: linear-gradient(180deg, #5dade2 0%, #3498db 48%, #2980b9 52%, #2471a3 100%);
+      color: #FFFFFF;
+      padding: 8px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: bold;
+      border-top: 1px solid rgba(255, 255, 255, 0.85);
+      border-bottom: 1px solid #1b4f72;
+      box-shadow: 0 4px 10px rgba(52, 152, 219, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+
+    /* منافذ التنقل الثلاثة الجديدة 3D */
+    .ep3d-ports-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 6px 0;
+      margin-top: 8px;
+    }
+
+    .ep3d-port-btn {
+      width: 33.3%;
+      background: linear-gradient(180deg, #ffffff 0%, #e4e9f0 50%, #d5dde7 100%);
+      color: #5a7d9a;
+      padding: 8px 4px;
+      border-radius: 6px;
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: bold;
+      border: 1px solid #FFFFFF;
+      box-shadow: 4px 4px 8px #B8BFC9, -3px -3px 6px #FFFFFF;
+      cursor: pointer;
+    }
+
+    .ep3d-port-btn i {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 3px;
+      color: #3498db;
+    }
+
+    .ep3d-port-btn.active {
+      background: linear-gradient(180deg, #5dade2 0%, #3498db 50%, #2980b9 100%);
+      color: #FFFFFF;
+      border-top: 1px solid #FFFFFF;
+      box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.2), 3px 3px 6px #B8BFC9;
+    }
+
+    .ep3d-port-btn.active i {
+      color: #FFFFFF;
+    }
+
+    /* حقول الإدخال 3D المحفورة */
+    .ep3d-field-box {
+      background: rgba(255, 255, 255, 0.55);
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px 0;
+      border: 1px solid #FFFFFF;
+      box-shadow: 3px 3px 6px #B8BFC9, -2px -2px 5px #FFFFFF;
+    }
+
+    .ep3d-label {
+      display: block;
+      font-size: 12px;
+      font-weight: bold;
+      color: #2980b9;
+      margin-bottom: 4px;
+    }
+
+    .ep3d-label i {
+      margin-left: 4px;
+      color: #3498db;
+    }
+
+    /* معاينة الصور الحية */
+    .ep3d-preview-cover {
+      height: 110px;
+      border-radius: 6px;
+      background-color: #3498db;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      border: 1.5px solid #FFFFFF;
+      margin-bottom: 32px;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    .ep3d-preview-avatar {
+      position: absolute;
+      bottom: -26px;
+      right: 12px;
+      width: 64px;
+      height: 64px;
+      border-radius: 6px;
+      padding: 2px;
+      background: #FFFFFF;
+      box-shadow: 4px 4px 8px #B8BFC9;
+    }
+
+    .ep3d-preview-avatar img {
+      width: 100%;
+      height: 100%;
+      border-radius: 6px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ep3d-file-trigger {
+      display: block;
+      background: #E0E5EC;
+      color: #3498db !important;
+      padding: 8px;
+      border-radius: 6px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: bold;
+      border: 1px solid #FFFFFF;
+      box-shadow: 3px 3px 6px #B8BFC9, -3px -3px 6px #FFFFFF;
+      cursor: pointer;
+    }
+  </style>
 </head>
 <body>
   <div class="wrapper">
     <div id="site-header"></div>
 
-    <div class="bar-title"><i class="fas fa-sliders"></i> إعدادات الحساب والبروفايل</div>
-    <div class="glass-box">
-      <label><b>الاسم المستعار:</b></label>
-      <input type="text" id="epName" class="w-input" />
+    <!-- الشريط العلوي + المنافذ الثلاثة -->
+    <div class="ep3d-panel">
+      <div class="ep3d-gloss-bar">
+        <i class="fas fa-user-gear"></i> لوحة إعدادات البروفايل
+        <a href="profile.html" style="float:left; color:#FFFFFF; font-size:11px;"><i class="fas fa-eye"></i> بروفايلي</a>
+        <div class="clear"></div>
+      </div>
 
-      <label><b>الصورة الشخصية (Avatar):</b></label>
-      <input type="file" id="epImg" class="w-input" accept="image/*" />
+      <table class="ep3d-ports-table">
+        <tr>
+          <td id="portBtn1" class="ep3d-port-btn active" onclick="switchEditPort(1)">
+            <i class="fas fa-id-card"></i> البيانات
+          </td>
+          <td id="portBtn2" class="ep3d-port-btn" onclick="switchEditPort(2)">
+            <i class="fas fa-camera"></i> الصور
+          </td>
+          <td id="portBtn3" class="ep3d-port-btn" onclick="switchEditPort(3)">
+            <i class="fas fa-music"></i> الموسيقى
+          </td>
+        </tr>
+      </table>
+    </div>
 
-      <label><b>صورة الغلاف (Cover):</b></label>
-      <input type="file" id="epCover" class="w-input" accept="image/*" />
+    <!-- المنفذ 1: البيانات الأساسية -->
+    <div id="editPort1" class="ep3d-panel">
+      <div class="ep3d-field-box">
+        <label class="ep3d-label"><i class="fas fa-signature"></i> الاسم المستعار:</label>
+        <input type="text" id="epName" class="w-input" style="margin:0;" placeholder="اكتب اسمك..." />
+      </div>
 
-      <label><b>الدولة:</b></label>
-      <input type="text" id="epCountry" class="w-input" placeholder="مثال: العراق - كربلاء" />
+      <div class="ep3d-field-box">
+        <label class="ep3d-label"><i class="fas fa-location-dot"></i> الدولة / المدينة:</label>
+        <input type="text" id="epCountry" class="w-input" style="margin:0;" placeholder="مثال: العراق - كربلاء" />
+      </div>
 
-      <label><b>الجنس:</b></label>
-      <select id="epGender" class="w-input">
-        <option value="ذكر">ذكر</option>
-        <option value="أنثى">أنثى</option>
-      </select>
+      <div class="ep3d-field-box">
+        <label class="ep3d-label"><i class="fas fa-venus-mars"></i> الجنس:</label>
+        <select id="epGender" class="w-input" style="margin:0;">
+          <option value="ذكر">ذكر</option>
+          <option value="أنثى">أنثى</option>
+        </select>
+      </div>
 
-      <label><b>اسم الأغنية المفضلة:</b></label>
-      <input type="text" id="epSongTitle" class="w-input" placeholder="اكتب اسم أغنيتك المفضلة..." />
+      <div class="ep3d-field-box">
+        <label class="ep3d-label"><i class="fas fa-quote-right"></i> النبذة الشخصية:</label>
+        <textarea id="epBio" class="w-textarea" style="margin:0; height:85px;" placeholder="اكتب نبذة قصيرة عنك..."></textarea>
+      </div>
+    </div>
 
-      <label><b>رابط الأغنية المباشر MP3 (اختياري):</b></label>
-      <input type="text" id="epSongUrl" class="w-input" placeholder="https://example.com/song.mp3" />
+    <!-- المنفذ 2: الصورة الشخصية والغلاف مع معاينة حية -->
+    <div id="editPort2" class="ep3d-panel hidden">
+      <div class="ep3d-preview-cover" id="previewCoverBox" style="background-image:url('https://img.wapka.org/00gyo6.png');">
+        <div class="ep3d-preview-avatar">
+          <img id="previewAvatarImg" src="https://i.imgur.com/3VuCLtW.png" />
+        </div>
+      </div>
 
-      <label><b>النبذة الشخصية:</b></label>
-      <textarea id="epBio" class="w-textarea"></textarea>
+      <div class="ep3d-field-box">
+        <label class="ep3d-label"><i class="fas fa-user-circle"></i> الصورة الشخصية (Avatar):</label>
+        <input type="file" id="epImg" style="display:none;" accept="image/*" onchange="previewLocalImg(this, 'avatar')" />
+        <div class="ep3d-file-trigger" onclick="document.getElementById('epImg').click()">
+          <i class="fas fa-upload"></i> اختيار صورة شخصية جديدة
+        </div>
+      </div>
 
-      <button type="button" class="w-btn" id="epSaveBtn" onclick="saveProfile()">حفظ التغييرات</button>
-      <a href="profile.html" class="w-btn btn-dark">عرض بروفايلي</a>
+      <div class="ep3d-field-box">
+        <label class="ep3d-label"><i class="fas fa-image"></i> صورة الغلاف (Cover):</label>
+        <input type="file" id="epCover" style="display:none;" accept="image/*" onchange="previewLocalImg(this, 'cover')" />
+        <div class="ep3d-file-trigger" onclick="document.getElementById('epCover').click()">
+          <i class="fas fa-upload"></i> اختيار صورة غلاف جديدة
+        </div>
+      </div>
+    </div>
+
+    <!-- المنفذ 3: الأغنية المفضلة -->
+    <div id="editPort3" class="ep3d-panel hidden">
+      <div class="ep3d-field-box">
+        <label class="ep3d-label"><i class="fas fa-headphones"></i> اسم الأغنية المفضلة:</label>
+        <input type="text" id="epSongTitle" class="w-input" style="margin:0;" placeholder="اكتب اسم أغنيتك المفضلة..." />
+      </div>
+
+      <div class="ep3d-field-box">
+        <label class="ep3d-label"><i class="fas fa-link"></i> رابط الأغنية المباشر MP3:</label>
+        <input type="text" id="epSongUrl" class="w-input" style="margin:0;" placeholder="https://example.com/song.mp3" oninput="updateAudioTest()" />
+        <div id="audioTestBox" style="margin-top:6px;"></div>
+      </div>
+    </div>
+
+    <!-- أزرار الحفظ الموحدة -->
+    <div class="ep3d-panel">
+      <button type="button" class="w-btn" id="epSaveBtn" onclick="saveProfile()">
+        <i class="fas fa-check-circle"></i> حفظ جميع التغييرات
+      </button>
+      <a href="profile.html" class="w-btn btn-dark" style="margin-top:6px;">
+        <i class="fas fa-arrow-right"></i> العودة إلى البروفايل
+      </a>
     </div>
 
     <div id="site-footer"></div>
@@ -54,6 +254,37 @@
     let curUid = null;
     let curAvatar = DEFAULT_AVATAR;
     let curCover = "https://img.wapka.org/00gyo6.png";
+
+    function switchEditPort(num) {
+      for (let i = 1; i <= 3; i++) {
+        document.getElementById("editPort" + i).classList.toggle("hidden", i !== num);
+        document.getElementById("portBtn" + i).className = "ep3d-port-btn" + (i === num ? " active" : "");
+      }
+    }
+
+    function previewLocalImg(input, type) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        if (type === "avatar") {
+          document.getElementById("previewAvatarImg").src = e.target.result;
+        } else {
+          document.getElementById("previewCoverBox").style.backgroundImage = `url('${e.target.result}')`;
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function updateAudioTest() {
+      const url = document.getElementById("epSongUrl").value.trim();
+      const box = document.getElementById("audioTestBox");
+      if (url && url.startsWith("http")) {
+        box.innerHTML = `<audio controls style="width:100%; height:32px;"><source src="${url}" type="audio/mpeg"></audio>`;
+      } else {
+        box.innerHTML = "";
+      }
+    }
 
     auth.onAuthStateChanged((user) => {
       if (!user) {
@@ -70,8 +301,15 @@
           document.getElementById("epSongTitle").value = d.songTitle || "";
           document.getElementById("epSongUrl").value = d.songUrl || "";
           document.getElementById("epBio").value = d.bio || "";
-          if (d.avatar) curAvatar = d.avatar;
-          if (d.cover) curCover = d.cover;
+          if (d.avatar) {
+            curAvatar = d.avatar;
+            document.getElementById("previewAvatarImg").src = d.avatar;
+          }
+          if (d.cover) {
+            curCover = d.cover;
+            document.getElementById("previewCoverBox").style.backgroundImage = `url('${d.cover}')`;
+          }
+          updateAudioTest();
         }
       });
     });
@@ -90,7 +328,7 @@
 
       if (!name) return showMsg("الاسم لا يمكن أن يكون فارغاً!", true);
       btn.disabled = true;
-      btn.innerText = "جاري الحفظ والرفع...";
+      btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> جاري الحفظ...`;
 
       try {
         let newAvatar = curAvatar;
@@ -108,12 +346,15 @@
           avatar: newAvatar,
           cover: newCover
         });
-        showMsg("تم تحديث بروفايلك الملكي بنجاح!");
+
+        curAvatar = newAvatar;
+        curCover = newCover;
+        showMsg("تم حفظ التغييرات وتحديث البروفايل بنجاح!");
       } catch (e) {
         showMsg("حدث خطأ أثناء الحفظ: " + e.message, true);
       } finally {
         btn.disabled = false;
-        btn.innerText = "حفظ التغييرات";
+        btn.innerHTML = `<i class="fas fa-check-circle"></i> حفظ جميع التغييرات`;
       }
     }
   </script>
