@@ -156,13 +156,15 @@
   <script>
     const topicId = getParam("id");
     let meUser = null;
+    let currentTopicData = null;
 
-    if (!topicId) window.location.href = "forum.html";
-    db.ref("topics/" + topicId + "/views").transaction((v) => (v || 0) + 1);
+    if (!topicId) {
+      window.location.href = "forum.html";
+    }
 
     function parseBBCode(str) {
       if (!str) return "";
-      return str
+      return String(str)
         .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
         .replace(/\[b\]([\s\S]*?)\[\/b\]/gi, "<b>$1</b>")
         .replace(/\[i\]([\s\S]*?)\[\/i\]/gi, "<i>$1</i>")
@@ -172,67 +174,83 @@
         .replace(/\n/g, "<br>");
     }
 
+    function drawTopicCard() {
+      const area = document.getElementById("topicCardArea");
+      const t = currentTopicData;
+      if (!t) return;
+
+      const tTitle = t.title || t.subject || "بدون عنوان";
+      const tBody = t.body || t.text || t.content || "";
+      document.getElementById("crumbTitle").innerText = tTitle;
+
+      const activeUid = auth.currentUser ? auth.currentUser.uid : (meUser && meUser.uid);
+      const isOwner = activeUid && activeUid === t.uid;
+
+      let adminTools = "";
+      if (isOwner) {
+        adminTools = `
+          <div style="float:left;">
+            <a href="edit-topic.html?id=${topicId}" class="edit-btn"><i class="fas fa-pen"></i> تعديل</a>
+            <a href="javascript:void(0)" onclick="deleteTopicNow()" class="delete-btn"><i class="fas fa-trash"></i> حذف</a>
+          </div>
+        `;
+      }
+
+      area.innerHTML = `
+        <div class="glass-box">
+          <div>
+            ${adminTools}
+            <div class="avatar-wrapper">
+              <img src="${t.avatar || DEFAULT_AVATAR}" />
+            </div>
+            <div>
+              <a href="profile.html?uid=${t.uid || ''}" class="u-name">${t.author || "عضو"}</a>
+              <div style="margin-top:3px;">
+                <span class="u-rank">${t.rank || "عضو"}</span>
+                <span class="time-stamp"> • ${t.createdAt || t.date || ""}</span>
+              </div>
+            </div>
+            <div class="clear"></div>
+          </div>
+
+          <div class="content-area-bashir">
+            <div style="font-size:15px; font-weight:bold; color:#3498db; margin-bottom:6px; text-align:center;">${tTitle}</div>
+            <div class="content-text">${parseBBCode(tBody)}</div>
+            ${t.image ? `<img src="${t.image}" style="max-width:100%; border-radius:6px; margin-top:8px;" />` : ""}
+          </div>
+        </div>
+      `;
+    }
+
+    // قراءة الموضوع مباشرة وفوراً
+    db.ref("topics/" + topicId).on("value", (snap) => {
+      const val = snap.val();
+      const area = document.getElementById("topicCardArea");
+      if (!val) {
+        area.innerHTML = `<div class="glass-box" style="text-align:center;">الموضوع غير موجود أو تم حذفه.</div>`;
+        return;
+      }
+      currentTopicData = val;
+      drawTopicCard();
+    }, (err) => {
+      document.getElementById("topicCardArea").innerHTML =
+        `<div class="glass-box" style="text-align:center; color:#b91c1c;">خطأ في جلب الموضوع: ${err.message}</div>`;
+    });
+
     auth.onAuthStateChanged((user) => {
       if (user) {
         document.getElementById("replyBoxCard").classList.remove("hidden");
+        // زيادة المشاهدات فقط للأعضاء المسجلين بأمان
+        db.ref("topics/" + topicId + "/views").transaction((v) => (v || 0) + 1).catch(() => {});
         db.ref("users/" + user.uid).on("value", (s) => {
           meUser = { uid: user.uid, ...(s.val() || { name: "عضو", avatar: DEFAULT_AVATAR, rank: "عضو" }) };
-          renderTopic();
+          drawTopicCard();
         });
       } else {
-        renderTopic();
+        meUser = null;
+        drawTopicCard();
       }
     });
-
-    function renderTopic() {
-      db.ref("topics/" + topicId).on("value", (snap) => {
-        const t = snap.val();
-        const area = document.getElementById("topicCardArea");
-        if (!t) {
-          area.innerHTML = `<div class="glass-box" style="text-align:center;">الموضوع غير موجود أو تم حذفه.</div>`;
-          return;
-        }
-
-        document.getElementById("crumbTitle").innerText = t.title;
-        const activeUid = auth.currentUser ? auth.currentUser.uid : (meUser && meUser.uid);
-        const isOwner = activeUid && activeUid === t.uid;
-
-        let adminTools = "";
-        if (isOwner) {
-          adminTools = `
-            <div style="float:left;">
-              <a href="edit-topic.html?id=${topicId}" class="edit-btn"><i class="fas fa-pen"></i> تعديل</a>
-              <a href="javascript:void(0)" onclick="deleteTopicNow()" class="delete-btn"><i class="fas fa-trash"></i> حذف</a>
-            </div>
-          `;
-        }
-
-        area.innerHTML = `
-          <div class="glass-box">
-            <div>
-              ${adminTools}
-              <div class="avatar-wrapper">
-                <img src="${t.avatar || DEFAULT_AVATAR}" />
-              </div>
-              <div>
-                <a href="profile.html?uid=${t.uid}" class="u-name">${t.author}</a>
-                <div style="margin-top:3px;">
-                  <span class="u-rank">${t.rank || "عضو"}</span>
-                  <span class="time-stamp"> • ${t.createdAt || ""}</span>
-                </div>
-              </div>
-              <div class="clear"></div>
-            </div>
-
-            <div class="content-area-bashir">
-              <div style="font-size:15px; font-weight:bold; color:#3498db; margin-bottom:6px; text-align:center;">${t.title}</div>
-              <div class="content-text">${parseBBCode(t.body)}</div>
-              ${t.image ? `<img src="${t.image}" style="max-width:100%; border-radius:6px; margin-top:8px;" />` : ""}
-            </div>
-          </div>
-        `;
-      });
-    }
 
     function deleteTopicNow() {
       if (confirm("هل أنت متأكد من حذف هذا الموضوع؟")) {
@@ -295,21 +313,24 @@
 
     db.ref("replies/" + topicId).on("value", (snap) => {
       const box = document.getElementById("repliesContainer");
-      document.getElementById("repliesTotal").innerText = snap.numChildren();
-      box.innerHTML = "";
+      const arr = [];
+      snap.forEach((c) => {
+        const v = c.val();
+        if (v && typeof v === "object") arr.unshift({ key: c.key, ...v });
+      });
 
-      if (!snap.exists()) {
+      document.getElementById("repliesTotal").innerText = arr.length;
+
+      if (!arr.length) {
         box.innerHTML = `<div class="glass-box" style="text-align:center; color:#64748b;">لا يوجد رد حتى الآن</div>`;
         return;
       }
 
-      const arr = [];
-      snap.forEach((c) => arr.unshift({ key: c.key, ...c.val() }));
       const activeUid = auth.currentUser ? auth.currentUser.uid : (meUser && meUser.uid);
-
+      let html = "";
       arr.forEach((r) => {
         const canDel = activeUid && activeUid === r.uid;
-        box.innerHTML += `
+        html += `
           <div class="glass-box">
             <div>
               ${canDel ? `<a href="javascript:void(0)" onclick="deleteReply('${r.key}')" class="delete-btn" style="float:left;"><i class="fas fa-trash"></i> حذف</a>` : ""}
@@ -317,7 +338,7 @@
                 <img src="${r.avatar || DEFAULT_AVATAR}" />
               </div>
               <div>
-                <a href="profile.html?uid=${r.uid}" class="u-name" style="font-size:13px;">${r.author}</a>
+                <a href="profile.html?uid=${r.uid || ''}" class="u-name" style="font-size:13px;">${r.author || "عضو"}</a>
                 <span class="u-rank">${r.rank || "عضو"}</span>
                 <div class="time-stamp">${r.time || ""}</div>
               </div>
@@ -330,6 +351,7 @@
           </div>
         `;
       });
+      box.innerHTML = html;
     });
   </script>
 </body>
