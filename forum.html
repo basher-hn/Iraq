@@ -127,7 +127,7 @@
     <div id="site-header"></div>
 
     <div class="f-breadcrumb">
-      <a href="index.html"><span>الرئيسية</span></a> ⧉ <span>المنتديات العامة</span> ⧉
+      <a href="index.html"><span>الرئيسية</span></a> ⧉ <span>المنتديات العامة (<span id="topicsTotalCnt">0</span>)</span> ⧉
     </div>
 
     <a href="javascript:void(0)" id="toggleNewTopicBtn" class="f-add-topic hidden" onclick="document.getElementById('newTopicPanel').classList.toggle('hidden')">
@@ -172,6 +172,9 @@
         db.ref("users/" + user.uid).on("value", (s) => {
           myUser = { uid: user.uid, ...(s.val() || { name: "عضو", avatar: DEFAULT_AVATAR, rank: "عضو" }) };
         });
+      } else {
+        myUser = null;
+        document.getElementById("toggleNewTopicBtn").classList.add("hidden");
       }
     });
 
@@ -221,7 +224,8 @@
           title: title,
           body: body,
           createdAt: dateStr,
-          views: 0
+          views: 0,
+          ts: Date.now()
         });
 
         document.getElementById("tTitle").value = "";
@@ -229,7 +233,7 @@
         document.getElementById("newTopicPanel").classList.add("hidden");
         showMsg("تم نشر الموضوع بنجاح!");
       } catch (e) {
-        showMsg("حدث خطأ أثناء النشر!", true);
+        showMsg("حدث خطأ أثناء النشر: " + e.message, true);
       } finally {
         btn.disabled = false;
         btn.innerHTML = `<i class="fas fa-rocket"></i> نشر الموضوع الآن`;
@@ -237,4 +241,83 @@
     }
 
     function deleteTopicFromList(id) {
-      if (confirm("
+      if (confirm("متأكد من حذف هذا الموضوع نهائياً؟")) {
+        db.ref("topics/" + id).remove();
+        db.ref("replies/" + id).remove();
+      }
+    }
+
+    db.ref("topics").on("value", (snap) => {
+      const box = document.getElementById("topicsList");
+      const list = [];
+      snap.forEach((c) => {
+        const val = c.val();
+        if (val && typeof val === "object") {
+          list.unshift({ id: c.key, ...val });
+        }
+      });
+
+      document.getElementById("topicsTotalCnt").innerText = list.length;
+
+      if (!list.length) {
+        box.innerHTML = `<div class="glass-box" style="text-align:center;">لا توجد مواضيع حالياً</div>`;
+        return;
+      }
+
+      const activeUid = auth.currentUser ? auth.currentUser.uid : (myUser && myUser.uid);
+      let html = "";
+
+      list.forEach((t, idx) => {
+        const shortId = t.id.substring(t.id.length - 5).toUpperCase();
+        const colorCls = pillColors[idx % pillColors.length];
+        const canDel = activeUid && activeUid === t.uid;
+        const tTitle = t.title || t.subject || "موضوع بدون عنوان";
+        const tDate = t.createdAt || t.date || "";
+
+        html += `
+          <div class="glass-box">
+            <div class="f-card-title">
+              <a href="topic.html?id=${t.id}" style="color:#3498db;">${tTitle}</a>
+            </div>
+
+            <table class="f-info-table">
+              <tr>
+                <td class="f-info-box">
+                  <label>الكاتب</label>
+                  <span class="f-topic-pill ${colorCls}">${t.author || "عضو"}</span>
+                </td>
+                <td class="f-info-box">
+                  <label>التاريخ</label>
+                  <span class="val">${tDate}</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="f-info-box">
+                  <label>الأيدي</label>
+                  <span class="val">#${shortId}</span>
+                </td>
+                <td class="f-info-box">
+                  <label>المشاهدات</label>
+                  <span class="val">${t.views || 0}</span>
+                </td>
+              </tr>
+            </table>
+
+            <div class="f-separator"></div>
+
+            <div style="text-align:center; padding:4px 0;">
+              <a href="topic.html?id=${t.id}" class="f-btn-view"><i class="fas fa-eye"></i> استعراض</a>
+              ${canDel ? `<a href="javascript:void(0)" onclick="deleteTopicFromList('${t.id}')" class="f-btn-delete"><i class="fas fa-trash"></i> حذف</a>` : ""}
+            </div>
+          </div>
+        `;
+      });
+
+      box.innerHTML = html;
+    }, (err) => {
+      document.getElementById("topicsList").innerHTML =
+        `<div class="glass-box" style="text-align:center; color:#b91c1c;">خطأ في جلب المواضيع: ${err.message}</div>`;
+    });
+  </script>
+</body>
+</html>
