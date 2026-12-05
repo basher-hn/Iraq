@@ -12,10 +12,13 @@ firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.database();
 
-const IMGBB_API_KEY = "7cf282429005f49c7c4bf1c9dd01859c";
+// مفتاحك الخاص من ملف Four2.json مع مفتاح احتياطي
+const IMGBB_KEYS = [
+  "6062c1a0e81e57b4484980358921462f",
+  "7cf282429005f49c7c4bf1c9dd01859c"
+];
 const DEFAULT_AVATAR = "https://i.imgur.com/3VuCLtW.png";
 
-// إضافة أيقونات FontAwesome تلقائياً لكل الصفحات
 if (!document.querySelector('link[href*="font-awesome"]')) {
   const fa = document.createElement("link");
   fa.rel = "stylesheet";
@@ -53,7 +56,6 @@ document.addEventListener("DOMContentLoaded", () => {
           <i class="fas fa-user-gear"></i>
         </a>
       </div>
-      <div class="nav-spacer"></div>
 
       <div class="wap-nav-container">
         <div class="wap-logo-section">
@@ -109,25 +111,33 @@ auth.onAuthStateChanged((user) => {
   }
 });
 
+// دالة رفع الصور مع محاولة تلقائية على المفتاحين
 async function uploadToImgBB(file) {
-  const formData = new FormData();
-  formData.append("image", file);
-  const res = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, {
-    method: "POST",
-    body: formData
-  });
-  const data = await res.json();
-  if (data.success) return data.data.url;
-  throw new Error("فشل رفع الصورة");
+  for (let i = 0; i < IMGBB_KEYS.length; i++) {
+    try {
+      const formData = new FormData();
+      formData.append("image", file);
+      const res = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_KEYS[i]}`, {
+        method: "POST",
+        body: formData
+      });
+      const data = await res.json();
+      if (data && data.success && data.data && data.data.url) {
+        return data.data.url;
+      }
+    } catch (e) {}
+  }
+  throw new Error("تعذر رفع الصورة، تأكد من حجم الصورة والاتصال");
 }
 
 function showMsg(txt, isErr = false) {
   const b = document.getElementById("statusBox");
-  if (!b) return;
+  if (!b) return alert(txt);
   b.innerText = txt;
   b.className = "msg-alert " + (isErr ? "err" : "ok");
   b.style.display = "block";
-  setTimeout(() => { b.style.display = "none"; }, 4500);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  setTimeout(() => { b.style.display = "none"; }, 5000);
 }
 
 function getParam(name) {
