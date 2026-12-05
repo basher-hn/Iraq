@@ -1,1 +1,336 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عرض الموضوع • Four2</title>
+  <link rel="stylesheet" href="styles.css?v=2" />
+  <style>
+    .Os-breadcrumb {
+      background: #E0E5EC;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      box-shadow: 6px 6px 12px #B8BFC9, -6px -6px 12px #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-right: 4px solid #3498db;
+      font-size: 12px;
+      font-weight: bold;
+      color: #3498db;
+    }
 
+    .avatar-wrapper {
+      width: 48px;
+      height: 48px;
+      padding: 3px;
+      background: #E0E5EC;
+      border-radius: 6px;
+      box-shadow: inset 3px 3px 6px #B8BFC9, inset -3px -3px 6px #FFFFFF;
+      float: right;
+      margin-left: 8px;
+    }
+
+    .avatar-wrapper img {
+      width: 100%;
+      height: 100%;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+
+    .u-name { font-size: 14px; font-weight: bold; color: #32383e; }
+    .u-rank {
+      display: inline-block;
+      font-size: 10px;
+      color: #3498db;
+      background: rgba(52, 152, 219, 0.12);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+
+    .time-stamp { font-size: 10px; color: #64748b; }
+
+    .edit-btn, .delete-btn {
+      font-size: 11px;
+      font-weight: bold;
+      padding: 3px 8px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-right: 4px;
+    }
+    .edit-btn { color: #3498db !important; background: rgba(52, 152, 219, 0.12); }
+    .delete-btn { color: #e74c3c !important; background: rgba(231, 76, 60, 0.12); }
+
+    .content-area-bashir {
+      background: rgba(255, 255, 255, 0.45);
+      border-radius: 6px;
+      padding: 8px;
+      margin-top: 8px;
+      border: 1px solid #ffffff;
+    }
+
+    .content-text {
+      font-size: 13.5px;
+      font-weight: bold;
+      color: #334155;
+      line-height: 1.7;
+      word-wrap: break-word;
+    }
+
+    .content-text img {
+      max-width: 100%;
+      border-radius: 6px;
+      margin: 6px 0;
+      display: block;
+    }
+
+    .bashir-label-white {
+      background: #ffffff;
+      color: #334155;
+      border-radius: 6px;
+      padding: 6px 12px;
+      margin-bottom: 8px;
+      display: inline-block;
+      font-size: 12px;
+      font-weight: bold;
+      box-shadow: 3px 3px 6px rgba(0, 0, 0, 0.06);
+      border-right: 3px solid #3498db;
+    }
+
+    .b-tool-btn {
+      display: inline-block;
+      width: 32px;
+      height: 32px;
+      line-height: 32px;
+      text-align: center;
+      background: #E0E5EC;
+      border-radius: 6px;
+      border: 1px solid #FFFFFF;
+      box-shadow: 3px 3px 6px #B8BFC9, -3px -3px 6px #FFFFFF;
+      color: #3498db !important;
+      margin: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div id="site-header"></div>
+
+    <div class="Os-breadcrumb">
+      <i class="fas fa-home"></i> <a href="index.html">الرئيسية</a> » <a href="forum.html">المنتديات</a> » <span id="crumbTitle">الموضوع</span>
+    </div>
+
+    <div id="topicCardArea">
+      <div class="glass-box" style="text-align:center;">جاري تحميل الموضوع...</div>
+    </div>
+
+    <div id="replyBoxCard" class="glass-box hidden">
+      <div class="bashir-label-white">ترك انطباع سريع <i class="fas fa-pen"></i></div>
+
+      <div style="text-align:center; margin:6px 0;">
+        <a href="javascript:rTag('[b]','[/b]')" class="b-tool-btn"><i class="fas fa-bold"></i></a>
+        <a href="javascript:rTag('[i]','[/i]')" class="b-tool-btn"><i class="fas fa-italic"></i></a>
+        <a href="javascript:rTag('[u]','[/u]')" class="b-tool-btn"><i class="fas fa-underline"></i></a>
+        <a href="javascript:rTag('[center]','[/center]')" class="b-tool-btn"><i class="fas fa-align-center"></i></a>
+        <a href="javascript:document.getElementById('rImgFile').click()" id="rCamBtn" class="b-tool-btn"><i class="fas fa-camera"></i></a>
+      </div>
+
+      <input type="file" id="rImgFile" style="display:none;" accept="image/*" onchange="uploadReplyImg()" />
+      <textarea id="replyTextarea" class="w-textarea" placeholder="اكتب شيئاً جميلاً..."></textarea>
+      <button type="button" onclick="sendReply()" class="w-btn">نشر الرد الآن <i class="fas fa-paper-plane"></i></button>
+    </div>
+
+    <div class="glass-box">
+      <div class="bashir-label-white" style="margin-bottom:0;">الردود الحديثة (<span id="repliesTotal">0</span>) <i class="fas fa-comments"></i></div>
+    </div>
+
+    <div id="repliesContainer"></div>
+
+    <div id="site-footer"></div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+  <script src="layout.js?v=2"></script>
+  <script>
+    const topicId = getParam("id");
+    let meUser = null;
+
+    if (!topicId) window.location.href = "forum.html";
+    db.ref("topics/" + topicId + "/views").transaction((v) => (v || 0) + 1);
+
+    function parseBBCode(str) {
+      if (!str) return "";
+      return str
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/\[b\]([\s\S]*?)\[\/b\]/gi, "<b>$1</b>")
+        .replace(/\[i\]([\s\S]*?)\[\/i\]/gi, "<i>$1</i>")
+        .replace(/\[u\]([\s\S]*?)\[\/u\]/gi, "<u>$1</u>")
+        .replace(/\[center\]([\s\S]*?)\[\/center\]/gi, "<div style='text-align:center;'>$1</div>")
+        .replace(/\[img\](https?:\/\/[^\s\]]+)\[\/img\]/gi, "<img src='$1' />")
+        .replace(/\n/g, "<br>");
+    }
+
+    auth.onAuthStateChanged((user) => {
+      if (user) {
+        document.getElementById("replyBoxCard").classList.remove("hidden");
+        db.ref("users/" + user.uid).on("value", (s) => {
+          meUser = { uid: user.uid, ...(s.val() || { name: "عضو", avatar: DEFAULT_AVATAR, rank: "عضو" }) };
+          renderTopic();
+        });
+      } else {
+        renderTopic();
+      }
+    });
+
+    function renderTopic() {
+      db.ref("topics/" + topicId).on("value", (snap) => {
+        const t = snap.val();
+        const area = document.getElementById("topicCardArea");
+        if (!t) {
+          area.innerHTML = `<div class="glass-box" style="text-align:center;">الموضوع غير موجود أو تم حذفه.</div>`;
+          return;
+        }
+
+        document.getElementById("crumbTitle").innerText = t.title;
+        const activeUid = auth.currentUser ? auth.currentUser.uid : (meUser && meUser.uid);
+        const isOwner = activeUid && activeUid === t.uid;
+
+        let adminTools = "";
+        if (isOwner) {
+          adminTools = `
+            <div style="float:left;">
+              <a href="edit-topic.html?id=${topicId}" class="edit-btn"><i class="fas fa-pen"></i> تعديل</a>
+              <a href="javascript:void(0)" onclick="deleteTopicNow()" class="delete-btn"><i class="fas fa-trash"></i> حذف</a>
+            </div>
+          `;
+        }
+
+        area.innerHTML = `
+          <div class="glass-box">
+            <div>
+              ${adminTools}
+              <div class="avatar-wrapper">
+                <img src="${t.avatar || DEFAULT_AVATAR}" />
+              </div>
+              <div>
+                <a href="profile.html?uid=${t.uid}" class="u-name">${t.author}</a>
+                <div style="margin-top:3px;">
+                  <span class="u-rank">${t.rank || "عضو"}</span>
+                  <span class="time-stamp"> • ${t.createdAt || ""}</span>
+                </div>
+              </div>
+              <div class="clear"></div>
+            </div>
+
+            <div class="content-area-bashir">
+              <div style="font-size:15px; font-weight:bold; color:#3498db; margin-bottom:6px; text-align:center;">${t.title}</div>
+              <div class="content-text">${parseBBCode(t.body)}</div>
+              ${t.image ? `<img src="${t.image}" style="max-width:100%; border-radius:6px; margin-top:8px;" />` : ""}
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function deleteTopicNow() {
+      if (confirm("هل أنت متأكد من حذف هذا الموضوع؟")) {
+        db.ref("topics/" + topicId).remove().then(() => {
+          db.ref("replies/" + topicId).remove();
+          window.location.href = "forum.html";
+        });
+      }
+    }
+
+    function rTag(o, c) {
+      const a = document.getElementById("replyTextarea");
+      const s = a.selectionStart, e = a.selectionEnd;
+      a.value = a.value.substring(0, s) + o + a.value.substring(s, e) + c + a.value.substring(e);
+      a.focus();
+    }
+
+    async function uploadReplyImg() {
+      const f = document.getElementById("rImgFile").files[0];
+      if (!f) return;
+      const btn = document.getElementById("rCamBtn");
+      btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i>`;
+      try {
+        const url = await uploadToImgBB(f);
+        document.getElementById("replyTextarea").value += ` [img]${url}[/img] `;
+      } catch (e) {
+        showMsg("فشل رفع الصورة!", true);
+      } finally {
+        btn.innerHTML = `<i class="fas fa-camera"></i>`;
+      }
+    }
+
+    function sendReply() {
+      const user = auth.currentUser;
+      if (!user) return showMsg("يرجى تسجيل الدخول!", true);
+      const txt = document.getElementById("replyTextarea").value.trim();
+      if (!txt) return showMsg("اكتب ردك أولاً!", true);
+
+      const now = new Date();
+      const timeStr = now.toLocaleDateString("ar-IQ") + " " + now.getHours().toString().padStart(2, "0") + ":" + now.getMinutes().toString().padStart(2, "0");
+
+      db.ref("replies/" + topicId).push({
+        uid: user.uid,
+        author: (meUser && meUser.name) || "عضو",
+        avatar: (meUser && meUser.avatar) || DEFAULT_AVATAR,
+        rank: (meUser && meUser.rank) || "عضو",
+        text: txt,
+        time: timeStr
+      }).then(() => {
+        document.getElementById("replyTextarea").value = "";
+        showMsg("تم نشر ردك بنجاح!");
+      });
+    }
+
+    function deleteReply(rKey) {
+      if (confirm("حذف هذا الرد؟")) {
+        db.ref("replies/" + topicId + "/" + rKey).remove();
+      }
+    }
+
+    db.ref("replies/" + topicId).on("value", (snap) => {
+      const box = document.getElementById("repliesContainer");
+      document.getElementById("repliesTotal").innerText = snap.numChildren();
+      box.innerHTML = "";
+
+      if (!snap.exists()) {
+        box.innerHTML = `<div class="glass-box" style="text-align:center; color:#64748b;">لا يوجد رد حتى الآن</div>`;
+        return;
+      }
+
+      const arr = [];
+      snap.forEach((c) => arr.unshift({ key: c.key, ...c.val() }));
+      const activeUid = auth.currentUser ? auth.currentUser.uid : (meUser && meUser.uid);
+
+      arr.forEach((r) => {
+        const canDel = activeUid && activeUid === r.uid;
+        box.innerHTML += `
+          <div class="glass-box">
+            <div>
+              ${canDel ? `<a href="javascript:void(0)" onclick="deleteReply('${r.key}')" class="delete-btn" style="float:left;"><i class="fas fa-trash"></i> حذف</a>` : ""}
+              <div class="avatar-wrapper" style="width:40px; height:40px;">
+                <img src="${r.avatar || DEFAULT_AVATAR}" />
+              </div>
+              <div>
+                <a href="profile.html?uid=${r.uid}" class="u-name" style="font-size:13px;">${r.author}</a>
+                <span class="u-rank">${r.rank || "عضو"}</span>
+                <div class="time-stamp">${r.time || ""}</div>
+              </div>
+              <div class="clear"></div>
+            </div>
+
+            <div class="content-area-bashir">
+              <div class="content-text">${parseBBCode(r.text)}</div>
+            </div>
+          </div>
+        `;
+      });
+    });
+  </script>
+</body>
+</html>
