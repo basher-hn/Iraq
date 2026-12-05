@@ -1,1 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إنشاء حساب جديد • Four2</title>
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+  <div class="wrapper">
+    <div id="site-header"></div>
 
+    <div class="bar-title"><i class="fas fa-user-plus"></i> إنشاء حساب جديد</div>
+    <div class="glass-box">
+      <label><b>الاسم المستعار:</b></label>
+      <input id="rName" class="w-input" placeholder="أدخل اسمك بالموقع" type="text" />
+
+      <label><b>البريد الإلكتروني:</b></label>
+      <input id="rEmail" class="w-input" placeholder="أدخل البريد الإلكتروني" type="email" />
+
+      <label><b>كلمة السر:</b></label>
+      <input id="rPass" class="w-input" placeholder="أدخل كلمة السر" type="password" />
+
+      <label><b>الجنس:</b></label>
+      <select id="rGender" class="w-input">
+        <option value="ذكر">ذكر</option>
+        <option value="أنثى">أنثى</option>
+      </select>
+
+      <label><b>الصورة الشخصية (اختياري):</b></label>
+      <input type="file" id="rImg" class="w-input" accept="image/*" />
+
+      <button type="button" id="rBtn" class="w-btn" onclick="doSignUp()">تسجــــيل</button>
+
+      <div style="margin-top:8px; text-align:center; font-size:13px;">
+        لديك حساب بالفعل؟ <a href="sign-in.html">تسجيل الدخول</a>
+      </div>
+    </div>
+
+    <div id="site-footer"></div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+  <script src="layout.js?v=2"></script>
+  <script>
+    async function doSignUp() {
+      const name = document.getElementById("rName").value.trim();
+      const email = document.getElementById("rEmail").value.trim();
+      const pass = document.getElementById("rPass").value;
+      const gender = document.getElementById("rGender").value;
+      const file = document.getElementById("rImg").files[0];
+      const btn = document.getElementById("rBtn");
+
+      if (!name || !email || !pass) return showMsg("يرجى ملء الاسم والإيميل وكلمة السر!", true);
+      btn.disabled = true;
+      btn.innerText = "جاري التسجيل...";
+
+      try {
+        let avatar = DEFAULT_AVATAR;
+        if (file) avatar = await uploadToImgBB(file);
+        const cred = await auth.createUserWithEmailAndPassword(email, pass);
+        await db.ref("users/" + cred.user.uid).set({
+          name: name,
+          email: email,
+          gender: gender,
+          country: "العراق",
+          avatar: avatar,
+          cover: "https://img.wapka.org/00gyo6.png",
+          rank: "عضو جديد",
+          bio: "أهلاً بكم في بروفايلي!",
+          joinedAt: new Date().toLocaleDateString("ar-IQ"),
+          lastSeen: Date.now()
+        });
+        window.location.href = "index.html";
+      } catch (e) {
+        showMsg("خطأ: " + e.message, true);
+        btn.disabled = false;
+        btn.innerText = "تسجــــيل";
+      }
+    }
+  </script>
+</body>
+</html>
