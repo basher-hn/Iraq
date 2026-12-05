@@ -12,19 +12,30 @@ firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.database();
 
-// مفتاحك الخاص من ملف Four2.json مع مفتاح احتياطي
 const IMGBB_KEYS = [
   "6062c1a0e81e57b4484980358921462f",
   "7cf282429005f49c7c4bf1c9dd01859c"
 ];
 const DEFAULT_AVATAR = "https://i.imgur.com/3VuCLtW.png";
 
-if (!document.querySelector('link[href*="font-awesome"]')) {
-  const fa = document.createElement("link");
-  fa.rel = "stylesheet";
-  fa.href = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css";
-  document.head.appendChild(fa);
-}
+// تحميل Font Awesome 6.5.0 دائماً لضمان ظهور كل أيقونات الشريط العلوي في جميع الصفحات
+(function ensureFA6() {
+  if (!document.querySelector('link[href*="font-awesome/6"]')) {
+    const fa = document.createElement("link");
+    fa.rel = "stylesheet";
+    fa.href = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css";
+    document.head.appendChild(fa);
+  }
+  const fixStyle = document.createElement("style");
+  fixStyle.innerHTML = `
+    #topNavbar .fas, #topNavbar .fa, .wap-nav-container .fa, .wap-nav-container .fas {
+      font-family: "Font Awesome 6 Free" !important;
+      font-weight: 900 !important;
+      font-style: normal !important;
+    }
+  `;
+  document.head.appendChild(fixStyle);
+})();
 
 document.addEventListener("DOMContentLoaded", () => {
   const path = window.location.pathname;
@@ -67,15 +78,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
         <div class="wap-menu-parent">
           <div class="wap-toggle-btn" onclick="document.getElementById('four2Drop').classList.toggle('show')">
-            <i class="fa fa-bars"></i>
+            <i class="fas fa-bars"></i>
           </div>
           <div class="wap-dropdown-menu" id="four2Drop">
-            <a href="index.html"><i class="fa fa-home"></i> الرئيسية</a>
-            <a href="profile.html"><i class="fa fa-user"></i> ملفي الشخصي</a>
-            <a href="edit-profile.html"><i class="fa fa-user-gear"></i> تعديل ملفي</a>
-            <a href="masegs.html"><i class="fa fa-envelope"></i> الرسائل الخاصة</a>
-            <a href="users.html"><i class="fa fa-users"></i> قائمة الأعضاء</a>
-            <a href="javascript:void(0)" onclick="auth.signOut()" style="color:#ff5252;"><i class="fa fa-right-from-bracket" style="color:#ff5252;"></i> خــروج</a>
+            <a href="index.html"><i class="fas fa-home"></i> الرئيسية</a>
+            <a href="profile.html"><i class="fas fa-user"></i> ملفي الشخصي</a>
+            <a href="edit-profile.html"><i class="fas fa-user-gear"></i> تعديل ملفي</a>
+            <a href="masegs.html"><i class="fas fa-envelope"></i> الرسائل الخاصة</a>
+            <a href="users.html"><i class="fas fa-users"></i> قائمة الأعضاء</a>
+            <a href="javascript:void(0)" onclick="auth.signOut()" style="color:#ff5252;"><i class="fas fa-right-from-bracket" style="color:#ff5252;"></i> خــروج</a>
           </div>
         </div>
         <div class="clear"></div>
@@ -111,7 +122,6 @@ auth.onAuthStateChanged((user) => {
   }
 });
 
-// دالة رفع الصور مع محاولة تلقائية على المفتاحين
 async function uploadToImgBB(file) {
   for (let i = 0; i < IMGBB_KEYS.length; i++) {
     try {
