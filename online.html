@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المتواجدون الآن • OnChat</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrapper">
+    <div id="site-header"></div>
+
+    <div class="bar-title">🟢 المتواجدون الآن (<span id="onlineCount">0</span>)</div>
+    <div id="onlineListBox">
+      <div class="glass-box" style="text-align:center;">جاري فحص المتواجدين...</div>
+    </div>
+
+    <div id="site-footer"></div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+  <script src="layout.js"></script>
+  <script>
+    db.ref("users").on("value", (snap) => {
+      const box = document.getElementById("onlineListBox");
+      box.innerHTML = "";
+      const now = Date.now();
+      let count = 0;
+
+      snap.forEach((c) => {
+        const u = c.val();
+        if (u.lastSeen && (now - u.lastSeen) < 600000) {
+          count++;
+          box.innerHTML += `
+            <a href="profile.html?uid=${c.key}" class="wapka-row">
+              <img src="${u.avatar || DEFAULT_AVATAR}" class="avatar-sm" />
+              <div style="color:#059669;">🟢 ${u.name}</div>
+              <div><span class="rank-tag">${u.rank || "عضو"}</span></div>
+              <div class="clear"></div>
+            </a>
+          `;
+        }
+      });
+
+      document.getElementById("onlineCount").innerText = count;
+      if (count === 0) {
+        box.innerHTML = `<div class="glass-box" style="text-align:center;">لا يوجد أعضاء متصلون حالياً</div>`;
+      }
+    });
+  </script>
+</body>
+</html>
