@@ -6,27 +6,52 @@
   <title>الملف الشخصي • Four2</title>
   <link rel="stylesheet" href="styles.css?v=2" />
   <style>
+    /* حاوية البروفايل الزجاجية 3D */
+    .p3d-panel {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.72) 0%, rgba(224, 229, 236, 0.94) 60%, rgba(210, 217, 226, 0.96) 100%);
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      border-top: 1.5px solid #FFFFFF;
+      border-left: 1.5px solid #FFFFFF;
+      border-right: 1px solid #B8BFC9;
+      border-bottom: 1.5px solid #B8BFC9;
+      box-shadow: 7px 7px 15px #B8BFC9, -7px -7px 15px #FFFFFF;
+    }
+
+    .p3d-gloss-bar {
+      background: linear-gradient(180deg, #5dade2 0%, #3498db 48%, #2980b9 52%, #2471a3 100%);
+      color: #FFFFFF;
+      padding: 8px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: bold;
+      border-top: 1px solid rgba(255, 255, 255, 0.85);
+      border-bottom: 1px solid #1b4f72;
+      box-shadow: 0 4px 10px rgba(52, 152, 219, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+
     .Be-cover-bg {
-      height: 145px;
+      height: 150px;
       background-color: #3498db;
       background-size: cover;
       background-position: center;
       position: relative;
       border-radius: 6px;
-      border: 1px solid #FFFFFF;
-      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.15);
+      border: 1.5px solid #FFFFFF;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
     }
 
     .Be-avatar-holder {
       position: absolute;
       bottom: -38px;
-      right: 14px;
-      width: 82px;
-      height: 82px;
-      background: #E0E5EC;
+      right: 12px;
+      width: 84px;
+      height: 84px;
+      background: linear-gradient(145deg, #ffffff, #cbd5e1);
       border-radius: 6px;
-      padding: 4px;
-      box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.18);
+      padding: 3px;
+      box-shadow: 5px 5px 12px #B8BFC9, -3px -3px 8px #FFFFFF;
       border: 1px solid #FFFFFF;
     }
 
@@ -35,42 +60,94 @@
       height: 100%;
       border-radius: 6px;
       object-fit: cover;
+      display: block;
+    }
+
+    .online-status-dot {
+      position: absolute;
+      bottom: -3px;
+      left: -3px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid #FFFFFF;
     }
 
     .Be-user-meta {
-      padding: 46px 10px 8px 10px;
+      padding: 46px 8px 6px 8px;
       text-align: right;
     }
 
     .Be-name-txt {
       display: block;
       font-size: 18px;
-      font-weight: bold;
-      color: #2c3e50;
+      font-weight: 800;
+      color: #32383e;
     }
 
     .Be-rank-badge {
       display: inline-block;
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: bold;
-      color: #ffffff;
-      background: #3498db;
+      color: #FFFFFF;
+      background: linear-gradient(180deg, #5dade2, #2980b9);
       padding: 2px 10px;
       border-radius: 6px;
       margin-top: 4px;
+      border-top: 1px solid #FFFFFF;
     }
 
-    .Be-action-btn {
+    /* أزرار البروفايل 3D */
+    .p3d-btn-primary {
       display: inline-block;
-      background: linear-gradient(145deg, #1a2a3a, #2c3e50);
-      color: #38bdf8 !important;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 8px 14px;
+      background: linear-gradient(180deg, #5dade2 0%, #3498db 50%, #2980b9 100%);
+      color: #FFFFFF !important;
+      border-top: 1px solid #FFFFFF;
+      border-bottom: 1px solid #1f618d;
+      padding: 8px 12px;
       margin: 4px 2px;
       border-radius: 6px;
       font-weight: bold;
       font-size: 12px;
-      box-shadow: 3px 3px 8px #B8BFC9;
+      box-shadow: 4px 4px 8px #B8BFC9, -3px -3px 6px #FFFFFF;
+      cursor: pointer;
+    }
+
+    .p3d-btn-glass {
+      display: inline-block;
+      background: linear-gradient(180deg, #ffffff 0%, #e4e9f0 50%, #d5dde7 100%);
+      color: #2980b9 !important;
+      border: 1px solid #FFFFFF;
+      padding: 8px 12px;
+      margin: 4px 2px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 12px;
+      box-shadow: 4px 4px 8px #B8BFC9, -3px -3px 6px #FFFFFF;
+      cursor: pointer;
+    }
+
+    .p3d-btn-danger {
+      display: inline-block;
+      background: #E0E5EC;
+      color: #e74c3c !important;
+      border: 1px solid #FFFFFF;
+      padding: 8px 12px;
+      margin: 4px 2px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 12px;
+      box-shadow: 4px 4px 8px #B8BFC9, -3px -3px 6px #FFFFFF;
+      cursor: pointer;
+    }
+
+    .bio-well-3d {
+      background: rgba(255, 255, 255, 0.65);
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px 0;
+      border: 1px solid #FFFFFF;
+      box-shadow: inset 3px 3px 6px #B8BFC9, inset -3px -3px 6px #FFFFFF;
     }
 
     .Be-info-table {
@@ -85,46 +162,96 @@
       border-radius: 6px;
       padding: 8px;
       border: 1px solid #FFFFFF;
-      box-shadow: 3px 3px 6px #cbd5e1, -2px -2px 5px #ffffff;
+      box-shadow: 3px 3px 6px #B8BFC9, -2px -2px 5px #FFFFFF;
       vertical-align: middle;
     }
 
     .Be-lbl-txt {
       display: block;
       font-size: 10px;
-      color: #64748b;
+      color: #5a7d9a;
       font-weight: bold;
     }
 
     .Be-val-txt {
       display: block;
-      font-size: 12px;
-      color: #1e293b;
+      font-size: 12.5px;
+      color: #32383e;
       font-weight: bold;
       margin-top: 2px;
     }
 
     .Be-music-player {
-      background: rgba(255, 255, 255, 0.5);
-      margin: 6px;
+      background: rgba(255, 255, 255, 0.55);
+      margin-top: 6px;
       padding: 8px;
       border-radius: 6px;
-      border: 1px dashed #94a3b8;
+      border: 1px solid #FFFFFF;
+      box-shadow: inset 2px 2px 5px #B8BFC9;
+    }
+
+    /* شبكة الأصدقاء وطلبات الصداقة */
+    .friend-chip-card {
+      display: inline-block;
+      width: 82px;
+      background: #E0E5EC;
+      border-radius: 6px;
+      padding: 6px;
+      margin: 4px;
+      border: 1px solid #FFFFFF;
+      box-shadow: 4px 4px 8px #B8BFC9, -4px -4px 8px #FFFFFF;
+      text-align: center;
+      vertical-align: top;
+    }
+
+    .friend-chip-card img {
+      width: 54px;
+      height: 54px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 2px solid #FFFFFF;
+      margin: 0 auto 4px auto;
+      display: block;
+    }
+
+    .friend-chip-name {
+      display: block;
+      font-size: 11px;
+      font-weight: bold;
+      color: #32383e;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .req-row-3d {
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px 0;
+      border: 1px solid #FFFFFF;
+      box-shadow: 3px 3px 6px #B8BFC9;
     }
 
     .Be-gallery-wrap {
       text-align: center;
       padding: 6px;
+      background: rgba(255, 255, 255, 0.45);
+      border-radius: 6px;
+      margin-top: 6px;
+      border: 1px solid #FFFFFF;
+      box-shadow: inset 3px 3px 6px #B8BFC9, inset -3px -3px 6px #FFFFFF;
     }
 
     img.Be-gallery-img {
       width: 72px;
       height: 72px;
-      margin: 6px;
+      margin: 5px;
       border-radius: 6px;
       object-fit: cover;
-      border: 2px solid #ffffff;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+      border: 2px solid #FFFFFF;
+      box-shadow: 3px 3px 6px #B8BFC9;
+      display: inline-block;
     }
   </style>
 </head>
@@ -133,7 +260,7 @@
     <div id="site-header"></div>
 
     <div id="profileContainer">
-      <div class="glass-box" style="text-align:center;">جاري تحميل البروفايل...</div>
+      <div class="p3d-panel" style="text-align:center;">جاري تحميل البروفايل...</div>
     </div>
 
     <div id="site-footer"></div>
@@ -146,6 +273,8 @@
   <script>
     const targetUid = getParam("uid");
     const DEFAULT_COVER = "https://img.wapka.org/00gyo6.png";
+    let loggedUser = null;
+    let loggedProfile = { name: "عضو", avatar: DEFAULT_AVATAR };
 
     function getCleanPicUrl(val) {
       if (!val) return DEFAULT_AVATAR;
@@ -163,6 +292,16 @@
     }
 
     auth.onAuthStateChanged((user) => {
+      loggedUser = user;
+      if (user) {
+        db.ref("users/" + user.uid).on("value", (s) => {
+          if (s.val()) {
+            loggedProfile.name = s.val().name || "عضو";
+            loggedProfile.avatar = s.val().avatar || DEFAULT_AVATAR;
+          }
+        });
+      }
+
       const uidToLoad = targetUid || (user ? user.uid : null);
       if (!uidToLoad) {
         window.location.href = "sign-in.html";
@@ -173,7 +312,7 @@
         const u = snap.val();
         const box = document.getElementById("profileContainer");
         if (!u) {
-          box.innerHTML = `<div class="glass-box" style="text-align:center;">العضو غير موجود.</div>`;
+          box.innerHTML = `<div class="p3d-panel" style="text-align:center;">العضو غير موجود.</div>`;
           return;
         }
 
@@ -181,15 +320,16 @@
         const isMyProfile = user && user.uid === uidToLoad;
         const shortId = uidToLoad.substring(0, 6).toUpperCase();
 
-        let actionButtons = "";
+        let baseActions = "";
         if (isMyProfile) {
-          actionButtons = `
-            <a href="edit-profile.html" class="Be-action-btn"><i class="fas fa-gear"></i> تعديل الحساب</a>
-            <a href="pic.html" class="Be-action-btn"><i class="fas fa-camera"></i> رفع صورة</a>
+          baseActions = `
+            <a href="edit-profile.html" class="p3d-btn-primary"><i class="fas fa-user-gear"></i> تعديل الحساب</a>
+            <a href="pic.html" class="p3d-btn-glass"><i class="fas fa-camera"></i> رفع صورة</a>
           `;
         } else if (user) {
-          actionButtons = `
-            <a href="masegs.html?to=${uidToLoad}" class="Be-action-btn"><i class="fas fa-paper-plane"></i> مراسلة خاصة</a>
+          baseActions = `
+            <a href="masegs.html?to=${uidToLoad}" class="p3d-btn-glass"><i class="fas fa-envelope"></i> مراسلة خاصة</a>
+            <span id="friendActionSlot"></span>
           `;
         }
 
@@ -203,10 +343,11 @@
         `;
 
         box.innerHTML = `
-          <div class="glass-box">
+          <div class="p3d-panel">
             <div class="Be-cover-bg" style="background-image: url('${u.cover || DEFAULT_COVER}');">
               <div class="Be-avatar-holder">
                 <img src="${u.avatar || DEFAULT_AVATAR}" alt="${u.name}" />
+                <span class="online-status-dot" style="background:${isOnline ? '#2ecc71' : '#94a3b8'};"></span>
               </div>
             </div>
 
@@ -215,11 +356,11 @@
               <span class="Be-rank-badge">${u.rank || "عضو"}</span>
             </div>
 
-            <div style="margin:6px;">${actionButtons}</div>
+            <div style="margin:6px 0;">${baseActions}</div>
 
-            <div class="glass-box">
-              <b style="font-size:12px; color:#0284c7;">النبذة الشخصية:</b>
-              <div style="margin-top:4px; font-size:12px;">${u.bio || "أهلاً بكم في بروفايلي!"}</div>
+            <div class="bio-well-3d">
+              <b style="font-size:12px; color:#3498db;"><i class="fas fa-quote-right"></i> النبذة الشخصية:</b>
+              <div style="margin-top:4px; font-size:12.5px; color:#455a64; font-weight:bold;">${u.bio || "أهلاً بكم في بروفايلي!"}</div>
             </div>
 
             <table class="Be-info-table">
@@ -229,20 +370,18 @@
                   <span class="Be-val-txt">#${shortId}</span>
                 </td>
                 <td class="Be-grid-cell">
-                  <span class="Be-lbl-txt"><i class="fas fa-location-dot" style="color:#3498db;"></i> الدولة</span>
-                  <span class="Be-val-txt">${u.country || "العراق"}</span>
+                  <span class="Be-lbl-txt"><i class="fas fa-user-group" style="color:#3498db;"></i> الأصدقاء</span>
+                  <span class="Be-val-txt" id="profileFriendsCnt">0 صديق</span>
                 </td>
               </tr>
               <tr>
                 <td class="Be-grid-cell">
-                  <span class="Be-lbl-txt"><i class="fas fa-venus-mars" style="color:#3498db;"></i> الجنس</span>
-                  <span class="Be-val-txt">${u.gender || "غير محدد"}</span>
+                  <span class="Be-lbl-txt"><i class="fas fa-location-dot" style="color:#3498db;"></i> الدولة</span>
+                  <span class="Be-val-txt">${u.country || "العراق"}</span>
                 </td>
                 <td class="Be-grid-cell">
-                  <span class="Be-lbl-txt"><i class="fas fa-heart" style="color:#3498db;"></i> الحالة</span>
-                  <span class="Be-val-txt" style="color:${isOnline ? "#16a34a" : "#64748b"};">
-                    ${isOnline ? "متصل الآن" : "غائب حالياً"}
-                  </span>
+                  <span class="Be-lbl-txt"><i class="fas fa-venus-mars" style="color:#3498db;"></i> الجنس</span>
+                  <span class="Be-val-txt">${u.gender || "غير محدد"}</span>
                 </td>
               </tr>
             </table>
@@ -250,15 +389,176 @@
             ${musicHtml}
           </div>
 
-          <div class="bar-title"><i class="fas fa-images"></i> صور ${u.name} (<span id="userPicsCount">0</span>)</div>
-          <div class="glass-box">
+          <!-- طلبات الصداقة الواردة (تظهر لصاحب البروفايل فقط) -->
+          <div id="incomingRequestsPanel" class="p3d-panel hidden">
+            <div class="p3d-gloss-bar" style="margin-bottom:6px;">
+              <i class="fas fa-user-plus"></i> طلبات الصداقة الواردة (<span id="reqTotalCnt">0</span>)
+            </div>
+            <div id="incomingRequestsList"></div>
+          </div>
+
+          <!-- قائمة أصدقاء العضو -->
+          <div class="p3d-panel">
+            <div class="p3d-gloss-bar" style="margin-bottom:6px;">
+              <i class="fas fa-user-group"></i> أصدقاء ${u.name} (<span id="friendsBoxCnt">0</span>)
+            </div>
+            <div style="text-align:center;" id="userFriendsList">
+              <div style="font-size:12px; color:#5a7d9a; padding:6px;">جاري تحميل الأصدقاء...</div>
+            </div>
+          </div>
+
+          <!-- آخر 6 صور للعضو -->
+          <div class="p3d-panel">
+            <div class="p3d-gloss-bar">
+              <i class="fas fa-images"></i> صور ${u.name} (<span id="userPicsCount">0</span>)
+            </div>
             <div class="Be-gallery-wrap" id="userPhotosBox">جاري تحميل الصور...</div>
           </div>
         `;
 
+        setupFriendshipSystem(uidToLoad, u, isMyProfile);
         loadUserPhotos(uidToLoad, u.name);
       });
     });
+
+    function setupFriendshipSystem(profileUid, profileData, isMyProfile) {
+      // 1. جلب وعرض أصدقاء العضو + تحديث العداد
+      db.ref("friends/" + profileUid).on("value", (snap) => {
+        const listBox = document.getElementById("userFriendsList");
+        const cntTop = document.getElementById("profileFriendsCnt");
+        const cntBox = document.getElementById("friendsBoxCnt");
+
+        const arr = [];
+        snap.forEach((c) => {
+          const val = c.val();
+          if (val && typeof val === "object") arr.push({ uid: c.key, ...val });
+        });
+
+        if (cntTop) cntTop.innerText = arr.length + " صديق";
+        if (cntBox) cntBox.innerText = arr.length;
+
+        if (!listBox) return;
+        if (!arr.length) {
+          listBox.innerHTML = `<div style="font-size:12px; color:#5a7d9a; padding:6px;">لا يوجد أصدقاء مضافون بعد.</div>`;
+          return;
+        }
+
+        let html = "";
+        arr.forEach((f) => {
+          html += `
+            <a href="profile.html?uid=${f.uid}" class="friend-chip-card" title="${f.name || 'صديق'}">
+              <img src="${f.avatar || DEFAULT_AVATAR}" />
+              <span class="friend-chip-name">${f.name || "عضو"}</span>
+            </a>
+          `;
+        });
+        listBox.innerHTML = html;
+      });
+
+      // 2. إذا كان بروفايلي الشخصي -> عرض طلبات الصداقة الواردة
+      if (isMyProfile && loggedUser) {
+        db.ref("friendRequests/" + loggedUser.uid).on("value", (snap) => {
+          const panel = document.getElementById("incomingRequestsPanel");
+          const listEl = document.getElementById("incomingRequestsList");
+          const cntEl = document.getElementById("reqTotalCnt");
+          if (!panel || !listEl) return;
+
+          const reqs = [];
+          snap.forEach((c) => {
+            const val = c.val();
+            if (val && typeof val === "object") reqs.push({ uid: c.key, ...val });
+          });
+
+          if (!reqs.length) {
+            panel.classList.add("hidden");
+            return;
+          }
+
+          panel.classList.remove("hidden");
+          if (cntEl) cntEl.innerText = reqs.length;
+
+          let rHtml = "";
+          reqs.forEach((r) => {
+            const safeName = (r.name || "عضو").replace(/'/g, "");
+            const safeAv = (r.avatar || DEFAULT_AVATAR).replace(/'/g, "");
+            const mySafeName = (loggedProfile.name || "عضو").replace(/'/g, "");
+            const mySafeAv = (loggedProfile.avatar || DEFAULT_AVATAR).replace(/'/g, "");
+
+            rHtml += `
+              <div class="req-row-3d">
+                <a href="profile.html?uid=${r.uid}">
+                  <img src="${safeAv}" class="avatar-sm" />
+                  <span style="font-size:13px; font-weight:bold; color:#32383e;">${safeName}</span>
+                </a>
+                <div style="float:left;">
+                  <a href="javascript:void(0)" onclick="acceptFriendReq('${r.uid}','${mySafeName}','${mySafeAv}','${safeName}','${safeAv}')" class="p3d-btn-primary" style="padding:5px 10px; margin:0;">
+                    <i class="fas fa-check"></i> قبول
+                  </a>
+                  <a href="javascript:void(0)" onclick="declineFriendReq('${r.uid}')" class="p3d-btn-danger" style="padding:5px 10px; margin:0;">
+                    <i class="fas fa-xmark"></i>
+                  </a>
+                </div>
+                <div class="clear"></div>
+              </div>
+            `;
+          });
+          listEl.innerHTML = rHtml;
+        });
+        return;
+      }
+
+      // 3. إذا كنت أتصفح بروفايل عضو آخر -> تحديد حالة الزر التفاعلي
+      if (loggedUser && !isMyProfile) {
+        const slot = document.getElementById("friendActionSlot");
+        if (!slot) return;
+
+        // فحص هل نحن أصدقاء أصلاً
+        db.ref("friends/" + loggedUser.uid + "/" + profileUid).on("value", (fSnap) => {
+          if (fSnap.exists()) {
+            slot.innerHTML = `
+              <a href="javascript:void(0)" onclick="removeFriend('${profileUid}')" class="p3d-btn-danger">
+                <i class="fas fa-user-check"></i> أصدقاء (إلغاء)
+              </a>
+            `;
+            return;
+          }
+
+          // فحص هل أرسلت له طلب صداقة
+          db.ref("friendRequests/" + profileUid + "/" + loggedUser.uid).on("value", (outSnap) => {
+            if (outSnap.exists()) {
+              slot.innerHTML = `
+                <a href="javascript:void(0)" onclick="cancelFriendReq('${profileUid}')" class="p3d-btn-glass">
+                  <i class="fas fa-clock"></i> تم إرسال الطلب (إلغاء)
+                </a>
+              `;
+              return;
+            }
+
+            // فحص هل هو أرسل لي طلب صداقة
+            db.ref("friendRequests/" + loggedUser.uid + "/" + profileUid).on("value", (inSnap) => {
+              const mySafeName = (loggedProfile.name || "عضو").replace(/'/g, "");
+              const mySafeAv = (loggedProfile.avatar || DEFAULT_AVATAR).replace(/'/g, "");
+              const hisSafeName = (profileData.name || "عضو").replace(/'/g, "");
+              const hisSafeAv = (profileData.avatar || DEFAULT_AVATAR).replace(/'/g, "");
+
+              if (inSnap.exists()) {
+                slot.innerHTML = `
+                  <a href="javascript:void(0)" onclick="acceptFriendReq('${profileUid}','${mySafeName}','${mySafeAv}','${hisSafeName}','${hisSafeAv}')" class="p3d-btn-primary">
+                    <i class="fas fa-user-check"></i> قبول الصداقة
+                  </a>
+                `;
+              } else {
+                slot.innerHTML = `
+                  <a href="javascript:void(0)" onclick="sendFriendReq('${profileUid}','${mySafeName}','${mySafeAv}')" class="p3d-btn-primary">
+                    <i class="fas fa-user-plus"></i> إضافة صديق
+                  </a>
+                `;
+              }
+            });
+          });
+        });
+      }
+    }
 
     function loadUserPhotos(uid, userName) {
       db.ref("pics").on("value", (snap) => {
@@ -279,7 +579,7 @@
         if (cntEl) cntEl.innerText = latestSix.length;
 
         if (!latestSix.length) {
-          gBox.innerHTML = `<div style="font-size:12px; color:#64748b; padding:8px;">لا توجد صور مرفوعة لهذا العضو بعد.</div>`;
+          gBox.innerHTML = `<div style="font-size:12px; color:#5a7d9a; padding:8px;">لا توجد صور مرفوعة لهذا العضو بعد.</div>`;
           return;
         }
 
