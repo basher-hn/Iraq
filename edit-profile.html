@@ -3,23 +3,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>تعديل البروفايل • OnChat</title>
+  <title>إعدادات الحساب • OnChat</title>
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
 </head>
 <body>
   <div class="wrapper">
     <div id="site-header"></div>
 
-    <div class="bar-title">⚙️ تعديل الملف الشخصي</div>
+    <div class="bar-title"><i class="fa fa-sliders"></i> إعدادات الحساب والبروفايل</div>
     <div class="glass-box">
-      <label>الاسم المستعار:</label>
+      <label><b>الاسم المستعار:</b></label>
       <input type="text" id="epName" class="w-input" />
-      <label>النبذة الشخصية:</label>
-      <textarea id="epBio" class="w-textarea"></textarea>
-      <label>تغيير الصورة الشخصية (اختياري):</label>
+
+      <label><b>الصورة الشخصية (Avatar):</b></label>
       <input type="file" id="epImg" class="w-input" accept="image/*" />
-      <button class="w-btn" id="epSaveBtn" onclick="saveProfile()">حفظ التغييرات</button>
-      <a href="profile.html" class="w-btn btn-blue">رجوع للبروفايل</a>
+
+      <label><b>صورة الغلاف (Cover):</b></label>
+      <input type="file" id="epCover" class="w-input" accept="image/*" />
+
+      <label><b>الدولة:</b></label>
+      <input type="text" id="epCountry" class="w-input" placeholder="مثال: العراق - كربلاء" />
+
+      <label><b>الجنس:</b></label>
+      <select id="epGender" class="w-input">
+        <option value="ذكر">ذكر</option>
+        <option value="أنثى">أنثى</option>
+      </select>
+
+      <label><b>اسم الأغنية المفضلة:</b></label>
+      <input type="text" id="epSongTitle" class="w-input" placeholder="اكتب اسم أغنيتك المفضلة..." />
+
+      <label><b>رابط الأغنية المباشر MP3 (اختياري):</b></label>
+      <input type="text" id="epSongUrl" class="w-input" placeholder="https://example.com/song.mp3" />
+
+      <label><b>النبذة الشخصية:</b></label>
+      <textarea id="epBio" class="w-textarea"></textarea>
+
+      <button class="w-btn btn-blue" id="epSaveBtn" onclick="saveProfile()">حفظ التغييرات</button>
+      <a href="profile.html" class="w-btn">عرض بروفايلي</a>
     </div>
 
     <div id="site-footer"></div>
@@ -32,6 +54,7 @@
   <script>
     let curUid = null;
     let curAvatar = DEFAULT_AVATAR;
+    let curCover = "https://img.wapka.org/00gyo6.png";
 
     auth.onAuthStateChanged((user) => {
       if (!user) {
@@ -43,8 +66,13 @@
         const d = s.val();
         if (d) {
           document.getElementById("epName").value = d.name || "";
+          document.getElementById("epCountry").value = d.country || "العراق";
+          document.getElementById("epGender").value = d.gender || "ذكر";
+          document.getElementById("epSongTitle").value = d.songTitle || "";
+          document.getElementById("epSongUrl").value = d.songUrl || "";
           document.getElementById("epBio").value = d.bio || "";
-          curAvatar = d.avatar || DEFAULT_AVATAR;
+          if (d.avatar) curAvatar = d.avatar;
+          if (d.cover) curCover = d.cover;
         }
       });
     });
@@ -52,26 +80,38 @@
     async function saveProfile() {
       if (!curUid) return;
       const name = document.getElementById("epName").value.trim();
+      const country = document.getElementById("epCountry").value.trim();
+      const gender = document.getElementById("epGender").value;
+      const songTitle = document.getElementById("epSongTitle").value.trim();
+      const songUrl = document.getElementById("epSongUrl").value.trim();
       const bio = document.getElementById("epBio").value.trim();
-      const file = document.getElementById("epImg").files[0];
+      const avatarFile = document.getElementById("epImg").files[0];
+      const coverFile = document.getElementById("epCover").files[0];
       const btn = document.getElementById("epSaveBtn");
 
       if (!name) return showMsg("الاسم لا يمكن أن يكون فارغاً!", true);
       btn.disabled = true;
-      btn.innerText = "جاري الحفظ...";
+      btn.innerText = "جاري الحفظ والرفع...";
 
       try {
         let newAvatar = curAvatar;
-        if (file) newAvatar = await uploadToImgBB(file);
+        let newCover = curCover;
+        if (avatarFile) newAvatar = await uploadToImgBB(avatarFile);
+        if (coverFile) newCover = await uploadToImgBB(coverFile);
 
         await db.ref("users/" + curUid).update({
           name: name,
+          country: country,
+          gender: gender,
+          songTitle: songTitle,
+          songUrl: songUrl,
           bio: bio,
-          avatar: newAvatar
+          avatar: newAvatar,
+          cover: newCover
         });
-        showMsg("تم تحديث بيانات بروفايلك بنجاح!");
+        showMsg("تم تحديث بروفايلك الملكي بنجاح!");
       } catch (e) {
-        showMsg("حدث خطأ أثناء الحفظ!", true);
+        showMsg("حدث خطأ أثناء الحفظ: " + e.message, true);
       } finally {
         btn.disabled = false;
         btn.innerText = "حفظ التغييرات";
