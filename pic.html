@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ألبوم الصور • OnChat</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrapper">
+    <div id="site-header"></div>
+
+    <!-- رفع صورة جديدة -->
+    <div id="uploadPicBox" class="hidden">
+      <div class="bar-title">📤 رفع صورة جديدة للألبوم</div>
+      <div class="glass-box">
+        <input type="text" id="picTitle" class="w-input" placeholder="عنوان أو وصف للصورة..." />
+        <input type="file" id="picFile" class="w-input" accept="image/*" />
+        <button class="w-btn" id="upPicBtn" onclick="uploadGalleryPic()">رفع الصورة</button>
+      </div>
+    </div>
+
+    <div class="bar-title">🖼️ أحدث الصور المرفوعة</div>
+    <div id="galleryList">
+      <div class="glass-box" style="text-align:center;">جاري تحميل الصور...</div>
+    </div>
+
+    <div id="site-footer"></div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+  <script src="layout.js"></script>
+  <script>
+    let picUser = null;
+    auth.onAuthStateChanged((user) => {
+      if (user) {
+        document.getElementById("uploadPicBox").classList.remove("hidden");
+        db.ref("users/" + user.uid).once("value", (s) => {
+          picUser = { uid: user.uid, ...(s.val() || { name: "عضو" }) };
+        });
+      }
+    });
+
+    async function uploadGalleryPic() {
+      if (!picUser) return;
+      const title = document.getElementById("picTitle").value.trim() || "صورة بدون عنوان";
+      const file = document.getElementById("picFile").files[0];
+      const btn = document.getElementById("upPicBtn");
+
+      if (!file) return showMsg("اختر صورة أولاً!", true);
+      btn.disabled = true;
+      btn.innerText = "جاري الرفع...";
+
+      try {
+        const url = await uploadToImgBB(file);
+        await db.ref("pics").push({
+          uid: picUser.uid,
+          author: picUser.name,
+          title: title,
+          url: url,
+          date: new Date().toLocaleDateString("ar-IQ"),
+          views: 0
+        });
+        document.getElementById("picTitle").value = "";
+        document.getElementById("picFile").value = "";
+        showMsg("تم نشر الصورة في الألبوم!");
+      } catch (e) {
+        showMsg("فشل رفع الصورة!", true);
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "رفع الصورة";
+      }
+    }
+
+    db.ref("pics").on("value", (snap) => {
+      const box = document.getElementById("galleryList");
+      box.innerHTML = "";
+      const list = [];
+      snap.forEach((c) => list.unshift({ id: c.key, ...c.val() }));
+
+      if (!list.length) {
+        box.innerHTML = `<div class="glass-box" style="text-align:center;">لا توجد صور مرفوعة بعد</div>`;
+        return;
+      }
+
+      list.forEach((p) => {
+        box.innerHTML += `
+          <div class="glass-box" style="text-align:center;">
+            <a href="download-pic.html?id=${p.id}">
+              <img src="${p.url}" style="max-width:100%; max-height:240px; border-radius:6px; border:1px solid #cbd5e1;" />
+              <div style="margin-top:6px; font-size:14px;">🖼️ ${p.title}</div>
+            </a>
+            <div style="font-size:11px; color:#64748b; margin-top:4px;">
+              بواسطة: <a href="profile.html?uid=${p.uid}">${p.author}</a> | المشاهدات: ${p.views || 0}
+            </div>
+          </div>
+        `;
+      });
+    });
+  </script>
+</body>
+</html>
