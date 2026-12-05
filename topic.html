@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>قراءة الموضوع • OnChat</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrapper">
+    <div id="site-header"></div>
+
+    <div class="bar-title" id="topicHeaderTitle">📖 عرض الموضوع</div>
+    <div class="glass-box" id="topicContainer">
+      <div style="text-align:center;">جاري تحميل الموضوع...</div>
+    </div>
+
+    <!-- الردود -->
+    <div class="bar-title">💬 الردود والتعليقات (<span id="repliesCount">0</span>)</div>
+    <div id="repliesList"></div>
+
+    <!-- منفذ إضافة رد -->
+    <div id="replyFormBox" class="glass-box hidden">
+      <label>أضف ردك على الموضوع:</label>
+      <textarea id="replyInput" class="w-textarea" placeholder="اكتب ردك هنا..."></textarea>
+      <button class="w-btn btn-blue" onclick="postReply()">إرسال الرد</button>
+    </div>
+
+    <div id="site-footer"></div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+  <script src="layout.js"></script>
+  <script>
+    const topicId = getParam("id");
+    let currentUserObj = null;
+
+    if (!topicId) window.location.href = "forum.html";
+
+    // زيادة عدد المشاهدات +1
+    db.ref("topics/" + topicId + "/views").transaction((v) => (v || 0) + 1);
+
+    auth.onAuthStateChanged((user) => {
+      if (user) {
+        document.getElementById("replyFormBox").classList.remove("hidden");
+        db.ref("users/" + user.uid).once("value", (s) => {
+          currentUserObj = { uid: user.uid, ...(s.val() || { name: "عضو", avatar: DEFAULT_AVATAR }) };
+          loadTopic();
+        });
+      } else {
+        loadTopic();
+      }
+    });
+
+    function loadTopic() {
+      db.ref("topics/" + topicId).on("value", (snap) => {
+        const t = snap.val();
+        if (!t) {
+          document.getElementById("topicContainer").innerHTML = "الموضوع غير موجود أو تم حذفه.";
+          return;
+        }
+        document.getElementById("topicHeaderTitle").innerText = "📌 " + t.title;
+
+        let ownerActions = "";
+        if (currentUserObj && currentUserObj.uid === t.uid) {
+          ownerActions = `
+            <div style="margin-top:8px; border-top:1px solid #cbd5e1; padding-top:8px;">
+              <a href="edit-topic.html?id=${topicId}" class="w-btn btn-blue" style="display:inline-block; width:48%;">✏️ تعديل</a>
+              <button onclick="deleteTopic()" class="w-btn btn-red" style="display:inline-block; width:48%;">🗑️ حذف</button>
+            </div>
+          `;
+        }
+
+        document.getElementById("topicContainer").innerHTML = `
+          <div style="border-bottom:1px solid #cbd5e1; padding-bottom:8px; margin-bottom:8px;">
+            <img src="${t.avatar || DEFAULT_AVATAR}" class="avatar-sm" />
+            <a href="profile.html?uid=${t.uid}">${t.author}</a>
+            <div><span class="rank-tag">${t.rank || "عضو"}</span> • <span style="font-size:11px; color:#64748b;">${t.createdAt || ""}</span></div>
+            <div class="clear"></div>
+          </div>
+          <div style="font-size:14px; line-height:1.6; white-space:pre-wrap;">${t.body}</div>
+          ${t.image ? `<img src="${t.image}" style="max-width:100%; border-radius:6px; margin-top:8px; border:1px solid #cbd5e1;" />` : ""}
+          ${ownerActions}
+        `;
+      });
+    }
+
+    function deleteTopic() {
+      if (confirm("هل أنت متأكد من حذف هذا الموضوع نهائياً؟")) {
+        db.ref("topics/" + topicId).remove().then(() => {
+          db.ref("replies/" + topicId).remove();
+          window.location.href = "forum.html";
+        });
+      }
+    }
+
+    function postReply() {
+      if (!currentUserObj) return;
+      const txt = document.getElementById("replyInput").value.trim();
+      if (!txt) return showMsg("اكتب نص الرد أولاً!", true);
+
+      const timeStr = new Date().toLocaleTimeString("ar-IQ", { hour: "2-digit", minute: "2-digit" });
+      db.ref("replies/" + topicId).push({
+        uid: currentUserObj.uid,
+        author: currentUserObj.name,
+        avatar: currentUserObj.avatar || DEFAULT_AVATAR,
+        text: txt,
+        time: timeStr
+      }).then(() => {
+        document.getElementById("replyInput").value = "";
+        showMsg("تم إضافة ردك!");
+      });
+    }
+
+    db.ref("replies/" + topicId).on("value", (snap) => {
+      const box = document.getElementById("repliesList");
+      document.getElementById("repliesCount").innerText = snap.numChildren();
+      box.innerHTML = "";
+      if (!snap.exists()) {
+        box.innerHTML = `<div class="glass-box" style="text-align:center; color:#64748b;">لا توجد ردود بعد، كن أول من يرد!</div>`;
+        return;
+      }
+      snap.forEach((c) => {
+        const r = c.val();
+        box.innerHTML += `
+          <div class="glass-box">
+            <img src="${r.avatar || DEFAULT_AVATAR}" class="avatar-sm" />
+            <a href="profile.html?uid=${r.uid}">${r.author}</a>
+            <span style="font-size:10px; color:#64748b;"> (${r.time || ""})</span>
+            <div style="margin-top:4px; font-size:13px;">${r.text}</div>
+            <div class="clear"></div>
+          </div>
+        `;
+      });
+    });
+  </script>
+</body>
+</html>
