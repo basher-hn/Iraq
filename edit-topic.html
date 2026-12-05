@@ -5,22 +5,146 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>تعديل الموضوع • OnChat</title>
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+  <style>
+    .bashir-edit-topic-container {
+      background: #E0E5EC;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 8px 8px 16px #B8BFC9, -8px -8px 16px #FFFFFF;
+    }
+
+    .bashir-breadcrumb {
+      background: #3498db;
+      padding: 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(52, 152, 219, 0.25);
+    }
+    .bashir-breadcrumb a { color: #ffffff !important; }
+
+    .bashir-card-item {
+      background: rgba(255, 255, 255, 0.45);
+      padding: 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      border: 1px solid #ffffff;
+    }
+    .bashir-card-item label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .bashir-upload-btn {
+      float: left;
+      background: #ffffff;
+      border: 1px solid #3498db;
+      color: #3498db;
+      padding: 4px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .bashir-upload-btn:hover { background: #3498db; color: #ffffff; }
+
+    .bashir-editor-toolbar {
+      background: #f8fafc;
+      padding: 6px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px 6px 0 0;
+    }
+    .bashir-editor-toolbar a {
+      display: inline-block;
+      width: 30px;
+      height: 30px;
+      line-height: 30px;
+      text-align: center;
+      color: #475569;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      margin: 2px;
+    }
+    .bashir-editor-toolbar a:hover { background: #3498db; color: #ffffff; }
+
+    .bashir-editor-area {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-top: none;
+      border-radius: 0 0 6px 6px;
+      padding: 8px;
+      height: 180px;
+      resize: vertical;
+      outline: none;
+      font-size: 14px;
+      color: #1e293b;
+      background: #ffffff;
+      text-align: right;
+    }
+
+    .bashir-btn-save {
+      width: 100%;
+      padding: 8px;
+      background: #3498db;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(52, 152, 219, 0.35);
+    }
+  </style>
 </head>
 <body>
   <div class="wrapper">
     <div id="site-header"></div>
 
-    <div class="bar-title">✏️ تعديل الموضوع</div>
-    <div class="glass-box">
-      <label>عنوان الموضوع:</label>
-      <input type="text" id="eTitle" class="w-input" />
-      <label>صورة الموضوع الحالية / رفع صورة جديدة:</label>
-      <div id="oldImgPreview" style="margin:6px 0;"></div>
-      <input type="file" id="eImg" class="w-input" accept="image/*" />
-      <label>نص الموضوع:</label>
-      <textarea id="eBody" class="w-textarea"></textarea>
-      <button class="w-btn" id="saveTopicBtn" onclick="saveTopicEdit()">حفظ التعديلات</button>
-      <a id="cancelEditLink" href="forum.html" class="w-btn btn-red">إلغاء ورجوع</a>
+    <div class="bashir-edit-topic-container">
+      <div class="bashir-breadcrumb">
+        <a href="index.html"><i class="fa fa-home"></i></a> »
+        <a id="backTopicLink" href="forum.html">العودة للموضوع</a> »
+        <span>تعديل الموضوع</span>
+      </div>
+
+      <div class="bashir-card-item">
+        <label><i class="fa fa-edit"></i> عنوان الموضوع</label>
+        <input type="text" id="eTitle" class="w-input" />
+      </div>
+
+      <div class="bashir-card-item">
+        <div>
+          <button type="button" id="editUploadBtn" class="bashir-upload-btn" onclick="document.getElementById('fEditImg').click()">
+            <i class="fa fa-upload"></i> رفع صور
+          </button>
+          <label><i class="fa fa-file-text"></i> محتوى الموضوع</label>
+          <div class="clear"></div>
+        </div>
+
+        <input type="file" id="fEditImg" style="display:none;" accept="image/*" onchange="uploadEditPhoto()" />
+
+        <div class="bashir-editor-toolbar">
+          <a href="javascript:eTag('[b]','[/b]')" title="Bold"><i class="fa fa-bold"></i></a>
+          <a href="javascript:eTag('[i]','[/i]')" title="Italic"><i class="fa fa-italic"></i></a>
+          <a href="javascript:eTag('[u]','[/u]')" title="Underline"><i class="fa fa-underline"></i></a>
+          <a href="javascript:eTag('[center]','[/center]')" title="Center"><i class="fa fa-align-center"></i></a>
+          <a href="javascript:eTag('[img]','[/img]')" title="Image"><i class="fa fa-picture-o"></i></a>
+        </div>
+        <textarea id="eBody" class="bashir-editor-area"></textarea>
+      </div>
+
+      <button type="button" id="saveEditBtn" class="bashir-btn-save" onclick="saveTopicChanges()">
+        حفظ التعديلات <i class="fa fa-check-circle"></i>
+      </button>
     </div>
 
     <div id="site-footer"></div>
@@ -32,46 +156,58 @@
   <script src="layout.js"></script>
   <script>
     const topicId = getParam("id");
-    let currentImageUrl = "";
-
     if (!topicId) window.location.href = "forum.html";
-    document.getElementById("cancelEditLink").href = "topic.html?id=" + topicId;
+    document.getElementById("backTopicLink").href = "topic.html?id=" + topicId;
 
     db.ref("topics/" + topicId).once("value", (snap) => {
       const t = snap.val();
       if (!t) return;
-      document.getElementById("eTitle").value = t.title;
-      document.getElementById("eBody").value = t.body;
-      currentImageUrl = t.image || "";
-      if (currentImageUrl) {
-        document.getElementById("oldImgPreview").innerHTML = `<img src="${currentImageUrl}" style="max-width:120px; border-radius:6px;" />`;
-      }
+      document.getElementById("eTitle").value = t.title || "";
+      document.getElementById("eBody").value = t.body || "";
     });
 
-    async function saveTopicEdit() {
+    function eTag(o, c) {
+      const a = document.getElementById("eBody");
+      const s = a.selectionStart, e = a.selectionEnd;
+      a.value = a.value.substring(0, s) + o + a.value.substring(s, e) + c + a.value.substring(e);
+      a.focus();
+    }
+
+    async function uploadEditPhoto() {
+      const f = document.getElementById("fEditImg").files[0];
+      if (!f) return;
+      const btn = document.getElementById("editUploadBtn");
+      btn.innerHTML = `<i class="fa fa-spinner fa-spin"></i> جاري الرفع...`;
+      try {
+        const url = await uploadToImgBB(f);
+        document.getElementById("eBody").value += `\n[img]${url}[/img]\n`;
+        showMsg("تم إضافة الصورة داخل المحتوى!");
+      } catch (e) {
+        showMsg("فشل رفع الصورة!", true);
+      } finally {
+        btn.innerHTML = `<i class="fa fa-upload"></i> رفع صور`;
+      }
+    }
+
+    async function saveTopicChanges() {
       const title = document.getElementById("eTitle").value.trim();
       const body = document.getElementById("eBody").value.trim();
-      const file = document.getElementById("eImg").files[0];
-      const btn = document.getElementById("saveTopicBtn");
+      const btn = document.getElementById("saveEditBtn");
 
-      if (!title || !body) return showMsg("لا تترك العنوان أو النص فارغاً!", true);
+      if (!title || !body) return showMsg("لا تترك العنوان أو المحتوى فارغاً!", true);
       btn.disabled = true;
       btn.innerText = "جاري الحفظ...";
 
       try {
-        let finalImg = currentImageUrl;
-        if (file) finalImg = await uploadToImgBB(file);
-
         await db.ref("topics/" + topicId).update({
           title: title,
-          body: body,
-          image: finalImg
+          body: body
         });
         window.location.href = "topic.html?id=" + topicId;
       } catch (e) {
-        showMsg("حدث خطأ أثناء التعديل!", true);
+        showMsg("حدث خطأ أثناء الحفظ!", true);
         btn.disabled = false;
-        btn.innerText = "حفظ التعديلات";
+        btn.innerHTML = `حفظ التعديلات <i class="fa fa-check-circle"></i>`;
       }
     }
   </script>
