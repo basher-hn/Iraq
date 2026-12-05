@@ -3,17 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>تحميل الصورة • OnChat</title>
+  <title>تفاصيل الصورة • Four2</title>
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    .detail-row {
+      background: #E0E5EC;
+      margin: 6px 0;
+      padding: 8px;
+      border-radius: 6px;
+      font-size: 13px;
+      box-shadow: inset 3px 3px 6px #B8BFC9, inset -3px -3px 6px #FFFFFF;
+    }
+  </style>
 </head>
 <body>
   <div class="wrapper">
     <div id="site-header"></div>
 
-    <div class="bar-title" id="picHeaderTitle">🖼️ تفاصيل الصورة</div>
-    <div class="glass-box" id="picDetailsBox" style="text-align:center;">
-      <div>جاري تحميل الصورة...</div>
+    <div class="bar-title"><i class="fa fa-image"></i> تفاصيل الصورة</div>
+    <div class="glass-box" id="picDetailsContainer">
+      <div style="text-align:center;">جاري تحميل تفاصيل الصورة...</div>
     </div>
+
+    <div class="bar-title"><i class="fa fa-share-alt"></i> روابط المشاركة</div>
+    <div class="glass-box" id="shareLinksBox"></div>
 
     <div id="site-footer"></div>
   </div>
@@ -24,32 +37,63 @@
   <script src="layout.js"></script>
   <script>
     const picId = getParam("id");
-    if (!picId) window.location.href = "pic.html";
+    let meUid = null;
 
+    if (!picId) window.location.href = "pic.html";
     db.ref("pics/" + picId + "/views").transaction((v) => (v || 0) + 1);
 
-    db.ref("pics/" + picId).on("value", (snap) => {
-      const p = snap.val();
-      const box = document.getElementById("picDetailsBox");
-      if (!p) {
-        box.innerHTML = "الصورة غير موجودة.";
-        return;
-      }
-
-      document.getElementById("picHeaderTitle").innerText = "🖼️ " + p.title;
-      box.innerHTML = `
-        <img src="${p.url}" style="max-width:100%; border-radius:6px; border:1px solid #cbd5e1;" />
-        <div class="wapka-row" style="text-align:right; margin-top:8px;">
-          👤 الناشر: <a href="profile.html?uid=${p.uid}">${p.author}</a>
-          <span class="count-badge">👁️ ${p.views || 0}</span>
-        </div>
-        <div class="wapka-row" style="text-align:right;">
-          📅 تاريخ الرفع: <span class="count-badge">${p.date || ""}</span>
-        </div>
-        <a href="${p.url}" target="_blank" download class="w-btn">⬇️ فتح وتحميل الصورة بالحجم الكامل</a>
-        <a href="pic.html" class="w-btn btn-blue">رجوع لألبوم الصور</a>
-      `;
+    auth.onAuthStateChanged((u) => {
+      meUid = u ? u.uid : null;
+      loadPicDetails();
     });
+
+    function loadPicDetails() {
+      db.ref("pics/" + picId).on("value", (snap) => {
+        const p = snap.val();
+        const box = document.getElementById("picDetailsContainer");
+        if (!p) {
+          box.innerHTML = `<div style="text-align:center;">الصورة غير موجودة أو تم حذفها.</div>`;
+          return;
+        }
+
+        const shortId = picId.substring(picId.length - 6).toUpperCase();
+        const isOwner = meUid && meUid === p.uid;
+
+        box.innerHTML = `
+          <a href="${p.url}" target="_blank">
+            <img src="${p.url}" style="width:100%; border-radius:6px; border:1px solid #FFFFFF; margin-bottom:8px;" />
+          </a>
+          <div class="detail-row"><b>رقم المعرف:</b> #${shortId}</div>
+          <div class="detail-row"><b>اسم الصورة:</b> ${p.title}</div>
+          <div class="detail-row"><b>الصيغة:</b> ${p.format || "JPG/PNG"}</div>
+          <div class="detail-row"><b>الحجم:</b> ${p.size || "غير محدد"}</div>
+          <div class="detail-row"><b>التاريخ:</b> ${p.date || ""}</div>
+          <div class="detail-row"><b>المشاهدات:</b> ${p.views || 0}</div>
+          <div class="detail-row"><b>مالك الصورة:</b> <a href="profile.html?uid=${p.uid}">${p.author}</a></div>
+
+          <a href="${p.url}" target="_blank" download class="w-btn"><i class="fa fa-download"></i> تنزيل الصورة</a>
+          ${isOwner ? `<button type="button" onclick="deleteThisPic()" class="w-btn btn-red"><i class="fa fa-trash"></i> حذف الصورة</button>` : ""}
+          <a href="pic.html" class="w-btn btn-dark">العودة للمعرض</a>
+        `;
+
+        document.getElementById("shareLinksBox").innerHTML = `
+          <label style="font-size:11px;">رابط مباشر:</label>
+          <input type="text" class="w-input" readonly onclick="this.select()" value="${p.url}" />
+          <label style="font-size:11px;">كود المنتديات:</label>
+          <input type="text" class="w-input" readonly onclick="this.select()" value="[img]${p.url}[/img]" />
+          <label style="font-size:11px;">رابط مع صورة:</label>
+          <input type="text" class="w-input" readonly onclick="this.select()" value="[url=${p.url}][img]${p.url}[/img][/url]" />
+        `;
+      });
+    }
+
+    function deleteThisPic() {
+      if (confirm("هل أنت متأكد من حذف هذه الصورة؟")) {
+        db.ref("pics/" + picId).remove().then(() => {
+          window.location.href = "pic.html";
+        });
+      }
+    }
   </script>
 </body>
 </html>
