@@ -23,7 +23,56 @@ const DEFAULT_AVATAR = "https://i.imgur.com/3VuCLtW.png";
     document.head.appendChild(fa);
   }
   const st = document.createElement("style");
-  st.innerHTML = `#topNavbar i, .wap-nav-container i { font-family: "Font Awesome 6 Free" !important; font-weight: 900 !important; }`;
+  st.innerHTML = `
+    #topNavbar i, .wap-nav-container i { font-family: "Font Awesome 6 Free" !important; font-weight: 900 !important; }
+    .notif-badge-pill {
+      display: inline-block;
+      background: #e74c3c;
+      color: #FFFFFF;
+      border-radius: 6px;
+      padding: 0 5px;
+      font-size: 10px;
+      font-weight: bold;
+      margin-right: 2px;
+      vertical-align: top;
+    }
+    .notif-drop-panel {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(224, 229, 236, 0.98));
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      border-top: 1.5px solid #FFFFFF;
+      border-left: 1.5px solid #FFFFFF;
+      border-right: 1px solid #B8BFC9;
+      border-bottom: 1.5px solid #B8BFC9;
+      box-shadow: 7px 7px 16px #B8BFC9, -7px -7px 16px #FFFFFF;
+    }
+    .notif-drop-head {
+      background: linear-gradient(180deg, #5dade2 0%, #3498db 48%, #2980b9 52%, #2471a3 100%);
+      color: #FFFFFF;
+      padding: 6px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+    .notif-row-card {
+      background: #E0E5EC;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px 0;
+      border: 1px solid #FFFFFF;
+      box-shadow: 3px 3px 6px #B8BFC9, -3px -3px 6px #FFFFFF;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: bold;
+      color: #32383e;
+    }
+    .notif-row-card.unread {
+      border-right: 4px solid #3498db;
+      background: rgba(255, 255, 255, 0.85);
+    }
+  `;
   document.head.appendChild(st);
 })();
 
@@ -52,10 +101,22 @@ document.addEventListener("DOMContentLoaded", () => {
           <span class="label">الدردشة</span>
           <i class="fas fa-comments"></i>
         </a>
-        <a href="edit-profile.html" class="nav-item ${isAct("edit-profile.html")}">
-          <span class="label">الإعدادات</span>
-          <i class="fas fa-user-gear"></i>
+        <a href="javascript:void(0)" onclick="toggleNotifPanel()" class="nav-item" id="navBellBtn">
+          <span class="label">الإشعارات <span id="navBellCount" class="notif-badge-pill hidden">0</span></span>
+          <i class="fas fa-bell"></i>
         </a>
+      </div>
+
+      <!-- قائمة الإشعارات المنسدلة 3D -->
+      <div id="globalNotifDrop" class="notif-drop-panel hidden">
+        <div class="notif-drop-head">
+          <span><i class="fas fa-bell"></i> الإشعارات والتنبيهات</span>
+          <a href="javascript:void(0)" onclick="clearAllMyNotifs()" style="float:left; color:#FFFFFF; font-size:11px;">مسح الكل</a>
+          <div class="clear"></div>
+        </div>
+        <div id="globalNotifList" style="max-height:240px; overflow-y:auto;">
+          <div style="text-align:center; font-size:12px; color:#5a7d9a; padding:6px;">لا توجد إشعارات حالياً</div>
+        </div>
       </div>
 
       <div class="wap-nav-container">
@@ -102,12 +163,155 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 
+// دوال الإشعارات الحية
+function pushNotification(targetUid, title, link, iconClass) {
+  const me = auth.currentUser;
+  if (!me || !targetUid || me.uid === targetUid) return;
+  db.ref("notifications/" + targetUid).push({
+    fromUid: me.uid,
+    title: title,
+    link: link || "index.html",
+    icon: iconClass || "fas fa-bell",
+    read: false,
+    ts: Date.now()
+  });
+}
+
+function toggleNotifPanel() {
+  const panel = document.getElementById("globalNotifDrop");
+  if (panel) panel.classList.toggle("hidden");
+}
+
+function openSingleNotif(key, link) {
+  const me = auth.currentUser;
+  if (me && key) {
+    db.ref("notifications/" + me.uid + "/" + key + "/read").set(true);
+  }
+  window.location.href = link || "index.html";
+}
+
+function clearAllMyNotifs() {
+  const me = auth.currentUser;
+  if (me && confirm("مسح جميع الإشعارات؟")) {
+    db.ref("notifications/" + me.uid).remove();
+  }
+}
+
+// دوال نظام الصداقة المتكامل
+async function sendFriendReq(targetUid, myName, myAvatar) {
+  const me = auth.currentUser;
+  if (!me || !targetUid || me.uid === targetUid) return;
+  await db.ref("friendRequests/" + targetUid + "/" + me.uid).set({
+    uid: me.uid,
+    name: myName || "عضو",
+    avatar: myAvatar || DEFAULT_AVATAR,
+    ts: Date.now()
+  });
+  pushNotification(
+    targetUid,
+    `أرسل لك ${myName || "عضو"} طلب صداقة جديد`,
+    `profile.html`,
+    "fas fa-user-plus"
+  );
+  showMsg("تم إرسال طلب الصداقة بنجاح!");
+}
+
+async function cancelFriendReq(targetUid) {
+  const me = auth.currentUser;
+  if (!me || !targetUid) return;
+  await db.ref("friendRequests/" + targetUid + "/" + me.uid).remove();
+  showMsg("تم إلغاء طلب الصداقة.");
+}
+
+async function acceptFriendReq(senderUid, myName, myAvatar, senderName, senderAvatar) {
+  const me = auth.currentUser;
+  if (!me || !senderUid) return;
+  const now = Date.now();
+  await db.ref("friends/" + me.uid + "/" + senderUid).set({
+    uid: senderUid,
+    name: senderName || "عضو",
+    avatar: senderAvatar || DEFAULT_AVATAR,
+    ts: now
+  });
+  await db.ref("friends/" + senderUid + "/" + me.uid).set({
+    uid: me.uid,
+    name: myName || "عضو",
+    avatar: myAvatar || DEFAULT_AVATAR,
+    ts: now
+  });
+  await db.ref("friendRequests/" + me.uid + "/" + senderUid).remove();
+  pushNotification(
+    senderUid,
+    `وافق ${myName || "عضو"} على طلب صداقتك!`,
+    `profile.html?uid=${me.uid}`,
+    "fas fa-user-check"
+  );
+  showMsg("أصبحتما أصدقاء الآن!");
+}
+
+async function declineFriendReq(senderUid) {
+  const me = auth.currentUser;
+  if (!me || !senderUid) return;
+  await db.ref("friendRequests/" + me.uid + "/" + senderUid).remove();
+  showMsg("تم رفض طلب الصداقة.");
+}
+
+async function removeFriend(friendUid) {
+  const me = auth.currentUser;
+  if (!me || !friendUid) return;
+  if (!confirm("هل تريد إزالة هذا العضو من قائمة أصدقائك؟")) return;
+  await db.ref("friends/" + me.uid + "/" + friendUid).remove();
+  await db.ref("friends/" + friendUid + "/" + me.uid).remove();
+  showMsg("تمت إزالة الصديق.");
+}
+
 auth.onAuthStateChanged((user) => {
   if (user) {
     db.ref("users/" + user.uid + "/lastSeen").set(Date.now());
     db.ref("users/" + user.uid + "/avatar").on("value", (s) => {
       const av = document.getElementById("navUserAvatar");
       if (av && s.val()) av.src = s.val();
+    });
+
+    // مراقبة الإشعارات لحظياً
+    db.ref("notifications/" + user.uid).on("value", (snap) => {
+      let unread = 0;
+      const list = [];
+      snap.forEach((c) => {
+        const v = c.val();
+        if (v && typeof v === "object") {
+          if (v.read === false) unread++;
+          list.unshift({ key: c.key, ...v });
+        }
+      });
+
+      const badge = document.getElementById("navBellCount");
+      if (badge) {
+        badge.innerText = unread;
+        if (unread > 0) badge.classList.remove("hidden");
+        else badge.classList.add("hidden");
+      }
+
+      const listBox = document.getElementById("globalNotifList");
+      if (listBox) {
+        if (!list.length) {
+          listBox.innerHTML = `<div style="text-align:center; font-size:12px; color:#5a7d9a; padding:6px;">لا توجد إشعارات حالياً</div>`;
+        } else {
+          let html = "";
+          list.slice(0, 20).forEach((n) => {
+            const timeStr = n.ts ? new Date(n.ts).toLocaleTimeString("ar-IQ", { hour: "2-digit", minute: "2-digit" }) : "";
+            html += `
+              <div class="notif-row-card ${n.read ? '' : 'unread'}" onclick="openSingleNotif('${n.key}', '${n.link || "index.html"}')">
+                <i class="${n.icon || 'fas fa-bell'}" style="color:#3498db; margin-left:4px;"></i>
+                <span>${n.title || "إشعار جديد"}</span>
+                <span style="float:left; font-size:10px; color:#5a7d9a;">${timeStr}</span>
+                <div class="clear"></div>
+              </div>
+            `;
+          });
+          listBox.innerHTML = html;
+        }
+      }
     });
   }
 });
