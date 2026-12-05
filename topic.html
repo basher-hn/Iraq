@@ -91,7 +91,7 @@
       box-shadow: inset 2px 2px 5px #B8BFC9;
     }
 
-    /* شريط التفاعل (إعجاب ومشاركة) */
+    /* شريط الأيقونات الثلاثي 3D */
     .t3d-interact-table {
       width: 100%;
       border-collapse: separate;
@@ -100,22 +100,24 @@
     }
 
     .t3d-interact-btn {
-      width: 50%;
+      width: 33.3%;
       background: linear-gradient(180deg, #ffffff 0%, #e4e9f0 50%, #d5dde7 100%);
       color: #2980b9;
-      padding: 7px;
+      padding: 8px;
       border-radius: 6px;
       text-align: center;
-      font-size: 12px;
+      font-size: 15px;
       font-weight: bold;
       border: 1px solid #FFFFFF;
       box-shadow: 4px 4px 8px #B8BFC9, -3px -3px 6px #FFFFFF;
       cursor: pointer;
     }
 
-    .t3d-interact-btn.liked {
-      background: linear-gradient(180deg, #5dade2 0%, #3498db 50%, #2980b9 100%);
-      color: #FFFFFF;
+    .like-badge-num {
+      font-size: 12px;
+      margin-right: 4px;
+      color: #455a64;
+      vertical-align: middle;
     }
 
     .t3d-tool-btn {
@@ -134,9 +136,9 @@
 
     .mini-pill-btn {
       display: inline-block;
-      padding: 3px 8px;
+      padding: 4px 8px;
       border-radius: 6px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: bold;
       background: #E0E5EC;
       border: 1px solid #FFFFFF;
@@ -236,8 +238,8 @@
       if (isOwner) {
         adminTools = `
           <div style="float:left;">
-            <a href="edit-topic.html?id=${topicId}" class="mini-pill-btn" style="color:#3498db;"><i class="fas fa-pen"></i> تعديل</a>
-            <a href="javascript:void(0)" onclick="deleteTopicNow()" class="mini-pill-btn" style="color:#e74c3c;"><i class="fas fa-trash"></i> حذف</a>
+            <a href="edit-topic.html?id=${topicId}" class="mini-pill-btn" style="color:#3498db;" title="تعديل"><i class="fas fa-pen"></i></a>
+            <a href="javascript:void(0)" onclick="deleteTopicNow()" class="mini-pill-btn" style="color:#e74c3c;" title="حذف"><i class="fas fa-trash"></i></a>
           </div>
         `;
       }
@@ -271,11 +273,14 @@
 
           <table class="t3d-interact-table">
             <tr>
-              <td class="t3d-interact-btn" onclick="likeTopicNow()">
-                <i class="fas fa-heart" style="color:#e74c3c;"></i> إعجاب (<span id="topicLikesNum">${t.likes || 0}</span>)
+              <td class="t3d-interact-btn" onclick="likeTopicNow()" title="إعجاب">
+                <i class="fas fa-heart" style="color:#e74c3c;"></i><span class="like-badge-num" id="topicLikesNum">${t.likes || 0}</span>
               </td>
-              <td class="t3d-interact-btn" onclick="copyTopicLink()">
-                <i class="fas fa-share-nodes"></i> نسخ الرابط
+              <td class="t3d-interact-btn" onclick="quoteMainTopic()" title="اقتباس">
+                <i class="fas fa-quote-right"></i>
+              </td>
+              <td class="t3d-interact-btn" onclick="shareTopicNow()" title="مشاركة">
+                <i class="fas fa-share-nodes"></i>
               </td>
             </tr>
           </table>
@@ -289,10 +294,26 @@
       showMsg("تم تسجيل إعجابك بالموضوع!");
     }
 
-    function copyTopicLink() {
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(window.location.href);
-        showMsg("تم نسخ رابط الموضوع بنجاح!");
+    function quoteMainTopic() {
+      if (!auth.currentUser) return showMsg("يرجى تسجيل الدخول أولاً!", true);
+      if (!currentTopicData) return;
+      const author = currentTopicData.author || "عضو";
+      const rawBody = currentTopicData.body || currentTopicData.text || currentTopicData.content || "";
+      const clean = String(rawBody).replace(/\[img\][\s\S]*?\[\/img\]/gi, "[صورة]").replace(/\[\/?(b|i|u|center|quote)\]/gi, "").trim();
+      const area = document.getElementById("replyTextarea");
+      area.value += `[quote]${author}: ${clean.substring(0, 90)}[/quote]\n`;
+      area.focus();
+      area.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function shareTopicNow() {
+      const shareTitle = (currentTopicData && (currentTopicData.title || currentTopicData.subject)) || "موضوع في Four2";
+      const shareUrl = window.location.href;
+      if (navigator.share) {
+        navigator.share({ title: shareTitle, url: shareUrl }).catch(() => {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(shareUrl);
+        showMsg("تم نسخ رابط الموضوع للمشاركة!");
       } else {
         showMsg("انسخ الرابط من شريط العنوان بالأعلى.");
       }
@@ -418,8 +439,8 @@
           <div class="t3d-panel">
             <div>
               <div style="float:left;">
-                <a href="javascript:void(0)" onclick="quoteReply('${r.author || "عضو"}','${encodedTxt}')" class="mini-pill-btn" style="color:#3498db;"><i class="fas fa-quote-right"></i> اقتباس</a>
-                ${canDel ? `<a href="javascript:void(0)" onclick="deleteReply('${r.key}')" class="mini-pill-btn" style="color:#e74c3c;"><i class="fas fa-trash"></i></a>` : ""}
+                <a href="javascript:void(0)" onclick="quoteReply('${r.author || "عضو"}','${encodedTxt}')" class="mini-pill-btn" style="color:#3498db;" title="اقتباس"><i class="fas fa-quote-right"></i></a>
+                ${canDel ? `<a href="javascript:void(0)" onclick="deleteReply('${r.key}')" class="mini-pill-btn" style="color:#e74c3c;" title="حذف"><i class="fas fa-trash"></i></a>` : ""}
               </div>
 
               <a href="profile.html?uid=${r.uid || ''}" class="t3d-avatar-frame" style="width:42px; height:42px;">
