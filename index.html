@@ -3,115 +3,200 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Four2 • الواجهة الرئيسية</title>
+  <title>Four2 • الصفحة الرئيسية</title>
   <link rel="stylesheet" href="styles.css?v=2" />
   <style>
-    /* بطاقة الترحيب الزجاجية ثلاثية الأبعاد */
-    .hero-glass-3d {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.75), rgba(224, 229, 236, 0.9));
+    /* 1. شريط المتصلون الآن المباشر */
+    .live-bar-3d {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.8), rgba(224, 229, 236, 0.95));
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
       border: 1px solid #FFFFFF;
-      box-shadow: 8px 8px 16px #B8BFC9, -8px -8px 16px #FFFFFF, inset 0 1px 0 #FFFFFF;
-      position: relative;
-      overflow: hidden;
+      box-shadow: 5px 5px 10px #B8BFC9, -5px -5px 10px #FFFFFF;
     }
 
-    .hero-top-ribbon {
-      background: linear-gradient(135deg, #2980b9, #3498db, #5dade2);
-      color: #FFFFFF;
-      padding: 8px;
-      border-radius: 6px;
-      margin-bottom: 8px;
-      box-shadow: 0 4px 10px rgba(52, 152, 219, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.6);
-      font-weight: bold;
-      font-size: 13px;
-    }
-
-    .hero-avatar-3d {
-      width: 58px;
-      height: 58px;
-      border-radius: 6px;
-      object-fit: cover;
-      float: right;
-      margin-left: 8px;
-      border: 2px solid #FFFFFF;
-      box-shadow: 4px 4px 8px #B8BFC9, -3px -3px 6px #FFFFFF;
-    }
-
-    .quick-pill-btn {
+    .live-badge-pulse {
       display: inline-block;
-      background: linear-gradient(145deg, #ffffff, #e6ebf2);
-      color: #2980b9 !important;
-      padding: 6px 10px;
-      margin: 4px 2px 0 2px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #FFFFFF;
+      padding: 3px 8px;
       border-radius: 6px;
       font-size: 11px;
       font-weight: bold;
+      margin-bottom: 6px;
+      box-shadow: 0 2px 6px rgba(16, 185, 129, 0.35);
+    }
+
+    .live-avatars-row {
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 6px;
+      padding: 6px;
+      border: 1px solid #FFFFFF;
+      box-shadow: inset 3px 3px 6px #B8BFC9, inset -3px -3px 6px #FFFFFF;
+      text-align: right;
+    }
+
+    .live-user-chip {
+      display: inline-block;
+      position: relative;
+      margin: 2px 4px;
+      vertical-align: middle;
+    }
+
+    .live-user-chip img {
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 2px solid #FFFFFF;
+      box-shadow: 2px 2px 5px #B8BFC9;
+      display: block;
+    }
+
+    .live-dot-mini {
+      position: absolute;
+      bottom: -2px;
+      left: -2px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #10b981;
+      border: 2px solid #FFFFFF;
+    }
+
+    /* 2. بطاقة العضو الملكية 3D */
+    .royal-card-3d {
+      background: #E0E5EC;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      border: 1px solid #FFFFFF;
+      box-shadow: 8px 8px 16px #B8BFC9, -8px -8px 16px #FFFFFF;
+    }
+
+    .royal-banner-gloss {
+      height: 54px;
+      background: linear-gradient(135deg, #1e3a8a, #3498db, #38bdf8);
+      border-radius: 6px;
+      padding: 8px;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: bold;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.7), 0 4px 10px rgba(52, 152, 219, 0.25);
+      text-align: left;
+    }
+
+    .royal-profile-body {
+      margin-top: -26px;
+      padding: 0 6px;
+    }
+
+    .royal-avatar-frame {
+      width: 64px;
+      height: 64px;
+      border-radius: 6px;
+      background: #E0E5EC;
+      padding: 3px;
+      float: right;
+      margin-left: 8px;
+      border: 1px solid #FFFFFF;
+      box-shadow: 4px 4px 8px #B8BFC9, -2px -2px 6px #FFFFFF;
+    }
+
+    .royal-avatar-frame img {
+      width: 100%;
+      height: 100%;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+
+    .royal-mini-actions {
+      margin-top: 8px;
+      text-align: center;
+      border-top: 1px dashed rgba(148, 163, 184, 0.45);
+      padding-top: 8px;
+    }
+
+    .glass-action-pill {
+      display: inline-block;
+      width: 31%;
+      background: linear-gradient(145deg, #ffffff, #e2e8f0);
+      color: #2980b9 !important;
+      padding: 6px 4px;
+      margin: 0 1%;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: bold;
+      text-align: center;
       border: 1px solid #FFFFFF;
       box-shadow: 3px 3px 6px #B8BFC9, -2px -2px 5px #FFFFFF;
     }
 
-    /* شبكة الإحصائيات 3D */
-    .stats-table-3d {
+    /* 3. شبكة الأقسام الرئيسية 2x2 */
+    .hub-table-3d {
       width: 100%;
       border-collapse: separate;
       border-spacing: 6px;
-      margin: 0;
     }
 
-    .stat-card-3d {
+    .hub-tile-3d {
       width: 50%;
-      background: linear-gradient(145deg, #eef2f7, #d6dde6);
+      background: linear-gradient(145deg, #eef2f7, #d8dfe8);
       border-radius: 6px;
       padding: 8px;
-      text-align: center;
       border: 1px solid #FFFFFF;
       box-shadow: 5px 5px 10px #B8BFC9, -5px -5px 10px #FFFFFF;
       vertical-align: middle;
+      cursor: pointer;
     }
 
-    .stat-icon-3d {
-      display: inline-block;
-      width: 32px;
-      height: 32px;
-      line-height: 32px;
+    .hub-tile-icon {
+      float: right;
+      width: 38px;
+      height: 38px;
+      line-height: 38px;
+      text-align: center;
       border-radius: 6px;
-      background: linear-gradient(135deg, #3498db, #2980b9);
       color: #FFFFFF;
-      font-size: 14px;
-      margin-bottom: 4px;
-      box-shadow: 0 3px 6px rgba(52, 152, 219, 0.35);
+      font-size: 16px;
+      margin-left: 8px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
     }
 
-    .stat-num-3d {
+    .bg-blue-3d { background: linear-gradient(135deg, #3498db, #2980b9); }
+    .bg-teal-3d { background: linear-gradient(135deg, #14b8a6, #0d9488); }
+    .bg-indigo-3d { background: linear-gradient(135deg, #6366f1, #4f46e5); }
+    .bg-amber-3d { background: linear-gradient(135deg, #f59e0b, #d97706); }
+
+    .hub-tile-title {
       display: block;
-      font-size: 16px;
-      font-weight: 800;
+      font-size: 12px;
+      font-weight: bold;
       color: #1e293b;
     }
 
-    .stat-lbl-3d {
+    .hub-tile-sub {
       display: block;
       font-size: 11px;
-      color: #5a7d9a;
       font-weight: bold;
+      color: #3498db;
     }
 
-    /* شريط أحدث صور المعرض */
-    .mini-pics-strip {
-      text-align: center;
-      padding: 6px;
-      background: rgba(255, 255, 255, 0.45);
+    /* 4. شريط أحدث الصور */
+    .gallery-strip-box {
+      background: rgba(255, 255, 255, 0.5);
       border-radius: 6px;
+      padding: 6px;
+      margin-top: 6px;
       border: 1px solid #FFFFFF;
       box-shadow: inset 3px 3px 6px #B8BFC9, inset -3px -3px 6px #FFFFFF;
+      text-align: center;
     }
 
-    .mini-pic-thumb {
-      width: 64px;
-      height: 64px;
+    .gallery-thumb-3d {
+      width: 68px;
+      height: 68px;
       border-radius: 6px;
       object-fit: cover;
       margin: 4px;
@@ -120,49 +205,21 @@
       display: inline-block;
     }
 
-    /* ساحة المشاركة */
-    .section-head-3d {
+    /* 5. ساحة المشاركة والتفاعل */
+    .title-pill-3d {
+      display: inline-block;
       background: linear-gradient(145deg, #ffffff, #e2e8f0);
       color: #2980b9;
       padding: 6px 12px;
       border-radius: 6px;
       font-size: 13px;
       font-weight: bold;
-      display: inline-block;
-      margin-bottom: 8px;
       border: 1px solid #FFFFFF;
       box-shadow: 3px 3px 6px #B8BFC9, -2px -2px 5px #FFFFFF;
+      margin-bottom: 6px;
     }
 
-    .wall-item-3d {
-      background: linear-gradient(145deg, #eaEEF3, #dce2ea);
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px 0;
-      border: 1px solid #FFFFFF;
-      box-shadow: 4px 4px 8px #B8BFC9, -4px -4px 8px #FFFFFF;
-    }
-
-    .wall-text-glass {
-      background: rgba(255, 255, 255, 0.65);
-      border-radius: 6px;
-      padding: 8px;
-      margin-top: 6px;
-      border: 1px solid #FFFFFF;
-      font-size: 13px;
-      font-weight: bold;
-      color: #334155;
-      word-wrap: break-word;
-    }
-
-    .wall-text-glass img {
-      max-width: 100%;
-      border-radius: 6px;
-      margin-top: 6px;
-      display: block;
-    }
-
-    .tool-3d-btn {
+    .editor-tool-3d {
       display: inline-block;
       width: 34px;
       height: 34px;
@@ -175,123 +232,151 @@
       box-shadow: 3px 3px 6px #B8BFC9, -3px -3px 6px #FFFFFF;
       margin: 0 2px;
     }
+
+    .post-card-3d {
+      background: linear-gradient(145deg, #eef2f7, #dce2ea);
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px 0;
+      border: 1px solid #FFFFFF;
+      box-shadow: 4px 4px 8px #B8BFC9, -4px -4px 8px #FFFFFF;
+    }
+
+    .post-body-inset {
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 6px;
+      padding: 8px;
+      margin-top: 6px;
+      border: 1px solid #FFFFFF;
+      font-size: 13px;
+      font-weight: bold;
+      color: #334155;
+      word-wrap: break-word;
+    }
+
+    .post-body-inset img {
+      max-width: 100%;
+      border-radius: 6px;
+      margin-top: 6px;
+      display: block;
+    }
   </style>
 </head>
 <body>
   <div class="wrapper">
+    <!-- الهيدر الموحد -->
     <div id="site-header"></div>
 
-    <!-- 1. بطاقة الترحيب للزائر -->
-    <div id="guestHeroBox" class="hero-glass-3d" style="text-align:center;">
-      <div class="hero-top-ribbon">
-        <i class="fas fa-crown"></i> أهلاً بك في مجتمع Four2 الملكي
+    <!-- 1. شريط المتصلون الآن بالموقع -->
+    <div class="live-bar-3d">
+      <div class="live-badge-pulse">
+        <i class="fas fa-circle" style="font-size:8px;"></i> المتواجدون الآن (<span id="cntOnline">0</span>)
       </div>
-      <div style="font-size:13px; font-weight:bold; margin:6px 0;">
-        شارك أصدقاءك، ارفع صورك بتقنية 3D، وادخل غرف الدردشة المباشرة!
+      <a href="online.html" style="float:left; font-size:11px; margin-top:4px;">عرض الكل »</a>
+      <div class="clear"></div>
+      <div class="live-avatars-row" id="liveOnlineStrip">
+        <span style="font-size:11px; color:#64748b;">جاري فحص المتصلين...</span>
+      </div>
+    </div>
+
+    <!-- 2. بطاقة الترحيب للزائر -->
+    <div id="guestWelcomeCard" class="royal-card-3d" style="text-align:center;">
+      <div class="royal-banner-gloss" style="text-align:center; height:auto;">
+        <i class="fas fa-crown"></i> مرحباً بك في مجتمع Four2
+      </div>
+      <div style="font-size:13px; font-weight:bold; margin:8px 0;">
+        سجّل دخولك الآن للمشاركة في الساحة، الدردشة المباشرة، ومعرض الصور 3D!
       </div>
       <a href="sign-up.html" class="w-btn" style="display:inline-block; width:46%; margin:4px;">إنشاء حساب</a>
       <a href="sign-in.html" class="w-btn btn-dark" style="display:inline-block; width:46%; margin:4px;">تسجيل الدخول</a>
     </div>
 
-    <!-- 1. بطاقة الترحيب للعضو المسجل -->
-    <div id="memberHeroBox" class="hero-glass-3d hidden">
-      <div class="hero-top-ribbon">
-        <i class="fas fa-sparkles"></i> نورت مجتمع Four2 من جديد!
+    <!-- 2. بطاقة العضو الملكية 3D -->
+    <div id="memberWelcomeCard" class="royal-card-3d hidden">
+      <div class="royal-banner-gloss">
+        <span>Four2 VIP <i class="fas fa-gem"></i></span>
       </div>
-      <div>
-        <img id="heroAvatar" src="https://i.imgur.com/3VuCLtW.png" class="hero-avatar-3d" />
-        <div style="font-size:15px; font-weight:bold; color:#1e293b;" id="heroUserName">عضو مميز</div>
-        <span class="rank-tag" id="heroUserRank">عضو</span>
-        <div style="margin-top:4px;">
-          <a href="profile.html" class="quick-pill-btn"><i class="fas fa-user"></i> بروفايلي</a>
-          <a href="masegs.html" class="quick-pill-btn"><i class="fas fa-envelope"></i> الرسائل</a>
-          <a href="edit-profile.html" class="quick-pill-btn"><i class="fas fa-gear"></i> الإعدادات</a>
+      <div class="royal-profile-body">
+        <a href="profile.html">
+          <img id="mCardAvatar" src="https://i.imgur.com/3VuCLtW.png" class="royal-avatar-frame" />
+        </a>
+        <div style="padding-top:30px;">
+          <a href="profile.html" id="mCardName" style="font-size:15px; font-weight:bold; color:#1e293b;">عضو مميز</a>
+          <div><span class="rank-tag" id="mCardRank">عضو</span></div>
         </div>
         <div class="clear"></div>
       </div>
+      <div class="royal-mini-actions">
+        <a href="profile.html" class="glass-action-pill"><i class="fas fa-user"></i> بروفايلي</a>
+        <a href="masegs.html" class="glass-action-pill"><i class="fas fa-envelope"></i> الرسائل</a>
+        <a href="pic.html" class="glass-action-pill"><i class="fas fa-cloud-upload-alt"></i> رفع صورة</a>
+      </div>
     </div>
 
-    <!-- 2. شبكة الإحصائيات الرباعية 3D -->
-    <table class="stats-table-3d">
+    <!-- 3. لوحة أقسام المجتمع الرئيسية (2x2) -->
+    <table class="hub-table-3d">
       <tr>
-        <td class="stat-card-3d" onclick="location.href='online.html'" style="cursor:pointer;">
-          <div class="stat-icon-3d"><i class="fas fa-signal"></i></div>
-          <span class="stat-num-3d" id="cntOnline">0</span>
-          <span class="stat-lbl-3d">المتواجدون الآن</span>
+        <td class="hub-tile-3d" onclick="location.href='chat.html'">
+          <div class="hub-tile-icon bg-blue-3d"><i class="fas fa-comments"></i></div>
+          <span class="hub-tile-title">الدردشة العامة</span>
+          <span class="hub-tile-sub" id="cntChat">0 رسالة</span>
+          <div class="clear"></div>
         </td>
-        <td class="stat-card-3d" onclick="location.href='users.html'" style="cursor:pointer;">
-          <div class="stat-icon-3d"><i class="fas fa-users"></i></div>
-          <span class="stat-num-3d" id="cntUsers">0</span>
-          <span class="stat-lbl-3d">إجمالي الأعضاء</span>
+        <td class="hub-tile-3d" onclick="location.href='forum.html'">
+          <div class="hub-tile-icon bg-teal-3d"><i class="fas fa-layer-group"></i></div>
+          <span class="hub-tile-title">المنتديات</span>
+          <span class="hub-tile-sub" id="cntTopics">0 موضوع</span>
+          <div class="clear"></div>
         </td>
       </tr>
       <tr>
-        <td class="stat-card-3d" onclick="location.href='pic.html'" style="cursor:pointer;">
-          <div class="stat-icon-3d"><i class="fas fa-images"></i></div>
-          <span class="stat-num-3d" id="cntPics">0</span>
-          <span class="stat-lbl-3d">معرض الصور 3D</span>
+        <td class="hub-tile-3d" onclick="location.href='pic.html'">
+          <div class="hub-tile-icon bg-indigo-3d"><i class="fas fa-cube"></i></div>
+          <span class="hub-tile-title">معرض 3D</span>
+          <span class="hub-tile-sub" id="cntPics">0 صورة</span>
+          <div class="clear"></div>
         </td>
-        <td class="stat-card-3d" onclick="location.href='forum.html'" style="cursor:pointer;">
-          <div class="stat-icon-3d"><i class="fas fa-comments"></i></div>
-          <span class="stat-num-3d" id="cntTopics">0</span>
-          <span class="stat-lbl-3d">مواضيع المنتدى</span>
+        <td class="hub-tile-3d" onclick="location.href='users.html'">
+          <div class="hub-tile-icon bg-amber-3d"><i class="fas fa-users"></i></div>
+          <span class="hub-tile-title">الأعضاء</span>
+          <span class="hub-tile-sub" id="cntUsers">0 مسجل</span>
+          <div class="clear"></div>
         </td>
       </tr>
     </table>
 
-    <!-- 3. شريط أحدث صور المعرض -->
+    <!-- 4. أحدث صور المعرض -->
     <div class="glass-box">
-      <div class="section-head-3d"><i class="fas fa-camera-retro"></i> أحدث إضافات المعرض</div>
-      <a href="pic.html" style="float:left; font-size:11px; margin-top:6px;">عرض الكل »</a>
+      <div class="title-pill-3d" style="margin-bottom:0;"><i class="fas fa-images"></i> أحدث إضافات المعرض</div>
+      <a href="pic.html" style="float:left; font-size:11px; margin-top:8px;">دخول المعرض »</a>
       <div class="clear"></div>
-      <div class="mini-pics-strip" id="latestPicsStrip">
+      <div class="gallery-strip-box" id="latestPicsStrip">
         <span style="font-size:12px; color:#64748b;">جاري تحميل الصور...</span>
       </div>
     </div>
 
-    <!-- 4. صندوق النشر في ساحة المشاركة -->
+    <!-- 5. ساحة المشاركة والتفاعل -->
     <div id="wallCreatorBox" class="glass-box hidden">
-      <div class="section-head-3d"><i class="fas fa-pen-nib"></i> اكتب مشاركة جديدة</div>
+      <div class="title-pill-3d"><i class="fas fa-pen-to-square"></i> نشر مشاركة في الساحة</div>
       <div style="text-align:center; margin-bottom:6px;">
-        <a href="javascript:wTag('[b]','[/b]')" class="tool-3d-btn"><i class="fas fa-bold"></i></a>
-        <a href="javascript:wTag('[i]','[/i]')" class="tool-3d-btn"><i class="fas fa-italic"></i></a>
-        <a href="javascript:wTag('[u]','[/u]')" class="tool-3d-btn"><i class="fas fa-underline"></i></a>
-        <a href="javascript:document.getElementById('wallFile').click()" id="wallCamBtn" class="tool-3d-btn"><i class="fas fa-camera"></i></a>
+        <a href="javascript:wTag('[b]','[/b]')" class="editor-tool-3d"><i class="fas fa-bold"></i></a>
+        <a href="javascript:wTag('[i]','[/i]')" class="editor-tool-3d"><i class="fas fa-italic"></i></a>
+        <a href="javascript:wTag('[u]','[/u]')" class="editor-tool-3d"><i class="fas fa-underline"></i></a>
+        <a href="javascript:document.getElementById('wallFile').click()" id="wallCamBtn" class="editor-tool-3d"><i class="fas fa-camera"></i></a>
       </div>
       <input type="file" id="wallFile" style="display:none;" accept="image/*" onchange="uploadWallImg()" />
-      <textarea id="wallMsg" class="w-textarea" placeholder="بماذا تفكر يا مبدع؟ اكتب رسالتك هنا..."></textarea>
-      <button type="button" id="postWallBtn" onclick="postWall()" class="w-btn">نشر في الساحة <i class="fas fa-paper-plane"></i></button>
+      <textarea id="wallMsg" class="w-textarea" placeholder="اكتب رسالتك أو مشاركتك هنا..."></textarea>
+      <button type="button" id="postWallBtn" onclick="postWall()" class="w-btn">نشر الآن <i class="fas fa-paper-plane"></i></button>
     </div>
 
-    <!-- 5. منشورات ساحة المشاركة -->
     <div class="glass-box">
-      <div class="section-head-3d"><i class="fas fa-fire"></i> ساحة التفاعل (<span id="wallTotalCnt">0</span>)</div>
+      <div class="title-pill-3d"><i class="fas fa-fire"></i> ساحة التفاعل (<span id="wallTotalCnt">0</span>)</div>
       <div id="wallPostsList">
-        <div class="wall-item-3d" style="text-align:center;">جاري تحميل المشاركات...</div>
+        <div class="post-card-3d" style="text-align:center;">جاري تحميل المشاركات...</div>
       </div>
     </div>
 
-    <!-- 6. أقسام الموقع السريعة -->
-    <div class="bar-title"><i class="fas fa-compass"></i> أقسام مجتمع Four2</div>
-    <a href="chat.html" class="wapka-row">
-      <span class="count-badge">مباشر</span>
-      <div class="Os-icon-inner"><i class="fas fa-comment-dots"></i></div>
-      <span>غرفة الدردشة العامة</span>
-      <div class="clear"></div>
-    </a>
-    <a href="forum.html" class="wapka-row">
-      <span class="count-badge">نقاشات</span>
-      <div class="Os-icon-inner"><i class="fas fa-layer-group"></i></div>
-      <span>المنتديات والمواضيع</span>
-      <div class="clear"></div>
-    </a>
-    <a href="pic.html" class="wapka-row">
-      <span class="count-badge">3D</span>
-      <div class="Os-icon-inner"><i class="fas fa-cube"></i></div>
-      <span>بطاقات الصور ثلاثية الأبعاد</span>
-      <div class="clear"></div>
-    </a>
-
+    <!-- الفوتر الموحد -->
     <div id="site-footer"></div>
   </div>
 
@@ -308,31 +393,31 @@
       if (user) {
         wUid = user.uid;
         wName = user.email ? user.email.split("@")[0] : "عضو";
-        document.getElementById("guestHeroBox").classList.add("hidden");
-        document.getElementById("memberHeroBox").classList.remove("hidden");
+        document.getElementById("guestWelcomeCard").classList.add("hidden");
+        document.getElementById("memberWelcomeCard").classList.remove("hidden");
         document.getElementById("wallCreatorBox").classList.remove("hidden");
-        document.getElementById("heroUserName").innerText = wName;
+        document.getElementById("mCardName").innerText = wName;
 
         db.ref("users/" + user.uid).on("value", (s) => {
           const d = s.val();
           if (d) {
             if (d.name) {
               wName = d.name;
-              document.getElementById("heroUserName").innerText = d.name;
+              document.getElementById("mCardName").innerText = d.name;
             }
             if (d.avatar) {
               wAvatar = d.avatar;
-              document.getElementById("heroAvatar").src = d.avatar;
+              document.getElementById("mCardAvatar").src = d.avatar;
             }
             if (d.rank) {
-              document.getElementById("heroUserRank").innerText = d.rank;
+              document.getElementById("mCardRank").innerText = d.rank;
             }
           }
         });
       } else {
         wUid = null;
-        document.getElementById("guestHeroBox").classList.remove("hidden");
-        document.getElementById("memberHeroBox").classList.add("hidden");
+        document.getElementById("guestWelcomeCard").classList.remove("hidden");
+        document.getElementById("memberWelcomeCard").classList.add("hidden");
         document.getElementById("wallCreatorBox").classList.add("hidden");
       }
     });
@@ -389,7 +474,7 @@
         showMsg("خطأ: " + e.message, true);
       } finally {
         btn.disabled = false;
-        btn.innerHTML = `نشر في الساحة <i class="fas fa-paper-plane"></i>`;
+        btn.innerHTML = `نشر الآن <i class="fas fa-paper-plane"></i>`;
       }
     }
 
@@ -421,7 +506,7 @@
       document.getElementById("wallTotalCnt").innerText = list.length;
 
       if (!list.length) {
-        box.innerHTML = `<div class="wall-item-3d" style="text-align:center;">لا توجد مشاركات بعد</div>`;
+        box.innerHTML = `<div class="post-card-3d" style="text-align:center;">لا توجد مشاركات بعد</div>`;
         return;
       }
 
@@ -430,7 +515,7 @@
       list.slice(0, 25).forEach((w) => {
         const canDel = activeUid && activeUid === w.uid;
         html += `
-          <div class="wall-item-3d">
+          <div class="post-card-3d">
             <div>
               ${canDel ? `<a href="javascript:void(0)" onclick="delWall('${w.key}')" style="float:left; color:#e74c3c; font-size:11px;">حذف</a>` : ""}
               <img src="${w.avatar || DEFAULT_AVATAR}" class="avatar-sm" />
@@ -438,7 +523,7 @@
               <div style="font-size:10px; color:#5a7d9a;">${w.date || ""}</div>
               <div class="clear"></div>
             </div>
-            <div class="wall-text-glass">${formatWallText(w.text)}</div>
+            <div class="post-body-inset">${formatWallText(w.text)}</div>
           </div>
         `;
       });
@@ -447,7 +532,7 @@
 
     // أحدث 4 صور بالمعرض
     db.ref("pics").on("value", (s) => {
-      document.getElementById("cntPics").innerText = s.numChildren();
+      document.getElementById("cntPics").innerText = s.numChildren() + " صورة";
       const strip = document.getElementById("latestPicsStrip");
       const arr = [];
       s.forEach((c) => {
@@ -463,18 +548,36 @@
 
       let pHtml = "";
       arr.slice(0, 4).forEach((p) => {
-        pHtml += `<a href="download-pic.html?id=${p.id}"><img src="${p.url}" class="mini-pic-thumb" /></a>`;
+        pHtml += `<a href="download-pic.html?id=${p.id}"><img src="${p.url}" class="gallery-thumb-3d" /></a>`;
       });
       strip.innerHTML = pHtml;
     });
 
-    db.ref("topics").on("value", (s) => document.getElementById("cntTopics").innerText = s.numChildren());
+    // العدادات الحية وشريط المتواجدين
+    db.ref("chat").on("value", (s) => document.getElementById("cntChat").innerText = s.numChildren() + " رسالة");
+    db.ref("topics").on("value", (s) => document.getElementById("cntTopics").innerText = s.numChildren() + " موضوع");
     db.ref("users").on("value", (s) => {
-      document.getElementById("cntUsers").innerText = s.numChildren();
+      document.getElementById("cntUsers").innerText = s.numChildren() + " مسجل";
+      const strip = document.getElementById("liveOnlineStrip");
       let on = 0;
+      let onHtml = "";
       const now = Date.now();
-      s.forEach((c) => { if (c.val().lastSeen && (now - c.val().lastSeen) < 600000) on++; });
+
+      s.forEach((c) => {
+        const u = c.val();
+        if (u && u.lastSeen && (now - u.lastSeen) < 600000) {
+          on++;
+          onHtml += `
+            <a href="profile.html?uid=${c.key}" class="live-user-chip" title="${u.name || 'عضو'}">
+              <img src="${u.avatar || DEFAULT_AVATAR}" />
+              <span class="live-dot-mini"></span>
+            </a>
+          `;
+        }
+      });
+
       document.getElementById("cntOnline").innerText = on;
+      strip.innerHTML = on > 0 ? onHtml : `<span style="font-size:11px; color:#64748b;">لا يوجد متصلون حالياً</span>`;
     });
   </script>
 </body>
