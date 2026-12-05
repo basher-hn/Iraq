@@ -1,1 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تسجيل الدخول • Four2</title>
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+  <div class="wrapper">
+    <div id="site-header"></div>
 
+    <div class="bar-title"><i class="fas fa-right-to-bracket"></i> تسجيل الدخول</div>
+    <div class="glass-box">
+      <label><b>البريد الإلكتروني:</b></label>
+      <input id="lEmail" class="w-input" placeholder="أدخل البريد الإلكتروني" type="email" />
+
+      <label><b>كلمة السر:</b></label>
+      <input id="lPass" class="w-input" placeholder="أدخل كلمة السر" type="password" />
+
+      <button type="button" class="w-btn" onclick="doSignIn()">دخــــول</button>
+
+      <div style="margin-top:8px; text-align:center; font-size:13px;">
+        لا تملك حساب؟ <a href="sign-up.html">إنشاء حساب جديد</a>
+      </div>
+    </div>
+
+    <div id="site-footer"></div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+  <script src="layout.js?v=2"></script>
+  <script>
+    async function doSignIn() {
+      const email = document.getElementById("lEmail").value.trim();
+      const pass = document.getElementById("lPass").value;
+      if (!email || !pass) return showMsg("أدخل الإيميل وكلمة السر!", true);
+      try {
+        await auth.signInWithEmailAndPassword(email, pass);
+        window.location.href = "index.html";
+      } catch (e) {
+        showMsg("خطأ في البريد أو كلمة السر!", true);
+      }
+    }
+  </script>
+</body>
+</html>
