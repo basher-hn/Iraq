@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>البروفايل الشخصي • OnChat</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrapper">
+    <div id="site-header"></div>
+
+    <div class="bar-title">👤 الملف الشخصي</div>
+    <div class="glass-box" id="profileBox" style="text-align:center;">
+      <div>جاري تحميل البروفايل...</div>
+    </div>
+
+    <div id="site-footer"></div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+  <script src="layout.js"></script>
+  <script>
+    const targetUid = getParam("uid");
+
+    auth.onAuthStateChanged((user) => {
+      const uidToLoad = targetUid || (user ? user.uid : null);
+      if (!uidToLoad) {
+        window.location.href = "sign-in.html";
+        return;
+      }
+
+      db.ref("users/" + uidToLoad).on("value", (snap) => {
+        const u = snap.val();
+        const box = document.getElementById("profileBox");
+        if (!u) {
+          box.innerHTML = "العضو غير موجود.";
+          return;
+        }
+
+        const isOnline = u.lastSeen && (Date.now() - u.lastSeen) < 600000;
+        const isMyProfile = user && user.uid === uidToLoad;
+
+        let actionBtn = "";
+        if (isMyProfile) {
+          actionBtn = `<a href="edit-profile.html" class="w-btn btn-blue">✏️ تعديل بيانات بروفايلي</a>`;
+        } else if (user) {
+          actionBtn = `<a href="masegs.html?to=${uidToLoad}" class="w-btn">✉️ إرسال رسالة خاصة</a>`;
+        }
+
+        box.innerHTML = `
+          <img src="${u.avatar || DEFAULT_AVATAR}" class="avatar-lg" />
+          <div style="font-size:18px; font-weight:bold; color:#0284c7; margin:6px;">${u.name}</div>
+          <div><span class="rank-tag">${u.rank || "عضو"}</span> • <span>${isOnline ? "🟢 متصل الآن" : "⚪ غير متصل"}</span></div>
+          <div class="glass-box" style="margin-top:8px; text-align:right;">
+            <b>النبذة الشخصية:</b>
+            <div style="margin-top:4px;">${u.bio || "لا توجد نبذة"}</div>
+          </div>
+          <div class="wapka-row" style="text-align:right;">📅 تاريخ الانضمام: <span class="count-badge">${u.joinedAt || "2026"}</span></div>
+          ${actionBtn}
+        `;
+      });
+    });
+  </script>
+</body>
+</html>
