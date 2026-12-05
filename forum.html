@@ -1,1 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المنتديات • Four2</title>
+  <link rel="stylesheet" href="styles.css?v=2" />
+  <style>
+    .f-breadcrumb {
+      background: #E0E5EC;
+      padding: 8px;
+      margin: 6px;
+      border-radius: 6px;
+      text-align: center;
+      box-shadow: 4px 4px 10px #c8d0d7, -4px -4px 10px #ffffff;
+      font-size: 13px;
+      color: #64748b;
+      border: 1px solid #ffffff;
+    }
+    .f-breadcrumb span { color: #3498db; font-weight: bold; }
 
+    .f-add-topic {
+      display: block;
+      background: linear-gradient(145deg, #53a3e0, #3498db);
+      padding: 8px;
+      margin: 6px;
+      border-radius: 6px;
+      text-align: center;
+      color: #ffffff !important;
+      font-weight: bold;
+      font-size: 14px;
+      box-shadow: 5px 5px 12px #c8d0d7, -3px -3px 8px #ffffff;
+      cursor: pointer;
+    }
+
+    .f-card-title {
+      color: #3498db;
+      font-weight: bold;
+      font-size: 15px;
+      margin-bottom: 8px;
+      text-align: center;
+      padding: 6px;
+      background: rgba(255, 255, 255, 0.55);
+      border-radius: 6px;
+      border: 1px solid #ffffff;
+    }
+
+    .f-info-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 6px;
+    }
+
+    .f-info-box {
+      width: 50%;
+      background: rgba(255, 255, 255, 0.55);
+      padding: 8px;
+      border-radius: 6px;
+      text-align: center;
+      box-shadow: 3px 3px 6px #cbd5e0, -2px -2px 5px #ffffff;
+      border: 1px solid #ffffff;
+    }
+
+    .f-info-box label {
+      display: block;
+      font-size: 10px;
+      color: #64748b;
+      margin-bottom: 3px;
+    }
+
+    .f-info-box span.val {
+      font-weight: bold;
+      font-size: 12px;
+      color: #2d3748;
+    }
+
+    .f-topic-pill {
+      color: #ffffff !important;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 2px 10px;
+      border-radius: 6px;
+      display: inline-block;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+    .cat_red { background: #ff5252; }
+    .cat_blue { background: #3498db; }
+    .cat_green { background: #27ae60; }
+    .cat_orange { background: #ff5722; }
+
+    .f-separator {
+      border-top: 1px dashed rgba(148, 163, 184, 0.45);
+      margin: 8px 6px;
+    }
+
+    .f-btn-view, .f-btn-delete {
+      display: inline-block;
+      background: #E0E5EC;
+      padding: 8px 18px;
+      margin: 0 6px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 12px;
+      box-shadow: 4px 4px 8px #B8BFC9, -4px -4px 8px #FFFFFF;
+      border: 1px solid #ffffff;
+    }
+    .f-btn-view { color: #3498db !important; }
+    .f-btn-delete { color: #e53e3e !important; }
+
+    .b-tool-btn {
+      display: inline-block;
+      width: 32px;
+      height: 32px;
+      line-height: 32px;
+      text-align: center;
+      background: #E0E5EC;
+      color: #3498db !important;
+      border-radius: 6px;
+      margin: 2px;
+      border: 1px solid #ffffff;
+      box-shadow: 2px 2px 5px #B8BFC9, -2px -2px 5px #FFFFFF;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div id="site-header"></div>
+
+    <div class="f-breadcrumb">
+      <a href="index.html"><span>الرئيسية</span></a> ⧉ <span>المنتديات العامة</span> ⧉
+    </div>
+
+    <a href="javascript:void(0)" id="toggleNewTopicBtn" class="f-add-topic hidden" onclick="document.getElementById('newTopicPanel').classList.toggle('hidden')">
+      <i class="fas fa-plus-circle"></i> إضافة موضوع جديد
+    </a>
+
+    <div id="newTopicPanel" class="glass-box hidden">
+      <div class="f-card-title"><i class="fas fa-pen"></i> إنشاء محتوى جديد</div>
+      <input type="text" id="tTitle" class="w-input" placeholder="عنوان الموضوع..." />
+
+      <div style="text-align:center; margin:6px 0;">
+        <a href="javascript:addTag('[b]','[/b]')" class="b-tool-btn" title="عريض"><i class="fas fa-bold"></i></a>
+        <a href="javascript:addTag('[i]','[/i]')" class="b-tool-btn" title="مائل"><i class="fas fa-italic"></i></a>
+        <a href="javascript:addTag('[u]','[/u]')" class="b-tool-btn" title="تحته خط"><i class="fas fa-underline"></i></a>
+        <a href="javascript:addTag('[center]','[/center]')" class="b-tool-btn" title="توسيط"><i class="fas fa-align-center"></i></a>
+        <a href="javascript:document.getElementById('tImgFile').click()" class="b-tool-btn" id="upIconBtn" title="رفع صورة"><i class="fas fa-camera"></i></a>
+      </div>
+
+      <input type="file" id="tImgFile" style="display:none;" accept="image/*" onchange="uploadTopicImg()" />
+      <textarea id="tBody" class="w-textarea" style="height:110px;" placeholder="اكتب تفاصيل موضوعك هنا..."></textarea>
+      <button type="button" class="w-btn" id="publishBtn" onclick="createTopic()"><i class="fas fa-rocket"></i> نشر الموضوع الآن</button>
+    </div>
+
+    <div id="topicsList">
+      <div class="glass-box" style="text-align:center;">جاري تحميل المواضيع...</div>
+    </div>
+
+    <div id="site-footer"></div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+  <script src="layout.js?v=2"></script>
+  <script>
+    let myUser = null;
+    const pillColors = ["cat_red", "cat_green", "cat_blue", "cat_orange"];
+
+    auth.onAuthStateChanged((user) => {
+      if (user) {
+        document.getElementById("toggleNewTopicBtn").classList.remove("hidden");
+        db.ref("users/" + user.uid).on("value", (s) => {
+          myUser = { uid: user.uid, ...(s.val() || { name: "عضو", avatar: DEFAULT_AVATAR, rank: "عضو" }) };
+        });
+      }
+    });
+
+    function addTag(openTag, closeTag) {
+      const area = document.getElementById("tBody");
+      const start = area.selectionStart, end = area.selectionEnd;
+      area.value = area.value.substring(0, start) + openTag + area.value.substring(start, end) + closeTag + area.value.substring(end);
+      area.focus();
+    }
+
+    async function uploadTopicImg() {
+      const file = document.getElementById("tImgFile").files[0];
+      if (!file) return;
+      const iconBtn = document.getElementById("upIconBtn");
+      iconBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i>`;
+      try {
+        const url = await uploadToImgBB(file);
+        document.getElementById("tBody").value += `\n[img]${url}[/img]\n`;
+        showMsg("تم إدراج رابط الصورة في الموضوع!");
+      } catch (e) {
+        showMsg("فشل رفع الصورة!", true);
+      } finally {
+        iconBtn.innerHTML = `<i class="fas fa-camera"></i>`;
+      }
+    }
+
+    async function createTopic() {
+      const user = auth.currentUser;
+      if (!user) return showMsg("يرجى تسجيل الدخول أولاً!", true);
+      const title = document.getElementById("tTitle").value.trim();
+      const body = document.getElementById("tBody").value.trim();
+      const btn = document.getElementById("publishBtn");
+
+      if (!title || !body) return showMsg("يرجى كتابة العنوان ونص الموضوع!", true);
+      btn.disabled = true;
+      btn.innerText = "جاري النشر...";
+
+      try {
+        const now = new Date();
+        const dateStr = now.toLocaleDateString("ar-IQ") + " • " + now.getHours().toString().padStart(2, "0") + ":" + now.getMinutes().toString().padStart(2, "0");
+
+        await db.ref("topics").push({
+          uid: user.uid,
+          author: (myUser && myUser.name) || "عضو",
+          avatar: (myUser && myUser.avatar) || DEFAULT_AVATAR,
+          rank: (myUser && myUser.rank) || "عضو",
+          title: title,
+          body: body,
+          createdAt: dateStr,
+          views: 0
+        });
+
+        document.getElementById("tTitle").value = "";
+        document.getElementById("tBody").value = "";
+        document.getElementById("newTopicPanel").classList.add("hidden");
+        showMsg("تم نشر الموضوع بنجاح!");
+      } catch (e) {
+        showMsg("حدث خطأ أثناء النشر!", true);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fas fa-rocket"></i> نشر الموضوع الآن`;
+      }
+    }
+
+    function deleteTopicFromList(id) {
+      if (confirm("
