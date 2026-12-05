@@ -1,1 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المتواجدون الآن • Four2</title>
+  <link rel="stylesheet" href="styles.css?v=2" />
+  <style>
+    .online-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #2ecc71;
+      box-shadow: 0 0 6px #2ecc71;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div id="site-header"></div>
 
+    <div class="bar-title"><i class="fas fa-users"></i> المتواجدون الآن (<span id="onlineNum">0</span>)</div>
+    <div id="onlineUsersList">
+      <div class="glass-box" style="text-align:center;">جاري فحص المتواجدين...</div>
+    </div>
+
+    <div id="site-footer"></div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+  <script src="layout.js?v=2"></script>
+  <script>
+    db.ref("users").on("value", (snap) => {
+      const box = document.getElementById("onlineUsersList");
+      box.innerHTML = "";
+      const now = Date.now();
+      let count = 0;
+
+      snap.forEach((c) => {
+        const u = c.val();
+        if (u.lastSeen && (now - u.lastSeen) < 600000) {
+          count++;
+          box.innerHTML += `
+            <a href="profile.html?uid=${c.key}" class="wapka-row">
+              <img src="${u.avatar || DEFAULT_AVATAR}" class="avatar-sm" />
+              <span class="count-badge">${u.rank || "عضو"}</span>
+              <div><span class="online-dot"></span>${u.name}</div>
+              <div class="clear"></div>
+            </a>
+          `;
+        }
+      });
+
+      document.getElementById("onlineNum").innerText = count;
+      if (count === 0) {
+        box.innerHTML = `<div class="glass-box" style="text-align:center;">لا يوجد أعضاء متصلون حالياً</div>`;
+      }
+    });
+  </script>
+</body>
+</html>
