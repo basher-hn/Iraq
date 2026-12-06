@@ -1,29 +1,165 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html>
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>الرسائل الخاصة • Four2</title>
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at center, #e6eef4 0%, #d1dbe5 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #32383e;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    .clear { clear: both; }
+
+    .wrapper {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding-bottom: 24px;
+    }
+
+    .pm3d-panel {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.74) 0%, rgba(224, 229, 236, 0.94) 100%);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      border-top: 1.5px solid #FFFFFF;
+      border-left: 1.5px solid #FFFFFF;
+      border-right: 1px solid #B8BFC9;
+      border-bottom: 1.5px solid #B8BFC9;
+      box-shadow: 7px 7px 15px rgba(166, 180, 200, 0.6), -7px -7px 15px #FFFFFF;
+      text-align: right;
+    }
+
+    .pm3d-bar {
+      background: linear-gradient(180deg, #5dade2 0%, #3498db 48%, #2980b9 52%, #2471a3 100%);
+      color: #FFFFFF;
+      padding: 8px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-weight: bold;
+      border-top: 1px solid rgba(255, 255, 255, 0.85);
+      margin-bottom: 8px;
+    }
+    .pm3d-bar i {
+      float: right;
+      margin-left: 7px;
+      line-height: 19px;
+    }
+
+    .pm3d-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: bold;
+      color: #2980b9;
+      margin: 6px 0 4px 0;
+    }
+
+    .pm3d-input {
+      width: 100%;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #FFFFFF;
+      background: #E0E5EC;
+      color: #32383e;
+      font-size: 13px;
+      font-weight: bold;
+      font-family: inherit;
+      text-align: right;
+      unicode-bidi: plaintext;
+      outline: none;
+      box-shadow: inset 3px 3px 6px rgba(166, 180, 200, 0.55), inset -3px -3px 6px #FFFFFF;
+    }
+
+    .pm3d-btn {
+      display: block;
+      width: 100%;
+      padding: 8px;
+      margin-top: 8px;
+      border-radius: 6px;
+      border: none;
+      border-top: 1.5px solid #FFFFFF;
+      background: linear-gradient(180deg, #5dade2 0%, #3498db 50%, #2980b9 100%);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: bold;
+      box-shadow: 4px 4px 8px rgba(166, 180, 200, 0.6);
+      cursor: pointer;
+    }
+
+    .pm3d-msg-card {
+      background: rgba(255, 255, 255, 0.82);
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px 0;
+      border: 1.5px solid #FFFFFF;
+      box-shadow: 4px 4px 9px rgba(166, 180, 200, 0.5);
+    }
+    .pm3d-msg-card.outgoing {
+      border-right: 4px solid #2980b9;
+    }
+    .pm3d-msg-card.incoming {
+      border-right: 4px solid #2ecc71;
+    }
+
+    .pm3d-av {
+      float: right;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-left: 10px;
+      border: 2px solid #FFFFFF;
+      box-shadow: 2px 2px 5px rgba(166, 180, 200, 0.6);
+    }
+    .pm3d-reply-pill {
+      display: inline-block;
+      background: #E0E5EC;
+      color: #2980b9 !important;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: bold;
+      border: 1px solid #FFFFFF;
+      box-shadow: 2px 2px 5px rgba(166, 180, 200, 0.5);
+      margin-top: 6px;
+    }
+    .pm3d-reply-pill i {
+      float: right;
+      margin-left: 5px;
+      line-height: 16px;
+    }
+  </style>
 </head>
 <body>
   <div class="wrapper">
     <div id="site-header"></div>
 
-    <div class="bar-title"><i class="fas fa-envelope"></i> إرسال رسالة خاصة</div>
-    <div class="glass-box">
-      <label><b>إلى العضو:</b></label>
-      <select id="toUserSelect" class="w-input">
+    <div class="pm3d-panel">
+      <div class="pm3d-bar"><i class="fas fa-envelope"></i> إرسال رسالة خاصة<div class="clear"></div></div>
+      <label class="pm3d-label">إلى العضو:</label>
+      <select id="toUserSelect" class="pm3d-input">
         <option value="">-- اختر العضو --</option>
       </select>
-      <label><b>نص الرسالة:</b></label>
-      <textarea id="pmBody" class="w-textarea" placeholder="اكتب رسالتك الخاصة هنا..."></textarea>
-      <button type="button" class="w-btn" onclick="sendPmNow()">إرسال الرسالة <i class="fas fa-paper-plane"></i></button>
+      <label class="pm3d-label">نص الرسالة:</label>
+      <textarea id="pmBody" class="pm3d-input" style="height:85px;" placeholder="اكتب رسالتك الخاصة هنا..."></textarea>
+      <button type="button" class="pm3d-btn" onclick="sendPmNow()"><i class="fas fa-paper-plane"></i> إرسال الرسالة</button>
     </div>
 
-    <div class="bar-title"><i class="fas fa-inbox"></i> صندوق الرسائل</div>
-    <div id="pmInboxList">
-      <div class="glass-box" style="text-align:center;">جاري تحميل الرسائل...</div>
+    <div class="pm3d-panel">
+      <div class="pm3d-bar"><i class="fas fa-inbox"></i> صندوق الرسائل الواردة والصادرة<div class="clear"></div></div>
+      <div id="pmInboxList">
+        <div style="text-align:center; padding:10px; color:#5a7d9a; font-size:13px;">جاري تحميل الرسائل...</div>
+      </div>
     </div>
 
     <div id="site-footer"></div>
@@ -32,7 +168,7 @@
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
-  <script src="layout.js?v=2"></script>
+  <script src="layout.js?v=3"></script>
   <script>
     const targetTo = getParam("to");
     let meObj = null;
@@ -101,24 +237,31 @@
         snap.forEach((c) => list.unshift(c.val()));
 
         if (!list.length) {
-          box.innerHTML = `<div class="glass-box" style="text-align:center;">لا توجد رسائل خاصة</div>`;
+          box.innerHTML = `<div style="text-align:center; padding:10px; color:#5a7d9a; font-size:13px;">لا توجد رسائل خاصة</div>`;
           return;
         }
 
         let html = "";
         list.forEach((m) => {
           const isOut = m.fromUid === meObj.uid;
-          const label = isOut ? `📤 صادر إلى: ${m.toName}` : `📥 وارد من: ${m.fromName}`;
+          const label = isOut ? `صادر إلى: ${m.toName}` : `وارد من: ${m.fromName}`;
           const replyTo = isOut ? m.toUid : m.fromUid;
 
           html += `
-            <div class="glass-box">
-              <img src="${m.fromAvatar || DEFAULT_AVATAR}" class="avatar-sm" />
-              <div style="font-size:12px; color:#3498db; font-weight:bold;">${label}</div>
-              <div style="font-size:10px; color:#64748b;">${m.time || ""}</div>
-              <div style="margin-top:6px; font-size:13px;">${m.text}</div>
-              <div style="margin-top:6px;">
-                <a href="masegs.html?to=${replyTo}" style="font-size:11px;">↩️ رد سريع</a>
+            <div class="pm3d-msg-card ${isOut ? 'outgoing' : 'incoming'}">
+              <img src="${m.fromAvatar || DEFAULT_AVATAR}" class="pm3d-av" />
+              <div style="overflow:hidden;">
+                <div style="font-size:12.5px; color:${isOut ? '#2980b9' : '#16a34a'}; font-weight:bold;">
+                  <i class="fas ${isOut ? 'fa-paper-plane' : 'fa-inbox'}" style="float:right; margin-left:5px; line-height:17px;"></i>
+                  <span>${label}</span>
+                  <div class="clear"></div>
+                </div>
+                <div style="font-size:10.5px; color:#5a7d9a; margin-top:2px;">${m.time || ""}</div>
+                <div style="margin-top:6px; font-size:13.5px; font-weight:600; line-height:1.6; unicode-bidi:plaintext;">${m.text}</div>
+                <a href="masegs.html?to=${replyTo}" class="pm3d-reply-pill">
+                  <i class="fas fa-reply"></i> <span>رد سريع</span>
+                  <div class="clear"></div>
+                </a>
               </div>
               <div class="clear"></div>
             </div>
