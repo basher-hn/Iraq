@@ -523,10 +523,8 @@
         مركز رفع الصور السحابي <i class="fas fa-cloud-upload-alt"></i>
       </div>
       <div class="bashir-upload-body">
-        <!-- حقل اختيار الملف المخفي -->
         <input type="file" id="picFile" accept="image/*" style="display:none;" onchange="handleFileSelect(this.files[0])" />
 
-        <!-- منطقة السحب والاختيار -->
         <div class="pro-dropzone" id="dropZone" onclick="document.getElementById('picFile').click()">
           <div class="dropzone-icon-circle">
             <i class="fas fa-cloud-upload-alt"></i>
@@ -535,7 +533,6 @@
           <div class="dropzone-sub">يدعم JPG, PNG, GIF, WEBP • رفع فوري عالي الدقة</div>
         </div>
 
-        <!-- معاينة الصورة المختارة قبل الرفع -->
         <div class="preview-stage" id="previewStage">
           <div class="remove-preview-btn" onclick="clearSelectedFile()" title="إلغاء الصورة">×</div>
           <div class="preview-thumb-box">
@@ -549,10 +546,8 @@
           <div class="clear-fix"></div>
         </div>
 
-        <!-- عنوان الصورة -->
         <input type="text" id="picName" class="neo-input" placeholder="اكتب عنوان أو وصف قصير للصورة (اختياري)..." />
 
-        <!-- شريط التقدم (Seek Bar) -->
         <div class="seekbar-container" id="seekBarBox">
           <div class="seekbar-info">
             <span class="seekbar-percent" id="seekPercent">0%</span>
@@ -563,7 +558,6 @@
           </div>
         </div>
 
-        <!-- زر الرفع -->
         <button type="button" id="upBtn" class="neo-upload-btn" onclick="directUploadPic()">
           <i class="fas fa-rocket"></i> رفع الصورة الآن
         </button>
@@ -594,22 +588,32 @@
   <script>
     let currentUserUid = null;
     let currentUserName = "عضو";
+    let cachedPicsList = [];
     let selectedFileObj = null;
     let progressTimer = null;
+
+    // التحقق الحصري للمؤسس فقط (بشير)
+    function isOnlyFounder(uid) {
+      if (!uid) return false;
+      if (typeof isSuperAdmin === "function") return isSuperAdmin(uid);
+      if (typeof ADMIN_UID !== "undefined") return uid === ADMIN_UID;
+      return false;
+    }
 
     auth.onAuthStateChanged((user) => {
       if (user) {
         currentUserUid = user.uid;
         currentUserName = user.email ? user.email.split("@")[0] : "عضو";
+        renderGalleryCards();
         db.ref("users/" + user.uid + "/name").once("value", (s) => {
           if (s.val()) currentUserName = s.val();
         });
       } else {
         currentUserUid = null;
+        renderGalleryCards();
       }
     });
 
-    // تفعيل السحب والإفلات (Drag & Drop)
     const dropZone = document.getElementById("dropZone");
     dropZone.addEventListener("dragover", (e) => {
       e.preventDefault();
@@ -626,7 +630,6 @@
       }
     });
 
-    // عرض معاينة الصورة فور اختيارها من الاستوديو
     function handleFileSelect(file) {
       if (!file) return;
       if (!file.type.startsWith("image/")) {
@@ -646,14 +649,12 @@
           : Math.round(file.size / 1024) + " KB";
         document.getElementById("previewFileSize").innerText = sizeStr;
 
-        // إخفاء منطقة السحب وإظهار المعاينة
         dropZone.style.display = "none";
         document.getElementById("previewStage").style.display = "block";
       };
       reader.readAsDataURL(file);
     }
 
-    // إلغاء الصورة المختارة والعودة لمنطقة السحب
     function clearSelectedFile() {
       selectedFileObj = null;
       document.getElementById("picFile").value = "";
@@ -662,7 +663,6 @@
       dropZone.style.display = "block";
     }
 
-    // التحكم بشريط التقدم (Seek Bar)
     function updateSeekBar(percent, text) {
       const box = document.getElementById("seekBarBox");
       box.style.display = "block";
@@ -702,7 +702,6 @@
       btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الرفع للسيرفر...';
       document.getElementById("picStatusNote").style.display = "none";
 
-      // تشغيل سيك بار متدرج وذكي
       let currentProgress = 8;
       updateSeekBar(currentProgress, '<i class="fas fa-cog fa-spin" style="color:#3498db;"></i> جاري تهيئة الصورة...');
 
@@ -756,8 +755,12 @@
 
     function delPic(e, key) {
       e.stopPropagation();
-      if (confirm("ضلعي، متأكد من حذف هذه الصورة؟")) {
-        db.ref("pics/" + key).remove();
+      if (confirm("ضلعي، متأكد من حذف هذه الصورة نهائياً من المعرض؟")) {
+        db.ref("pics/" + key).remove().then(() => {
+          if (typeof showMsg === "function") showMsg("تم حذف الصورة بنجاح!");
+        }).catch((err) => {
+          alert("تعذر الحذف: " + err.message);
+        });
       }
     }
 
@@ -776,27 +779,23 @@
       return DEFAULT_AVATAR;
     }
 
-    db.ref("pics").on("value", (snap) => {
+    function renderGalleryCards() {
       const grid = document.getElementById("cardsGrid");
-      document.getElementById("picsTotalCount").innerText = snap.numChildren();
+      if (!grid) return;
       grid.innerHTML = "";
-      const list = [];
-      snap.forEach((c) => {
-        const raw = c.val();
-        const item = (typeof raw === "object" && raw !== null) ? raw : { url: raw };
-        list.unshift({ id: c.key, ...item });
-      });
 
-      if (!list.length) {
+      if (!cachedPicsList.length) {
         grid.innerHTML = `<div style="padding:12px; color:#5d6d7e;">لا توجد صور مرفوعة بعد</div>`;
         return;
       }
 
       const activeUid = auth.currentUser ? auth.currentUser.uid : currentUserUid;
+      const founderAccess = isOnlyFounder(activeUid);
 
-      list.forEach((p) => {
+      cachedPicsList.forEach((p) => {
         const imgSrc = extractImgUrl(p);
-        const canDel = activeUid && (activeUid === p.uid || !p.uid);
+        // يحق للمؤسس حذف أي صورة بالموقع، وللعضو حذف صوره الخاصة فقط
+        const canDel = activeUid && (founderAccess || activeUid === p.uid);
         const safeTitle = p.title || "صورة مميزة";
 
         grid.innerHTML += `
@@ -825,7 +824,7 @@
                     <a href="download-pic.html?id=${p.id}" onclick="event.stopPropagation()" class="neo-action-btn btn-dl-royal" title="التفاصيل والتحميل">
                       <i class="fas fa-download"></i>
                     </a>
-                    ${canDel ? `<a href="javascript:void(0)" onclick="delPic(event,'${p.id}')" class="neo-action-btn btn-del-royal" title="حذف"><i class="fas fa-trash"></i></a>` : ""}
+                    ${canDel ? `<a href="javascript:void(0)" onclick="delPic(event,'${p.id}')" class="neo-action-btn btn-del-royal" title="حذف الصورة"><i class="fas fa-trash"></i></a>` : ""}
                   </div>
                 </div>
               </div>
@@ -833,6 +832,17 @@
           </div>
         `;
       });
+    }
+
+    db.ref("pics").on("value", (snap) => {
+      document.getElementById("picsTotalCount").innerText = snap.numChildren();
+      cachedPicsList = [];
+      snap.forEach((c) => {
+        const raw = c.val();
+        const item = (typeof raw === "object" && raw !== null) ? raw : { url: raw };
+        cachedPicsList.unshift({ id: c.key, ...item });
+      });
+      renderGalleryCards();
     }, (err) => {
       document.getElementById("cardsGrid").innerHTML =
         `<div style="padding:12px; color:#b91c1c;">خطأ في تحميل الصور: ${err.message}</div>`;
