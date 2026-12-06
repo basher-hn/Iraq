@@ -1,715 +1,622 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html>
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>الملف الشخصي • Four2</title>
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
-    .p3d-panel {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.72) 0%, rgba(224, 229, 236, 0.94) 60%, rgba(210, 217, 226, 0.96) 100%);
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px;
-      border-top: 1.5px solid #FFFFFF;
-      border-left: 1.5px solid #FFFFFF;
-      border-right: 1px solid #B8BFC9;
-      border-bottom: 1.5px solid #B8BFC9;
-      box-shadow: 7px 7px 15px #B8BFC9, -7px -7px 15px #FFFFFF;
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #f0f2f5;
+      font-family: 'Segoe UI', Tahoma, Helvetica, Arial, sans-serif;
+      color: #050505;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    .clear { clear: both; }
+    .hidden { display: none !important; }
+
+    .fb-shell {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      background-color: #f0f2f5;
+      min-height: 100vh;
+      padding-bottom: 24px;
     }
 
-    .p3d-gloss-bar {
-      background: linear-gradient(180deg, #5dade2 0%, #3498db 48%, #2980b9 52%, #2471a3 100%);
-      color: #FFFFFF;
-      padding: 8px;
-      border-radius: 6px;
-      font-size: 13px;
-      font-weight: bold;
-      border-top: 1px solid rgba(255, 255, 255, 0.85);
-      border-bottom: 1px solid #1b4f72;
-      box-shadow: 0 4px 10px rgba(52, 152, 219, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    /* شريط علوي فيسبوك */
+    .fb-sub-header {
+      background-color: #ffffff;
+      padding: 10px 12px;
+      border-bottom: 1px solid #dddfe2;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      text-align: right;
+    }
+    .fb-back-btn {
+      float: right;
+      width: 34px;
+      height: 34px;
+      line-height: 34px;
+      text-align: center;
+      border-radius: 50%;
+      background-color: #e4e6eb;
+      color: #050505;
+      margin-left: 10px;
     }
 
-    .Be-cover-bg {
-      height: 150px;
-      background-color: #3498db;
+    /* غلاف وصورة بروفايل فيسبوك */
+    .fb-profile-top {
+      background-color: #ffffff;
+      padding-bottom: 12px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    }
+    .fb-cover {
+      height: 185px;
+      background-color: #1877f2;
       background-size: cover;
       background-position: center;
       position: relative;
-      border-radius: 6px;
-      border: 1.5px solid #FFFFFF;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
     }
-
-    .Be-avatar-holder {
+    .fb-avatar-wrap {
       position: absolute;
-      bottom: -38px;
-      right: 12px;
-      width: 84px;
-      height: 84px;
-      background: linear-gradient(145deg, #ffffff, #cbd5e1);
-      border-radius: 6px;
-      padding: 3px;
-      box-shadow: 5px 5px 12px #B8BFC9, -3px -3px 8px #FFFFFF;
-      border: 1px solid #FFFFFF;
+      bottom: -52px;
+      right: 14px;
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      padding: 4px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
     }
-
-    .Be-avatar-holder img {
+    .fb-avatar-wrap img {
       width: 100%;
       height: 100%;
-      border-radius: 6px;
+      border-radius: 50%;
       object-fit: cover;
       display: block;
     }
-
-    .online-status-dot {
+    .fb-online-dot {
       position: absolute;
-      bottom: -3px;
-      left: -3px;
-      width: 14px;
-      height: 14px;
+      bottom: 6px;
+      left: 6px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
-      border: 2px solid #FFFFFF;
+      border: 3px solid #ffffff;
     }
 
-    .Be-user-meta {
-      padding: 46px 8px 6px 8px;
+    .fb-profile-info {
+      padding: 60px 14px 6px 14px;
       text-align: right;
     }
-
-    .Be-name-txt {
-      display: block;
-      font-size: 19px;
-      font-weight: 900;
-      color: #32383e;
+    .fb-profile-name {
+      font-size: 22px;
+      font-weight: 800;
+      color: #050505;
     }
-
-    .Be-rank-badge {
+    .fb-rank-pill {
       display: inline-block;
-      font-size: 11px;
+      background-color: #e7f3ff;
+      color: #1877f2;
+      font-size: 12px;
       font-weight: bold;
-      color: #FFFFFF;
-      background: linear-gradient(180deg, #5dade2, #2980b9);
       padding: 2px 10px;
       border-radius: 6px;
-      margin-top: 4px;
-      border-top: 1px solid #FFFFFF;
-    }
-
-    .p3d-btn-primary {
-      display: inline-block;
-      background: linear-gradient(180deg, #5dade2 0%, #3498db 50%, #2980b9 100%);
-      color: #FFFFFF !important;
-      border-top: 1px solid #FFFFFF;
-      border-bottom: 1px solid #1f618d;
-      padding: 8px 12px;
-      margin: 4px 2px;
-      border-radius: 6px;
-      font-weight: bold;
-      font-size: 12px;
-      box-shadow: 4px 4px 8px #B8BFC9, -3px -3px 6px #FFFFFF;
-      cursor: pointer;
-    }
-
-    .p3d-btn-glass {
-      display: inline-block;
-      background: linear-gradient(180deg, #ffffff 0%, #e4e9f0 50%, #d5dde7 100%);
-      color: #2980b9 !important;
-      border: 1px solid #FFFFFF;
-      padding: 8px 12px;
-      margin: 4px 2px;
-      border-radius: 6px;
-      font-weight: bold;
-      font-size: 12px;
-      box-shadow: 4px 4px 8px #B8BFC9, -3px -3px 6px #FFFFFF;
-      cursor: pointer;
-    }
-
-    .p3d-btn-danger {
-      display: inline-block;
-      background: #E0E5EC;
-      color: #e74c3c !important;
-      border: 1px solid #FFFFFF;
-      padding: 8px 12px;
-      margin: 4px 2px;
-      border-radius: 6px;
-      font-weight: bold;
-      font-size: 12px;
-      box-shadow: 4px 4px 8px #B8BFC9, -3px -3px 6px #FFFFFF;
-      cursor: pointer;
-    }
-
-    .p3d-admin-panel {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.85) 0%, rgba(224, 229, 236, 0.98) 100%);
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px;
-      border-top: 1.5px solid #FFFFFF;
-      border-left: 1.5px solid #FFFFFF;
-      border-right: 4px solid #e74c3c;
-      border-bottom: 1.5px solid #B8BFC9;
-      box-shadow: 7px 7px 15px #B8BFC9, -7px -7px 15px #FFFFFF;
-    }
-
-    .p3d-rank-select {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 8px;
-      margin: 6px 0;
-      border-radius: 6px;
-      border: 1px solid #FFFFFF;
-      background: #E0E5EC;
-      color: #32383e;
-      font-size: 13px;
-      font-weight: bold;
-      box-shadow: inset 3px 3px 6px #B8BFC9, inset -3px -3px 6px #FFFFFF;
-    }
-
-    .bio-well-3d {
-      background: rgba(255, 255, 255, 0.65);
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px 0;
-      border: 1px solid #FFFFFF;
-      box-shadow: inset 3px 3px 6px #B8BFC9, inset -3px -3px 6px #FFFFFF;
-    }
-
-    .Be-info-table {
-      width: 100%;
-      border-collapse: separate;
-      border-spacing: 6px;
-    }
-
-    .Be-grid-cell {
-      width: 50%;
-      background: rgba(255, 255, 255, 0.55);
-      border-radius: 6px;
-      padding: 8px;
-      border: 1px solid #FFFFFF;
-      box-shadow: 3px 3px 6px #B8BFC9, -2px -2px 5px #FFFFFF;
+      margin-right: 6px;
       vertical-align: middle;
     }
-
-    .Be-lbl-txt {
-      display: block;
-      font-size: 10px;
-      color: #5a7d9a;
-      font-weight: bold;
+    .fb-bio-txt {
+      font-size: 14px;
+      color: #65676b;
+      margin-top: 6px;
+      line-height: 1.5;
     }
 
-    .Be-val-txt {
+    /* أزرار البروفايل فيسبوك */
+    .fb-profile-btns {
+      padding: 8px 14px 4px 14px;
+      text-align: right;
+    }
+    .fb-btn-blue {
+      display: inline-block;
+      background-color: #1877f2;
+      color: #ffffff !important;
+      padding: 9px 14px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-weight: bold;
+      margin-left: 6px;
+      margin-bottom: 4px;
+      cursor: pointer;
+    }
+    .fb-btn-gray {
+      display: inline-block;
+      background-color: #e4e6eb;
+      color: #050505 !important;
+      padding: 9px 14px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-weight: bold;
+      margin-left: 6px;
+      margin-bottom: 4px;
+      cursor: pointer;
+    }
+    .fb-btn-red {
+      display: inline-block;
+      background-color: #ffebe8;
+      color: #e41e3f !important;
+      padding: 9px 14px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-weight: bold;
+      margin-left: 6px;
+      margin-bottom: 4px;
+      cursor: pointer;
+    }
+
+    /* بطاقات الأقسام فيسبوك */
+    .fb-section-card {
+      background-color: #ffffff;
+      margin: 8px 0;
+      padding: 12px 14px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      text-align: right;
+    }
+    .fb-sec-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: #050505;
+      margin-bottom: 10px;
+    }
+    .fb-detail-row {
+      font-size: 14px;
+      color: #050505;
+      padding: 6px 0;
+    }
+    .fb-detail-row i {
+      width: 24px;
+      text-align: center;
+      color: #8c939d;
+      margin-left: 8px;
+      font-size: 16px;
+    }
+
+    /* شبكة الأصدقاء فيسبوك (3 أعمدة) */
+    .fb-friend-tile {
+      display: inline-block;
+      width: 31.3%;
+      margin: 1%;
+      vertical-align: top;
+      text-align: right;
+    }
+    .fb-friend-tile img {
+      width: 100%;
+      height: 98px;
+      border-radius: 8px;
+      object-fit: cover;
+      display: block;
+      border: 1px solid #e4e6eb;
+    }
+    .fb-friend-tile span {
       display: block;
       font-size: 12.5px;
-      color: #32383e;
-      font-weight: bold;
-      margin-top: 2px;
-    }
-
-    .Be-music-player {
-      background: rgba(255, 255, 255, 0.55);
-      margin-top: 6px;
-      padding: 8px;
-      border-radius: 6px;
-      border: 1px solid #FFFFFF;
-      box-shadow: inset 2px 2px 5px #B8BFC9;
-    }
-
-    .friend-chip-card {
-      display: inline-block;
-      width: 82px;
-      background: #E0E5EC;
-      border-radius: 6px;
-      padding: 6px;
-      margin: 4px;
-      border: 1px solid #FFFFFF;
-      box-shadow: 4px 4px 8px #B8BFC9, -4px -4px 8px #FFFFFF;
-      text-align: center;
-      vertical-align: top;
-    }
-
-    .friend-chip-card img {
-      width: 54px;
-      height: 54px;
-      border-radius: 6px;
-      object-fit: cover;
-      border: 2px solid #FFFFFF;
-      margin: 0 auto 4px auto;
-      display: block;
-    }
-
-    .friend-chip-name {
-      display: block;
-      font-size: 11px;
-      font-weight: bold;
-      color: #32383e;
+      font-weight: 700;
+      color: #050505;
+      margin-top: 4px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .req-row-3d {
-      background: rgba(255, 255, 255, 0.7);
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px 0;
-      border: 1px solid #FFFFFF;
-      box-shadow: 3px 3px 6px #B8BFC9;
-    }
-
-    .Be-gallery-wrap {
-      text-align: center;
-      padding: 6px;
-      background: rgba(255, 255, 255, 0.45);
-      border-radius: 6px;
-      margin-top: 6px;
-      border: 1px solid #FFFFFF;
-      box-shadow: inset 3px 3px 6px #B8BFC9, inset -3px -3px 6px #FFFFFF;
-    }
-
-    img.Be-gallery-img {
-      width: 72px;
-      height: 72px;
-      margin: 5px;
+    /* شبكة صور العضو */
+    .fb-photo-tile {
+      display: inline-block;
+      width: 31.3%;
+      height: 100px;
+      margin: 1%;
       border-radius: 6px;
       object-fit: cover;
-      border: 2px solid #FFFFFF;
-      box-shadow: 3px 3px 6px #B8BFC9;
-      display: inline-block;
+    }
+
+    .fb-select {
+      width: 100%;
+      padding: 10px;
+      margin: 6px 0;
+      border-radius: 6px;
+      border: 1px solid #ccd0d5;
+      background-color: #f0f2f5;
+      font-size: 13.5px;
+      font-weight: bold;
+    }
+
+    .fb-toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #1c1e21;
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      z-index: 99999;
+      display: none;
     }
   </style>
 </head>
 <body>
-  <div class="wrapper">
-    <div id="site-header"></div>
 
-    <div id="profileContainer">
-      <div class="p3d-panel" style="text-align:center;">جاري تحميل البروفايل...</div>
-    </div>
-
-    <div id="site-footer"></div>
+<div class="fb-shell">
+  <div class="fb-sub-header">
+    <a href="index.html" class="fb-back-btn"><i class="fas fa-arrow-right"></i></a>
+    <b id="topHeaderName" style="font-size:16px; line-height:34px;">الملف الشخصي</b>
+    <a href="index.html" style="float:left; color:#1877f2; font-weight:bold; line-height:34px; font-size:13.5px;">الرئيسية</a>
+    <div class="clear"></div>
   </div>
 
-  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
-  <script src="layout.js?v=2"></script>
-  <script>
-    const targetUid = getParam("uid");
-    const DEFAULT_COVER = "https://img.wapka.org/00gyo6.png";
-    let loggedUser = null;
-    let loggedProfile = { name: "عضو", avatar: DEFAULT_AVATAR };
+  <div id="fbProfileContent">
+    <div class="fb-section-card" style="text-align:center; color:#65676b;">جاري تحميل الملف الشخصي...</div>
+  </div>
+</div>
 
-    function getCleanPicUrl(val) {
-      if (!val) return DEFAULT_AVATAR;
-      if (typeof val === "string" && val.startsWith("http")) return val;
-      if (typeof val === "object") {
-        const direct = val.url || val.image || val.img || val.link || val.src || val.photo || val.display_url;
-        if (direct && typeof direct === "string" && direct.startsWith("http")) return direct;
-        for (const k in val) {
-          if (typeof val[k] === "string" && val[k].startsWith("http") && !val[k].includes("avatar")) {
-            return val[k];
-          }
+<div id="fbToast" class="fb-toast"></div>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyAcWT6udXyxaO-NX85N1v-PFTzVJ9---NM",
+    authDomain: "onchat-ef657.firebaseapp.com",
+    databaseURL: "https://onchat-ef657-default-rtdb.firebaseio.com",
+    projectId: "onchat-ef657",
+    storageBucket: "onchat-ef657.appspot.com",
+    messagingSenderId: "633382463794",
+    appId: "1:633382463794:web:b400aefd8dc6c905390f2b"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const auth = firebase.auth();
+  const db = firebase.database();
+
+  const ADMIN_UID = "otdlWaB35AS5cNtnAo2VuUebadz2";
+  const DEFAULT_AVATAR = "https://i.imgur.com/3VuCLtW.png";
+  const DEFAULT_COVER = "https://img.wapka.org/00gyo6.png";
+  const targetUid = new URLSearchParams(window.location.search).get("uid");
+
+  let loggedUser = null;
+  let loggedProfile = { name: "عضو", avatar: DEFAULT_AVATAR };
+
+  function showFbToast(txt) {
+    const el = document.getElementById("fbToast");
+    el.innerText = txt;
+    el.style.display = "block";
+    setTimeout(() => { el.style.display = "none"; }, 3200);
+  }
+
+  function getNameColorStyle(rank) {
+    const r = (rank || "").trim();
+    if (r.includes("المؤسس")) return "color:#d97706;";
+    if (r.includes("مشرف")) return "color:#c0392b;";
+    if (r.includes("مراقب")) return "color:#16a34a;";
+    if (r.includes("VIP")) return "color:#8e44ad;";
+    if (r.includes("مصمم")) return "color:#0284c7;";
+    return "color:#050505;";
+  }
+
+  auth.onAuthStateChanged((user) => {
+    loggedUser = user;
+    if (user) {
+      db.ref("users/" + user.uid).on("value", (s) => {
+        if (s.val()) {
+          loggedProfile.name = s.val().name || "عضو";
+          loggedProfile.avatar = s.val().avatar || DEFAULT_AVATAR;
         }
-      }
-      return DEFAULT_AVATAR;
+      });
     }
 
-    auth.onAuthStateChanged((user) => {
-      loggedUser = user;
-      if (user) {
-        db.ref("users/" + user.uid).on("value", (s) => {
-          if (s.val()) {
-            loggedProfile.name = s.val().name || "عضو";
-            loggedProfile.avatar = s.val().avatar || DEFAULT_AVATAR;
-          }
-        });
-      }
+    const uidToLoad = targetUid || (user ? user.uid : null);
+    if (!uidToLoad) {
+      window.location.href = "sign-in.html";
+      return;
+    }
 
-      const uidToLoad = targetUid || (user ? user.uid : null);
-      if (!uidToLoad) {
-        window.location.href = "sign-in.html";
+    db.ref("users/" + uidToLoad).on("value", (snap) => {
+      const u = snap.val();
+      const box = document.getElementById("fbProfileContent");
+      if (!u) {
+        box.innerHTML = `<div class="fb-section-card" style="text-align:center;">الحساب غير موجود.</div>`;
         return;
       }
 
-      db.ref("users/" + uidToLoad).on("value", (snap) => {
-        const u = snap.val();
-        const box = document.getElementById("profileContainer");
-        if (!u) {
-          box.innerHTML = `<div class="p3d-panel" style="text-align:center;">العضو غير موجود أو تم حذف حسابه.</div>`;
-          return;
-        }
+      document.getElementById("topHeaderName").innerText = u.name || "الملف الشخصي";
+      const isOnline = u.lastSeen && (Date.now() - u.lastSeen) < 180000;
+      const isMyProfile = user && user.uid === uidToLoad;
+      const iAmAdmin = user && user.uid === ADMIN_UID;
+      const shortId = uidToLoad.substring(0, 6).toUpperCase();
+      const nameColor = getNameColorStyle(u.rank);
 
-        const isOnline = u.lastSeen && (Date.now() - u.lastSeen) < 180000;
-        const isMyProfile = user && user.uid === uidToLoad;
-        const iAmAdmin = user && typeof isSuperAdmin === "function" && isSuperAdmin(user.uid);
-        const shortId = uidToLoad.substring(0, 6).toUpperCase();
-        const nameStyle = typeof getUserNameStyle === "function" ? getUserNameStyle(u.rank) : "";
+      let actionBtns = "";
+      if (isMyProfile) {
+        actionBtns = `
+          <a href="pic.html" class="fb-btn-blue"><i class="fas fa-plus"></i> إضافة إلى القصة</a>
+          <a href="edit-profile.html" class="fb-btn-gray"><i class="fas fa-pen"></i> تعديل الملف الشخصي</a>
+        `;
+      } else if (user) {
+        actionBtns = `
+          <span id="fbFriendBtnSlot"></span>
+          <a href="masegs.html?to=${uidToLoad}" class="fb-btn-gray"><i class="fab fa-facebook-messenger"></i> مراسلة</a>
+        `;
+      }
 
-        let baseActions = "";
-        if (isMyProfile) {
-          baseActions = `
-            <a href="edit-profile.html" class="p3d-btn-primary"><i class="fas fa-user-gear"></i> تعديل الحساب</a>
-            <a href="pic.html" class="p3d-btn-glass"><i class="fas fa-camera"></i> رفع صورة</a>
-          `;
-        } else if (user) {
-          baseActions = `
-            <a href="masegs.html?to=${uidToLoad}" class="p3d-btn-glass"><i class="fas fa-envelope"></i> مراسلة خاصة</a>
-            <span id="friendActionSlot"></span>
-          `;
-        }
-
-        let adminControlHtml = "";
-        if (iAmAdmin) {
-          const cleanRank = (u.rank || "عضو").trim();
-          adminControlHtml = `
-            <div class="p3d-admin-panel">
-              <div class="p3d-gloss-bar" style="margin-bottom:6px;">
-                <i class="fas fa-shield-halved"></i> تحكم الإدارة بالحساب
-              </div>
-
-              <label style="font-size:12px; font-weight:bold; color:#32383e;">ترقية / تغيير رتبة العضو (تلوّن اسم المشترك):</label>
-              <select id="adminRankSelect" class="p3d-rank-select">
-                <option value="عضو" ${cleanRank === "عضو" ? "selected" : ""}>عضو (لون افتراضي)</option>
-                <option value="مصمم" ${cleanRank === "مصمم" ? "selected" : ""}>مصمم (لون أزرق فيروزي)</option>
-                <option value="VIP" ${cleanRank === "VIP" ? "selected" : ""}>VIP (لون بنفسجي ملكي)</option>
-                <option value="مراقب" ${cleanRank === "مراقب" ? "selected" : ""}>مراقب (لون أخضر زمردي)</option>
-                <option value="مشرف عام" ${cleanRank === "مشرف عام" ? "selected" : ""}>مشرف عام (لون أحمر عنابي)</option>
-                <option value="المؤسس" ${cleanRank === "المؤسس" ? "selected" : ""}>المؤسس (لون ذهبي ملكي)</option>
-              </select>
-
-              <a href="javascript:void(0)" onclick="applyMemberRank('${uidToLoad}', '${(u.name || 'عضو').replace(/'/g, '')}')" class="p3d-btn-primary" style="display:block; text-align:center; margin:4px 0;">
-                <i class="fas fa-check"></i> حفظ الرتبة واللون
-              </a>
-
-              ${!isMyProfile ? `
-                <div id="adminBanAndDeleteSlot" style="margin-top:6px; padding-top:6px; border-top:1px dashed #B8BFC9; text-align:center;"></div>
-              ` : ""}
+      // لوحة تحكم الأدمن المخفية بالأسفل (تظهر للمؤسس فقط)
+      let adminBottomHtml = "";
+      if (iAmAdmin) {
+        const cleanRank = (u.rank || "عضو").trim();
+        adminBottomHtml = `
+          <div class="fb-section-card" style="border-top:3px solid #e41e3f;">
+            <div class="fb-sec-title"><i class="fas fa-shield-halved" style="color:#e41e3f;"></i> تحكم الإدارة بالحساب</div>
+            <label style="font-size:12.5px; color:#65676b; font-weight:bold;">تغيير رتبة العضو (يلوّن اسم المشترك):</label>
+            <select id="fbAdminRankSel" class="fb-select">
+              <option value="عضو" ${cleanRank === "عضو" ? "selected" : ""}>عضو</option>
+              <option value="مصمم" ${cleanRank === "مصمم" ? "selected" : ""}>مصمم</option>
+              <option value="VIP" ${cleanRank === "VIP" ? "selected" : ""}>VIP</option>
+              <option value="مراقب" ${cleanRank === "مراقب" ? "selected" : ""}>مراقب</option>
+              <option value="مشرف عام" ${cleanRank === "مشرف عام" ? "selected" : ""}>مشرف عام</option>
+              <option value="المؤسس" ${cleanRank === "المؤسس" ? "selected" : ""}>المؤسس</option>
+            </select>
+            <div onclick="saveFbRank('${uidToLoad}', '${(u.name || 'عضو').replace(/'/g, '')}')" class="fb-btn-blue" style="display:block; text-align:center; margin:6px 0;">
+              <i class="fas fa-check"></i> حفظ الرتبة واللون
             </div>
-          `;
-        }
-
-        let musicHtml = `
-          <div class="Be-music-player">
-            <div style="font-weight:bold; font-size:12px; color:#334155;">
-              <i class="fas fa-music" style="color:#3498db;"></i> ${u.songTitle || "أغنيتي المفضلة - كلاسيكي"}
-            </div>
-            ${u.songUrl ? `<audio controls style="width:100%; height:32px; margin-top:6px;"><source src="${u.songUrl}" type="audio/mpeg"></audio>` : ""}
+            ${!isMyProfile ? `<div id="fbAdminDangerSlot" style="margin-top:8px;"></div>` : ""}
           </div>
         `;
+      }
 
-        box.innerHTML = `
-          <div class="p3d-panel">
-            <div class="Be-cover-bg" style="background-image: url('${u.cover || DEFAULT_COVER}');">
-              <div class="Be-avatar-holder">
-                <img src="${u.avatar || DEFAULT_AVATAR}" alt="${u.name}" />
-                <span class="online-status-dot" style="background:${isOnline ? '#2ecc71' : '#94a3b8'};"></span>
-              </div>
-            </div>
-
-            <div class="Be-user-meta">
-              <span class="Be-name-txt" style="${nameStyle}">${u.name}</span>
-              <span class="Be-rank-badge">${u.rank || "عضو"}</span>
-              <span id="bannedTagSlot"></span>
-            </div>
-
-            <div style="margin:6px 0;">${baseActions}</div>
-
-            <div class="bio-well-3d">
-              <b style="font-size:12px; color:#3498db;"><i class="fas fa-quote-right"></i> النبذة الشخصية:</b>
-              <div style="margin-top:4px; font-size:12.5px; color:#455a64; font-weight:bold;">${u.bio || "أهلاً بكم في بروفايلي!"}</div>
-            </div>
-
-            <table class="Be-info-table">
-              <tr>
-                <td class="Be-grid-cell">
-                  <span class="Be-lbl-txt"><i class="fas fa-id-card" style="color:#3498db;"></i> الأيدي</span>
-                  <span class="Be-val-txt">#${shortId}</span>
-                </td>
-                <td class="Be-grid-cell">
-                  <span class="Be-lbl-txt"><i class="fas fa-user-group" style="color:#3498db;"></i> الأصدقاء</span>
-                  <span class="Be-val-txt" id="profileFriendsCnt">0 صديق</span>
-                </td>
-              </tr>
-              <tr>
-                <td class="Be-grid-cell">
-                  <span class="Be-lbl-txt"><i class="fas fa-location-dot" style="color:#3498db;"></i> الدولة</span>
-                  <span class="Be-val-txt">${u.country || "العراق"}</span>
-                </td>
-                <td class="Be-grid-cell">
-                  <span class="Be-lbl-txt"><i class="fas fa-venus-mars" style="color:#3498db;"></i> الجنس</span>
-                  <span class="Be-val-txt">${u.gender || "غير محدد"}</span>
-                </td>
-              </tr>
-            </table>
-
-            ${musicHtml}
-          </div>
-
-          <div id="incomingRequestsPanel" class="p3d-panel hidden">
-            <div class="p3d-gloss-bar" style="margin-bottom:6px;">
-              <i class="fas fa-user-plus"></i> طلبات الصداقة الواردة (<span id="reqTotalCnt">0</span>)
-            </div>
-            <div id="incomingRequestsList"></div>
-          </div>
-
-          <div class="p3d-panel">
-            <div class="p3d-gloss-bar" style="margin-bottom:6px;">
-              <i class="fas fa-user-group"></i> أصدقاء ${u.name} (<span id="friendsBoxCnt">0</span>)
-            </div>
-            <div style="text-align:center;" id="userFriendsList">
-              <div style="font-size:12px; color:#5a7d9a; padding:6px;">جاري تحميل الأصدقاء...</div>
+      box.innerHTML = `
+        <div class="fb-profile-top">
+          <div class="fb-cover" style="background-image:url('${u.cover || DEFAULT_COVER}');">
+            <div class="fb-avatar-wrap">
+              <img src="${u.avatar || DEFAULT_AVATAR}" />
+              <span class="fb-online-dot" style="background:${isOnline ? '#31a24c' : '#bec3c9'};"></span>
             </div>
           </div>
 
-          <div class="p3d-panel">
-            <div class="p3d-gloss-bar">
-              <i class="fas fa-images"></i> صور ${u.name} (<span id="userPicsCount">0</span>)
-            </div>
-            <div class="Be-gallery-wrap" id="userPhotosBox">جاري تحميل الصور...</div>
+          <div class="fb-profile-info">
+            <span class="fb-profile-name" style="${nameColor}">${u.name}</span>
+            <span class="fb-rank-pill">${u.rank || "عضو"}</span>
+            <span id="fbBannedBadge"></span>
+            <div class="fb-bio-txt">${u.bio || "مرحباً بكم في صفحتي الشخصية على Four2"}</div>
           </div>
 
-          ${adminControlHtml}
-        `;
+          <div class="fb-profile-btns">${actionBtns}</div>
+        </div>
 
-        if (iAmAdmin) {
-          setupAdminControlsForTarget(uidToLoad, u, isMyProfile);
+        <!-- قسم حول (التفاصيل) -->
+        <div class="fb-section-card">
+          <div class="fb-sec-title">التفاصيل</div>
+          <div class="fb-detail-row"><i class="fas fa-house-chimney"></i> يقيم في <b>${u.country || "العراق"}</b></div>
+          <div class="fb-detail-row"><i class="fas fa-user"></i> الجنس: <b>${u.gender || "غير محدد"}</b></div>
+          <div class="fb-detail-row"><i class="fas fa-id-badge"></i> معرف الحساب: <b>#${shortId}</b></div>
+          <div class="fb-detail-row"><i class="fas fa-music"></i> ${u.songTitle || "أغنيتي المفضلة - كلاسيكي"}</div>
+          ${u.songUrl ? `<audio controls style="width:100%; height:34px; margin-top:6px;"><source src="${u.songUrl}" type="audio/mpeg"></audio>` : ""}
+        </div>
+
+        <!-- طلبات الصداقة الواردة -->
+        <div id="fbIncomingReqsCard" class="fb-section-card hidden">
+          <div class="fb-sec-title">طلبات الصداقة (<span id="fbReqCnt">0</span>)</div>
+          <div id="fbReqList"></div>
+        </div>
+
+        <!-- الأصدقاء -->
+        <div class="fb-section-card">
+          <div class="fb-sec-title">
+            الأصدقاء
+            <span id="fbFriendsSub" style="display:block; font-size:13px; font-weight:normal; color:#65676b;">0 صديق</span>
+          </div>
+          <div id="fbFriendsGrid"></div>
+        </div>
+
+        <!-- الصور -->
+        <div class="fb-section-card">
+          <div class="fb-sec-title">الصور (<span id="fbPicsCnt">0</span>)</div>
+          <div id="fbPhotosGrid"></div>
+        </div>
+
+        <!-- منشورات العضو -->
+        <div class="fb-section-card">
+          <div class="fb-sec-title">المنشورات</div>
+          <div id="fbUserWallPosts"></div>
+        </div>
+
+        ${adminBottomHtml}
+      `;
+
+      if (iAmAdmin) initFbAdminTools(uidToLoad, u, isMyProfile);
+      initFbFriends(uidToLoad, u, isMyProfile);
+      initFbPhotos(uidToLoad, u.name);
+      initFbUserPosts(uidToLoad, u);
+    });
+  });
+
+  function initFbAdminTools(uid, userData, isMyProfile) {
+    db.ref("banned/" + uid).on("value", (s) => {
+      const isBanned = s.exists();
+      const bEl = document.getElementById("fbBannedBadge");
+      if (bEl) {
+        bEl.innerHTML = isBanned ? `<span style="background:#e41e3f; color:#fff; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:bold;">محظور</span>` : "";
+      }
+      if (!isMyProfile) {
+        const slot = document.getElementById("fbAdminDangerSlot");
+        const safeName = (userData.name || "عضو").replace(/'/g, "");
+        if (slot) {
+          slot.innerHTML = `
+            <span onclick="toggleFbBan('${uid}', '${safeName}', ${isBanned})" class="${isBanned ? 'fb-btn-blue' : 'fb-btn-red'}" style="width:47%; text-align:center;">
+              <i class="fas ${isBanned ? 'fa-unlock' : 'fa-ban'}"></i> ${isBanned ? 'فك الحظر' : 'حظر وطرد'}
+            </span>
+            <span onclick="deleteFbMember('${uid}', '${safeName}')" class="fb-btn-red" style="width:47%; text-align:center;">
+              <i class="fas fa-trash"></i> حذف الحساب
+            </span>
+          `;
         }
+      }
+    });
+  }
 
-        setupFriendshipSystem(uidToLoad, u, isMyProfile);
-        loadUserPhotos(uidToLoad, u.name);
-      });
+  function saveFbRank(uid, name) {
+    const r = document.getElementById("fbAdminRankSel").value;
+    db.ref("users/" + uid + "/rank").set(r).then(() => {
+      showFbToast(`تم تحديث رتبة (${name}) إلى ${r}`);
+    });
+  }
+
+  function toggleFbBan(uid, name, isBanned) {
+    if (uid === ADMIN_UID) return;
+    if (isBanned) {
+      db.ref("banned/" + uid).remove().then(() => showFbToast(`تم رفع الحظر عن ${name}`));
+    } else if (confirm(`حظر وطرد (${name}) من الموقع؟`)) {
+      db.ref("banned/" + uid).set({ name: name, ts: Date.now() });
+      db.ref("users/" + uid + "/lastSeen").set(0);
+      showFbToast(`تم حظر وطرد ${name}`);
+    }
+  }
+
+  function deleteFbMember(uid, name) {
+    if (uid === ADMIN_UID) return;
+    if (confirm(`حذف حساب (${name}) نهائياً؟`)) {
+      db.ref("users/" + uid).remove();
+      db.ref("banned/" + uid).set({ name: name, deleted: true, ts: Date.now() });
+      showFbToast(`تم حذف ${name}`);
+      setTimeout(() => { window.location.href = "users.html"; }, 1000);
+    }
+  }
+
+  function initFbFriends(profileUid, profileData, isMyProfile) {
+    db.ref("friends/" + profileUid).on("value", (snap) => {
+      const arr = [];
+      snap.forEach((c) => { if (c.val()) arr.push({ uid: c.key, ...c.val() }); });
+      document.getElementById("fbFriendsSub").innerText = arr.length + " صديق";
+      const grid = document.getElementById("fbFriendsGrid");
+      if (!arr.length) {
+        grid.innerHTML = `<div style="font-size:13px; color:#65676b;">لا يوجد أصدقاء بعد.</div>`;
+        return;
+      }
+      grid.innerHTML = arr.slice(0, 6).map((f) => `
+        <a href="profile.html?uid=${f.uid}" class="fb-friend-tile">
+          <img src="${f.avatar || DEFAULT_AVATAR}" />
+          <span>${f.name || "عضو"}</span>
+        </a>
+      `).join("");
     });
 
-    function setupAdminControlsForTarget(uid, userData, isMyProfile) {
-      db.ref("banned/" + uid).on("value", (bSnap) => {
-        const isBanned = bSnap.exists();
-        const tagSlot = document.getElementById("bannedTagSlot");
-        if (tagSlot) {
-          tagSlot.innerHTML = isBanned
-            ? `<span style="display:inline-block; background:#e74c3c; color:#FFFFFF; padding:2px 8px; border-radius:6px; font-size:10.5px; font-weight:bold; margin-right:4px;">محظور</span>`
-            : "";
-        }
-
-        if (!isMyProfile) {
-          const actionSlot = document.getElementById("adminBanAndDeleteSlot");
-          if (actionSlot) {
-            const safeName = (userData.name || "عضو").replace(/'/g, "");
-            actionSlot.innerHTML = `
-              <a href="javascript:void(0)" onclick="toggleBanFromProfile('${uid}', '${safeName}', ${isBanned})" class="${isBanned ? 'p3d-btn-primary' : 'p3d-btn-danger'}" style="width:45%; text-align:center;">
-                <i class="fas ${isBanned ? 'fa-unlock' : 'fa-ban'}"></i> ${isBanned ? 'فك الحظر' : 'حظر وطرد'}
-              </a>
-              <a href="javascript:void(0)" onclick="deleteMemberFromProfile('${uid}', '${safeName}')" class="p3d-btn-danger" style="width:45%; text-align:center;">
-                <i class="fas fa-trash"></i> حذف المشترك
-              </a>
-            `;
-          }
-        }
+    if (isMyProfile && loggedUser) {
+      db.ref("friendRequests/" + loggedUser.uid).on("value", (snap) => {
+        const card = document.getElementById("fbIncomingReqsCard");
+        const list = document.getElementById("fbReqList");
+        const reqs = [];
+        snap.forEach((c) => { if (c.val()) reqs.push({ uid: c.key, ...c.val() }); });
+        if (!reqs.length) return card.classList.add("hidden");
+        card.classList.remove("hidden");
+        document.getElementById("fbReqCnt").innerText = reqs.length;
+        list.innerHTML = reqs.map((r) => `
+          <div style="padding:8px 0; border-bottom:1px solid #e4e6eb;">
+            <img src="${r.avatar || DEFAULT_AVATAR}" style="float:right; width:46px; height:46px; border-radius:50%; object-fit:cover; margin-left:10px;" />
+            <div style="overflow:hidden;">
+              <b style="display:block; font-size:14px; margin-bottom:4px;">${r.name || "عضو"}</b>
+              <span onclick="acceptFbReq('${r.uid}','${(r.name||'عضو').replace(/'/g,'')}','${r.avatar||DEFAULT_AVATAR}')" class="fb-btn-blue" style="padding:6px 14px;">تأكيد</span>
+              <span onclick="db.ref('friendRequests/'+loggedUser.uid+'/${r.uid}').remove()" class="fb-btn-gray" style="padding:6px 14px;">حذف</span>
+            </div>
+            <div class="clear"></div>
+          </div>
+        `).join("");
       });
-    }
-
-    function applyMemberRank(uid, memberName) {
-      const sel = document.getElementById("adminRankSelect");
-      if (!sel) return;
-      const chosenRank = sel.value;
-      db.ref("users/" + uid + "/rank").set(chosenRank).then(() => {
-        if (typeof pushNotification === "function") {
-          pushNotification(uid, `تمت ترقيتك من قبل الإدارة إلى رتبة: ${chosenRank}`, `profile.html?uid=${uid}`, "fas fa-award");
-        }
-        showMsg(`تم تحديث رتبة (${memberName}) إلى "${chosenRank}" وتلوين اسمه!`);
-      }).catch((e) => showMsg("خطأ: " + e.message, true));
-    }
-
-    function toggleBanFromProfile(uid, memberName, currentlyBanned) {
-      if (typeof isSuperAdmin === "function" && isSuperAdmin(uid)) return;
-      if (currentlyBanned) {
-        db.ref("banned/" + uid).remove().then(() => showMsg(`تم رفع الحظر عن (${memberName}) بنجاح.`));
-      } else {
-        if (confirm(`هل أنت متأكد من حظر وطرد (${memberName}) من الموقع؟`)) {
-          db.ref("banned/" + uid).set({ name: memberName, ts: Date.now() });
-          db.ref("users/" + uid + "/lastSeen").set(0);
-          showMsg(`تم طرد وحظر (${memberName}) من الموقع!`);
-        }
-      }
-    }
-
-    function deleteMemberFromProfile(uid, memberName) {
-      if (typeof isSuperAdmin === "function" && isSuperAdmin(uid)) return;
-      if (confirm(`تحذير: هل تريد حذف حساب وبيانات (${memberName}) نهائياً؟`)) {
-        db.ref("users/" + uid).remove();
-        db.ref("banned/" + uid).set({ name: memberName, deleted: true, ts: Date.now() });
-        showMsg(`تم حذف حساب (${memberName}) وطرده نهائياً.`);
-        setTimeout(() => { window.location.href = "users.html"; }, 1200);
-      }
-    }
-
-    function setupFriendshipSystem(profileUid, profileData, isMyProfile) {
-      db.ref("friends/" + profileUid).on("value", (snap) => {
-        const listBox = document.getElementById("userFriendsList");
-        const cntTop = document.getElementById("profileFriendsCnt");
-        const cntBox = document.getElementById("friendsBoxCnt");
-
-        const arr = [];
-        snap.forEach((c) => {
-          const val = c.val();
-          if (val && typeof val === "object") arr.push({ uid: c.key, ...val });
-        });
-
-        if (cntTop) cntTop.innerText = arr.length + " صديق";
-        if (cntBox) cntBox.innerText = arr.length;
-
-        if (!listBox) return;
-        if (!arr.length) {
-          listBox.innerHTML = `<div style="font-size:12px; color:#5a7d9a; padding:6px;">لا يوجد أصدقاء مضافون بعد.</div>`;
+    } else if (loggedUser && !isMyProfile) {
+      const slot = document.getElementById("fbFriendBtnSlot");
+      db.ref("friends/" + loggedUser.uid + "/" + profileUid).on("value", (f) => {
+        if (f.exists()) {
+          slot.innerHTML = `<span onclick="removeFbFriend('${profileUid}')" class="fb-btn-gray"><i class="fas fa-user-check"></i> أصدقاء</span>`;
           return;
         }
-
-        let html = "";
-        arr.forEach((f) => {
-          html += `
-            <a href="profile.html?uid=${f.uid}" class="friend-chip-card" title="${f.name || 'صديق'}">
-              <img src="${f.avatar || DEFAULT_AVATAR}" />
-              <span class="friend-chip-name">${f.name || "عضو"}</span>
-            </a>
-          `;
-        });
-        listBox.innerHTML = html;
-      });
-
-      if (isMyProfile && loggedUser) {
-        db.ref("friendRequests/" + loggedUser.uid).on("value", (snap) => {
-          const panel = document.getElementById("incomingRequestsPanel");
-          const listEl = document.getElementById("incomingRequestsList");
-          const cntEl = document.getElementById("reqTotalCnt");
-          if (!panel || !listEl) return;
-
-          const reqs = [];
-          snap.forEach((c) => {
-            const val = c.val();
-            if (val && typeof val === "object") reqs.push({ uid: c.key, ...val });
-          });
-
-          if (!reqs.length) {
-            panel.classList.add("hidden");
-            return;
+        db.ref("friendRequests/" + profileUid + "/" + loggedUser.uid).on("value", (out) => {
+          if (out.exists()) {
+            slot.innerHTML = `<span onclick="db.ref('friendRequests/${profileUid}/'+loggedUser.uid).remove()" class="fb-btn-gray"><i class="fas fa-user-clock"></i> إلغاء الطلب</span>`;
+          } else {
+            slot.innerHTML = `<span onclick="sendFbReq('${profileUid}')" class="fb-btn-blue"><i class="fas fa-user-plus"></i> إضافة صديق</span>`;
           }
-
-          panel.classList.remove("hidden");
-          if (cntEl) cntEl.innerText = reqs.length;
-
-          let rHtml = "";
-          reqs.forEach((r) => {
-            const safeName = (r.name || "عضو").replace(/'/g, "");
-            const safeAv = (r.avatar || DEFAULT_AVATAR).replace(/'/g, "");
-            const mySafeName = (loggedProfile.name || "عضو").replace(/'/g, "");
-            const mySafeAv = (loggedProfile.avatar || DEFAULT_AVATAR).replace(/'/g, "");
-
-            rHtml += `
-              <div class="req-row-3d">
-                <a href="profile.html?uid=${r.uid}">
-                  <img src="${safeAv}" class="avatar-sm" />
-                  <span style="font-size:13px; font-weight:bold; color:#32383e;">${safeName}</span>
-                </a>
-                <div style="float:left;">
-                  <a href="javascript:void(0)" onclick="acceptFriendReq('${r.uid}','${mySafeName}','${mySafeAv}','${safeName}','${safeAv}')" class="p3d-btn-primary" style="padding:5px 10px; margin:0;">
-                    <i class="fas fa-check"></i> قبول
-                  </a>
-                  <a href="javascript:void(0)" onclick="declineFriendReq('${r.uid}')" class="p3d-btn-danger" style="padding:5px 10px; margin:0;">
-                    <i class="fas fa-xmark"></i>
-                  </a>
-                </div>
-                <div class="clear"></div>
-              </div>
-            `;
-          });
-          listEl.innerHTML = rHtml;
         });
+      });
+    }
+  }
+
+  function sendFbReq(toUid) {
+    db.ref("friendRequests/" + toUid + "/" + loggedUser.uid).set({
+      uid: loggedUser.uid, name: loggedProfile.name, avatar: loggedProfile.avatar, ts: Date.now()
+    }).then(() => showFbToast("تم إرسال طلب الصداقة"));
+  }
+
+  function acceptFbReq(fromUid, fromName, fromAv) {
+    const now = Date.now();
+    db.ref("friends/" + loggedUser.uid + "/" + fromUid).set({ uid: fromUid, name: fromName, avatar: fromAv, ts: now });
+    db.ref("friends/" + fromUid + "/" + loggedUser.uid).set({ uid: loggedUser.uid, name: loggedProfile.name, avatar: loggedProfile.avatar, ts: now });
+    db.ref("friendRequests/" + loggedUser.uid + "/" + fromUid).remove();
+    showFbToast("أصبحتما أصدقاء الآن!");
+  }
+
+  function removeFbFriend(fUid) {
+    if (confirm("إلغاء الصداقة؟")) {
+      db.ref("friends/" + loggedUser.uid + "/" + fUid).remove();
+      db.ref("friends/" + fUid + "/" + loggedUser.uid).remove();
+    }
+  }
+
+  function initFbPhotos(uid, name) {
+    db.ref("pics").on("value", (snap) => {
+      const arr = [];
+      snap.forEach((c) => {
+        const v = c.val();
+        if (v && (v.uid === uid || v.author === name)) arr.unshift({ id: c.key, ...v });
+      });
+      document.getElementById("fbPicsCnt").innerText = arr.length;
+      const grid = document.getElementById("fbPhotosGrid");
+      if (!arr.length) {
+        grid.innerHTML = `<div style="font-size:13px; color:#65676b;">لا توجد صور مرفوعة بعد.</div>`;
         return;
       }
+      grid.innerHTML = arr.slice(0, 6).map((p) => `
+        <a href="download-pic.html?id=${p.id}"><img src="${p.url || p.image}" class="fb-photo-tile" /></a>
+      `).join("");
+    });
+  }
 
-      if (loggedUser && !isMyProfile) {
-        const slot = document.getElementById("friendActionSlot");
-        if (!slot) return;
-
-        db.ref("friends/" + loggedUser.uid + "/" + profileUid).on("value", (fSnap) => {
-          if (fSnap.exists()) {
-            slot.innerHTML = `
-              <a href="javascript:void(0)" onclick="removeFriend('${profileUid}')" class="p3d-btn-danger">
-                <i class="fas fa-user-check"></i> أصدقاء (إلغاء)
-              </a>
-            `;
-            return;
-          }
-
-          db.ref("friendRequests/" + profileUid + "/" + loggedUser.uid).on("value", (outSnap) => {
-            if (outSnap.exists()) {
-              slot.innerHTML = `
-                <a href="javascript:void(0)" onclick="cancelFriendReq('${profileUid}')" class="p3d-btn-glass">
-                  <i class="fas fa-clock"></i> تم إرسال الطلب (إلغاء)
-                </a>
-              `;
-              return;
-            }
-
-            db.ref("friendRequests/" + loggedUser.uid + "/" + profileUid).on("value", (inSnap) => {
-              const mySafeName = (loggedProfile.name || "عضو").replace(/'/g, "");
-              const mySafeAv = (loggedProfile.avatar || DEFAULT_AVATAR).replace(/'/g, "");
-              const hisSafeName = (profileData.name || "عضو").replace(/'/g, "");
-              const hisSafeAv = (profileData.avatar || DEFAULT_AVATAR).replace(/'/g, "");
-
-              if (inSnap.exists()) {
-                slot.innerHTML = `
-                  <a href="javascript:void(0)" onclick="acceptFriendReq('${profileUid}','${mySafeName}','${mySafeAv}','${hisSafeName}','${hisSafeAv}')" class="p3d-btn-primary">
-                    <i class="fas fa-user-check"></i> قبول الصداقة
-                  </a>
-                `;
-              } else {
-                slot.innerHTML = `
-                  <a href="javascript:void(0)" onclick="sendFriendReq('${profileUid}','${mySafeName}','${mySafeAv}')" class="p3d-btn-primary">
-                    <i class="fas fa-user-plus"></i> إضافة صديق
-                  </a>
-                `;
-              }
-            });
-          });
-        });
-      }
-    }
-
-    function loadUserPhotos(uid, userName) {
-      db.ref("pics").on("value", (snap) => {
-        const gBox = document.getElementById("userPhotosBox");
-        const cntEl = document.getElementById("userPicsCount");
-        if (!gBox) return;
-
-        const pics = [];
-        snap.forEach((c) => {
-          const raw = c.val();
-          const item = (typeof raw === "object" && raw !== null) ? raw : { url: raw };
-          if (item.uid === uid || (userName && item.author === userName) || !item.uid) {
-            pics.unshift({ id: c.key, ...item });
-          }
-        });
-
-        const latestSix = pics.slice(0, 6);
-        if (cntEl) cntEl.innerText = latestSix.length;
-
-        if (!latestSix.length) {
-          gBox.innerHTML = `<div style="font-size:12px; color:#5a7d9a; padding:8px;">لا توجد صور مرفوعة لهذا العضو بعد.</div>`;
-          return;
-        }
-
-        let html = "";
-        latestSix.forEach((p) => {
-          const imgSrc = getCleanPicUrl(p);
-          html += `
-            <a href="download-pic.html?id=${p.id}" title="${p.title || 'صورة'}">
-              <img src="${imgSrc}" class="Be-gallery-img" />
-            </a>
-          `;
-        });
-        gBox.innerHTML = html;
+  function initFbUserPosts(uid, uData) {
+    db.ref("wall").on("value", (snap) => {
+      const list = [];
+      snap.forEach((c) => {
+        const v = c.val();
+        if (v && v.uid === uid) list.unshift({ key: c.key, ...v });
       });
-    }
-  </script>
+      const box = document.getElementById("fbUserWallPosts");
+      if (!list.length) {
+        box.innerHTML = `<div style="font-size:13px; color:#65676b;">لا توجد منشورات لهذا العضو بعد.</div>`;
+        return;
+      }
+      box.innerHTML = list.slice(0, 10).map((p) => `
+        <div style="padding:10px 0; border-bottom:1px solid #e4e6eb;">
+          <div style="font-size:14px; color:#050505; line-height:1.5;">${(p.text || "").replace(/\n/g, "<br>")}</div>
+          <div style="font-size:11.5px; color:#65676b; margin-top:4px;">
+            <i class="fas fa-thumbs-up" style="color:#1877f2;"></i> ${p.likes || 0} إعجاب
+          </div>
+        </div>
+      `).join("");
+    });
+  }
+</script>
 </body>
 </html>
