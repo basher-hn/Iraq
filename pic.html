@@ -1,60 +1,127 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html>
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>معرض الصور 3D • Four2</title>
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
-    .bashir-form-parent {
-      margin: 6px;
-      background: #E0E5EC;
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at center, #e6eef4 0%, #d1dbe5 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #32383e;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    .clear { clear: both; }
+
+    .wrapper {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding-bottom: 24px;
+    }
+
+    .pic3d-panel {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.76) 0%, rgba(224, 229, 236, 0.94) 100%);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
       border-radius: 6px;
-      box-shadow: 8px 8px 16px #B8BFC9, -8px -8px 16px #FFFFFF;
-      border: 1px solid #FFFFFF;
-      overflow: hidden;
+      padding: 8px;
+      margin: 6px;
+      border-top: 1.5px solid #FFFFFF;
+      border-left: 1.5px solid #FFFFFF;
+      border-right: 1px solid #B8BFC9;
+      border-bottom: 1.5px solid #B8BFC9;
+      box-shadow: 7px 7px 15px rgba(166, 180, 200, 0.6), -7px -7px 15px #FFFFFF;
+      text-align: right;
     }
 
-    .bashir-form-header {
-      background: linear-gradient(145deg, #3498db, #2980b9);
-      color: #ffffff;
+    .pic3d-gloss-bar {
+      background: linear-gradient(180deg, #5dade2 0%, #3498db 48%, #2980b9 52%, #2471a3 100%);
+      color: #FFFFFF;
       padding: 8px;
-      font-size: 14px;
+      border-radius: 6px;
+      font-size: 13.5px;
       font-weight: bold;
-      text-align: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.85);
+      margin-bottom: 8px;
+    }
+    .pic3d-gloss-bar i {
+      float: right;
+      margin-left: 7px;
+      line-height: 19px;
     }
 
-    .bashir-form-body {
+    .pic3d-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: bold;
+      color: #2980b9;
+      margin: 6px 0 4px 0;
+    }
+
+    .pic3d-input {
+      width: 100%;
       padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #FFFFFF;
+      background: #E0E5EC;
+      color: #32383e;
+      font-size: 13px;
+      font-weight: bold;
+      text-align: right;
+      unicode-bidi: plaintext;
+      outline: none;
+      box-shadow: inset 3px 3px 6px rgba(166, 180, 200, 0.55), inset -3px -3px 6px #FFFFFF;
+    }
+
+    .pic3d-btn {
+      display: block;
+      width: 100%;
+      padding: 8px;
+      margin-top: 8px;
+      border-radius: 6px;
+      border: none;
+      border-top: 1.5px solid #FFFFFF;
+      background: linear-gradient(180deg, #5dade2 0%, #3498db 50%, #2980b9 100%);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: bold;
+      box-shadow: 4px 4px 8px rgba(166, 180, 200, 0.6);
+      cursor: pointer;
     }
 
     .bashir-main-grid {
       margin: 6px;
-      background: #E0E5EC;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(224, 229, 236, 0.94));
       border-radius: 6px;
-      box-shadow: 8px 8px 16px #B8BFC9, -8px -8px 16px #FFFFFF;
-      border: 1px solid #FFFFFF;
+      box-shadow: 7px 7px 15px rgba(166, 180, 200, 0.6), -7px -7px 15px #FFFFFF;
+      border: 1.5px solid #FFFFFF;
       text-align: center;
-      padding: 8px 0;
+      padding: 8px 4px;
     }
 
     .luxury-container {
       display: inline-block;
-      padding: 6px;
+      padding: 5px;
       vertical-align: top;
     }
 
     .premium-card {
-      width: 220px;
-      height: 265px;
+      width: 210px;
+      height: 255px;
       perspective: 1200px;
       cursor: pointer;
     }
 
     .card-content {
       position: relative;
-      width: 220px;
-      height: 265px;
+      width: 210px;
+      height: 255px;
       transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
       transform-style: preserve-3d;
     }
@@ -67,20 +134,20 @@
       position: absolute;
       top: 0;
       left: 0;
-      width: 220px;
-      height: 265px;
+      width: 210px;
+      height: 255px;
       border-radius: 6px;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       background: #E0E5EC;
-      box-shadow: 6px 6px 12px #B8BFC9, -6px -6px 12px #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 6px 6px 12px rgba(166, 180, 200, 0.65), -6px -6px 12px #FFFFFF;
+      border: 1.5px solid #FFFFFF;
       padding: 8px;
     }
 
     .img-wrapper {
-      width: 202px;
-      height: 247px;
+      width: 192px;
+      height: 237px;
       border-radius: 6px;
       overflow: hidden;
       background: #cbd5e1;
@@ -88,8 +155,8 @@
 
     .img-wrapper img {
       display: block;
-      width: 202px;
-      height: 247px;
+      width: 192px;
+      height: 237px;
       object-fit: cover;
       border-radius: 6px;
     }
@@ -102,7 +169,7 @@
       padding: 3px 8px;
       border-radius: 6px;
       font-size: 10px;
-      color: #3498db;
+      color: #2980b9;
       font-weight: bold;
       z-index: 5;
     }
@@ -117,43 +184,46 @@
       padding: 8px;
       border-radius: 6px;
       font-size: 12px;
-      color: #455a64;
+      font-weight: bold;
+      color: #32383e;
       text-align: right;
-      box-shadow: inset 4px 4px 8px #B8BFC9, inset -4px -4px 8px #FFFFFF;
+      box-shadow: inset 3px 3px 6px rgba(166, 180, 200, 0.6), inset -3px -3px 6px #FFFFFF;
     }
 
     .row-item i {
-      float: left;
-      margin-top: 3px;
-      color: #3498db;
+      float: right;
+      margin-left: 6px;
+      margin-top: 2px;
+      color: #2980b9;
     }
 
     .action-row {
-      margin-top: 16px;
+      margin-top: 14px;
       text-align: center;
     }
 
     .btn-royal {
       display: inline-block;
-      width: 44px;
-      height: 44px;
-      line-height: 44px;
+      width: 42px;
+      height: 42px;
+      line-height: 42px;
       margin: 0 6px;
       border-radius: 50%;
-      font-size: 17px;
+      font-size: 16px;
       text-align: center;
+      border: 1px solid #FFFFFF;
     }
 
     .download-link {
-      background: #3498db;
+      background: linear-gradient(180deg, #5dade2, #2980b9);
       color: #ffffff !important;
-      box-shadow: 4px 4px 10px #B8BFC9, -2px -2px 10px #FFFFFF;
+      box-shadow: 4px 4px 10px rgba(166, 180, 200, 0.65);
     }
 
     .delete-link {
       background: #E0E5EC;
       color: #e74c3c !important;
-      box-shadow: 4px 4px 10px #B8BFC9, -4px -4px 10px #FFFFFF;
+      box-shadow: 4px 4px 10px rgba(166, 180, 200, 0.65), -4px -4px 10px #FFFFFF;
     }
 
     #picStatusNote {
@@ -171,25 +241,30 @@
   <div class="wrapper">
     <div id="site-header"></div>
 
-    <!-- صندوق رفع صورة -->
-    <div class="bashir-form-parent">
-      <div class="bashir-form-header">
-        تحميل ملف جديد <i class="fas fa-cloud-upload-alt"></i>
+    <div class="pic3d-panel">
+      <div class="pic3d-gloss-bar">
+        <i class="fas fa-cloud-upload-alt"></i>
+        <span>رفع صورة جديدة إلى المعرض 3D</span>
+        <div class="clear"></div>
       </div>
-      <div class="bashir-form-body">
-        <label><b>اسم الصورة:</b></label>
-        <input type="text" id="picName" class="w-input" placeholder="اكتب اسم الصورة هنا..." />
-        <label><b>اختر الصورة:</b></label>
-        <input type="file" id="picFile" class="w-input" accept="image/*" />
-        <button type="button" id="upBtn" class="w-btn" onclick="directUploadPic()">رفع الصورة الآن</button>
-        <div id="picStatusNote"></div>
+      <label class="pic3d-label">اسم الصورة:</label>
+      <input type="text" id="picName" class="pic3d-input" placeholder="اكتب اسم الصورة هنا..." />
+      <label class="pic3d-label">اختر الصورة من جهازك:</label>
+      <input type="file" id="picFile" class="pic3d-input" accept="image/*" />
+      <button type="button" id="upBtn" class="pic3d-btn" onclick="directUploadPic()"><i class="fas fa-upload"></i> رفع الصورة الآن</button>
+      <div id="picStatusNote"></div>
+    </div>
+
+    <div class="pic3d-panel">
+      <div class="pic3d-gloss-bar" style="margin-bottom:0;">
+        <i class="fas fa-images"></i>
+        <span>معرض الصور (<span id="picsTotalCount">0</span>) • اضغط لقلب البطاقة</span>
+        <div class="clear"></div>
       </div>
     </div>
 
-    <div class="bar-title"><i class="fas fa-images"></i> معرض الصور (<span id="picsTotalCount">0</span>) - اضغط لقلبها 3D</div>
-
     <div class="bashir-main-grid" id="cardsGrid">
-      <div style="padding:12px;">جاري تحميل البطاقات...</div>
+      <div style="padding:12px; font-size:13px; color:#5a7d9a;">جاري تحميل البطاقات...</div>
     </div>
 
     <div id="site-footer"></div>
@@ -198,7 +273,7 @@
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
-  <script src="layout.js?v=2"></script>
+  <script src="layout.js?v=3"></script>
   <script>
     let currentUserUid = null;
     let currentUserName = "عضو";
@@ -270,7 +345,7 @@
         setNote("خطأ: " + err.message, true);
       } finally {
         btn.disabled = false;
-        btn.innerText = "رفع الصورة الآن";
+        btn.innerHTML = `<i class="fas fa-upload"></i> رفع الصورة الآن`;
       }
     }
 
@@ -308,7 +383,7 @@
       });
 
       if (!list.length) {
-        grid.innerHTML = `<div style="padding:12px;">لا توجد صور مرفوعة بعد</div>`;
+        grid.innerHTML = `<div style="padding:12px; font-size:13px; color:#5a7d9a;">لا توجد صور مرفوعة بعد</div>`;
         return;
       }
 
@@ -316,7 +391,7 @@
 
       list.forEach((p) => {
         const imgSrc = extractImgUrl(p);
-        const canDel = activeUid && (activeUid === p.uid || !p.uid);
+        const canDel = activeUid && (activeUid === p.uid || isSuperAdmin(activeUid) || !p.uid);
 
         grid.innerHTML += `
           <div class="luxury-container">
@@ -330,9 +405,9 @@
                 </div>
 
                 <div class="card-face back-face">
-                  <div class="row-item"><i class="fas fa-file-signature"></i> ${p.title || "صورة مميزة"}</div>
-                  <div class="row-item"><i class="fas fa-user"></i> ${p.author || "بشير"}</div>
-                  <div class="row-item"><i class="fas fa-calendar-check"></i> ${p.date || ""}</div>
+                  <div class="row-item"><i class="fas fa-file-signature"></i> <span>${p.title || "صورة مميزة"}</span><div class="clear"></div></div>
+                  <div class="row-item"><i class="fas fa-user"></i> <span>${p.author || "عضو"}</span><div class="clear"></div></div>
+                  <div class="row-item"><i class="fas fa-calendar-check"></i> <span>${p.date || ""}</span><div class="clear"></div></div>
 
                   <div class="action-row">
                     <a href="download-pic.html?id=${p.id}" onclick="event.stopPropagation()" class="btn-royal download-link" title="التفاصيل والتحميل">
