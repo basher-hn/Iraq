@@ -6,7 +6,7 @@
   <title>معرض الصور 3D • Four2</title>
   <link rel="stylesheet" href="styles.css?v=2" />
   <style>
-    /* صندوق رفع الصور بتصميم نيومورفيزم زجاجي */
+    /* صندوق رفع الصور العالمي */
     .bashir-upload-box {
       margin: 6px;
       background: #E0E5EC;
@@ -23,8 +23,7 @@
       font-size: 13px;
       font-weight: bold;
       text-align: center;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
-      letter-spacing: 0.3px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
     }
 
     .bashir-upload-head i {
@@ -36,14 +35,142 @@
       text-align: right;
     }
 
-    .field-label {
-      display: block;
-      font-size: 12px;
-      font-weight: bold;
-      color: #34495e;
-      margin: 6px 6px 2px 6px;
+    /* منطقة السحب والإفلات مثل السيرفرات العالمية */
+    .pro-dropzone {
+      position: relative;
+      margin: 6px;
+      padding: 16px 8px;
+      border-radius: 6px;
+      background: #E0E5EC;
+      border: 2px dashed #95a5a6;
+      box-shadow: inset 4px 4px 9px #B8BFC9, inset -4px -4px 9px #FFFFFF;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
     }
 
+    .pro-dropzone:hover,
+    .pro-dropzone.dragover {
+      border-color: #3498db;
+      background: #dce6f2;
+      box-shadow: inset 3px 3px 8px #aeb9c7, inset -3px -3px 8px #FFFFFF, 0 0 12px rgba(52, 152, 219, 0.25);
+    }
+
+    .dropzone-icon-circle {
+      display: inline-block;
+      width: 48px;
+      height: 48px;
+      line-height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #3498db, #2980b9);
+      color: #ffffff;
+      font-size: 20px;
+      margin-bottom: 6px;
+      box-shadow: 4px 4px 10px #B8BFC9, -4px -4px 10px #FFFFFF, inset 0 1px 1px rgba(255,255,255,0.5);
+    }
+
+    .dropzone-title {
+      font-size: 13px;
+      font-weight: bold;
+      color: #2c3e50;
+      margin: 4px 0;
+    }
+
+    .dropzone-sub {
+      font-size: 11px;
+      color: #5d6d7e;
+    }
+
+    /* صندوق المعاينة الفورية قبل الرفع */
+    .preview-stage {
+      display: none;
+      margin: 6px;
+      padding: 8px;
+      border-radius: 6px;
+      background: linear-gradient(145deg, #e6ebf2, #d6dde7);
+      border: 1px solid #FFFFFF;
+      box-shadow: 4px 4px 10px #B8BFC9, -4px -4px 10px #FFFFFF;
+      text-align: right;
+      position: relative;
+    }
+
+    .preview-thumb-box {
+      display: inline-block;
+      width: 68px;
+      height: 68px;
+      border-radius: 6px;
+      overflow: hidden;
+      vertical-align: middle;
+      border: 2px solid #FFFFFF;
+      box-shadow: 3px 3px 7px #B8BFC9;
+      background: #cbd5e1;
+      float: right;
+      margin-left: 10px;
+    }
+
+    .preview-thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .preview-meta {
+      overflow: hidden;
+      padding-top: 4px;
+    }
+
+    .preview-filename {
+      font-size: 12px;
+      font-weight: bold;
+      color: #2c3e50;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 4px;
+      padding-left: 26px;
+    }
+
+    .preview-badge {
+      display: inline-block;
+      background: #3498db;
+      color: #fff;
+      font-size: 10px;
+      font-weight: bold;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-left: 4px;
+    }
+
+    .preview-ready-txt {
+      font-size: 11px;
+      color: #27ae60;
+      font-weight: bold;
+    }
+
+    .remove-preview-btn {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      width: 24px;
+      height: 24px;
+      line-height: 22px;
+      text-align: center;
+      border-radius: 6px;
+      background: #E0E5EC;
+      color: #e74c3c;
+      font-weight: bold;
+      font-size: 13px;
+      cursor: pointer;
+      border: 1px solid #fff;
+      box-shadow: 2px 2px 5px #B8BFC9, -2px -2px 5px #FFFFFF;
+    }
+
+    .clear-fix {
+      clear: both;
+    }
+
+    /* حقل عنوان الصورة */
     .neo-input {
       width: 96%;
       box-sizing: border-box;
@@ -51,7 +178,7 @@
       display: block;
       padding: 8px;
       border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.7);
       background: #E0E5EC;
       color: #2c3e50;
       font-size: 13px;
@@ -64,6 +191,59 @@
       border-color: #3498db;
     }
 
+    /* شريط التقدم (Seek Bar) الاحترافي */
+    .seekbar-container {
+      display: none;
+      margin: 8px 6px;
+      padding: 8px;
+      border-radius: 6px;
+      background: #E0E5EC;
+      border: 1px solid #FFFFFF;
+      box-shadow: 4px 4px 10px #B8BFC9, -4px -4px 10px #FFFFFF;
+    }
+
+    .seekbar-info {
+      font-size: 11px;
+      font-weight: bold;
+      color: #2c3e50;
+      margin-bottom: 6px;
+      text-align: right;
+    }
+
+    .seekbar-percent {
+      float: left;
+      color: #3498db;
+      font-weight: bold;
+    }
+
+    .seekbar-track {
+      width: 100%;
+      height: 14px;
+      border-radius: 6px;
+      background: #E0E5EC;
+      box-shadow: inset 3px 3px 6px #B8BFC9, inset -3px -3px 6px #FFFFFF;
+      overflow: hidden;
+      padding: 2px;
+      box-sizing: border-box;
+    }
+
+    .seekbar-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 6px;
+      background: linear-gradient(90deg, #3498db, #5dade2, #2980b9);
+      background-size: 200% 100%;
+      animation: glassFlow 1.5s linear infinite;
+      transition: width 0.35s ease;
+      box-shadow: 0 0 8px rgba(52, 152, 219, 0.6), inset 0 1px 0 rgba(255,255,255,0.6);
+    }
+
+    @keyframes glassFlow {
+      0% { background-position: 100% 0; }
+      100% { background-position: -100% 0; }
+    }
+
+    /* زر الرفع الملكي */
     .neo-upload-btn {
       width: 96%;
       display: block;
@@ -80,8 +260,23 @@
       transition: all 0.2s ease;
     }
 
-    .neo-upload-btn:active {
+    .neo-upload-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .neo-upload-btn:active:not(:disabled) {
       box-shadow: inset 3px 3px 6px #1f6391, inset -3px -3px 6px #3ca4e8;
+    }
+
+    #picStatusNote {
+      padding: 8px;
+      margin: 6px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: bold;
+      text-align: center;
+      display: none;
     }
 
     /* شريط عنوان المعرض */
@@ -119,7 +314,7 @@
       text-align: center;
     }
 
-    /* شبكة متناسقة (بطاقتين بالصف على الموبايل وأكثر على الشاشات الكبيرة) */
+    /* شبكة متناسقة (بطاقتين بالصف) */
     .card-slot {
       display: inline-block;
       width: 46%;
@@ -182,7 +377,6 @@
       border-radius: 6px;
     }
 
-    /* لمعة زجاجية قطرية */
     .glass-sheen {
       position: absolute;
       top: 0;
@@ -193,7 +387,6 @@
       pointer-events: none;
     }
 
-    /* شارة الحجم الزجاجية */
     .size-glass-tag {
       position: absolute;
       top: 6px;
@@ -210,7 +403,6 @@
       box-shadow: 0 2px 6px rgba(0,0,0,0.12);
     }
 
-    /* أيقونة قلب البطاقة */
     .flip-hint-icon {
       position: absolute;
       top: 6px;
@@ -226,7 +418,6 @@
       border: 1px solid rgba(255,255,255,0.6);
     }
 
-    /* شريط العنوان الزجاجي أسفل الصورة */
     .front-glass-caption {
       position: absolute;
       bottom: 0;
@@ -320,37 +511,63 @@
       color: #e74c3c !important;
       box-shadow: 4px 4px 8px #B8BFC9, -4px -4px 8px #FFFFFF;
     }
-
-    #picStatusNote {
-      padding: 8px;
-      margin: 6px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: bold;
-      text-align: center;
-      display: none;
-    }
   </style>
 </head>
 <body>
   <div class="wrapper">
     <div id="site-header"></div>
 
-    <!-- صندوق رفع صورة -->
+    <!-- منفذ الرفع العالمي -->
     <div class="bashir-upload-box">
       <div class="bashir-upload-head">
-        تحميل صورة جديدة للمعرض <i class="fas fa-cloud-upload-alt"></i>
+        مركز رفع الصور السحابي <i class="fas fa-cloud-upload-alt"></i>
       </div>
       <div class="bashir-upload-body">
-        <label class="field-label">اسم الصورة:</label>
-        <input type="text" id="picName" class="neo-input" placeholder="اكتب عنوان الصورة هنا..." />
+        <!-- حقل اختيار الملف المخفي -->
+        <input type="file" id="picFile" accept="image/*" style="display:none;" onchange="handleFileSelect(this.files[0])" />
 
-        <label class="field-label">اختر ملف الصورة:</label>
-        <input type="file" id="picFile" class="neo-input" accept="image/*" />
+        <!-- منطقة السحب والاختيار -->
+        <div class="pro-dropzone" id="dropZone" onclick="document.getElementById('picFile').click()">
+          <div class="dropzone-icon-circle">
+            <i class="fas fa-cloud-upload-alt"></i>
+          </div>
+          <div class="dropzone-title">اضغط لاختيار صورة من الاستوديو أو اسحبها هنا</div>
+          <div class="dropzone-sub">يدعم JPG, PNG, GIF, WEBP • رفع فوري عالي الدقة</div>
+        </div>
 
+        <!-- معاينة الصورة المختارة قبل الرفع -->
+        <div class="preview-stage" id="previewStage">
+          <div class="remove-preview-btn" onclick="clearSelectedFile()" title="إلغاء الصورة">×</div>
+          <div class="preview-thumb-box">
+            <img id="previewImgTag" src="" alt="معاينة" />
+          </div>
+          <div class="preview-meta">
+            <div class="preview-filename" id="previewFileName">اسم الملف.jpg</div>
+            <span class="preview-badge" id="previewFileSize">0 KB</span>
+            <span class="preview-ready-txt"><i class="fas fa-check-circle"></i> جاهزة للرفع</span>
+          </div>
+          <div class="clear-fix"></div>
+        </div>
+
+        <!-- عنوان الصورة -->
+        <input type="text" id="picName" class="neo-input" placeholder="اكتب عنوان أو وصف قصير للصورة (اختياري)..." />
+
+        <!-- شريط التقدم (Seek Bar) -->
+        <div class="seekbar-container" id="seekBarBox">
+          <div class="seekbar-info">
+            <span class="seekbar-percent" id="seekPercent">0%</span>
+            <span id="seekStatusText"><i class="fas fa-sync fa-spin" style="color:#3498db;"></i> جاري الاتصال بالسيرفر...</span>
+          </div>
+          <div class="seekbar-track">
+            <div class="seekbar-fill" id="seekFill"></div>
+          </div>
+        </div>
+
+        <!-- زر الرفع -->
         <button type="button" id="upBtn" class="neo-upload-btn" onclick="directUploadPic()">
-          <i class="fas fa-upload"></i> رفع الصورة الآن
+          <i class="fas fa-rocket"></i> رفع الصورة الآن
         </button>
+
         <div id="picStatusNote"></div>
       </div>
     </div>
@@ -377,6 +594,8 @@
   <script>
     let currentUserUid = null;
     let currentUserName = "عضو";
+    let selectedFileObj = null;
+    let progressTimer = null;
 
     auth.onAuthStateChanged((user) => {
       if (user) {
@@ -390,13 +609,77 @@
       }
     });
 
+    // تفعيل السحب والإفلات (Drag & Drop)
+    const dropZone = document.getElementById("dropZone");
+    dropZone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropZone.classList.add("dragover");
+    });
+    dropZone.addEventListener("dragleave", () => {
+      dropZone.classList.remove("dragover");
+    });
+    dropZone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropZone.classList.remove("dragover");
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+        handleFileSelect(e.dataTransfer.files[0]);
+      }
+    });
+
+    // عرض معاينة الصورة فور اختيارها من الاستوديو
+    function handleFileSelect(file) {
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        setNote("يرجى اختيار ملف صورة صالح فقط!", true);
+        return;
+      }
+
+      selectedFileObj = file;
+      document.getElementById("picStatusNote").style.display = "none";
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        document.getElementById("previewImgTag").src = e.target.result;
+        document.getElementById("previewFileName").innerText = file.name;
+        const sizeStr = file.size > 1024 * 1024
+          ? (file.size / (1024 * 1024)).toFixed(2) + " MB"
+          : Math.round(file.size / 1024) + " KB";
+        document.getElementById("previewFileSize").innerText = sizeStr;
+
+        // إخفاء منطقة السحب وإظهار المعاينة
+        dropZone.style.display = "none";
+        document.getElementById("previewStage").style.display = "block";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // إلغاء الصورة المختارة والعودة لمنطقة السحب
+    function clearSelectedFile() {
+      selectedFileObj = null;
+      document.getElementById("picFile").value = "";
+      document.getElementById("previewImgTag").src = "";
+      document.getElementById("previewStage").style.display = "none";
+      dropZone.style.display = "block";
+    }
+
+    // التحكم بشريط التقدم (Seek Bar)
+    function updateSeekBar(percent, text) {
+      const box = document.getElementById("seekBarBox");
+      box.style.display = "block";
+      document.getElementById("seekFill").style.width = percent + "%";
+      document.getElementById("seekPercent").innerText = percent + "%";
+      if (text) {
+        document.getElementById("seekStatusText").innerHTML = text;
+      }
+    }
+
     function setNote(txt, isError) {
       const n = document.getElementById("picStatusNote");
       n.style.display = "block";
       n.style.background = isError ? "#fee2e2" : "#d1fae5";
       n.style.color = isError ? "#b91c1c" : "#065f46";
       n.style.border = isError ? "1px solid #ef4444" : "1px solid #10b981";
-      n.innerText = txt;
+      n.innerHTML = (isError ? '<i class="fas fa-exclamation-circle"></i> ' : '<i class="fas fa-check-circle"></i> ') + txt;
     }
 
     async function directUploadPic() {
@@ -406,23 +689,36 @@
         return;
       }
 
-      const title = document.getElementById("picName").value.trim() || "صورة مميزة";
-      const fileInput = document.getElementById("picFile");
-      const file = fileInput.files[0];
-      const btn = document.getElementById("upBtn");
-
+      const file = selectedFileObj || document.getElementById("picFile").files[0];
       if (!file) {
-        setNote("اختر صورة من جهازك أولاً!", true);
+        setNote("اختر صورة من الاستوديو أولاً!", true);
         return;
       }
 
+      const title = document.getElementById("picName").value.trim() || "صورة مميزة";
+      const btn = document.getElementById("upBtn");
+
       btn.disabled = true;
-      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الرفع...';
-      setNote("1/2 جاري رفع الصورة، انتظر ثواني...", false);
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الرفع للسيرفر...';
+      document.getElementById("picStatusNote").style.display = "none";
+
+      // تشغيل سيك بار متدرج وذكي
+      let currentProgress = 8;
+      updateSeekBar(currentProgress, '<i class="fas fa-cog fa-spin" style="color:#3498db;"></i> جاري تهيئة الصورة...');
+
+      progressTimer = setInterval(() => {
+        if (currentProgress < 82) {
+          currentProgress += Math.floor(Math.random() * 9) + 4;
+          if (currentProgress > 82) currentProgress = 82;
+          updateSeekBar(currentProgress, '<i class="fas fa-cloud-upload-alt" style="color:#3498db;"></i> جاري الرفع إلى السيرفر...');
+        }
+      }, 350);
 
       try {
         const directImgUrl = await uploadToImgBB(file);
-        setNote("2/2 تم رفع الصورة، جاري حفظها بالمعرض...", false);
+        clearInterval(progressTimer);
+
+        updateSeekBar(92, '<i class="fas fa-database" style="color:#3498db;"></i> جاري تثبيت الصورة بالمعرض...');
 
         const sizeKB = Math.round(file.size / 1024) + " KB";
         const ext = file.name.split(".").pop().toUpperCase();
@@ -438,14 +734,23 @@
           views: 0
         });
 
-        document.getElementById("picName").value = "";
-        fileInput.value = "";
-        setNote("تم رفع وحفظ الصورة بنجاح!", false);
+        updateSeekBar(100, '<i class="fas fa-check-circle" style="color:#27ae60;"></i> اكتمل الرفع بنجاح!');
+
+        setTimeout(() => {
+          document.getElementById("seekBarBox").style.display = "none";
+          document.getElementById("seekFill").style.width = "0%";
+          document.getElementById("picName").value = "";
+          clearSelectedFile();
+          setNote("تم رفع ونشر صورتك في المعرض بنجاح!", false);
+        }, 900);
+
       } catch (err) {
-        setNote("خطأ: " + err.message, true);
+        clearInterval(progressTimer);
+        document.getElementById("seekBarBox").style.display = "none";
+        setNote("فشل الرفع: " + err.message, true);
       } finally {
         btn.disabled = false;
-        btn.innerHTML = '<i class="fas fa-upload"></i> رفع الصورة الآن';
+        btn.innerHTML = '<i class="fas fa-rocket"></i> رفع الصورة الآن';
       }
     }
 
