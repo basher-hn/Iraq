@@ -15,7 +15,7 @@ const db = firebase.database();
 const IMGBB_KEY = "6062c1a0e81e57b4484980358921462f";
 const DEFAULT_AVATAR = "https://i.imgur.com/3VuCLtW.png";
 
-(function loadIcons() {
+(function loadIconsAndStyles() {
   if (!document.querySelector('link[href*="font-awesome/6"]')) {
     const fa = document.createElement("link");
     fa.rel = "stylesheet";
@@ -24,12 +24,57 @@ const DEFAULT_AVATAR = "https://i.imgur.com/3VuCLtW.png";
   }
   const st = document.createElement("style");
   st.innerHTML = `
-    #topNavbar i, .wap-nav-container i { font-family: "Font Awesome 6 Free" !important; font-weight: 900 !important; }
-    #navBellBtn { position: relative !important; }
+    .f2-classic-header i, .f2-drawer-panel i, .f2-top-grid i {
+      font-family: "Font Awesome 6 Free" !important;
+      font-weight: 900 !important;
+    }
+
+    /* الهيدر الكلاسيكي الأزرق اللامع */
+    .f2-classic-header {
+      background: linear-gradient(180deg, #5dade2 0%, #3498db 48%, #2980b9 52%, #2471a3 100%);
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      border-top: 1.5px solid rgba(255, 255, 255, 0.85);
+      border-bottom: 1.5px solid #1b4f72;
+      box-shadow: 0 5px 12px rgba(41, 128, 185, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+
+    .f2-brand-row {
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+      margin-bottom: 8px;
+    }
+
+    .f2-header-icon-btn {
+      display: inline-block;
+      position: relative;
+      width: 38px;
+      height: 38px;
+      line-height: 38px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.12) 100%);
+      color: #FFFFFF !important;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      font-size: 16px;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+      cursor: pointer;
+    }
+
+    .f2-logo-title {
+      font-size: 21px;
+      font-weight: 900;
+      color: #FFFFFF;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+      line-height: 38px;
+      margin-right: 8px;
+    }
+
     .bell-red-badge {
       position: absolute;
-      top: 2px;
-      right: 6px;
+      top: -4px;
+      left: -4px;
       background: #e74c3c;
       color: #FFFFFF !important;
       border-radius: 6px;
@@ -37,12 +82,131 @@ const DEFAULT_AVATAR = "https://i.imgur.com/3VuCLtW.png";
       font-size: 10px;
       font-weight: bold;
       line-height: 1.2;
-      border: 1px solid #FFFFFF;
-      box-shadow: 0 2px 5px rgba(231, 76, 60, 0.5);
+      border: 1.5px solid #FFFFFF;
+      box-shadow: 0 2px 5px rgba(231, 76, 60, 0.6);
       z-index: 10;
     }
+
+    /* شريط الأزرار المربعة الخمسة أسفل الشعار */
+    .f2-top-grid {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 4px 0;
+    }
+
+    .f2-top-cell {
+      width: 20%;
+      text-align: center;
+    }
+
+    .f2-sq-btn {
+      display: block;
+      position: relative;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.08) 100%);
+      color: #FFFFFF !important;
+      padding: 6px 2px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+      font-size: 10.5px;
+      font-weight: bold;
+    }
+
+    .f2-sq-btn.active {
+      background: #E0E5EC;
+      color: #2980b9 !important;
+      border: 1px solid #FFFFFF;
+      box-shadow: inset 2px 2px 5px #B8BFC9;
+    }
+
+    .f2-sq-btn i {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 3px;
+    }
+
+    /* القائمة الجانبية الزجاجية 3D (مطابقة للصورة بالملي) */
+    .f2-drawer-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(26, 42, 58, 0.45);
+      z-index: 9998;
+      display: none;
+    }
+
+    .f2-drawer-backdrop.open {
+      display: block;
+    }
+
+    .f2-drawer-panel {
+      position: fixed;
+      top: 0;
+      right: -285px;
+      width: 268px;
+      height: 100%;
+      background: linear-gradient(165deg, rgba(224, 229, 236, 0.96) 0%, rgba(198, 214, 232, 0.97) 50%, rgba(52, 152, 219, 0.92) 100%);
+      border-left: 1.5px solid #FFFFFF;
+      box-shadow: -8px 0 22px rgba(0, 0, 0, 0.28);
+      z-index: 9999;
+      padding: 8px;
+      box-sizing: border-box;
+      overflow-y: auto;
+      transition: right 0.28s ease;
+    }
+
+    .f2-drawer-panel.open {
+      right: 0;
+    }
+
+    .f2-drawer-user-box {
+      background: linear-gradient(180deg, #5dade2 0%, #3498db 48%, #2980b9 52%, #2471a3 100%);
+      border-radius: 6px;
+      padding: 8px;
+      margin-bottom: 8px;
+      border: 1px solid #FFFFFF;
+      box-shadow: 0 4px 10px rgba(41, 128, 185, 0.35);
+      color: #FFFFFF;
+    }
+
+    .f2-drawer-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 6px;
+      object-fit: cover;
+      float: right;
+      margin-left: 8px;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .f2-drawer-link {
+      display: block;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(224, 229, 236, 0.96) 100%);
+      color: #32383e !important;
+      padding: 8px;
+      margin: 6px 0;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: bold;
+      border: 1px solid #FFFFFF;
+      box-shadow: 4px 4px 8px rgba(184, 191, 201, 0.85), -2px -2px 5px #FFFFFF;
+      text-align: right;
+    }
+
+    .f2-drawer-link i {
+      color: #3498db;
+      width: 22px;
+      text-align: center;
+      margin-left: 6px;
+      font-size: 14px;
+    }
+
+    /* شريط التنبيه الحي + قائمة الإشعارات */
     .live-alert-strip {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(224, 229, 236, 0.96));
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(224, 229, 236, 0.96));
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
@@ -54,17 +218,16 @@ const DEFAULT_AVATAR = "https://i.imgur.com/3VuCLtW.png";
       color: #32383e;
       cursor: pointer;
     }
+
     .notif-drop-panel {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(224, 229, 236, 0.98));
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(224, 229, 236, 0.98));
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
-      border-top: 1.5px solid #FFFFFF;
-      border-left: 1.5px solid #FFFFFF;
-      border-right: 1px solid #B8BFC9;
-      border-bottom: 1.5px solid #B8BFC9;
+      border: 1.5px solid #FFFFFF;
       box-shadow: 7px 7px 16px #B8BFC9, -7px -7px 16px #FFFFFF;
     }
+
     .notif-drop-head {
       background: linear-gradient(180deg, #5dade2 0%, #3498db 48%, #2980b9 52%, #2471a3 100%);
       color: #FFFFFF;
@@ -74,6 +237,7 @@ const DEFAULT_AVATAR = "https://i.imgur.com/3VuCLtW.png";
       font-weight: bold;
       margin-bottom: 6px;
     }
+
     .notif-row-card {
       background: #E0E5EC;
       border-radius: 6px;
@@ -86,13 +250,23 @@ const DEFAULT_AVATAR = "https://i.imgur.com/3VuCLtW.png";
       font-weight: bold;
       color: #32383e;
     }
+
     .notif-row-card.unread {
       border-right: 4px solid #3498db;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
     }
   `;
   document.head.appendChild(st);
 })();
+
+function toggleSideDrawer() {
+  const drawer = document.getElementById("f2SideDrawer");
+  const backdrop = document.getElementById("f2DrawerBackdrop");
+  if (drawer && backdrop) {
+    drawer.classList.toggle("open");
+    backdrop.classList.toggle("open");
+  }
+}
 
 document.addEventListener("DOMContentLoaded", () => {
   const path = window.location.pathname;
@@ -102,28 +276,85 @@ document.addEventListener("DOMContentLoaded", () => {
   const headerEl = document.getElementById("site-header");
   if (headerEl) {
     headerEl.innerHTML = `
-      <div id="topNavbar">
-        <a href="index.html" class="nav-item ${homeAct}">
-          <span class="label">الرئيسية</span>
-          <i class="fas fa-home"></i>
+      <!-- القائمة الجانبية الزجاجية 3D -->
+      <div id="f2DrawerBackdrop" class="f2-drawer-backdrop" onclick="toggleSideDrawer()"></div>
+      <div id="f2SideDrawer" class="f2-drawer-panel">
+        <div style="text-align:left; margin-bottom:6px;">
+          <a href="javascript:void(0)" onclick="toggleSideDrawer()" class="f2-header-icon-btn" style="background:#3498db; width:34px; height:34px; line-height:34px;">
+            <i class="fas fa-xmark"></i>
+          </a>
+        </div>
+
+        <div class="f2-drawer-user-box">
+          <img id="drawerUserAvatar" src="${DEFAULT_AVATAR}" class="f2-drawer-avatar" />
+          <div style="padding-top:4px;">
+            <div id="drawerUserName" style="font-size:15px; font-weight:bold;">زائر Four2</div>
+            <div style="margin-top:4px;">
+              <span id="drawerUserRank" style="background:#f1c40f; color:#1a2a3a; padding:2px 8px; border-radius:6px; font-size:10px; font-weight:bold;">عضو</span>
+            </div>
+          </div>
+          <div class="clear"></div>
+        </div>
+
+        <a href="index.html" class="f2-drawer-link"><i class="fas fa-home"></i> الرئيسية</a>
+        <a href="profile.html" class="f2-drawer-link"><i class="fas fa-user"></i> ملفي الشخصي</a>
+        <a href="edit-profile.html" class="f2-drawer-link"><i class="fas fa-pen"></i> تعديل ملفي</a>
+        <a href="masegs.html" class="f2-drawer-link"><i class="fas fa-envelope"></i> الرسائل الخاصة</a>
+        <a href="users.html" class="f2-drawer-link"><i class="fas fa-user-group"></i> الأصدقاء</a>
+        <a href="forum.html" class="f2-drawer-link"><i class="fas fa-comments"></i> المنتديات</a>
+        <a href="chat.html" class="f2-drawer-link"><i class="fas fa-comment-dots"></i> غرفة الدردشة</a>
+        <a href="pic.html" class="f2-drawer-link"><i class="fas fa-image"></i> معرض الصور 3D</a>
+        <a href="online.html" class="f2-drawer-link"><i class="fas fa-users"></i> المتواجدون</a>
+        <a href="javascript:void(0)" onclick="auth.signOut()" class="f2-drawer-link" style="color:#e74c3c !important;">
+          <i class="fas fa-right-from-bracket" style="color:#e74c3c;"></i> تسجيل خروج
         </a>
-        <a href="online.html" class="nav-item ${isAct("online.html")}">
-          <span class="label">المتواجدين</span>
-          <i class="fas fa-user-friends"></i>
-        </a>
-        <a href="pic.html" class="nav-item ${isAct("pic.html")}">
-          <span class="label">الرفع</span>
-          <i class="fas fa-cloud-upload-alt"></i>
-        </a>
-        <a href="chat.html" class="nav-item ${isAct("chat.html")}">
-          <span class="label">الدردشة</span>
-          <i class="fas fa-comments"></i>
-        </a>
-        <a href="javascript:void(0)" onclick="toggleNotifPanel()" class="nav-item" id="navBellBtn">
-          <span id="navBellCount" class="bell-red-badge hidden">0</span>
-          <span class="label">الإشعارات</span>
-          <i class="fas fa-bell"></i>
-        </a>
+      </div>
+
+      <!-- الهيدر الكلاسيكي الأزرق اللامع -->
+      <div class="f2-classic-header">
+        <div class="f2-brand-row">
+          <a href="javascript:void(0)" onclick="toggleSideDrawer()" class="f2-header-icon-btn" style="float:right;" title="القائمة">
+            <i class="fas fa-bars"></i>
+          </a>
+          <a href="index.html" class="f2-logo-title" style="float:right;">Four2</a>
+
+          <a href="javascript:void(0)" onclick="toggleNotifPanel()" class="f2-header-icon-btn" style="float:left;" title="الإشعارات">
+            <span id="navBellCountTop" class="bell-red-badge hidden">0</span>
+            <i class="fas fa-bell"></i>
+          </a>
+          <div class="clear"></div>
+        </div>
+
+        <table class="f2-top-grid">
+          <tr>
+            <td class="f2-top-cell">
+              <a href="index.html" class="f2-sq-btn ${homeAct}">
+                <i class="fas fa-home"></i> الرئيسية
+              </a>
+            </td>
+            <td class="f2-top-cell">
+              <a href="online.html" class="f2-sq-btn ${isAct("online.html")}">
+                <i class="fas fa-users"></i> المتواجدين
+              </a>
+            </td>
+            <td class="f2-top-cell">
+              <a href="pic.html" class="f2-sq-btn ${isAct("pic.html")}">
+                <i class="fas fa-cloud-arrow-up"></i> الرفع
+              </a>
+            </td>
+            <td class="f2-top-cell">
+              <a href="chat.html" class="f2-sq-btn ${isAct("chat.html")}">
+                <i class="fas fa-comments"></i> الدردشة
+              </a>
+            </td>
+            <td class="f2-top-cell">
+              <a href="javascript:void(0)" onclick="toggleNotifPanel()" class="f2-sq-btn" id="navBellBtn">
+                <span id="navBellCount" class="bell-red-badge hidden">0</span>
+                <i class="fas fa-bell"></i> الإشعارات
+              </a>
+            </td>
+          </tr>
+        </table>
       </div>
 
       <!-- شريط تنبيه فوري يظهر تلقائياً عند وجود إشعارات أو طلبات صداقة -->
@@ -139,30 +370,6 @@ document.addEventListener("DOMContentLoaded", () => {
         <div id="globalNotifList" style="max-height:240px; overflow-y:auto;">
           <div style="text-align:center; font-size:12px; color:#5a7d9a; padding:6px;">لا توجد إشعارات حالياً</div>
         </div>
-      </div>
-
-      <div class="wap-nav-container">
-        <div class="wap-logo-section">
-          <a href="profile.html">
-            <img id="navUserAvatar" src="${DEFAULT_AVATAR}" alt="Avatar" class="wap-avatar-img">
-          </a>
-          <span>Four2</span>
-        </div>
-
-        <div class="wap-menu-parent">
-          <div class="wap-toggle-btn" onclick="document.getElementById('four2Drop').classList.toggle('show')">
-            <i class="fas fa-bars"></i>
-          </div>
-          <div class="wap-dropdown-menu" id="four2Drop">
-            <a href="index.html"><i class="fas fa-home"></i> الرئيسية</a>
-            <a href="profile.html"><i class="fas fa-user"></i> ملفي الشخصي</a>
-            <a href="edit-profile.html"><i class="fas fa-user-gear"></i> تعديل ملفي</a>
-            <a href="masegs.html"><i class="fas fa-envelope"></i> الرسائل الخاصة</a>
-            <a href="users.html"><i class="fas fa-users"></i> قائمة الأعضاء</a>
-            <a href="javascript:void(0)" onclick="auth.signOut()" style="color:#ff5252;"><i class="fas fa-right-from-bracket" style="color:#ff5252;"></i> خــروج</a>
-          </div>
-        </div>
-        <div class="clear"></div>
       </div>
 
       <div id="statusBox" class="msg-alert"></div>
@@ -315,12 +522,14 @@ let liveUnreadMsgs = 0;
 
 function updateLiveAlertsUI() {
   const total = liveUnreadNotifs + livePendingReqs;
-  const badge = document.getElementById("navBellCount");
-  if (badge) {
-    badge.innerText = total;
-    if (total > 0) badge.classList.remove("hidden");
-    else badge.classList.add("hidden");
-  }
+  ["navBellCount", "navBellCountTop"].forEach((id) => {
+    const badge = document.getElementById(id);
+    if (badge) {
+      badge.innerText = total;
+      if (total > 0) badge.classList.remove("hidden");
+      else badge.classList.add("hidden");
+    }
+  });
 
   const banner = document.getElementById("liveSummaryBanner");
   if (banner) {
@@ -347,9 +556,15 @@ function updateLiveAlertsUI() {
 auth.onAuthStateChanged((user) => {
   if (user) {
     db.ref("users/" + user.uid + "/lastSeen").set(Date.now()).catch(() => {});
-    db.ref("users/" + user.uid + "/avatar").on("value", (s) => {
-      const av = document.getElementById("navUserAvatar");
-      if (av && s.val()) av.src = s.val();
+    db.ref("users/" + user.uid).on("value", (s) => {
+      const d = s.val();
+      if (!d) return;
+      const dAv = document.getElementById("drawerUserAvatar");
+      const dName = document.getElementById("drawerUserName");
+      const dRank = document.getElementById("drawerUserRank");
+      if (dAv && d.avatar) dAv.src = d.avatar;
+      if (dName && d.name) dName.innerText = d.name;
+      if (dRank && d.rank) dRank.innerText = d.rank;
     });
 
     // مراقبة طلبات الصداقة الواردة
