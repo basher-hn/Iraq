@@ -1,39 +1,130 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html>
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>إنشاء حساب جديد • Four2</title>
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at center, #e6eef4 0%, #d1dbe5 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #32383e;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    .clear { clear: both; }
+
+    .wrapper {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding-bottom: 24px;
+    }
+
+    .auth3d-panel {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.76) 0%, rgba(224, 229, 236, 0.94) 100%);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      border-top: 1.5px solid #FFFFFF;
+      border-left: 1.5px solid #FFFFFF;
+      border-right: 1px solid #B8BFC9;
+      border-bottom: 1.5px solid #B8BFC9;
+      box-shadow: 7px 7px 15px rgba(166, 180, 200, 0.6), -7px -7px 15px #FFFFFF;
+      text-align: right;
+    }
+
+    .auth3d-bar {
+      background: linear-gradient(180deg, #5dade2 0%, #3498db 48%, #2980b9 52%, #2471a3 100%);
+      color: #FFFFFF;
+      padding: 8px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: bold;
+      border-top: 1px solid rgba(255, 255, 255, 0.85);
+      margin-bottom: 8px;
+    }
+    .auth3d-bar i {
+      float: right;
+      margin-left: 7px;
+      line-height: 20px;
+    }
+
+    .auth3d-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: bold;
+      color: #2980b9;
+      margin: 6px 0 4px 0;
+    }
+
+    .auth3d-input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid #FFFFFF;
+      background: #E0E5EC;
+      color: #32383e;
+      font-size: 13.5px;
+      font-weight: bold;
+      text-align: right;
+      unicode-bidi: plaintext;
+      outline: none;
+      box-shadow: inset 3px 3px 6px rgba(166, 180, 200, 0.55), inset -3px -3px 6px #FFFFFF;
+    }
+
+    .auth3d-btn {
+      display: block;
+      width: 100%;
+      padding: 8px;
+      margin-top: 10px;
+      border-radius: 6px;
+      border: none;
+      border-top: 1.5px solid #FFFFFF;
+      background: linear-gradient(180deg, #5dade2 0%, #3498db 50%, #2980b9 100%);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: bold;
+      box-shadow: 4px 4px 8px rgba(166, 180, 200, 0.6);
+      cursor: pointer;
+    }
+  </style>
 </head>
 <body>
   <div class="wrapper">
     <div id="site-header"></div>
 
-    <div class="bar-title"><i class="fas fa-user-plus"></i> إنشاء حساب جديد</div>
-    <div class="glass-box">
-      <label><b>الاسم المستعار:</b></label>
-      <input id="rName" class="w-input" placeholder="أدخل اسمك بالموقع" type="text" />
+    <div class="auth3d-panel">
+      <div class="auth3d-bar"><i class="fas fa-user-plus"></i> إنشاء حساب جديد في Four2<div class="clear"></div></div>
 
-      <label><b>البريد الإلكتروني:</b></label>
-      <input id="rEmail" class="w-input" placeholder="أدخل البريد الإلكتروني" type="email" />
+      <label class="auth3d-label">الاسم المستعار:</label>
+      <input id="rName" class="auth3d-input" placeholder="أدخل اسمك بالموقع" type="text" />
 
-      <label><b>كلمة السر:</b></label>
-      <input id="rPass" class="w-input" placeholder="أدخل كلمة السر" type="password" />
+      <label class="auth3d-label">البريد الإلكتروني:</label>
+      <input id="rEmail" class="auth3d-input" placeholder="أدخل البريد الإلكتروني" type="email" />
 
-      <label><b>الجنس:</b></label>
-      <select id="rGender" class="w-input">
+      <label class="auth3d-label">كلمة السر:</label>
+      <input id="rPass" class="auth3d-input" placeholder="أدخل كلمة السر" type="password" />
+
+      <label class="auth3d-label">الجنس:</label>
+      <select id="rGender" class="auth3d-input">
         <option value="ذكر">ذكر</option>
         <option value="أنثى">أنثى</option>
       </select>
 
-      <label><b>الصورة الشخصية (اختياري):</b></label>
-      <input type="file" id="rImg" class="w-input" accept="image/*" />
+      <label class="auth3d-label">الصورة الشخصية (اختياري):</label>
+      <input type="file" id="rImg" class="auth3d-input" accept="image/*" />
 
-      <button type="button" id="rBtn" class="w-btn" onclick="doSignUp()">تسجــــيل</button>
+      <button type="button" id="rBtn" class="auth3d-btn" onclick="doSignUp()">تسجــــيل</button>
 
-      <div style="margin-top:8px; text-align:center; font-size:13px;">
-        لديك حساب بالفعل؟ <a href="sign-in.html">تسجيل الدخول</a>
+      <div style="margin-top:10px; text-align:center; font-size:13px; font-weight:bold;">
+        لديك حساب بالفعل؟ <a href="sign-in.html" style="color:#2980b9;">تسجيل الدخول</a>
       </div>
     </div>
 
@@ -43,7 +134,7 @@
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
-  <script src="layout.js?v=2"></script>
+  <script src="layout.js?v=3"></script>
   <script>
     async function doSignUp() {
       const name = document.getElementById("rName").value.trim();
@@ -68,7 +159,7 @@
           country: "العراق",
           avatar: avatar,
           cover: "https://img.wapka.org/00gyo6.png",
-          rank: "عضو جديد",
+          rank: "عضو",
           bio: "أهلاً بكم في بروفايلي!",
           joinedAt: new Date().toLocaleDateString("ar-IQ"),
           lastSeen: Date.now()
