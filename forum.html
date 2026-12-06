@@ -8,49 +8,158 @@
   <style>
     .f3d-glass-panel {
       background: linear-gradient(145deg, rgba(255, 255, 255, 0.72) 0%, rgba(224, 229, 236, 0.94) 100%);
-      border-radius: 6px; padding: 8px; margin: 6px;
-      border-top: 1.5px solid #FFFFFF; border-left: 1.5px solid #FFFFFF;
-      border-right: 1px solid #B8BFC9; border-bottom: 1.5px solid #B8BFC9;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      border-top: 1.5px solid #FFFFFF;
+      border-left: 1.5px solid #FFFFFF;
+      border-right: 1px solid #B8BFC9;
+      border-bottom: 1.5px solid #B8BFC9;
       box-shadow: 7px 7px 15px #B8BFC9, -7px -7px 15px #FFFFFF;
     }
+
     .f3d-gloss-header {
       background: linear-gradient(180deg, #5dade2 0%, #3498db 48%, #2980b9 52%, #2471a3 100%);
-      color: #FFFFFF; padding: 8px; border-radius: 6px; font-size: 13px; font-weight: bold;
-      border-top: 1px solid rgba(255, 255, 255, 0.85); border-bottom: 1px solid #1b4f72;
+      color: #FFFFFF;
+      padding: 8px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: bold;
+      border-top: 1px solid rgba(255, 255, 255, 0.85);
+      border-bottom: 1px solid #1b4f72;
       box-shadow: 0 4px 10px rgba(52, 152, 219, 0.35);
     }
+
     .f3d-create-btn {
-      display: block; background: linear-gradient(180deg, #5dade2 0%, #3498db 50%, #2980b9 100%);
-      color: #FFFFFF !important; padding: 8px; margin: 6px; border-radius: 6px; text-align: center;
-      font-size: 14px; font-weight: bold; border-top: 1.5px solid #FFFFFF;
-      box-shadow: 5px 5px 12px #B8BFC9, -5px -5px 12px #FFFFFF; cursor: pointer;
+      display: block;
+      background: linear-gradient(180deg, #5dade2 0%, #3498db 50%, #2980b9 100%);
+      color: #FFFFFF !important;
+      padding: 8px;
+      margin: 6px;
+      border-radius: 6px;
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: bold;
+      border-top: 1.5px solid #FFFFFF;
+      box-shadow: 5px 5px 12px #B8BFC9, -5px -5px 12px #FFFFFF;
+      cursor: pointer;
     }
-    .f3d-filter-table { width: 100%; border-collapse: separate; border-spacing: 6px 0; margin-top: 6px; }
+
+    .f3d-filter-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 6px 0;
+      margin-top: 6px;
+    }
+
     .f3d-tab {
-      width: 50%; background: #E0E5EC; color: #5a7d9a; padding: 6px; border-radius: 6px;
-      text-align: center; font-size: 12px; font-weight: bold; border: 1px solid #FFFFFF;
-      box-shadow: 3px 3px 6px #B8BFC9, -3px -3px 6px #FFFFFF; cursor: pointer;
+      width: 50%;
+      background: #E0E5EC;
+      color: #5a7d9a;
+      padding: 6px;
+      border-radius: 6px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: bold;
+      border: 1px solid #FFFFFF;
+      box-shadow: 3px 3px 6px #B8BFC9, -3px -3px 6px #FFFFFF;
+      cursor: pointer;
     }
-    .f3d-tab.active { color: #3498db; box-shadow: inset 3px 3px 6px #B8BFC9; background: rgba(255, 255, 255, 0.5); }
-    .f3d-topic-card {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.7) 0%, rgba(224, 229, 236, 0.95) 100%);
-      border-radius: 6px; padding: 8px; margin: 6px; border-top: 1.5px solid #FFFFFF;
-      border-right: 4px solid #3498db; border-bottom: 1.5px solid #B8BFC9;
-      box-shadow: 7px 7px 14px #B8BFC9, -7px -7px 14px #FFFFFF;
+
+    .f3d-tab.active {
+      color: #3498db;
+      box-shadow: inset 3px 3px 6px #B8BFC9;
+      background: rgba(255, 255, 255, 0.55);
     }
+
+    /* صف الموضوع الكلاسيكي المختصر */
+    .f3d-topic-row {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.78) 0%, rgba(224, 229, 236, 0.96) 100%);
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      border-top: 1.5px solid #FFFFFF;
+      border-left: 1.5px solid #FFFFFF;
+      border-right: 4px solid #3498db;
+      border-bottom: 1.5px solid #B8BFC9;
+      box-shadow: 5px 5px 10px #B8BFC9, -5px -5px 10px #FFFFFF;
+    }
+
     .f3d-avatar-frame {
-      width: 48px; height: 48px; padding: 2px; background: #FFFFFF; border-radius: 6px;
-      float: right; margin-left: 8px; box-shadow: 3px 3px 6px #B8BFC9;
+      width: 44px;
+      height: 44px;
+      padding: 2px;
+      background: #FFFFFF;
+      border-radius: 6px;
+      float: right;
+      margin-left: 8px;
+      box-shadow: 3px 3px 6px #B8BFC9;
     }
-    .f3d-avatar-frame img { width: 100%; height: 100%; border-radius: 6px; object-fit: cover; display: block; }
-    .f3d-topic-title { display: block; font-size: 14.5px; font-weight: 800; color: #2980b9; line-height: 1.4; margin-bottom: 3px; }
-    .f3d-topic-snippet { background: rgba(255, 255, 255, 0.55); border-radius: 6px; padding: 6px 8px; margin: 6px 0; border: 1px solid #FFFFFF; font-size: 12px; color: #5a7d9a; line-height: 1.5; }
-    .f3d-metrics-well { background: #E0E5EC; border-radius: 6px; padding: 6px; margin: 6px 0; border: 1px solid #FFFFFF; box-shadow: inset 3px 3px 6px #B8BFC9; text-align: center; font-size: 11px; font-weight: bold; color: #455a64; }
-    .f3d-metric-chip { display: inline-block; margin: 0 5px; }
-    .f3d-metric-chip i { color: #3498db; margin-left: 3px; }
-    .f3d-action-read { display: inline-block; background: linear-gradient(180deg, #5dade2 0%, #3498db 50%, #2980b9 100%); color: #FFFFFF !important; padding: 6px 14px; border-radius: 6px; font-size: 12px; font-weight: bold; border-top: 1px solid #FFFFFF; }
-    .f3d-action-del { display: inline-block; background: #E0E5EC; color: #e74c3c !important; padding: 6px 10px; margin-left: 4px; border-radius: 6px; font-size: 12px; font-weight: bold; border: 1px solid #FFFFFF; }
-    .f3d-tool-btn { display: inline-block; width: 34px; height: 34px; line-height: 34px; text-align: center; background: #E0E5EC; color: #3498db !important; border-radius: 6px; margin: 2px; border: 1px solid #FFFFFF; box-shadow: 3px 3px 6px #B8BFC9; }
+
+    .f3d-avatar-frame img {
+      width: 100%;
+      height: 100%;
+      border-radius: 6px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .f3d-topic-link {
+      display: block;
+      font-size: 14px;
+      font-weight: bold;
+      color: #2980b9;
+      line-height: 1.4;
+      margin-bottom: 3px;
+    }
+
+    .f3d-meta-line {
+      font-size: 11px;
+      font-weight: bold;
+      color: #5a7d9a;
+    }
+
+    .f3d-stat-pill {
+      display: inline-block;
+      background: #E0E5EC;
+      color: #455a64;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: bold;
+      border: 1px solid #FFFFFF;
+      box-shadow: inset 1.5px 1.5px 3px #B8BFC9;
+      margin-left: 3px;
+    }
+
+    .f3d-del-mini {
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      line-height: 24px;
+      text-align: center;
+      background: #E0E5EC;
+      color: #e74c3c !important;
+      border-radius: 6px;
+      font-size: 11px;
+      border: 1px solid #FFFFFF;
+      box-shadow: 2px 2px 4px #B8BFC9;
+      float: left;
+    }
+
+    .f3d-tool-btn {
+      display: inline-block;
+      width: 34px;
+      height: 34px;
+      line-height: 34px;
+      text-align: center;
+      background: #E0E5EC;
+      color: #3498db !important;
+      border-radius: 6px;
+      margin: 2px;
+      border: 1px solid #FFFFFF;
+      box-shadow: 3px 3px 6px #B8BFC9;
+    }
   </style>
 </head>
 <body>
@@ -62,7 +171,7 @@
         <a href="index.html" style="color:#FFFFFF;"><i class="fas fa-home"></i></a> »
         <span>منتديات Four2 (<span id="topicsTotalCnt">0</span>)</span>
       </div>
-      <input type="text" id="topicSearchInput" class="w-input" style="margin:4px 0;" placeholder="ابحث في عناوين ومحتوى المواضيع..." onkeyup="applyTopicFilter()" />
+      <input type="text" id="topicSearchInput" class="w-input" style="margin:4px 0;" placeholder="ابحث بعنوان الموضوع أو اسم الكاتب..." onkeyup="applyTopicFilter()" />
       <table class="f3d-filter-table">
         <tr>
           <td id="tabNewest" class="f3d-tab active" onclick="setSortMode('newest')"><i class="fas fa-clock"></i> أحدث المواضيع</td>
@@ -76,7 +185,7 @@
     </a>
 
     <div id="newTopicPanel" class="f3d-glass-panel hidden">
-      <div class="f3d-gloss-header" style="margin-bottom:8px;"><i class="fas fa-pen-nib"></i> محرر المواضيع الملكي</div>
+      <div class="f3d-gloss-header" style="margin-bottom:8px;"><i class="fas fa-pen-nib"></i> إضافة موضوع جديد</div>
       <input type="text" id="tTitle" class="w-input" placeholder="عنوان الموضوع..." />
       <div style="text-align:center; margin:6px 0;">
         <a href="javascript:addTag('[b]','[/b]')" class="f3d-tool-btn"><i class="fas fa-bold"></i></a>
@@ -87,7 +196,7 @@
       </div>
       <input type="file" id="tImgFile" style="display:none;" accept="image/*" onchange="uploadTopicImg()" />
       <textarea id="tBody" class="w-textarea" style="height:120px;" placeholder="اكتب تفاصيل موضوعك هنا..."></textarea>
-      <button type="button" class="w-btn" id="publishBtn" onclick="createTopic()"><i class="fas fa-paper-plane"></i> نشر الموضوع الآن</button>
+      <button type="button" class="w-btn" id="publishBtn" onclick="createTopic()"><i class="fas fa-paper-plane"></i> نشر الموضوع</button>
     </div>
 
     <div id="topicsList">
@@ -183,7 +292,7 @@
         showMsg("حدث خطأ أثناء النشر: " + e.message, true);
       } finally {
         btn.disabled = false;
-        btn.innerHTML = `<i class="fas fa-paper-plane"></i> نشر الموضوع الآن`;
+        btn.innerHTML = `<i class="fas fa-paper-plane"></i> نشر الموضوع`;
       }
     }
 
@@ -194,15 +303,6 @@
       }
     }
 
-    function cleanSnippet(str) {
-      if (!str) return "";
-      const txt = String(str)
-        .replace(/\[img\][\s\S]*?\[\/img\]/gi, " [صورة مرفقة] ")
-        .replace(/\[\/?(b|i|u|center|quote)\]/gi, "")
-        .trim();
-      return txt.length > 95 ? txt.substring(0, 95) + "..." : txt;
-    }
-
     function applyTopicFilter() {
       const box = document.getElementById("topicsList");
       const q = (document.getElementById("topicSearchInput").value || "").trim().toLowerCase();
@@ -211,8 +311,7 @@
         const liveU = (t.uid && usersLiveMap[t.uid]) || {};
         const author = (liveU.name || t.author || "").toLowerCase();
         const title = (t.title || t.subject || "").toLowerCase();
-        const body = (t.body || t.text || "").toLowerCase();
-        return title.includes(q) || body.includes(q) || author.includes(q);
+        return title.includes(q) || author.includes(q);
       });
 
       if (currentSort === "views") filtered.sort((a, b) => (b.views || 0) - (a.views || 0));
@@ -229,35 +328,28 @@
         const liveU = (t.uid && usersLiveMap[t.uid]) || {};
         const liveAvatar = liveU.avatar || t.avatar || DEFAULT_AVATAR;
         const liveAuthor = liveU.name || t.author || "عضو";
-        const liveRank = liveU.rank || t.rank || "عضو";
         const canDel = activeUid && activeUid === t.uid;
-        const snippet = cleanSnippet(t.body || t.text || t.content);
         const rCount = repliesCountMap[t.id] || 0;
 
         html += `
-          <div class="f3d-topic-card">
+          <div class="f3d-topic-row">
+            ${canDel ? `<a href="javascript:void(0)" onclick="deleteTopicFromList('${t.id}')" class="f3d-del-mini" title="حذف"><i class="fas fa-trash"></i></a>` : ""}
+            <a href="profile.html?uid=${t.uid || ''}" class="f3d-avatar-frame"><img src="${liveAvatar}" /></a>
+
             <div>
-              <a href="profile.html?uid=${t.uid || ''}" class="f3d-avatar-frame"><img src="${liveAvatar}" /></a>
-              <div>
-                <a href="topic.html?id=${t.id}" class="f3d-topic-title">${t.title || t.subject || "موضوع"}</a>
-                <div style="font-size:11px; color:#5a7d9a; font-weight:bold;">
-                  <a href="profile.html?uid=${t.uid || ''}">${liveAuthor}</a>
-                  <span class="rank-tag" style="margin-right:4px;">${liveRank}</span>
-                </div>
+              <a href="topic.html?id=${t.id}" class="f3d-topic-link">${t.title || t.subject || "موضوع بدون عنوان"}</a>
+              <div class="f3d-meta-line">
+                <a href="profile.html?uid=${t.uid || ''}" style="color:#32383e;">${liveAuthor}</a>
+                <span style="margin:0 4px;">•</span>
+                <span><i class="fas fa-clock" style="color:#3498db;"></i> ${t.createdAt || t.date || ""}</span>
               </div>
-              <div class="clear"></div>
+
+              <div style="margin-top:5px;">
+                <span class="f3d-stat-pill"><i class="fas fa-comments" style="color:#3498db;"></i> ${rCount}</span>
+                <span class="f3d-stat-pill"><i class="fas fa-eye" style="color:#3498db;"></i> ${t.views || 0}</span>
+              </div>
             </div>
-            ${snippet ? `<div class="f3d-topic-snippet">${snippet}</div>` : ""}
-            <div class="f3d-metrics-well">
-              <span class="f3d-metric-chip"><i class="fas fa-comments"></i> ${rCount} رد</span>
-              <span class="f3d-metric-chip"><i class="fas fa-eye"></i> ${t.views || 0}</span>
-              <span class="f3d-metric-chip"><i class="fas fa-heart"></i> ${t.likes || 0}</span>
-              <span class="f3d-metric-chip"><i class="fas fa-clock"></i> ${t.createdAt || t.date || ""}</span>
-            </div>
-            <div style="text-align:left; margin-top:6px;">
-              ${canDel ? `<a href="javascript:void(0)" onclick="deleteTopicFromList('${t.id}')" class="f3d-action-del"><i class="fas fa-trash"></i></a>` : ""}
-              <a href="topic.html?id=${t.id}" class="f3d-action-read"><i class="fas fa-book-open"></i> استعراض الموضوع</a>
-            </div>
+            <div class="clear"></div>
           </div>`;
       });
       box.innerHTML = html;
