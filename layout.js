@@ -20,6 +20,16 @@ function isSuperAdmin(uid) {
   return uid === ADMIN_UID;
 }
 
+function getUserNameStyle(rank) {
+  const r = (rank || "").trim();
+  if (r.includes("المؤسس")) return "color:#d97706 !important; text-shadow:0 1px 2px rgba(217,119,6,0.25);";
+  if (r.includes("مشرف")) return "color:#c0392b !important;";
+  if (r.includes("مراقب")) return "color:#16a34a !important;";
+  if (r.includes("VIP")) return "color:#8e44ad !important;";
+  if (r.includes("مصمم")) return "color:#0284c7 !important;";
+  return "";
+}
+
 (function loadIconsAndStyles() {
   if (!document.querySelector('link[href*="font-awesome/6"]')) {
     const fa = document.createElement("link");
@@ -209,12 +219,6 @@ function isSuperAdmin(uid) {
       font-size: 15px;
     }
 
-    .f2-drawer-admin-btn {
-      background: linear-gradient(180deg, #f7dc6f 0%, #f1c40f 100%) !important;
-      color: #1a2a3a !important;
-      border: 1px solid #FFFFFF !important;
-    }
-
     .live-alert-strip {
       background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(224, 229, 236, 0.96));
       border-radius: 6px;
@@ -313,11 +317,6 @@ document.addEventListener("DOMContentLoaded", () => {
           </div>
           <div class="clear"></div>
         </div>
-
-        <!-- زر لوحة الإدارة يظهر فقط للأدمن العام -->
-        <a href="admin.html" id="drawerAdminLink" class="f2-drawer-link f2-drawer-admin-btn hidden">
-          <i class="fas fa-shield-halved" style="color:#1a2a3a;"></i> لوحة تحكم الإدارة
-        </a>
 
         <a href="index.html" class="f2-drawer-link"><i class="fas fa-home"></i> الرئيسية</a>
         <a href="profile.html" class="f2-drawer-link"><i class="fas fa-user"></i> ملفي الشخصي</a>
@@ -528,7 +527,6 @@ function updateLiveAlertsUI() {
 
 auth.onAuthStateChanged((user) => {
   if (user) {
-    // فحص إذا كان العضو محظوراً من الإدارة (طرد فوري)
     if (!isSuperAdmin(user.uid)) {
       db.ref("banned/" + user.uid).on("value", (bSnap) => {
         if (bSnap.exists()) {
@@ -537,10 +535,7 @@ auth.onAuthStateChanged((user) => {
         }
       });
     } else {
-      // تفعيل زر لوحة الإدارة للأدمن العام تلقائياً
-      const admBtn = document.getElementById("drawerAdminLink");
-      if (admBtn) admBtn.classList.remove("hidden");
-      db.ref("users/" + user.uid + "/rank").set("المؤسس 👑").catch(() => {});
+      db.ref("users/" + user.uid + "/rank").set("المؤسس").catch(() => {});
     }
 
     db.ref("users/" + user.uid + "/lastSeen").set(Date.now()).catch(() => {});
@@ -551,7 +546,10 @@ auth.onAuthStateChanged((user) => {
       const dName = document.getElementById("drawerUserName");
       const dRank = document.getElementById("drawerUserRank");
       if (dAv && d.avatar) dAv.src = d.avatar;
-      if (dName && d.name) dName.innerText = d.name;
+      if (dName && d.name) {
+        dName.innerText = d.name;
+        dName.style.cssText = "font-size:15px; font-weight:bold; " + getUserNameStyle(d.rank);
+      }
       if (dRank && d.rank) dRank.innerText = d.rank;
     });
 
