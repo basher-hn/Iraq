@@ -1,305 +1,369 @@
 <!DOCTYPE html>
-<html>
+<html lang="ar">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>الملف الشخصي • Four2</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
+    /* التنسيق الأساسي 3D Glassmorphism - الملف الشخصي */
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
       padding: 0;
-      background-color: #f0f2f5;
-      font-family: 'Segoe UI', Tahoma, Helvetica, Arial, sans-serif;
-      color: #050505;
+      background: radial-gradient(circle at center, #e6eef4 0%, #d1dbe5 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       overflow-x: hidden;
+      color: #32383e;
     }
     a { text-decoration: none; color: inherit; }
     .clear { clear: both; }
     .hidden { display: none !important; }
 
-    .fb-shell {
+    .p3d-shell {
       width: 100%;
       max-width: 480px;
       margin: 0 auto;
-      background-color: #f0f2f5;
       min-height: 100vh;
       padding-bottom: 24px;
     }
 
-    /* شريط علوي فيسبوك */
-    .fb-sub-header {
-      background-color: #ffffff;
+    /* شريط علوي 3D */
+    .p3d-header {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
       padding: 10px 12px;
-      border-bottom: 1px solid #dddfe2;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.6);
       position: sticky;
       top: 0;
       z-index: 100;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
       text-align: right;
     }
-    .fb-back-btn {
+    .p3d-back-btn {
       float: right;
-      width: 34px;
-      height: 34px;
-      line-height: 34px;
+      width: 36px;
+      height: 36px;
+      line-height: 36px;
       text-align: center;
       border-radius: 50%;
-      background-color: #e4e6eb;
-      color: #050505;
+      background: #e6eef4;
+      color: #2980b9;
       margin-left: 10px;
+      border: 1px solid #FFFFFF;
+      box-shadow: 3px 3px 6px rgba(166, 180, 200, 0.4), -3px -3px 6px #FFFFFF;
+      cursor: pointer;
+    }
+    .p3d-back-btn:active {
+      box-shadow: inset 2px 2px 5px rgba(166, 180, 200, 0.6);
     }
 
-    /* غلاف وصورة بروفايل فيسبوك */
-    .fb-profile-top {
-      background-color: #ffffff;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    /* غلاف وصورة بروفايل 3D زجاجي */
+    .p3d-profile-top {
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border-radius: 12px;
+      margin: 12px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 8px 8px 18px rgba(166, 180, 200, 0.5), -8px -8px 18px rgba(255, 255, 255, 0.8);
+      padding-bottom: 12px;
     }
-    .fb-cover {
-      height: 185px;
-      background-color: #1877f2;
+    .p3d-cover {
+      height: 160px;
+      background-color: #3498db;
       background-size: cover;
       background-position: center;
       position: relative;
+      border-radius: 12px 12px 0 0;
+      border-bottom: 1.5px solid #FFFFFF;
     }
-    .fb-cover-cam {
+    .p3d-avatar-holder {
       position: absolute;
-      bottom: 10px;
-      left: 10px;
-      width: 34px;
-      height: 34px;
-      line-height: 34px;
-      text-align: center;
-      background-color: #ffffff;
-      color: #050505;
+      bottom: -46px;
+      right: 16px;
+      width: 96px;
+      height: 96px;
+      background: #ffffff;
       border-radius: 50%;
-      font-size: 14px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-    }
-    .fb-avatar-wrap {
-      position: absolute;
-      bottom: -52px;
-      right: 14px;
-      width: 118px;
-      height: 118px;
-      border-radius: 50%;
-      background-color: #ffffff;
       padding: 4px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+      box-shadow: 4px 4px 10px rgba(166, 180, 200, 0.7), -4px -4px 10px #FFFFFF;
+      border: 1.5px solid rgba(255, 255, 255, 0.8);
     }
-    .fb-avatar-wrap img {
+    .p3d-avatar-holder img {
       width: 100%;
       height: 100%;
       border-radius: 50%;
       object-fit: cover;
       display: block;
     }
-    .fb-online-dot {
+    .p3d-online-dot {
       position: absolute;
-      bottom: 6px;
-      left: 6px;
-      width: 18px;
-      height: 18px;
+      bottom: 4px;
+      left: 4px;
+      width: 16px;
+      height: 16px;
       border-radius: 50%;
       border: 3px solid #ffffff;
+      background-color: #2ecc71;
     }
 
-    .fb-profile-info {
-      padding: 60px 14px 6px 14px;
+    .p3d-user-meta {
+      padding: 52px 14px 6px 14px;
       text-align: right;
     }
-    .fb-profile-name {
-      font-size: 22px;
+    .p3d-name-txt {
+      font-size: 21px;
       font-weight: 800;
-      color: #050505;
+      color: #32383e;
+      display: block;
     }
-    .fb-rank-pill {
+    .p3d-rank-badge {
       display: inline-block;
-      background-color: #e7f3ff;
-      color: #1877f2;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: bold;
+      color: #FFFFFF;
+      background: linear-gradient(180deg, #5dade2, #2980b9);
       padding: 2px 10px;
-      border-radius: 6px;
-      margin-right: 6px;
-      vertical-align: middle;
+      border-radius: 20px;
+      margin-top: 4px;
+      border-top: 1px solid #FFFFFF;
+      box-shadow: 2px 2px 5px rgba(41, 128, 185, 0.3);
     }
-    .fb-bio-txt {
-      font-size: 14px;
-      color: #65676b;
-      margin-top: 6px;
+
+    .p3d-bio-box {
+      font-size: 13.5px;
+      color: #5a7d9a;
+      margin-top: 8px;
+      font-weight: bold;
       line-height: 1.5;
     }
 
-    /* أزرار البروفايل فيسبوك */
-    .fb-profile-btns {
-      padding: 8px 14px 10px 14px;
+    /* أزرار 3D زجاجية لامعة */
+    .p3d-btns-row {
+      padding: 6px 12px 12px 12px;
       text-align: right;
     }
-    .fb-btn-blue {
+    .p3d-btn-primary {
       display: inline-block;
-      background-color: #1877f2;
-      color: #ffffff !important;
-      padding: 9px 14px;
-      border-radius: 6px;
-      font-size: 13.5px;
+      background: linear-gradient(180deg, #5dade2 0%, #3498db 50%, #2980b9 100%);
+      color: #FFFFFF !important;
+      border-top: 1px solid #FFFFFF;
+      padding: 8px 14px;
+      margin: 4px 2px;
+      border-radius: 25px;
       font-weight: bold;
-      margin-left: 6px;
-      margin-bottom: 4px;
+      font-size: 12.5px;
+      box-shadow: 4px 4px 8px rgba(166, 180, 200, 0.6), -3px -3px 6px #FFFFFF;
       cursor: pointer;
     }
-    .fb-btn-gray {
+    .p3d-btn-glass {
       display: inline-block;
-      background-color: #e4e6eb;
-      color: #050505 !important;
-      padding: 9px 14px;
-      border-radius: 6px;
-      font-size: 13.5px;
+      background: linear-gradient(180deg, #ffffff 0%, #e4e9f0 50%, #d5dde7 100%);
+      color: #2980b9 !important;
+      border: 1px solid #FFFFFF;
+      padding: 8px 14px;
+      margin: 4px 2px;
+      border-radius: 25px;
       font-weight: bold;
-      margin-left: 6px;
-      margin-bottom: 4px;
+      font-size: 12.5px;
+      box-shadow: 4px 4px 8px rgba(166, 180, 200, 0.6), -3px -3px 6px #FFFFFF;
       cursor: pointer;
     }
-    .fb-btn-red {
+    .p3d-btn-danger {
       display: inline-block;
-      background-color: #ffebe8;
-      color: #e41e3f !important;
-      padding: 9px 14px;
-      border-radius: 6px;
-      font-size: 13.5px;
+      background: #ffebe8;
+      color: #e74c3c !important;
+      border: 1.5px solid #FFFFFF;
+      padding: 8px 14px;
+      margin: 4px 2px;
+      border-radius: 25px;
       font-weight: bold;
-      margin-left: 6px;
-      margin-bottom: 4px;
+      font-size: 12.5px;
+      box-shadow: 4px 4px 8px rgba(166, 180, 200, 0.6), -3px -3px 6px #FFFFFF;
       cursor: pointer;
     }
 
-    /* شريط تبويبات البروفايل فيسبوك */
-    .fb-prof-tabs {
-      border-top: 1px solid #e4e6eb;
-      padding: 0 10px;
+    /* تبويبات البروفايل 3D */
+    .p3d-tabs {
+      border-top: 1px solid rgba(0,0,0,0.06);
+      padding: 2px 10px 0 10px;
       text-align: right;
     }
-    .fb-ptab {
+    .p3d-tab-item {
       display: inline-block;
-      padding: 10px 12px;
-      font-size: 14px;
-      font-weight: 700;
-      color: #65676b;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #5a7d9a;
       border-bottom: 3px solid transparent;
       cursor: pointer;
     }
-    .fb-ptab.active {
-      color: #1877f2;
-      border-bottom: 3px solid #1877f2;
+    .p3d-tab-item.active {
+      color: #2980b9;
+      border-bottom: 3px solid #3498db;
     }
 
-    /* بطاقات الأقسام فيسبوك */
-    .fb-section-card {
-      background-color: #ffffff;
-      margin: 8px 0;
-      padding: 12px 14px;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    /* الحاوية الزجاجية المجسمة */
+    .p3d-panel {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin: 12px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 8px 8px 18px rgba(166, 180, 200, 0.6), -8px -8px 18px rgba(255, 255, 255, 0.85);
       text-align: right;
     }
-    .fb-sec-title {
-      font-size: 16.5px;
+    .p3d-panel-title {
+      font-size: 15.5px;
       font-weight: 800;
-      color: #050505;
-      margin-bottom: 10px;
+      color: #2980b9;
+      margin-bottom: 8px;
     }
-    .fb-detail-row {
-      font-size: 14px;
-      color: #050505;
+
+    .p3d-info-row {
+      font-size: 13.5px;
       padding: 6px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.03);
     }
-    .fb-detail-row i {
+    .p3d-info-row i {
       width: 24px;
       text-align: center;
-      color: #8c939d;
-      margin-left: 8px;
-      font-size: 16px;
+      color: #3498db;
+      margin-left: 6px;
     }
 
-    /* شبكة الأصدقاء فيسبوك (3 أعمدة) */
-    .fb-friend-tile {
+    /* أصدقاء العضو شبكة 3D */
+    .friend-chip-card {
       display: inline-block;
-      width: 31.3%;
+      width: 31%;
+      background: #E0E5EC;
+      border-radius: 10px;
+      padding: 8px 6px;
       margin: 1%;
+      border: 1px solid #FFFFFF;
+      box-shadow: 4px 4px 8px rgba(184, 191, 201, 0.6), -4px -4px 8px #FFFFFF;
+      text-align: center;
       vertical-align: top;
-      text-align: right;
     }
-    .fb-friend-tile img {
-      width: 100%;
-      height: 98px;
-      border-radius: 8px;
+    .friend-chip-card img {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
       object-fit: cover;
+      border: 2px solid #FFFFFF;
+      margin: 0 auto 4px auto;
       display: block;
-      border: 1px solid #e4e6eb;
     }
-    .fb-friend-tile span {
+    .friend-chip-name {
       display: block;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #050505;
-      margin-top: 4px;
+      font-size: 11.5px;
+      font-weight: bold;
+      color: #32383e;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    /* شبكة صور العضو */
-    .fb-photo-tile {
+    /* معرض صور العضو */
+    .p3d-gallery-wrap {
+      font-size: 0;
+    }
+    .p3d-photo-thumb {
       display: inline-block;
       width: 31.3%;
-      height: 100px;
+      height: 105px;
       margin: 1%;
-      border-radius: 6px;
+      border-radius: 8px;
       object-fit: cover;
+      border: 2px solid #FFFFFF;
+      box-shadow: 3px 3px 6px rgba(184, 191, 201, 0.5);
     }
 
-    .fb-select {
-      width: 100%;
-      padding: 10px;
+    /* طلبات الصداقة الواردة */
+    .req-row-3d {
+      background: rgba(255, 255, 255, 0.65);
+      border-radius: 10px;
+      padding: 8px;
       margin: 6px 0;
-      border-radius: 6px;
-      border: 1px solid #ccd0d5;
-      background-color: #f0f2f5;
+      border: 1px solid #FFFFFF;
+      box-shadow: 3px 3px 6px rgba(184, 191, 201, 0.4);
+    }
+
+    /* منشورات العضو */
+    .post-stub {
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+
+    /* لوحة تحكم الإدارة بالأسفل */
+    .p3d-admin-panel {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 12px 10px;
+      border-top: 1.5px solid #FFFFFF;
+      border-left: 1.5px solid #FFFFFF;
+      border-right: 4px solid #e74c3c;
+      border-bottom: 1.5px solid rgba(184, 191, 201, 0.5);
+      box-shadow: 8px 8px 18px rgba(166, 180, 200, 0.6), -8px -8px 18px rgba(255, 255, 255, 0.85);
+      text-align: right;
+    }
+    .p3d-admin-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #e74c3c;
+      margin-bottom: 8px;
+    }
+    .p3d-select {
+      width: 100%;
+      padding: 9px;
+      margin: 6px 0;
+      border-radius: 8px;
+      border: 1px solid #FFFFFF;
+      background: #E0E5EC;
+      color: #32383e;
       font-size: 13.5px;
       font-weight: bold;
+      box-shadow: inset 3px 3px 6px rgba(184, 191, 201, 0.5), inset -3px -3px 6px #FFFFFF;
+      outline: none;
     }
 
-    .fb-toast {
+    .toast-bar {
       position: fixed;
-      bottom: 18px;
+      bottom: 20px;
       left: 50%;
       transform: translateX(-50%);
-      background-color: #1c1e21;
+      background: #2980b9;
       color: #ffffff;
       padding: 8px 16px;
-      border-radius: 6px;
+      border-radius: 20px;
       font-size: 12.5px;
-      font-weight: 600;
+      font-weight: bold;
       z-index: 99999;
       display: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     }
   </style>
 </head>
 <body>
 
-<div class="fb-shell">
-  <div class="fb-sub-header">
-    <a href="index.html" class="fb-back-btn"><i class="fas fa-arrow-right"></i></a>
-    <b id="topHeaderName" style="font-size:16px; line-height:34px;">الملف الشخصي</b>
-    <a href="index.html" style="float:left; color:#1877f2; font-weight:bold; line-height:34px; font-size:13.5px;">الرئيسية</a>
+<div class="p3d-shell">
+  <!-- الشريط العلوي -->
+  <div class="p3d-header">
+    <a href="index.html" class="p3d-back-btn"><i class="fas fa-arrow-right"></i></a>
+    <b id="topHeaderName" style="font-size: 16.5px; line-height: 36px; color: #2980b9;">الملف الشخصي</b>
+    <a href="index.html" style="float: left; color: #3498db; font-weight: bold; line-height: 36px; font-size: 13.5px;">الرئيسية</a>
     <div class="clear"></div>
   </div>
 
-  <div id="fbProfileContent">
-    <div class="fb-section-card" style="text-align:center; color:#65676b;">جاري تحميل الملف الشخصي...</div>
+  <div id="p3dProfileContent">
+    <div class="p3d-panel" style="text-align: center; color: #5a7d9a;">جاري تحميل الملف الشخصي...</div>
   </div>
 </div>
 
-<div id="fbToast" class="fb-toast"></div>
+<div id="p3dToast" class="toast-bar"></div>
 
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
@@ -327,25 +391,25 @@
   let loggedUser = null;
   let loggedProfile = { name: "عضو", avatar: DEFAULT_AVATAR };
 
-  function showFbToast(txt) {
-    const el = document.getElementById("fbToast");
+  function showToast(txt) {
+    const el = document.getElementById("p3dToast");
     el.innerText = txt;
     el.style.display = "block";
-    setTimeout(() => { el.style.display = "none"; }, 3200);
+    setTimeout(() => { el.style.display = "none"; }, 3000);
   }
 
-  function getNameColorStyle(rank) {
+  function getRankColorStyle(rank) {
     const r = (rank || "").trim();
     if (r.includes("المؤسس")) return "color:#d97706;";
     if (r.includes("مشرف")) return "color:#c0392b;";
     if (r.includes("مراقب")) return "color:#16a34a;";
     if (r.includes("VIP")) return "color:#8e44ad;";
     if (r.includes("مصمم")) return "color:#0284c7;";
-    return "color:#050505;";
+    return "color:#32383e;";
   }
 
   function scrollToSec(id, el) {
-    document.querySelectorAll(".fb-ptab").forEach((t) => t.classList.remove("active"));
+    document.querySelectorAll(".p3d-tab-item").forEach((t) => t.classList.remove("active"));
     if (el) el.classList.add("active");
     const target = document.getElementById(id);
     if (target) target.scrollIntoView({ behavior: "smooth" });
@@ -370,9 +434,9 @@
 
     db.ref("users/" + uidToLoad).on("value", (snap) => {
       const u = snap.val();
-      const box = document.getElementById("fbProfileContent");
+      const box = document.getElementById("p3dProfileContent");
       if (!u) {
-        box.innerHTML = `<div class="fb-section-card" style="text-align:center;">الحساب غير موجود.</div>`;
+        box.innerHTML = `<div class="p3d-panel" style="text-align: center;">العضو غير موجود.</div>`;
         return;
       }
 
@@ -381,29 +445,29 @@
       const isMyProfile = user && user.uid === uidToLoad;
       const iAmAdmin = user && user.uid === ADMIN_UID;
       const shortId = uidToLoad.substring(0, 6).toUpperCase();
-      const nameColor = getNameColorStyle(u.rank);
+      const nameColor = getRankColorStyle(u.rank);
 
       let actionBtns = "";
       if (isMyProfile) {
         actionBtns = `
-          <a href="pic.html" class="fb-btn-blue"><i class="fas fa-plus"></i> إضافة إلى القصة</a>
-          <a href="edit-profile.html" class="fb-btn-gray"><i class="fas fa-pen"></i> تعديل الملف الشخصي</a>
+          <a href="edit-profile.html" class="p3d-btn-primary"><i class="fas fa-user-gear"></i> تعديل الحساب</a>
+          <a href="pic.html" class="p3d-btn-glass"><i class="fas fa-camera"></i> رفع صورة</a>
         `;
       } else if (user) {
         actionBtns = `
-          <span id="fbFriendBtnSlot"></span>
-          <a href="masegs.html?to=${uidToLoad}" class="fb-btn-gray"><i class="fab fa-facebook-messenger"></i> مراسلة</a>
+          <span id="p3dFriendBtnSlot"></span>
+          <a href="masegs.html?to=${uidToLoad}" class="p3d-btn-glass"><i class="fas fa-envelope"></i> مراسلة</a>
         `;
       }
 
-      let adminBottomHtml = "";
+      let adminControlHtml = "";
       if (iAmAdmin) {
         const cleanRank = (u.rank || "عضو").trim();
-        adminBottomHtml = `
-          <div class="fb-section-card" style="border-top:3px solid #e41e3f;">
-            <div class="fb-sec-title"><i class="fas fa-shield-halved" style="color:#e41e3f;"></i> تحكم الإدارة بالحساب</div>
-            <label style="font-size:12.5px; color:#65676b; font-weight:bold;">تغيير رتبة العضو (يلوّن اسم المشترك):</label>
-            <select id="fbAdminRankSel" class="fb-select">
+        adminControlHtml = `
+          <div class="p3d-admin-panel" id="secAdmin">
+            <div class="p3d-admin-title"><i class="fas fa-shield-halved"></i> لوحة تحكم الإدارة (تلوين ورتب)</div>
+            <label style="font-size: 12px; font-weight: bold; color: #5a7d9a;">ترقية / تغيير رتبة العضو:</label>
+            <select id="p3dRankSelect" class="p3d-select">
               <option value="عضو" ${cleanRank === "عضو" ? "selected" : ""}>عضو</option>
               <option value="مصمم" ${cleanRank === "مصمم" ? "selected" : ""}>مصمم</option>
               <option value="VIP" ${cleanRank === "VIP" ? "selected" : ""}>VIP</option>
@@ -411,99 +475,103 @@
               <option value="مشرف عام" ${cleanRank === "مشرف عام" ? "selected" : ""}>مشرف عام</option>
               <option value="المؤسس" ${cleanRank === "المؤسس" ? "selected" : ""}>المؤسس</option>
             </select>
-            <div onclick="saveFbRank('${uidToLoad}', '${(u.name || 'عضو').replace(/'/g, '')}')" class="fb-btn-blue" style="display:block; text-align:center; margin:6px 0;">
-              <i class="fas fa-check"></i> حفظ الرتبة واللون
+            <div onclick="saveVipRank('${uidToLoad}', '${(u.name || 'عضو').replace(/'/g, '')}')" class="p3d-btn-primary" style="display: block; text-align: center; margin: 6px 0;">
+              <i class="fas fa-check"></i> حفظ التغييرات واللون
             </div>
-            ${!isMyProfile ? `<div id="fbAdminDangerSlot" style="margin-top:8px;"></div>` : ""}
+            ${!isMyProfile ? `<div id="p3dBanDeleteSlot" style="margin-top: 8px;"></div>` : ""}
           </div>
         `;
       }
 
       box.innerHTML = `
-        <div class="fb-profile-top">
-          <div class="fb-cover" style="background-image:url('${u.cover || DEFAULT_COVER}');">
-            ${isMyProfile ? `<a href="edit-profile.html" class="fb-cover-cam" title="تعديل الغلاف"><i class="fas fa-camera"></i></a>` : ""}
-            <div class="fb-avatar-wrap">
+        <div class="p3d-profile-top">
+          <div class="p3d-cover" style="background-image: url('${u.cover || DEFAULT_COVER}');">
+            <div class="p3d-avatar-holder">
               <img src="${u.avatar || DEFAULT_AVATAR}" />
-              <span class="fb-online-dot" style="background:${isOnline ? '#31a24c' : '#bec3c9'};"></span>
+              <span class="p3d-online-dot" style="background-color: ${isOnline ? '#2ecc71' : '#bdc3c7'};"></span>
             </div>
           </div>
 
-          <div class="fb-profile-info">
-            <span class="fb-profile-name" style="${nameColor}">${u.name}</span>
-            <span class="fb-rank-pill">${u.rank || "عضو"}</span>
-            <span id="fbBannedBadge"></span>
-            <div class="fb-bio-txt">${u.bio || "مرحباً بكم في صفحتي الشخصية على Four2"}</div>
+          <div class="p3d-user-meta">
+            <span class="p3d-name-txt" style="${nameColor}">${u.name}</span>
+            <span class="p3d-rank-badge">${u.rank || "عضو"}</span>
+            <span id="p3dBannedTag"></span>
+            <div class="p3d-bio-box">${u.bio || "مرحباً بكم في بروفايلي الشخصي!"}</div>
           </div>
 
-          <div class="fb-profile-btns">${actionBtns}</div>
+          <div class="p3d-btns-row">${actionBtns}</div>
 
-          <div class="fb-prof-tabs">
-            <span class="fb-ptab active" onclick="scrollToSec('secPosts', this)">المنشورات</span>
-            <span class="fb-ptab" onclick="scrollToSec('secAbout', this)">حول</span>
-            <span class="fb-ptab" onclick="scrollToSec('secFriends', this)">الأصدقاء</span>
-            <span class="fb-ptab" onclick="scrollToSec('secPhotos', this)">الصور</span>
+          <div class="p3d-tabs">
+            <span class="p3d-tab-item active" onclick="scrollToSec('secPosts', this)">المنشورات</span>
+            <span class="p3d-tab-item" onclick="scrollToSec('secAbout', this)">حول</span>
+            <span class="p3d-tab-item" onclick="scrollToSec('secFriends', this)">الأصدقاء</span>
+            <span class="p3d-tab-item" onclick="scrollToSec('secPhotos', this)">الصور</span>
           </div>
         </div>
 
-        <div id="secAbout" class="fb-section-card">
-          <div class="fb-sec-title">التفاصيل</div>
-          <div class="fb-detail-row"><i class="fas fa-house-chimney"></i> يقيم في <b>${u.country || "العراق"}</b></div>
-          <div class="fb-detail-row"><i class="fas fa-user"></i> الجنس: <b>${u.gender || "غير محدد"}</b></div>
-          <div class="fb-detail-row"><i class="fas fa-id-badge"></i> معرف الحساب: <b>#${shortId}</b></div>
-          <div class="fb-detail-row"><i class="fas fa-music"></i> ${u.songTitle || "أغنيتي المفضلة - كلاسيكي"}</div>
-          ${u.songUrl ? `<audio controls style="width:100%; height:34px; margin-top:6px;"><source src="${u.songUrl}" type="audio/mpeg"></audio>` : ""}
+        <!-- قسم حول -->
+        <div class="p3d-panel" id="secAbout">
+          <div class="p3d-panel-title"><i class="fas fa-circle-info"></i> التفاصيل الشخصية</div>
+          <div class="p3d-info-row"><i class="fas fa-house-chimney"></i> الإقامة: <b>${u.country || "العراق"}</b></div>
+          <div class="p3d-info-row"><i class="fas fa-venus-mars"></i> الجنس: <b>${u.gender || "غير محدد"}</b></div>
+          <div class="p3d-info-row"><i class="fas fa-id-card"></i> المعرّف: <b>#${shortId}</b></div>
+          <div class="p3d-info-row"><i class="fas fa-music"></i> الأغنية: <b>${u.songTitle || "كلاسيكي"}</b></div>
+          ${u.songUrl ? `<audio controls style="width:100%; height:32px; margin-top:6px;"><source src="${u.songUrl}" type="audio/mpeg"></audio>` : ""}
         </div>
 
-        <div id="fbIncomingReqsCard" class="fb-section-card hidden">
-          <div class="fb-sec-title">طلبات الصداقة (<span id="fbReqCnt">0</span>)</div>
-          <div id="fbReqList"></div>
+        <!-- طلبات الصداقة الواردة -->
+        <div id="p3dIncomingReqs" class="p3d-panel hidden">
+          <div class="p3d-panel-title"><i class="fas fa-user-plus"></i> طلبات الصداقة الواردة (<span id="reqCnt">0</span>)</div>
+          <div id="p3dReqList"></div>
         </div>
 
-        <div id="secFriends" class="fb-section-card">
-          <div class="fb-sec-title">
-            الأصدقاء
-            <span id="fbFriendsSub" style="display:block; font-size:13px; font-weight:normal; color:#65676b;">0 صديق</span>
+        <!-- قسم الأصدقاء -->
+        <div class="p3d-panel" id="secFriends">
+          <div class="p3d-panel-title">
+            <i class="fas fa-user-group"></i> الأصدقاء
+            <span id="friendsSubTxt" style="display: block; font-size: 12.5px; font-weight: normal; color: #5a7d9a; margin-top: 2px;">0 صديق</span>
           </div>
-          <div id="fbFriendsGrid"></div>
+          <div id="p3dFriendsGrid"></div>
         </div>
 
-        <div id="secPhotos" class="fb-section-card">
-          <div class="fb-sec-title">الصور (<span id="fbPicsCnt">0</span>)</div>
-          <div id="fbPhotosGrid"></div>
+        <!-- قسم الصور -->
+        <div class="p3d-panel" id="secPhotos">
+          <div class="p3d-panel-title"><i class="fas fa-images"></i> الصور (<span id="picsCount">0</span>)</div>
+          <div class="p3d-gallery-wrap" id="p3dPhotosGrid"></div>
         </div>
 
-        <div id="secPosts" class="fb-section-card">
-          <div class="fb-sec-title">المنشورات</div>
-          <div id="fbUserWallPosts"></div>
+        <!-- قسم المنشورات -->
+        <div class="p3d-panel" id="secPosts">
+          <div class="p3d-panel-title"><i class="fas fa-newspaper"></i> منشورات العضو</div>
+          <div id="p3dUserWall"></div>
         </div>
 
-        ${adminBottomHtml}
+        ${adminControlHtml}
       `;
 
-      if (iAmAdmin) initFbAdminTools(uidToLoad, u, isMyProfile);
-      initFbFriends(uidToLoad, u, isMyProfile);
-      initFbPhotos(uidToLoad, u.name);
-      initFbUserPosts(uidToLoad, u);
+      if (iAmAdmin) initP3dAdminTools(uidToLoad, u, isMyProfile);
+      initP3dFriends(uidToLoad, u, isMyProfile);
+      initP3dPhotos(uidToLoad, u.name);
+      initP3dUserPosts(uidToLoad, u);
     });
   });
 
-  function initFbAdminTools(uid, userData, isMyProfile) {
+  function initP3dAdminTools(uid, userData, isMyProfile) {
     db.ref("banned/" + uid).on("value", (s) => {
       const isBanned = s.exists();
-      const bEl = document.getElementById("fbBannedBadge");
+      const bEl = document.getElementById("p3dBannedTag");
       if (bEl) {
-        bEl.innerHTML = isBanned ? `<span style="background:#e41e3f; color:#fff; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:bold;">محظور</span>` : "";
+        bEl.innerHTML = isBanned ? `<span style="background:#e74c3c; color:#fff; padding:2px 8px; border-radius:6px; font-size:10.5px; font-weight:bold; margin-right:4px;">محظور</span>` : "";
       }
       if (!isMyProfile) {
-        const slot = document.getElementById("fbAdminDangerSlot");
+        const slot = document.getElementById("p3dBanDeleteSlot");
         const safeName = (userData.name || "عضو").replace(/'/g, "");
         if (slot) {
           slot.innerHTML = `
-            <span onclick="toggleFbBan('${uid}', '${safeName}', ${isBanned})" class="${isBanned ? 'fb-btn-blue' : 'fb-btn-red'}" style="width:47%; text-align:center;">
+            <span onclick="toggleP3dBan('${uid}', '${safeName}', ${isBanned})" class="${isBanned ? 'p3d-btn-primary' : 'p3d-btn-danger'}" style="width:47%; text-align:center;">
               <i class="fas ${isBanned ? 'fa-unlock' : 'fa-ban'}"></i> ${isBanned ? 'فك الحظر' : 'حظر وطرد'}
             </span>
-            <span onclick="deleteFbMember('${uid}', '${safeName}')" class="fb-btn-red" style="width:47%; text-align:center;">
+            <span onclick="deleteP3dMember('${uid}', '${safeName}')" class="p3d-btn-danger" style="width:47%; text-align:center;">
               <i class="fas fa-trash"></i> حذف الحساب
             </span>
           `;
@@ -512,151 +580,152 @@
     });
   }
 
-  function saveFbRank(uid, name) {
-    const r = document.getElementById("fbAdminRankSel").value;
+  function saveVipRank(uid, name) {
+    const r = document.getElementById("p3dRankSelect").value;
     db.ref("users/" + uid + "/rank").set(r).then(() => {
-      showFbToast(`تم تحديث رتبة (${name}) إلى ${r}`);
+      showToast(`تم تحديث رتبة (${name}) إلى "${r}" وتلوين اسمه!`);
     });
   }
 
-  function toggleFbBan(uid, name, isBanned) {
+  function toggleP3dBan(uid, name, isBanned) {
     if (uid === ADMIN_UID) return;
     if (isBanned) {
-      db.ref("banned/" + uid).remove().then(() => showFbToast(`تم رفع الحظر عن ${name}`));
-    } else if (confirm(`حظر وطرد (${name}) من الموقع؟`)) {
+      db.ref("banned/" + uid).remove().then(() => showToast(`تم رفع الحظر عن (${name}) بنجاح.`));
+    } else if (confirm(`هل أنت متأكد من حظر وطرد (${name}) من الموقع؟`)) {
       db.ref("banned/" + uid).set({ name: name, ts: Date.now() });
       db.ref("users/" + uid + "/lastSeen").set(0);
-      showFbToast(`تم حظر وطرد ${name}`);
+      showToast(`تم طرد وحظر (${name}) من الموقع!`);
     }
   }
 
-  function deleteFbMember(uid, name) {
+  function deleteP3dMember(uid, name) {
     if (uid === ADMIN_UID) return;
-    if (confirm(`حذف حساب (${name}) نهائياً؟`)) {
+    if (confirm(`تحذير: هل تريد حذف حساب وبيانات (${name}) نهائياً؟`)) {
       db.ref("users/" + uid).remove();
       db.ref("banned/" + uid).set({ name: name, deleted: true, ts: Date.now() });
-      showFbToast(`تم حذف ${name}`);
-      setTimeout(() => { window.location.href = "users.html"; }, 1000);
+      showToast(`تم حذف حساب (${name}) وطرده نهائياً.`);
+      setTimeout(() => { window.location.href = "users.html"; }, 1200);
     }
   }
 
-  function initFbFriends(profileUid, profileData, isMyProfile) {
+  function initP3dFriends(profileUid, profileData, isMyProfile) {
     db.ref("friends/" + profileUid).on("value", (snap) => {
       const arr = [];
       snap.forEach((c) => { if (c.val()) arr.push({ uid: c.key, ...c.val() }); });
-      document.getElementById("fbFriendsSub").innerText = arr.length + " صديق";
-      const grid = document.getElementById("fbFriendsGrid");
+      document.getElementById("friendsSubTxt").innerText = arr.length + " صديق";
+      const grid = document.getElementById("p3dFriendsGrid");
       if (!arr.length) {
-        grid.innerHTML = `<div style="font-size:13px; color:#65676b;">لا يوجد أصدقاء بعد.</div>`;
+        grid.innerHTML = `<div style="font-size:13px; color:#5a7d9a;">لا يوجد أصدقاء بعد.</div>`;
         return;
       }
       grid.innerHTML = arr.slice(0, 6).map((f) => `
-        <a href="profile.html?uid=${f.uid}" class="fb-friend-tile">
+        <a href="profile.html?uid=${f.uid}" class="friend-chip-card" title="${f.name || 'صديق'}">
           <img src="${f.avatar || DEFAULT_AVATAR}" />
-          <span>${f.name || "عضو"}</span>
+          <span class="friend-chip-name">${f.name || "عضو"}</span>
         </a>
       `).join("");
     });
 
     if (isMyProfile && loggedUser) {
       db.ref("friendRequests/" + loggedUser.uid).on("value", (snap) => {
-        const card = document.getElementById("fbIncomingReqsCard");
-        const list = document.getElementById("fbReqList");
+        const card = document.getElementById("p3dIncomingReqs");
+        const list = document.getElementById("p3dReqList");
         const reqs = [];
         snap.forEach((c) => { if (c.val()) reqs.push({ uid: c.key, ...c.val() }); });
         if (!reqs.length) return card.classList.add("hidden");
         card.classList.remove("hidden");
-        document.getElementById("fbReqCnt").innerText = reqs.length;
+        document.getElementById("reqCnt").innerText = reqs.length;
         list.innerHTML = reqs.map((r) => `
-          <div style="padding:8px 0; border-bottom:1px solid #e4e6eb;">
-            <img src="${r.avatar || DEFAULT_AVATAR}" style="float:right; width:46px; height:46px; border-radius:50%; object-fit:cover; margin-left:10px;" />
+          <div class="req-row-3d">
+            <img src="${r.avatar || DEFAULT_AVATAR}" style="float:right; width:44px; height:44px; border-radius:50%; object-fit:cover; margin-left:10px;" />
             <div style="overflow:hidden;">
-              <b style="display:block; font-size:14px; margin-bottom:4px;">${r.name || "عضو"}</b>
-              <span onclick="acceptFbReq('${r.uid}','${(r.name||'عضو').replace(/'/g,'')}','${r.avatar||DEFAULT_AVATAR}')" class="fb-btn-blue" style="padding:6px 14px;">تأكيد</span>
-              <span onclick="db.ref('friendRequests/'+loggedUser.uid+'/${r.uid}').remove()" class="fb-btn-gray" style="padding:6px 14px;">حذف</span>
+              <b style="display:block; font-size:14px; color:#32383e; margin-bottom:4px;">${r.name || "عضو"}</b>
+              <span onclick="acceptFriendReq('${r.uid}','${(r.name||'عضو').replace(/'/g,'')}','${r.avatar||DEFAULT_AVATAR}')" class="p3d-btn-primary" style="padding:4px 10px; margin:0;">قبول</span>
+              <span onclick="db.ref('friendRequests/'+loggedUser.uid+'/${r.uid}').remove()" class="p3d-btn-danger" style="padding:4px 10px; margin:0;">حذف</span>
             </div>
             <div class="clear"></div>
           </div>
         `).join("");
       });
     } else if (loggedUser && !isMyProfile) {
-      const slot = document.getElementById("fbFriendBtnSlot");
+      const slot = document.getElementById("p3dFriendBtnSlot");
       db.ref("friends/" + loggedUser.uid + "/" + profileUid).on("value", (f) => {
         if (f.exists()) {
-          slot.innerHTML = `<span onclick="removeFbFriend('${profileUid}')" class="fb-btn-gray"><i class="fas fa-user-check"></i> أصدقاء</span>`;
+          slot.innerHTML = `<span onclick="removeFriend('${profileUid}')" class="p3d-btn-glass"><i class="fas fa-user-check"></i> أصدقاء (إلغاء)</span>`;
           return;
         }
         db.ref("friendRequests/" + profileUid + "/" + loggedUser.uid).on("value", (out) => {
           if (out.exists()) {
-            slot.innerHTML = `<span onclick="db.ref('friendRequests/${profileUid}/'+loggedUser.uid).remove()" class="fb-btn-gray"><i class="fas fa-user-clock"></i> إلغاء الطلب</span>`;
+            slot.innerHTML = `<span onclick="db.ref('friendRequests/${profileUid}/'+loggedUser.uid).remove()" class="p3d-btn-glass"><i class="fas fa-user-clock"></i> تم إرسال الطلب (إلغاء)</span>`;
           } else {
-            slot.innerHTML = `<span onclick="sendFbReq('${profileUid}')" class="fb-btn-blue"><i class="fas fa-user-plus"></i> إضافة صديق</span>`;
+            slot.innerHTML = `<span onclick="sendFriendReq('${profileUid}')" class="p3d-btn-primary"><i class="fas fa-user-plus"></i> إضافة صديق</span>`;
           }
         });
       });
     }
   }
 
-  function sendFbReq(toUid) {
+  function sendFriendReq(toUid) {
     db.ref("friendRequests/" + toUid + "/" + loggedUser.uid).set({
       uid: loggedUser.uid, name: loggedProfile.name, avatar: loggedProfile.avatar, ts: Date.now()
-    }).then(() => showFbToast("تم إرسال طلب الصداقة"));
+    }).then(() => showToast("تم إرسال طلب الصداقة بنجاح!"));
   }
 
-  function acceptFbReq(fromUid, fromName, fromAv) {
+  function acceptFriendReq(fromUid, fromName, fromAv) {
     const now = Date.now();
     db.ref("friends/" + loggedUser.uid + "/" + fromUid).set({ uid: fromUid, name: fromName, avatar: fromAv, ts: now });
     db.ref("friends/" + fromUid + "/" + loggedUser.uid).set({ uid: loggedUser.uid, name: loggedProfile.name, avatar: loggedProfile.avatar, ts: now });
     db.ref("friendRequests/" + loggedUser.uid + "/" + fromUid).remove();
-    showFbToast("أصبحتما أصدقاء الآن!");
+    showToast("أصبحتما أصدقاء الآن!");
   }
 
-  function removeFbFriend(fUid) {
-    if (confirm("إلغاء الصداقة؟")) {
+  function removeFriend(fUid) {
+    if (confirm("هل تريد إلغاء الصداقة؟")) {
       db.ref("friends/" + loggedUser.uid + "/" + fUid).remove();
       db.ref("friends/" + fUid + "/" + loggedUser.uid).remove();
+      showToast("تمت إزالة الصديق.");
     }
   }
 
-  function initFbPhotos(uid, name) {
+  function initP3dPhotos(uid, name) {
     db.ref("pics").on("value", (snap) => {
       const arr = [];
       snap.forEach((c) => {
         const v = c.val();
         if (v && (v.uid === uid || v.author === name)) arr.unshift({ id: c.key, ...v });
       });
-      document.getElementById("fbPicsCnt").innerText = arr.length;
-      const grid = document.getElementById("fbPhotosGrid");
+      document.getElementById("picsCount").innerText = arr.length;
+      const grid = document.getElementById("p3dPhotosGrid");
       if (!arr.length) {
-        grid.innerHTML = `<div style="font-size:13px; color:#65676b;">لا توجد صور مرفوعة بعد.</div>`;
+        grid.innerHTML = `<div style="font-size:13px; color:#5a7d9a; padding:6px;">لا توجد صور مرفوعة لهذا العضو بعد.</div>`;
         return;
       }
       grid.innerHTML = arr.slice(0, 6).map((p) => `
-        <a href="download-pic.html?id=${p.id}"><img src="${p.url || p.image}" class="fb-photo-tile" /></a>
+        <a href="download-pic.html?id=${p.id}"><img src="${p.url || p.image}" class="p3d-photo-thumb" /></a>
       `).join("");
     });
   }
 
-  function initFbUserPosts(uid, uData) {
+  function initP3dUserPosts(uid, uData) {
     db.ref("wall").on("value", (snap) => {
       const list = [];
       snap.forEach((c) => {
         const v = c.val();
         if (v && v.uid === uid) list.unshift({ key: c.key, ...v });
       });
-      const box = document.getElementById("fbUserWallPosts");
+      const box = document.getElementById("p3dUserWall");
       if (!list.length) {
-        box.innerHTML = `<div style="font-size:13px; color:#65676b;">لا توجد منشورات لهذا العضو بعد.</div>`;
+        box.innerHTML = `<div style="font-size:13px; color:#5a7d9a; padding:6px;">لا توجد منشورات لهذا العضو بعد.</div>`;
         return;
       }
       box.innerHTML = list.slice(0, 10).map((p) => {
         const firstImg = (Array.isArray(p.images) && p.images[0]) || p.image || "";
         return `
-          <div style="padding:10px 0; border-bottom:1px solid #e4e6eb;">
-            <div style="font-size:14px; color:#050505; line-height:1.5;">${(p.text || "").replace(/\n/g, "<br>")}</div>
-            ${firstImg ? `<img src="${firstImg}" style="width:100%; max-height:220px; object-fit:cover; border-radius:8px; margin-top:6px;" />` : ""}
-            <div style="font-size:11.5px; color:#65676b; margin-top:6px;">
-              <i class="fas fa-thumbs-up" style="color:#1877f2;"></i> ${p.likes || 0} إعجاب
+          <div class="post-stub">
+            <div style="font-size:14px; color:#32383e; line-height:1.6;">${(p.text || "").replace(/\n/g, "<br>")}</div>
+            ${firstImg ? `<img src="${firstImg}" style="width:100%; max-height:200px; object-fit:cover; border-radius:8px; margin-top:6px; border:1px solid rgba(255,255,255,0.6);" />` : ""}
+            <div style="font-size:11.5px; color:#5a7d9a; margin-top:6px;">
+              <i class="fas fa-thumbs-up" style="color:#3498db;"></i> ${p.likes || 0} إعجاب
             </div>
           </div>
         `;
