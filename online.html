@@ -6,15 +6,86 @@
   <title>المتواجدون الآن • Four2</title>
   <link rel="stylesheet" href="styles.css?v=2" />
   <style>
+    .o3d-panel {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.75) 0%, rgba(224, 229, 236, 0.95) 100%);
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      border-top: 1.5px solid #FFFFFF;
+      border-left: 1.5px solid #FFFFFF;
+      border-right: 1px solid #B8BFC9;
+      border-bottom: 1.5px solid #B8BFC9;
+      box-shadow: 6px 6px 12px #B8BFC9, -6px -6px 12px #FFFFFF;
+    }
+
+    .o3d-gloss-bar {
+      background: linear-gradient(180deg, #5dade2 0%, #3498db 48%, #2980b9 52%, #2471a3 100%);
+      color: #FFFFFF;
+      padding: 8px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: bold;
+      border-top: 1px solid rgba(255, 255, 255, 0.85);
+      border-bottom: 1px solid #1b4f72;
+      box-shadow: 0 3px 8px rgba(52, 152, 219, 0.35);
+    }
+
+    .o3d-member-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(224, 229, 236, 0.96));
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      border-top: 1.5px solid #FFFFFF;
+      border-left: 1.5px solid #FFFFFF;
+      border-right: 1px solid #B8BFC9;
+      border-bottom: 1.5px solid #B8BFC9;
+      box-shadow: 5px 5px 10px #B8BFC9, -5px -5px 10px #FFFFFF;
+    }
+
+    .o3d-avatar-box {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      padding: 2px;
+      background: #FFFFFF;
+      border-radius: 6px;
+      float: right;
+      margin-left: 8px;
+      box-shadow: 3px 3px 6px #B8BFC9;
+    }
+
+    .o3d-avatar-box img {
+      width: 100%;
+      height: 100%;
+      border-radius: 6px;
+      object-fit: cover;
+      display: block;
+    }
+
     .online-dot {
-      display: inline-block;
-      width: 9px;
-      height: 9px;
+      position: absolute;
+      bottom: -2px;
+      left: -2px;
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
       background: #2ecc71;
+      border: 2px solid #FFFFFF;
       box-shadow: 0 0 6px #2ecc71;
-      margin-left: 6px;
-      vertical-align: middle;
+    }
+
+    .o3d-icon-btn {
+      display: inline-block;
+      width: 34px;
+      height: 34px;
+      line-height: 34px;
+      text-align: center;
+      border-radius: 6px;
+      font-size: 14px;
+      margin-right: 4px;
+      border: 1px solid #FFFFFF;
+      box-shadow: 3px 3px 6px #B8BFC9, -3px -3px 6px #FFFFFF;
+      cursor: pointer;
     }
   </style>
 </head>
@@ -22,9 +93,14 @@
   <div class="wrapper">
     <div id="site-header"></div>
 
-    <div class="bar-title"><i class="fas fa-users"></i> المتواجدون الآن (<span id="onlineNum">0</span>)</div>
+    <div class="o3d-panel">
+      <div class="o3d-gloss-bar">
+        <i class="fas fa-circle" style="font-size:9px; color:#2ecc71;"></i> المتواجدون الآن بالموقع (<span id="onlineNum">0</span>)
+      </div>
+    </div>
+
     <div id="onlineUsersList">
-      <div class="glass-box" style="text-align:center;">جاري فحص المتواجدين...</div>
+      <div class="o3d-panel" style="text-align:center;">جاري فحص المتواجدين...</div>
     </div>
 
     <div id="site-footer"></div>
@@ -35,32 +111,91 @@
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
   <script src="layout.js?v=2"></script>
   <script>
-    db.ref("users").on("value", (snap) => {
-      const box = document.getElementById("onlineUsersList");
-      box.innerHTML = "";
-      const now = Date.now();
-      let count = 0;
+    let allUsersCache = [];
+    let currentMe = null;
+    let meProfile = { name: "عضو", avatar: DEFAULT_AVATAR };
+    let myFriendsMap = {};
+    let incomingReqsMap = {};
+    let outgoingReqsMap = {};
 
-      snap.forEach((c) => {
-        const u = c.val();
-        if (u.lastSeen && (now - u.lastSeen) < 600000) {
-          count++;
-          box.innerHTML += `
-            <a href="profile.html?uid=${c.key}" class="wapka-row">
-              <img src="${u.avatar || DEFAULT_AVATAR}" class="avatar-sm" />
-              <span class="count-badge">${u.rank || "عضو"}</span>
-              <div><span class="online-dot"></span>${u.name}</div>
-              <div class="clear"></div>
-            </a>
-          `;
-        }
-      });
-
-      document.getElementById("onlineNum").innerText = count;
-      if (count === 0) {
-        box.innerHTML = `<div class="glass-box" style="text-align:center;">لا يوجد أعضاء متصلون حالياً</div>`;
+    auth.onAuthStateChanged((user) => {
+      currentMe = user;
+      if (user) {
+        db.ref("users/" + user.uid).on("value", (s) => {
+          if (s.val()) {
+            meProfile.name = s.val().name || "عضو";
+            meProfile.avatar = s.val().avatar || DEFAULT_AVATAR;
+          }
+        });
+        db.ref("friends/" + user.uid).on("value", (s) => { myFriendsMap = s.val() || {}; renderOnlineUsers(); });
+        db.ref("friendRequests/" + user.uid).on("value", (s) => { incomingReqsMap = s.val() || {}; renderOnlineUsers(); });
+        db.ref("friendRequests").on("value", (s) => {
+          outgoingReqsMap = {};
+          s.forEach((c) => { if (c.hasChild(user.uid)) outgoingReqsMap[c.key] = true; });
+          renderOnlineUsers();
+        });
       }
     });
+
+    db.ref("users").on("value", (snap) => {
+      allUsersCache = [];
+      snap.forEach((c) => {
+        const val = c.val();
+        if (val && typeof val === "object") allUsersCache.push({ uid: c.key, ...val });
+      });
+      renderOnlineUsers();
+    });
+
+    // فحص مستمر كل 15 ثانية لإزالة أي عضو غادر الموقع
+    setInterval(renderOnlineUsers, 15000);
+
+    function renderOnlineUsers() {
+      const box = document.getElementById("onlineUsersList");
+      const now = Date.now();
+      // يعرض فقط المتواجدين خلال آخر 3 دقائق (180,000 ملي ثانية)
+      const onlineList = allUsersCache.filter((u) => u.lastSeen && u.lastSeen > 0 && (now - u.lastSeen) < 180000);
+
+      document.getElementById("onlineNum").innerText = onlineList.length;
+
+      if (!onlineList.length) {
+        box.innerHTML = `<div class="o3d-panel" style="text-align:center;">لا يوجد أعضاء متصلون حالياً</div>`;
+        return;
+      }
+
+      let html = "";
+      onlineList.forEach((u) => {
+        let actions = "";
+        if (currentMe && currentMe.uid !== u.uid) {
+          const safeMyName = (meProfile.name || "عضو").replace(/'/g, "");
+          const safeMyAv = (meProfile.avatar || DEFAULT_AVATAR).replace(/'/g, "");
+          const safeHisName = (u.name || "عضو").replace(/'/g, "");
+          const safeHisAv = (u.avatar || DEFAULT_AVATAR).replace(/'/g, "");
+
+          let fBtn = `<a href="javascript:void(0)" onclick="sendFriendReq('${u.uid}','${safeMyName}','${safeMyAv}')" class="o3d-icon-btn" style="background:#3498db; color:#fff;"><i class="fas fa-user-plus"></i></a>`;
+          if (myFriendsMap[u.uid]) fBtn = `<a href="javascript:void(0)" onclick="removeFriend('${u.uid}')" class="o3d-icon-btn" style="background:#E0E5EC; color:#2ecc71;"><i class="fas fa-user-check"></i></a>`;
+          else if (outgoingReqsMap[u.uid]) fBtn = `<a href="javascript:void(0)" onclick="cancelFriendReq('${u.uid}')" class="o3d-icon-btn" style="background:#E0E5EC; color:#3498db;"><i class="fas fa-clock"></i></a>`;
+          else if (incomingReqsMap[u.uid]) fBtn = `<a href="javascript:void(0)" onclick="acceptFriendReq('${u.uid}','${safeMyName}','${safeMyAv}','${safeHisName}','${safeHisAv}')" class="o3d-icon-btn" style="background:#3498db; color:#fff;"><i class="fas fa-user-check"></i></a>`;
+
+          actions = `<div style="float:left; margin-top:6px;"><a href="masegs.html?to=${u.uid}" class="o3d-icon-btn" style="background:#E0E5EC; color:#3498db;"><i class="fas fa-envelope"></i></a>${fBtn}</div>`;
+        }
+
+        html += `
+          <div class="o3d-member-card">
+            ${actions}
+            <a href="profile.html?uid=${u.uid}" class="o3d-avatar-box">
+              <img src="${u.avatar || DEFAULT_AVATAR}" />
+              <span class="online-dot"></span>
+            </a>
+            <div style="padding-top:4px;">
+              <a href="profile.html?uid=${u.uid}" style="font-size:14px; font-weight:bold; color:#32383e;">${u.name || "عضو"}</a>
+              <div style="margin-top:3px;"><span class="rank-tag">${u.rank || "عضو"}</span></div>
+            </div>
+            <div class="clear"></div>
+          </div>
+        `;
+      });
+      box.innerHTML = html;
+    }
   </script>
 </body>
 </html>
