@@ -7,144 +7,29 @@
   <link rel="stylesheet" href="styles.css?v=2" />
   <style>
     .t3d-panel {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.72) 0%, rgba(224, 229, 236, 0.94) 60%, rgba(210, 217, 226, 0.96) 100%);
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px;
-      border-top: 1.5px solid #FFFFFF;
-      border-left: 1.5px solid #FFFFFF;
-      border-right: 1px solid #B8BFC9;
-      border-bottom: 1.5px solid #B8BFC9;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.72) 0%, rgba(224, 229, 236, 0.94) 100%);
+      border-radius: 6px; padding: 8px; margin: 6px;
+      border-top: 1.5px solid #FFFFFF; border-left: 1.5px solid #FFFFFF;
+      border-right: 1px solid #B8BFC9; border-bottom: 1.5px solid #B8BFC9;
       box-shadow: 7px 7px 15px #B8BFC9, -7px -7px 15px #FFFFFF;
     }
-
     .t3d-gloss-bar {
       background: linear-gradient(180deg, #5dade2 0%, #3498db 48%, #2980b9 52%, #2471a3 100%);
-      color: #FFFFFF;
-      padding: 8px;
-      border-radius: 6px;
-      font-size: 13px;
-      font-weight: bold;
-      border-top: 1px solid rgba(255, 255, 255, 0.85);
-      border-bottom: 1px solid #1b4f72;
-      box-shadow: 0 4px 10px rgba(52, 152, 219, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      color: #FFFFFF; padding: 8px; border-radius: 6px; font-size: 13px; font-weight: bold;
+      border-top: 1px solid rgba(255, 255, 255, 0.85); border-bottom: 1px solid #1b4f72;
+      box-shadow: 0 4px 10px rgba(52, 152, 219, 0.35);
     }
-
-    .t3d-author-box {
-      background: rgba(255, 255, 255, 0.5);
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px 0;
-      border: 1px solid #FFFFFF;
-      box-shadow: 3px 3px 6px #B8BFC9, -2px -2px 5px #FFFFFF;
-    }
-
-    .t3d-avatar-frame {
-      width: 52px;
-      height: 52px;
-      padding: 2px;
-      background: linear-gradient(145deg, #ffffff, #cbd5e1);
-      border-radius: 6px;
-      float: right;
-      margin-left: 8px;
-      box-shadow: 3px 3px 6px #B8BFC9, -2px -2px 5px #FFFFFF;
-    }
-
-    .t3d-avatar-frame img {
-      width: 100%;
-      height: 100%;
-      border-radius: 6px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .t3d-content-well {
-      background: rgba(255, 255, 255, 0.72);
-      border-radius: 6px;
-      padding: 8px;
-      margin-top: 6px;
-      border: 1px solid #FFFFFF;
-      box-shadow: inset 3px 3px 6px #B8BFC9, inset -3px -3px 6px #FFFFFF;
-      font-size: 13.5px;
-      font-weight: bold;
-      color: #334155;
-      line-height: 1.75;
-      word-wrap: break-word;
-    }
-
-    .t3d-content-well img {
-      max-width: 100%;
-      border-radius: 6px;
-      margin: 6px 0;
-      display: block;
-      border: 1px solid #FFFFFF;
-    }
-
-    .quote-block-3d {
-      background: #E0E5EC;
-      border-right: 3px solid #3498db;
-      border-radius: 6px;
-      padding: 6px 8px;
-      margin: 6px 0;
-      font-size: 12px;
-      color: #5a7d9a;
-      box-shadow: inset 2px 2px 5px #B8BFC9;
-    }
-
-    /* شريط الأيقونات الثلاثي 3D */
-    .t3d-interact-table {
-      width: 100%;
-      border-collapse: separate;
-      border-spacing: 6px 0;
-      margin-top: 8px;
-    }
-
-    .t3d-interact-btn {
-      width: 33.3%;
-      background: linear-gradient(180deg, #ffffff 0%, #e4e9f0 50%, #d5dde7 100%);
-      color: #2980b9;
-      padding: 8px;
-      border-radius: 6px;
-      text-align: center;
-      font-size: 15px;
-      font-weight: bold;
-      border: 1px solid #FFFFFF;
-      box-shadow: 4px 4px 8px #B8BFC9, -3px -3px 6px #FFFFFF;
-      cursor: pointer;
-    }
-
-    .like-badge-num {
-      font-size: 12px;
-      margin-right: 4px;
-      color: #455a64;
-      vertical-align: middle;
-    }
-
-    .t3d-tool-btn {
-      display: inline-block;
-      width: 34px;
-      height: 34px;
-      line-height: 34px;
-      text-align: center;
-      background: linear-gradient(180deg, #ffffff 0%, #e0e5ec 100%);
-      color: #3498db !important;
-      border-radius: 6px;
-      margin: 2px;
-      border: 1px solid #FFFFFF;
-      box-shadow: 3px 3px 6px #B8BFC9, -3px -3px 6px #FFFFFF;
-    }
-
-    .mini-pill-btn {
-      display: inline-block;
-      padding: 4px 8px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: bold;
-      background: #E0E5EC;
-      border: 1px solid #FFFFFF;
-      box-shadow: 2px 2px 5px #B8BFC9;
-      margin-right: 4px;
-    }
+    .t3d-author-box { background: rgba(255, 255, 255, 0.5); border-radius: 6px; padding: 8px; margin: 6px 0; border: 1px solid #FFFFFF; box-shadow: 3px 3px 6px #B8BFC9; }
+    .t3d-avatar-frame { width: 52px; height: 52px; padding: 2px; background: #FFFFFF; border-radius: 6px; float: right; margin-left: 8px; box-shadow: 3px 3px 6px #B8BFC9; }
+    .t3d-avatar-frame img { width: 100%; height: 100%; border-radius: 6px; object-fit: cover; display: block; }
+    .t3d-content-well { background: rgba(255, 255, 255, 0.72); border-radius: 6px; padding: 8px; margin-top: 6px; border: 1px solid #FFFFFF; box-shadow: inset 3px 3px 6px #B8BFC9; font-size: 13.5px; font-weight: bold; color: #334155; line-height: 1.75; word-wrap: break-word; }
+    .t3d-content-well img { max-width: 100%; border-radius: 6px; margin: 6px 0; display: block; border: 1px solid #FFFFFF; }
+    .quote-block-3d { background: #E0E5EC; border-right: 3px solid #3498db; border-radius: 6px; padding: 6px 8px; margin: 6px 0; font-size: 12px; color: #5a7d9a; box-shadow: inset 2px 2px 5px #B8BFC9; }
+    .t3d-interact-table { width: 100%; border-collapse: separate; border-spacing: 6px 0; margin-top: 8px; }
+    .t3d-interact-btn { width: 33.3%; background: linear-gradient(180deg, #ffffff 0%, #e4e9f0 50%, #d5dde7 100%); color: #2980b9; padding: 8px; border-radius: 6px; text-align: center; font-size: 15px; font-weight: bold; border: 1px solid #FFFFFF; box-shadow: 4px 4px 8px #B8BFC9; cursor: pointer; }
+    .like-badge-num { font-size: 12px; margin-right: 4px; color: #455a64; vertical-align: middle; }
+    .t3d-tool-btn { display: inline-block; width: 34px; height: 34px; line-height: 34px; text-align: center; background: #E0E5EC; color: #3498db !important; border-radius: 6px; margin: 2px; border: 1px solid #FFFFFF; box-shadow: 3px 3px 6px #B8BFC9; }
+    .mini-pill-btn { display: inline-block; padding: 4px 8px; border-radius: 6px; font-size: 12px; font-weight: bold; background: #E0E5EC; border: 1px solid #FFFFFF; box-shadow: 2px 2px 5px #B8BFC9; margin-right: 4px; }
   </style>
 </head>
 <body>
@@ -159,17 +44,10 @@
       </div>
     </div>
 
-    <!-- بطاقة الموضوع الرئيسية -->
-    <div id="topicCardArea">
-      <div class="t3d-panel" style="text-align:center;">جاري تحميل الموضوع...</div>
-    </div>
+    <div id="topicCardArea"><div class="t3d-panel" style="text-align:center;">جاري تحميل الموضوع...</div></div>
 
-    <!-- صندوق إضافة رد -->
     <div id="replyBoxCard" class="t3d-panel hidden">
-      <div class="t3d-gloss-bar" style="margin-bottom:6px;">
-        <i class="fas fa-reply"></i> إضافة رد أو مشاركة
-      </div>
-
+      <div class="t3d-gloss-bar" style="margin-bottom:6px;"><i class="fas fa-reply"></i> إضافة رد أو مشاركة</div>
       <div style="text-align:center; margin:6px 0;">
         <a href="javascript:rTag('[b]','[/b]')" class="t3d-tool-btn"><i class="fas fa-bold"></i></a>
         <a href="javascript:rTag('[i]','[/i]')" class="t3d-tool-btn"><i class="fas fa-italic"></i></a>
@@ -177,22 +55,16 @@
         <a href="javascript:rTag('[center]','[/center]')" class="t3d-tool-btn"><i class="fas fa-align-center"></i></a>
         <a href="javascript:document.getElementById('rImgFile').click()" id="rCamBtn" class="t3d-tool-btn"><i class="fas fa-camera"></i></a>
       </div>
-
       <input type="file" id="rImgFile" style="display:none;" accept="image/*" onchange="uploadReplyImg()" />
       <textarea id="replyTextarea" class="w-textarea" placeholder="اكتب ردك هنا..."></textarea>
       <button type="button" onclick="sendReply()" class="w-btn">نشر الرد الآن <i class="fas fa-paper-plane"></i></button>
     </div>
 
-    <!-- عنوان الردود -->
     <div class="t3d-panel">
-      <div class="t3d-gloss-bar">
-        <i class="fas fa-comments"></i> الردود والتعليقات (<span id="repliesTotal">0</span>)
-      </div>
+      <div class="t3d-gloss-bar"><i class="fas fa-comments"></i> الردود والتعليقات (<span id="repliesTotal">0</span>)</div>
     </div>
 
-    <!-- قائمة الردود -->
     <div id="repliesContainer"></div>
-
     <div id="site-footer"></div>
   </div>
 
@@ -202,12 +74,17 @@
   <script src="layout.js?v=2"></script>
   <script>
     const topicId = getParam("id");
-    let meUser = null;
+    let usersLiveMap = {};
     let currentTopicData = null;
+    let repliesCache = [];
 
-    if (!topicId) {
-      window.location.href = "forum.html";
-    }
+    if (!topicId) window.location.href = "forum.html";
+
+    db.ref("users").on("value", (s) => {
+      usersLiveMap = s.val() || {};
+      if (currentTopicData) drawTopicCard();
+      if (repliesCache.length) drawRepliesList();
+    });
 
     function parseBBCode(str) {
       if (!str) return "";
@@ -227,124 +104,95 @@
       const t = currentTopicData;
       if (!t) return;
 
+      const liveU = (t.uid && usersLiveMap[t.uid]) || {};
+      const liveAvatar = liveU.avatar || t.avatar || DEFAULT_AVATAR;
+      const liveAuthor = liveU.name || t.author || "عضو";
+      const liveRank = liveU.rank || t.rank || "عضو";
+
       const tTitle = t.title || t.subject || "بدون عنوان";
       const tBody = t.body || t.text || t.content || "";
       document.getElementById("crumbTitle").innerText = tTitle;
 
-      const activeUid = auth.currentUser ? auth.currentUser.uid : (meUser && meUser.uid);
+      const activeUid = auth.currentUser ? auth.currentUser.uid : null;
       const isOwner = activeUid && activeUid === t.uid;
 
-      let adminTools = "";
-      if (isOwner) {
-        adminTools = `
-          <div style="float:left;">
-            <a href="edit-topic.html?id=${topicId}" class="mini-pill-btn" style="color:#3498db;" title="تعديل"><i class="fas fa-pen"></i></a>
-            <a href="javascript:void(0)" onclick="deleteTopicNow()" class="mini-pill-btn" style="color:#e74c3c;" title="حذف"><i class="fas fa-trash"></i></a>
-          </div>
-        `;
-      }
+      let adminTools = isOwner ? `
+        <div style="float:left;">
+          <a href="edit-topic.html?id=${topicId}" class="mini-pill-btn" style="color:#3498db;"><i class="fas fa-pen"></i></a>
+          <a href="javascript:void(0)" onclick="deleteTopicNow()" class="mini-pill-btn" style="color:#e74c3c;"><i class="fas fa-trash"></i></a>
+        </div>` : "";
 
       area.innerHTML = `
         <div class="t3d-panel">
-          <div class="t3d-gloss-bar" style="text-align:center; font-size:15px;">
-            ${tTitle}
-          </div>
-
+          <div class="t3d-gloss-bar" style="text-align:center; font-size:15px;">${tTitle}</div>
           <div class="t3d-author-box">
             ${adminTools}
-            <a href="profile.html?uid=${t.uid || ''}" class="t3d-avatar-frame">
-              <img src="${t.avatar || DEFAULT_AVATAR}" />
-            </a>
+            <a href="profile.html?uid=${t.uid || ''}" class="t3d-avatar-frame"><img src="${liveAvatar}" /></a>
             <div>
-              <a href="profile.html?uid=${t.uid || ''}" style="font-size:14px; font-weight:bold; color:#32383e;">${t.author || "عضو"}</a>
+              <a href="profile.html?uid=${t.uid || ''}" style="font-size:14px; font-weight:bold; color:#32383e;">${liveAuthor}</a>
               <div style="margin-top:3px;">
-                <span class="rank-tag">${t.rank || "عضو"}</span>
+                <span class="rank-tag">${liveRank}</span>
                 <span style="font-size:10px; color:#5a7d9a; margin-right:4px;">• ${t.createdAt || t.date || ""}</span>
                 <span style="font-size:10px; color:#3498db; margin-right:4px;">• <i class="fas fa-eye"></i> ${t.views || 0}</span>
               </div>
             </div>
             <div class="clear"></div>
           </div>
-
-          <div class="t3d-content-well">
-            ${parseBBCode(tBody)}
-            ${t.image ? `<img src="${t.image}" />` : ""}
-          </div>
-
+          <div class="t3d-content-well">${parseBBCode(tBody)}${t.image ? `<img src="${t.image}" />` : ""}</div>
           <table class="t3d-interact-table">
             <tr>
-              <td class="t3d-interact-btn" onclick="likeTopicNow()" title="إعجاب">
-                <i class="fas fa-heart" style="color:#e74c3c;"></i><span class="like-badge-num" id="topicLikesNum">${t.likes || 0}</span>
-              </td>
-              <td class="t3d-interact-btn" onclick="quoteMainTopic()" title="اقتباس">
-                <i class="fas fa-quote-right"></i>
-              </td>
-              <td class="t3d-interact-btn" onclick="shareTopicNow()" title="مشاركة">
-                <i class="fas fa-share-nodes"></i>
-              </td>
+              <td class="t3d-interact-btn" onclick="likeTopicNow()"><i class="fas fa-heart" style="color:#e74c3c;"></i><span class="like-badge-num">${t.likes || 0}</span></td>
+              <td class="t3d-interact-btn" onclick="quoteMainTopic()"><i class="fas fa-quote-right"></i></td>
+              <td class="t3d-interact-btn" onclick="shareTopicNow()"><i class="fas fa-share-nodes"></i></td>
             </tr>
           </table>
-        </div>
-      `;
+        </div>`;
     }
 
     function likeTopicNow() {
-      if (!auth.currentUser) return showMsg("يرجى تسجيل الدخول للإعجاب بالموضوع!", true);
+      const user = auth.currentUser;
+      if (!user) return showMsg("يرجى تسجيل الدخول للإعجاب بالموضوع!", true);
       db.ref("topics/" + topicId + "/likes").transaction((v) => (v || 0) + 1);
+      if (currentTopicData && currentTopicData.uid) {
+        const meName = (usersLiveMap[user.uid] && usersLiveMap[user.uid].name) || "عضو";
+        pushNotification(currentTopicData.uid, `أعجب ${meName} بموضوعك: ${currentTopicData.title || ""}`, `topic.html?id=${topicId}`, "fas fa-heart");
+      }
       showMsg("تم تسجيل إعجابك بالموضوع!");
     }
 
     function quoteMainTopic() {
       if (!auth.currentUser) return showMsg("يرجى تسجيل الدخول أولاً!", true);
       if (!currentTopicData) return;
-      const author = currentTopicData.author || "عضو";
-      const rawBody = currentTopicData.body || currentTopicData.text || currentTopicData.content || "";
+      const liveAuthor = (currentTopicData.uid && usersLiveMap[currentTopicData.uid] && usersLiveMap[currentTopicData.uid].name) || currentTopicData.author || "عضو";
+      const rawBody = currentTopicData.body || currentTopicData.text || "";
       const clean = String(rawBody).replace(/\[img\][\s\S]*?\[\/img\]/gi, "[صورة]").replace(/\[\/?(b|i|u|center|quote)\]/gi, "").trim();
       const area = document.getElementById("replyTextarea");
-      area.value += `[quote]${author}: ${clean.substring(0, 90)}[/quote]\n`;
+      area.value += `[quote]${liveAuthor}: ${clean.substring(0, 90)}[/quote]\n`;
       area.focus();
-      area.scrollIntoView({ behavior: "smooth" });
     }
 
     function shareTopicNow() {
-      const shareTitle = (currentTopicData && (currentTopicData.title || currentTopicData.subject)) || "موضوع في Four2";
       const shareUrl = window.location.href;
-      if (navigator.share) {
-        navigator.share({ title: shareTitle, url: shareUrl }).catch(() => {});
-      } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(shareUrl);
-        showMsg("تم نسخ رابط الموضوع للمشاركة!");
-      } else {
-        showMsg("انسخ الرابط من شريط العنوان بالأعلى.");
-      }
+      if (navigator.share) navigator.share({ title: (currentTopicData && currentTopicData.title) || "Four2", url: shareUrl }).catch(() => {});
+      else if (navigator.clipboard) { navigator.clipboard.writeText(shareUrl); showMsg("تم نسخ رابط الموضوع!"); }
     }
 
     db.ref("topics/" + topicId).on("value", (snap) => {
-      const val = snap.val();
-      const area = document.getElementById("topicCardArea");
-      if (!val) {
-        area.innerHTML = `<div class="t3d-panel" style="text-align:center;">الموضوع غير موجود أو تم حذفه.</div>`;
+      if (!snap.val()) {
+        document.getElementById("topicCardArea").innerHTML = `<div class="t3d-panel" style="text-align:center;">الموضوع غير موجود أو تم حذفه.</div>`;
         return;
       }
-      currentTopicData = val;
+      currentTopicData = snap.val();
       drawTopicCard();
-    }, (err) => {
-      document.getElementById("topicCardArea").innerHTML =
-        `<div class="t3d-panel" style="text-align:center; color:#b91c1c;">خطأ: ${err.message}</div>`;
     });
 
     auth.onAuthStateChanged((user) => {
       if (user) {
         document.getElementById("replyBoxCard").classList.remove("hidden");
         db.ref("topics/" + topicId + "/views").transaction((v) => (v || 0) + 1).catch(() => {});
-        db.ref("users/" + user.uid).on("value", (s) => {
-          meUser = { uid: user.uid, ...(s.val() || { name: "عضو", avatar: DEFAULT_AVATAR, rank: "عضو" }) };
-          drawTopicCard();
-        });
-      } else {
-        meUser = null;
-        drawTopicCard();
       }
+      if (currentTopicData) drawTopicCard();
+      if (repliesCache.length) drawRepliesList();
     });
 
     function deleteTopicNow() {
@@ -362,7 +210,6 @@
       const clean = decodeURIComponent(rawText).replace(/\[quote\][\s\S]*?\[\/quote\]/gi, "").trim();
       area.value += `[quote]${author}: ${clean.substring(0, 80)}[/quote]\n`;
       area.focus();
-      area.scrollIntoView({ behavior: "smooth" });
     }
 
     function rTag(o, c) {
@@ -380,11 +227,8 @@
       try {
         const url = await uploadToImgBB(f);
         document.getElementById("replyTextarea").value += ` [img]${url}[/img] `;
-      } catch (e) {
-        showMsg("فشل رفع الصورة!", true);
-      } finally {
-        btn.innerHTML = `<i class="fas fa-camera"></i>`;
-      }
+      } catch (e) { showMsg("فشل رفع الصورة!", true); }
+      finally { btn.innerHTML = `<i class="fas fa-camera"></i>`; }
     }
 
     function sendReply() {
@@ -393,75 +237,77 @@
       const txt = document.getElementById("replyTextarea").value.trim();
       if (!txt) return showMsg("اكتب ردك أولاً!", true);
 
+      const me = usersLiveMap[user.uid] || {};
       const now = new Date();
       const timeStr = now.toLocaleDateString("ar-IQ") + " " + now.getHours().toString().padStart(2, "0") + ":" + now.getMinutes().toString().padStart(2, "0");
 
       db.ref("replies/" + topicId).push({
         uid: user.uid,
-        author: (meUser && meUser.name) || "عضو",
-        avatar: (meUser && meUser.avatar) || DEFAULT_AVATAR,
-        rank: (meUser && meUser.rank) || "عضو",
+        author: me.name || "عضو",
+        avatar: me.avatar || DEFAULT_AVATAR,
+        rank: me.rank || "عضو",
         text: txt,
         time: timeStr
       }).then(() => {
+        if (currentTopicData && currentTopicData.uid) {
+          pushNotification(currentTopicData.uid, `ردّ ${me.name || "عضو"} على موضوعك: ${currentTopicData.title || ""}`, `topic.html?id=${topicId}`, "fas fa-reply");
+        }
         document.getElementById("replyTextarea").value = "";
         showMsg("تم نشر ردك بنجاح!");
       });
     }
 
     function deleteReply(rKey) {
-      if (confirm("حذف هذا الرد؟")) {
-        db.ref("replies/" + topicId + "/" + rKey).remove();
-      }
+      if (confirm("حذف هذا الرد؟")) db.ref("replies/" + topicId + "/" + rKey).remove();
     }
 
     db.ref("replies/" + topicId).on("value", (snap) => {
-      const box = document.getElementById("repliesContainer");
-      const arr = [];
+      repliesCache = [];
       snap.forEach((c) => {
         const v = c.val();
-        if (v && typeof v === "object") arr.unshift({ key: c.key, ...v });
+        if (v && typeof v === "object") repliesCache.unshift({ key: c.key, ...v });
       });
+      document.getElementById("repliesTotal").innerText = repliesCache.length;
+      drawRepliesList();
+    });
 
-      document.getElementById("repliesTotal").innerText = arr.length;
-
-      if (!arr.length) {
+    function drawRepliesList() {
+      const box = document.getElementById("repliesContainer");
+      if (!repliesCache.length) {
         box.innerHTML = `<div class="t3d-panel" style="text-align:center; color:#5a7d9a;">لا يوجد رد حتى الآن، كن أول من يشارك!</div>`;
         return;
       }
 
-      const activeUid = auth.currentUser ? auth.currentUser.uid : (meUser && meUser.uid);
+      const activeUid = auth.currentUser ? auth.currentUser.uid : null;
       let html = "";
-      arr.forEach((r) => {
+      repliesCache.forEach((r) => {
+        const liveU = (r.uid && usersLiveMap[r.uid]) || {};
+        const liveAvatar = liveU.avatar || r.avatar || DEFAULT_AVATAR;
+        const liveAuthor = liveU.name || r.author || "عضو";
+        const liveRank = liveU.rank || r.rank || "عضو";
         const canDel = activeUid && activeUid === r.uid;
         const encodedTxt = encodeURIComponent(r.text || "");
+
         html += `
           <div class="t3d-panel">
             <div>
               <div style="float:left;">
-                <a href="javascript:void(0)" onclick="quoteReply('${r.author || "عضو"}','${encodedTxt}')" class="mini-pill-btn" style="color:#3498db;" title="اقتباس"><i class="fas fa-quote-right"></i></a>
-                ${canDel ? `<a href="javascript:void(0)" onclick="deleteReply('${r.key}')" class="mini-pill-btn" style="color:#e74c3c;" title="حذف"><i class="fas fa-trash"></i></a>` : ""}
+                <a href="javascript:void(0)" onclick="quoteReply('${liveAuthor}','${encodedTxt}')" class="mini-pill-btn" style="color:#3498db;"><i class="fas fa-quote-right"></i></a>
+                ${canDel ? `<a href="javascript:void(0)" onclick="deleteReply('${r.key}')" class="mini-pill-btn" style="color:#e74c3c;"><i class="fas fa-trash"></i></a>` : ""}
               </div>
-
-              <a href="profile.html?uid=${r.uid || ''}" class="t3d-avatar-frame" style="width:42px; height:42px;">
-                <img src="${r.avatar || DEFAULT_AVATAR}" />
-              </a>
+              <a href="profile.html?uid=${r.uid || ''}" class="t3d-avatar-frame" style="width:42px; height:42px;"><img src="${liveAvatar}" /></a>
               <div>
-                <a href="profile.html?uid=${r.uid || ''}" style="font-size:13.5px; font-weight:bold; color:#32383e;">${r.author || "عضو"}</a>
-                <span class="rank-tag" style="margin-right:4px;">${r.rank || "عضو"}</span>
+                <a href="profile.html?uid=${r.uid || ''}" style="font-size:13.5px; font-weight:bold; color:#32383e;">${liveAuthor}</a>
+                <span class="rank-tag" style="margin-right:4px;">${liveRank}</span>
                 <div style="font-size:10px; color:#5a7d9a;">${r.time || ""}</div>
               </div>
               <div class="clear"></div>
             </div>
-
-            <div class="t3d-content-well">
-              ${parseBBCode(r.text)}
-            </div>
-          </div>
-        `;
+            <div class="t3d-content-well">${parseBBCode(r.text)}</div>
+          </div>`;
       });
       box.innerHTML = html;
-    });
+    }
   </script>
 </body>
 </html>
