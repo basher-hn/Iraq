@@ -12,8 +12,13 @@ firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.database();
 
+const ADMIN_UID = "otdlWaB35AS5cNtnAo2VuUebadz2";
 const IMGBB_KEY = "6062c1a0e81e57b4484980358921462f";
 const DEFAULT_AVATAR = "https://i.imgur.com/3VuCLtW.png";
+
+function isSuperAdmin(uid) {
+  return uid === ADMIN_UID;
+}
 
 (function loadIconsAndStyles() {
   if (!document.querySelector('link[href*="font-awesome/6"]')) {
@@ -29,7 +34,6 @@ const DEFAULT_AVATAR = "https://i.imgur.com/3VuCLtW.png";
       font-weight: 900 !important;
     }
 
-    /* الهيدر الكلاسيكي الأزرق اللامع */
     .f2-classic-header {
       background: linear-gradient(180deg, #5dade2 0%, #3498db 48%, #2980b9 52%, #2471a3 100%);
       border-radius: 6px;
@@ -87,7 +91,6 @@ const DEFAULT_AVATAR = "https://i.imgur.com/3VuCLtW.png";
       z-index: 10;
     }
 
-    /* شريط الأزرار المربعة الخمسة أسفل الشعار */
     .f2-top-grid {
       width: 100%;
       border-collapse: separate;
@@ -125,7 +128,6 @@ const DEFAULT_AVATAR = "https://i.imgur.com/3VuCLtW.png";
       margin-bottom: 3px;
     }
 
-    /* القائمة الجانبية الزجاجية 3D (مطابقة للصورة بالملي) */
     .f2-drawer-backdrop {
       position: fixed;
       top: 0;
@@ -196,7 +198,7 @@ const DEFAULT_AVATAR = "https://i.imgur.com/3VuCLtW.png";
       text-align: right;
     }
 
-        .f2-drawer-link i {
+    .f2-drawer-link i {
       float: right;
       color: #3498db;
       width: 24px;
@@ -207,8 +209,12 @@ const DEFAULT_AVATAR = "https://i.imgur.com/3VuCLtW.png";
       font-size: 15px;
     }
 
+    .f2-drawer-admin-btn {
+      background: linear-gradient(180deg, #f7dc6f 0%, #f1c40f 100%) !important;
+      color: #1a2a3a !important;
+      border: 1px solid #FFFFFF !important;
+    }
 
-    /* شريط التنبيه الحي + قائمة الإشعارات */
     .live-alert-strip {
       background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(224, 229, 236, 0.96));
       border-radius: 6px;
@@ -272,6 +278,15 @@ function toggleSideDrawer() {
   }
 }
 
+function logoutNow() {
+  const me = auth.currentUser;
+  if (me) {
+    db.ref("users/" + me.uid + "/lastSeen").set(0).finally(() => auth.signOut());
+  } else {
+    auth.signOut();
+  }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   const path = window.location.pathname;
   const isAct = (page) => path.includes(page) ? "active" : "";
@@ -280,7 +295,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const headerEl = document.getElementById("site-header");
   if (headerEl) {
     headerEl.innerHTML = `
-      <!-- القائمة الجانبية الزجاجية 3D -->
       <div id="f2DrawerBackdrop" class="f2-drawer-backdrop" onclick="toggleSideDrawer()"></div>
       <div id="f2SideDrawer" class="f2-drawer-panel">
         <div style="text-align:left; margin-bottom:6px;">
@@ -300,6 +314,11 @@ document.addEventListener("DOMContentLoaded", () => {
           <div class="clear"></div>
         </div>
 
+        <!-- زر لوحة الإدارة يظهر فقط للأدمن العام -->
+        <a href="admin.html" id="drawerAdminLink" class="f2-drawer-link f2-drawer-admin-btn hidden">
+          <i class="fas fa-shield-halved" style="color:#1a2a3a;"></i> لوحة تحكم الإدارة
+        </a>
+
         <a href="index.html" class="f2-drawer-link"><i class="fas fa-home"></i> الرئيسية</a>
         <a href="profile.html" class="f2-drawer-link"><i class="fas fa-user"></i> ملفي الشخصي</a>
         <a href="edit-profile.html" class="f2-drawer-link"><i class="fas fa-pen"></i> تعديل ملفي</a>
@@ -307,14 +326,13 @@ document.addEventListener("DOMContentLoaded", () => {
         <a href="users.html" class="f2-drawer-link"><i class="fas fa-user-group"></i> الأصدقاء</a>
         <a href="forum.html" class="f2-drawer-link"><i class="fas fa-comments"></i> المنتديات</a>
         <a href="chat.html" class="f2-drawer-link"><i class="fas fa-comment-dots"></i> غرفة الدردشة</a>
-        <a href="pic.html" class="f2-drawer-link"><i class="fas fa-image"></i> معرض الصور 3D</a>
+        <a href="pic.html" class="f2-drawer-link"><i class="fas fa-image"></i> <span style="unicode-bidi:embed;">معرض الصور 3D</span></a>
         <a href="online.html" class="f2-drawer-link"><i class="fas fa-users"></i> المتواجدون</a>
-        <a href="javascript:void(0)" onclick="auth.signOut()" class="f2-drawer-link" style="color:#e74c3c !important;">
+        <a href="javascript:void(0)" onclick="logoutNow()" class="f2-drawer-link" style="color:#e74c3c !important;">
           <i class="fas fa-right-from-bracket" style="color:#e74c3c;"></i> تسجيل خروج
         </a>
       </div>
 
-      <!-- الهيدر الكلاسيكي الأزرق اللامع -->
       <div class="f2-classic-header">
         <div class="f2-brand-row">
           <a href="javascript:void(0)" onclick="toggleSideDrawer()" class="f2-header-icon-btn" style="float:right;" title="القائمة">
@@ -332,24 +350,16 @@ document.addEventListener("DOMContentLoaded", () => {
         <table class="f2-top-grid">
           <tr>
             <td class="f2-top-cell">
-              <a href="index.html" class="f2-sq-btn ${homeAct}">
-                <i class="fas fa-home"></i> الرئيسية
-              </a>
+              <a href="index.html" class="f2-sq-btn ${homeAct}"><i class="fas fa-home"></i> الرئيسية</a>
             </td>
             <td class="f2-top-cell">
-              <a href="online.html" class="f2-sq-btn ${isAct("online.html")}">
-                <i class="fas fa-users"></i> المتواجدين
-              </a>
+              <a href="online.html" class="f2-sq-btn ${isAct("online.html")}"><i class="fas fa-users"></i> المتواجدين</a>
             </td>
             <td class="f2-top-cell">
-              <a href="pic.html" class="f2-sq-btn ${isAct("pic.html")}">
-                <i class="fas fa-cloud-arrow-up"></i> الرفع
-              </a>
+              <a href="pic.html" class="f2-sq-btn ${isAct("pic.html")}"><i class="fas fa-cloud-arrow-up"></i> الرفع</a>
             </td>
             <td class="f2-top-cell">
-              <a href="chat.html" class="f2-sq-btn ${isAct("chat.html")}">
-                <i class="fas fa-comments"></i> الدردشة
-              </a>
+              <a href="chat.html" class="f2-sq-btn ${isAct("chat.html")}"><i class="fas fa-comments"></i> الدردشة</a>
             </td>
             <td class="f2-top-cell">
               <a href="javascript:void(0)" onclick="toggleNotifPanel()" class="f2-sq-btn" id="navBellBtn">
@@ -361,10 +371,8 @@ document.addEventListener("DOMContentLoaded", () => {
         </table>
       </div>
 
-      <!-- شريط تنبيه فوري يظهر تلقائياً عند وجود إشعارات أو طلبات صداقة -->
       <div id="liveSummaryBanner" class="live-alert-strip hidden" onclick="toggleNotifPanel()"></div>
 
-      <!-- قائمة الإشعارات المنسدلة 3D -->
       <div id="globalNotifDrop" class="notif-drop-panel hidden">
         <div class="notif-drop-head">
           <span><i class="fas fa-bell"></i> الإشعارات والتنبيهات</span>
@@ -396,7 +404,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 
-// دوال الإشعارات الحية
 function pushNotification(targetUid, title, link, iconClass) {
   const me = auth.currentUser;
   if (!me || !targetUid || me.uid === targetUid) return;
@@ -407,7 +414,7 @@ function pushNotification(targetUid, title, link, iconClass) {
     icon: iconClass || "fas fa-bell",
     read: false,
     ts: Date.now()
-  }).catch((e) => console.error("Notif Error:", e));
+  }).catch(() => {});
 }
 
 function toggleNotifPanel() {
@@ -417,42 +424,27 @@ function toggleNotifPanel() {
 
 function openSingleNotif(key, link) {
   const me = auth.currentUser;
-  if (me && key) {
-    db.ref("notifications/" + me.uid + "/" + key + "/read").set(true).catch(() => {});
-  }
+  if (me && key) db.ref("notifications/" + me.uid + "/" + key + "/read").set(true).catch(() => {});
   window.location.href = link || "index.html";
 }
 
 function clearAllMyNotifs() {
   const me = auth.currentUser;
   if (!me) return showMsg("يرجى تسجيل الدخول!", true);
-  if (confirm("مسح جميع الإشعارات؟")) {
-    db.ref("notifications/" + me.uid).remove().catch((e) => showMsg(e.message, true));
-  }
+  if (confirm("مسح جميع الإشعارات؟")) db.ref("notifications/" + me.uid).remove();
 }
 
-// دوال نظام الصداقة المتكامل
 async function sendFriendReq(targetUid, myName, myAvatar) {
   const me = auth.currentUser;
   if (!me) return showMsg("يرجى تسجيل الدخول أولاً!", true);
   if (!targetUid || me.uid === targetUid) return;
   try {
     await db.ref("friendRequests/" + targetUid + "/" + me.uid).set({
-      uid: me.uid,
-      name: myName || "عضو",
-      avatar: myAvatar || DEFAULT_AVATAR,
-      ts: Date.now()
+      uid: me.uid, name: myName || "عضو", avatar: myAvatar || DEFAULT_AVATAR, ts: Date.now()
     });
-    pushNotification(
-      targetUid,
-      `أرسل لك ${myName || "عضو"} طلب صداقة جديد`,
-      `profile.html`,
-      "fas fa-user-plus"
-    );
+    pushNotification(targetUid, `أرسل لك ${myName || "عضو"} طلب صداقة جديد`, `profile.html`, "fas fa-user-plus");
     showMsg("تم إرسال طلب الصداقة بنجاح!");
-  } catch (e) {
-    showMsg("تعذر إرسال الطلب: " + e.message, true);
-  }
+  } catch (e) { showMsg("تعذر إرسال الطلب: " + e.message, true); }
 }
 
 async function cancelFriendReq(targetUid) {
@@ -461,9 +453,7 @@ async function cancelFriendReq(targetUid) {
   try {
     await db.ref("friendRequests/" + targetUid + "/" + me.uid).remove();
     showMsg("تم إلغاء طلب الصداقة.");
-  } catch (e) {
-    showMsg("خطأ: " + e.message, true);
-  }
+  } catch (e) { showMsg("خطأ: " + e.message, true); }
 }
 
 async function acceptFriendReq(senderUid, myName, myAvatar, senderName, senderAvatar) {
@@ -471,29 +461,12 @@ async function acceptFriendReq(senderUid, myName, myAvatar, senderName, senderAv
   if (!me || !senderUid) return;
   try {
     const now = Date.now();
-    await db.ref("friends/" + me.uid + "/" + senderUid).set({
-      uid: senderUid,
-      name: senderName || "عضو",
-      avatar: senderAvatar || DEFAULT_AVATAR,
-      ts: now
-    });
-    await db.ref("friends/" + senderUid + "/" + me.uid).set({
-      uid: me.uid,
-      name: myName || "عضو",
-      avatar: myAvatar || DEFAULT_AVATAR,
-      ts: now
-    });
+    await db.ref("friends/" + me.uid + "/" + senderUid).set({ uid: senderUid, name: senderName || "عضو", avatar: senderAvatar || DEFAULT_AVATAR, ts: now });
+    await db.ref("friends/" + senderUid + "/" + me.uid).set({ uid: me.uid, name: myName || "عضو", avatar: myAvatar || DEFAULT_AVATAR, ts: now });
     await db.ref("friendRequests/" + me.uid + "/" + senderUid).remove();
-    pushNotification(
-      senderUid,
-      `وافق ${myName || "عضو"} على طلب صداقتك!`,
-      `profile.html?uid=${me.uid}`,
-      "fas fa-user-check"
-    );
+    pushNotification(senderUid, `وافق ${myName || "عضو"} على طلب صداقتك!`, `profile.html?uid=${me.uid}`, "fas fa-user-check");
     showMsg("أصبحتما أصدقاء الآن!");
-  } catch (e) {
-    showMsg("خطأ في قبول الصداقة: " + e.message, true);
-  }
+  } catch (e) { showMsg("خطأ: " + e.message, true); }
 }
 
 async function declineFriendReq(senderUid) {
@@ -502,9 +475,7 @@ async function declineFriendReq(senderUid) {
   try {
     await db.ref("friendRequests/" + me.uid + "/" + senderUid).remove();
     showMsg("تم رفض طلب الصداقة.");
-  } catch (e) {
-    showMsg("خطأ: " + e.message, true);
-  }
+  } catch (e) { showMsg("خطأ: " + e.message, true); }
 }
 
 async function removeFriend(friendUid) {
@@ -515,9 +486,7 @@ async function removeFriend(friendUid) {
     await db.ref("friends/" + me.uid + "/" + friendUid).remove();
     await db.ref("friends/" + friendUid + "/" + me.uid).remove();
     showMsg("تمت إزالة الصديق.");
-  } catch (e) {
-    showMsg("خطأ: " + e.message, true);
-  }
+  } catch (e) { showMsg("خطأ: " + e.message, true); }
 }
 
 let liveUnreadNotifs = 0;
@@ -559,6 +528,21 @@ function updateLiveAlertsUI() {
 
 auth.onAuthStateChanged((user) => {
   if (user) {
+    // فحص إذا كان العضو محظوراً من الإدارة (طرد فوري)
+    if (!isSuperAdmin(user.uid)) {
+      db.ref("banned/" + user.uid).on("value", (bSnap) => {
+        if (bSnap.exists()) {
+          alert("تم حظرك وطردك من موقع Four2 من قبل الإدارة!");
+          db.ref("users/" + user.uid + "/lastSeen").set(0).finally(() => auth.signOut());
+        }
+      });
+    } else {
+      // تفعيل زر لوحة الإدارة للأدمن العام تلقائياً
+      const admBtn = document.getElementById("drawerAdminLink");
+      if (admBtn) admBtn.classList.remove("hidden");
+      db.ref("users/" + user.uid + "/rank").set("المؤسس 👑").catch(() => {});
+    }
+
     db.ref("users/" + user.uid + "/lastSeen").set(Date.now()).catch(() => {});
     db.ref("users/" + user.uid).on("value", (s) => {
       const d = s.val();
@@ -571,13 +555,11 @@ auth.onAuthStateChanged((user) => {
       if (dRank && d.rank) dRank.innerText = d.rank;
     });
 
-    // مراقبة طلبات الصداقة الواردة
     db.ref("friendRequests/" + user.uid).on("value", (reqSnap) => {
       livePendingReqs = reqSnap.numChildren();
       updateLiveAlertsUI();
     });
 
-    // مراقبة الإشعارات لحظياً
     db.ref("notifications/" + user.uid).on("value", (snap) => {
       let unread = 0;
       let msgsCnt = 0;
