@@ -4,388 +4,425 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Four2 • الرئيسية</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
-
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
-    /* التنسيق الأساسي Futuristic VIP الأصلي - بشير للتصميم */
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
       padding: 0;
-      background: radial-gradient(circle at center, #e6eef4 0%, #d1dbe5 100%);
-      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background-color: #f0f2f5;
+      font-family: 'Segoe UI', Tahoma, Helvetica, Arial, sans-serif;
+      color: #050505;
       overflow-x: hidden;
     }
-    a { text-decoration: none; }
+    a { text-decoration: none; color: inherit; }
     .clear { clear: both; }
     .hidden { display: none !important; }
 
-    .mobile-view {
+    .fb-shell {
       width: 100%;
       max-width: 480px;
       margin: 0 auto;
+      background-color: #f0f2f5;
       min-height: 100vh;
-      padding-bottom: 20px;
-      position: relative;
+      padding-bottom: 24px;
     }
 
-    /* شريط التنقل العلوي الأصلي */
-    .nav-tabs {
-      display: block;
-      background: #e6eef4;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.5);
-      text-align: center;
-      padding: 15px 0;
-      width: 100%;
-      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+    /* هيدر فيسبوك العلوي */
+    .fb-top-bar {
+      background-color: #ffffff;
+      padding: 8px 12px 4px 12px;
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 200;
+      border-bottom: 1px solid #e4e6eb;
     }
-    .tab-icon {
+    .fb-brand-row {
+      margin-bottom: 8px;
+    }
+    .fb-logo-txt {
+      float: right;
+      font-size: 25px;
+      font-weight: 900;
+      color: #1877f2;
+      letter-spacing: -0.5px;
+      line-height: 36px;
+    }
+    .fb-circle-btn {
+      float: left;
+      width: 36px;
+      height: 36px;
+      line-height: 36px;
+      text-align: center;
+      background-color: #e4e6eb;
+      color: #050505;
+      border-radius: 50%;
+      font-size: 16px;
+      margin-right: 8px;
+      position: relative;
+      cursor: pointer;
+    }
+    .fb-red-dot {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      background-color: #e41e3f;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: bold;
+      padding: 1px 5px;
+      border-radius: 10px;
+      border: 1.5px solid #ffffff;
+      line-height: 1.2;
+    }
+
+    /* تبويبات فيسبوك الخمسة */
+    .fb-tabs-row {
+      width: 100%;
+      text-align: center;
+      border-top: 1px solid #f0f2f5;
+      padding-top: 4px;
+    }
+    .fb-tab-cell {
       display: inline-block;
-      width: 19%;
-      color: #90949c;
+      width: 18.8%;
+      padding: 8px 0;
+      color: #65676b;
       font-size: 20px;
       position: relative;
       cursor: pointer;
+      border-bottom: 3px solid transparent;
     }
-    .tab-icon.active {
+    .fb-tab-cell.active {
       color: #1877f2;
-      transform: scale(1.1);
-    }
-    .notif-badge {
-      position: absolute;
-      top: -8px;
-      right: 5px;
-      background: #ff453a;
-      color: white;
-      font-size: 10px;
-      padding: 2px 6px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-    }
-
-    /* قائمة الإشعارات */
-    .notif-dropdown {
-      position: absolute;
-      top: 55px;
-      left: 10px;
-      right: 10px;
-      background: rgba(230, 238, 244, 0.96);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.7);
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
-      display: none;
-      z-index: 1000;
-      padding: 6px;
-    }
-    .notif-item {
-      padding: 10px;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-      text-align: right;
-      display: block;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    .notif-avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      object-fit: cover;
-      vertical-align: middle;
-      margin-left: 10px;
-    }
-    .notif-text {
-      display: inline-block;
-      vertical-align: middle;
-      width: calc(100% - 60px);
-      font-size: 13px;
-      color: #1c1e21;
+      border-bottom: 3px solid #1877f2;
     }
 
     /* القائمة الجانبية */
-    .vip-drawer-bg {
+    .fb-drawer-bg {
       position: fixed;
       top: 0; left: 0; right: 0; bottom: 0;
       background: rgba(0, 0, 0, 0.45);
       z-index: 998;
       display: none;
     }
-    .vip-drawer-box {
+    .fb-drawer-panel {
       position: fixed;
       top: 0;
-      right: -280px;
-      width: 265px;
+      right: -285px;
+      width: 270px;
       height: 100%;
-      background: #e6eef4;
-      box-shadow: -8px 0 24px rgba(0, 0, 0, 0.2);
+      background-color: #f0f2f5;
       z-index: 999;
-      padding: 10px;
+      padding: 8px;
       overflow-y: auto;
       transition: right 0.25s ease;
       text-align: right;
     }
-    .vip-drawer-box.open { right: 0; }
-    .vip-drawer-link {
+    .fb-drawer-panel.open { right: 0; }
+    .fb-menu-item {
       display: block;
-      background: rgba(255, 255, 255, 0.75);
-      color: #1c1e21;
+      background-color: #ffffff;
       padding: 10px;
       margin: 6px 0;
-      border-radius: 10px;
-      font-size: 13.5px;
-      font-weight: bold;
-      border: 1px solid #ffffff;
-      box-shadow: 3px 3px 6px rgba(166, 180, 200, 0.45), -3px -3px 6px rgba(255, 255, 255, 0.8);
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #050505;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
     }
-    .vip-drawer-link i {
-      width: 24px;
+    .fb-menu-item i {
+      float: right;
+      width: 26px;
       text-align: center;
       color: #1877f2;
-      margin-left: 6px;
+      margin-left: 8px;
+      line-height: 20px;
+      font-size: 16px;
     }
 
-    /* الكارت الزجاجي الأصلي */
-    .vip-futuristic-card {
-      background: rgba(230, 238, 244, 0.5);
-      backdrop-filter: blur(15px);
-      -webkit-backdrop-filter: blur(15px);
-      border-radius: 12px;
-      padding: 12px;
-      margin: 15px 10px;
-      border: 1px solid rgba(255, 255, 255, 0.6);
-      box-shadow: 10px 10px 20px rgba(166, 180, 200, 0.7), -10px -10px 20px rgba(255, 255, 255, 0.8);
+    /* قائمة الإشعارات */
+    .fb-notif-box {
+      position: absolute;
+      top: 92px;
+      left: 8px;
+      right: 8px;
+      background-color: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+      border: 1px solid #dddfe2;
+      z-index: 900;
+      padding: 8px;
+      display: none;
+      text-align: right;
+    }
+    .fb-notif-row {
       display: block;
+      padding: 8px;
+      margin: 4px 0;
+      border-radius: 6px;
+      background-color: #f0f2f5;
+      cursor: pointer;
+    }
+    .fb-notif-row.unread {
+      background-color: #e7f3ff;
     }
 
-    /* صندوق الإرسال الأصلي بالملي */
-    .create-post { text-align: right; font-size: 0; }
-    .st-input {
-      width: calc(100% - 90px);
-      height: 44px;
-      display: inline-block;
-      vertical-align: middle;
-      background: #e6eef4;
-      padding: 11px 15px;
-      border-radius: 25px;
+    /* صندوق النشر "بم تفكر" */
+    .fb-card {
+      background-color: #ffffff;
+      margin: 8px 0;
+      padding: 10px 12px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    }
+    .fb-composer-av {
+      float: right;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-left: 8px;
+    }
+    .fb-composer-input {
+      width: calc(100% - 116px);
+      height: 40px;
+      background-color: #f0f2f5;
       border: none;
+      border-radius: 20px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-family: inherit;
+      text-align: right;
+      color: #050505;
       outline: none;
       resize: none;
-      font-family: inherit;
-      box-shadow: inset 5px 5px 10px rgba(166, 180, 200, 0.5), inset -5px -5px 10px rgba(255, 255, 255, 0.8);
-      font-size: 14px;
-      text-align: right;
-      color: #555;
-    }
-    .st-send {
-      width: 80px;
-      display: inline-block;
       vertical-align: middle;
-      background: linear-gradient(145deg, #1980ff, #1565c0);
-      color: #fff;
-      padding: 11px 0;
-      border-radius: 25px;
+    }
+    .fb-composer-send {
+      float: left;
+      width: 60px;
+      height: 38px;
+      line-height: 38px;
+      background-color: #1877f2;
+      color: #ffffff;
+      border-radius: 6px;
       text-align: center;
       font-size: 13px;
       font-weight: bold;
-      margin-right: 8px;
-      box-shadow: 4px 4px 10px rgba(24, 119, 242, 0.4);
       cursor: pointer;
     }
-    .st-icons {
-      display: block;
-      margin-top: 15px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(0, 0, 0, 0.05);
+    .fb-composer-tools {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #e4e6eb;
       text-align: center;
     }
-    .st-ico {
+    .fb-tool-btn {
       display: inline-block;
-      margin: 0 15px;
-      font-size: 20px;
+      width: 31%;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #65676b;
+      padding: 4px 0;
       cursor: pointer;
     }
 
-    .preview-strip {
-      margin-top: 10px;
+    /* شريط القصص Stories */
+    .fb-stories-strip {
+      background-color: #ffffff;
+      padding: 10px 8px;
+      margin: 8px 0;
+      white-space: nowrap;
+      overflow-x: auto;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
       text-align: right;
     }
-    .preview-thumb {
+    .fb-story-card {
       display: inline-block;
-      width: 56px;
-      height: 56px;
+      width: 96px;
+      height: 156px;
       border-radius: 10px;
+      margin-left: 6px;
+      position: relative;
+      background-size: cover;
+      background-position: center;
+      background-color: #1877f2;
+      vertical-align: top;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+    }
+    .fb-story-ring {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 3px solid #1877f2;
       object-fit: cover;
-      margin: 3px;
-      border: 2px solid #ffffff;
-      box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.15);
+      background: #fff;
+    }
+    .fb-story-name {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      left: 6px;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: bold;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+      white-space: normal;
+      line-height: 1.2;
     }
 
-    /* رأس المنشور الأصلي بالوابكا */
-    .post-header {
-      display: block;
-      height: 50px;
-      position: relative;
-      margin-bottom: 15px;
-      text-align: left;
+    /* منشور فيسبوك */
+    .fb-post-head {
+      margin-bottom: 8px;
+      text-align: right;
     }
-    .avatar {
-      width: 50px;
-      height: 50px;
+    .fb-post-av {
+      float: right;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       object-fit: cover;
-      border: 3px solid #e6eef4;
-      display: inline-block;
-      vertical-align: middle;
+      margin-left: 10px;
     }
-    .user-meta {
-      display: inline-block;
-      vertical-align: middle;
-      margin-left: 12px;
-      text-align: left;
+    .fb-post-meta {
+      overflow: hidden;
+      padding-top: 2px;
     }
-    .post-content {
+    .fb-post-author {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #050505;
+    }
+    .fb-post-time {
+      display: block;
+      font-size: 12px;
+      color: #65676b;
+      margin-top: 1px;
+    }
+    .fb-post-body {
       font-size: 15px;
-      line-height: 1.8;
-      margin: 15px 0;
-      color: #1c1e21;
+      line-height: 1.6;
+      color: #050505;
       text-align: right;
-      font-weight: 500;
+      margin: 8px 0;
       word-wrap: break-word;
     }
 
-    /* شبكة الصور Grid الأصلية */
-    .images-grid {
-      display: block;
-      width: 100%;
-      margin-top: 15px;
+    /* شبكة الصور فيسبوك */
+    .fb-media-grid {
+      margin: 8px -12px;
       font-size: 0;
-      overflow: hidden;
-      border-radius: 10px;
-      border: 2px solid #e6eef4;
+      background-color: #000;
     }
-    .img-item {
+    .fb-img-box {
       background-size: cover;
       background-position: center;
       cursor: pointer;
     }
-    .img-single { width: 100%; height: 260px; display: block; }
-    .img-half { width: 50%; height: 220px; display: inline-block; vertical-align: top; border-right: 2px solid #e6eef4; }
-    .img-main { width: 66%; height: 260px; display: inline-block; vertical-align: top; border-right: 2px solid #e6eef4; }
-    .img-side-col { width: 34%; display: inline-block; vertical-align: top; }
-    .img-small { width: 100%; height: 129px; display: block; border-bottom: 2px solid #e6eef4; }
+    .fb-img-1 { width: 100%; height: 280px; display: block; }
+    .fb-img-2 { width: 50%; height: 230px; display: inline-block; vertical-align: top; border-left: 1.5px solid #ffffff; }
+    .fb-img-3-main { width: 65%; height: 260px; display: inline-block; vertical-align: top; border-left: 1.5px solid #ffffff; }
+    .fb-img-3-side { width: 35%; display: inline-block; vertical-align: top; }
+    .fb-img-3-sub { width: 100%; height: 129px; display: block; border-bottom: 1.5px solid #ffffff; }
 
-    /* شريط الإحصائيات الأصلي */
-    .post-stats {
-      display: block;
-      padding: 12px 5px;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-      margin-top: 5px;
-    }
-    .stats-left {
-      display: inline-block;
-      width: 40%;
-      font-size: 13px;
-      color: #65676b;
-      text-align: left;
-    }
-    .stats-right {
-      display: inline-block;
-      width: 59%;
-      text-align: right;
-      font-size: 13px;
-      color: #65676b;
-    }
-    .like-badge {
-      background: linear-gradient(145deg, #1e90ff, #1877f2);
-      color: white;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      display: inline-block;
-      text-align: center;
-      line-height: 20px;
-      font-size: 10px;
-      margin-right: 6px;
-      box-shadow: 0 2px 5px rgba(24, 119, 242, 0.4);
-    }
-
-    /* الأزرار الأصلية */
-    .post-actions {
-      display: block;
-      padding: 15px 0 5px 0;
-      text-align: center;
-    }
-    .action-btn {
-      display: inline-block;
-      width: 30%;
-      color: #65676b;
-      font-size: 13px;
-      font-weight: 600;
+    /* عدادات التفاعل */
+    .fb-stats-bar {
       padding: 8px 0;
-      border-radius: 10px;
-      margin: 0 1%;
-      background: #e6eef4;
-      box-shadow: 3px 3px 6px rgba(166, 180, 200, 0.5), -3px -3px 6px rgba(255, 255, 255, 0.8);
-      cursor: pointer;
-      transition: 0.2s;
+      border-bottom: 1px solid #ced0d4;
+      font-size: 13px;
+      color: #65676b;
     }
-    .liked {
-      color: #1877f2 !important;
-      box-shadow: inset 2px 2px 5px rgba(166, 180, 200, 0.8) !important;
+    .fb-like-circle {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      line-height: 18px;
+      text-align: center;
+      border-radius: 50%;
+      background-color: #1877f2;
+      color: #ffffff;
+      font-size: 10px;
+      margin-left: 4px;
     }
 
-    /* التعليقات الأصلية */
-    .comment-box {
-      display: none;
-      margin-top: 15px;
-      border-top: 1px solid rgba(0, 0, 0, 0.05);
-      padding-top: 10px;
-      text-align: right;
-    }
-    .com-input {
-      width: calc(100% - 75px);
-      display: inline-block;
-      vertical-align: middle;
-      background: #e6eef4;
-      padding: 10px 14px;
-      border-radius: 20px;
-      border: none;
-      outline: none;
-      text-align: right;
-      box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.1);
-    }
-    .com-btn {
-      width: 65px;
-      display: inline-block;
-      vertical-align: middle;
-      background: #1877f2;
-      color: #fff;
-      padding: 9px 0;
-      border-radius: 20px;
+    /* أزرار التفاعل الثلاثة */
+    .fb-actions-row {
+      padding-top: 6px;
       text-align: center;
-      font-size: 12px;
-      font-weight: bold;
+    }
+    .fb-act-btn {
+      display: inline-block;
+      width: 32%;
+      padding: 7px 0;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #65676b;
+      border-radius: 6px;
       cursor: pointer;
     }
-    .single-com-row {
-      background: rgba(255, 255, 255, 0.55);
-      border-radius: 12px;
-      padding: 8px 10px;
-      margin: 6px 0;
-      border: 1px solid rgba(255, 255, 255, 0.8);
+    .fb-act-btn:active {
+      background-color: #f0f2f5;
+    }
+    .fb-act-btn.liked {
+      color: #1877f2 !important;
+    }
+
+    /* قسم التعليقات فيسبوك */
+    .fb-comments-wrap {
+      display: none;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #e4e6eb;
       text-align: right;
     }
-    .com-av {
+    .fb-com-item {
+      margin: 6px 0;
+    }
+    .fb-com-av {
+      float: right;
       width: 32px;
       height: 32px;
       border-radius: 50%;
       object-fit: cover;
-      vertical-align: middle;
       margin-left: 8px;
+    }
+    .fb-com-bubble {
+      display: inline-block;
+      max-width: calc(100% - 44px);
+      background-color: #f0f2f5;
+      border-radius: 16px;
+      padding: 7px 12px;
+      text-align: right;
+    }
+    .fb-com-input {
+      width: calc(100% - 66px);
+      background-color: #f0f2f5;
+      border: none;
+      border-radius: 18px;
+      padding: 8px 12px;
+      font-size: 13px;
+      text-align: right;
+      outline: none;
+      vertical-align: middle;
+    }
+    .fb-com-send {
+      float: left;
+      width: 58px;
+      height: 34px;
+      line-height: 34px;
+      background-color: #1877f2;
+      color: #ffffff;
+      border-radius: 18px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
     }
 
     .zoom-active {
@@ -397,110 +434,144 @@
       z-index: 9999 !important;
       background-size: contain !important;
       background-repeat: no-repeat !important;
-      background-color: rgba(0, 0, 0, 0.9) !important;
-      backdrop-filter: blur(15px);
+      background-color: rgba(0, 0, 0, 0.94) !important;
     }
 
-    .toast-bar {
+    .fb-toast {
       position: fixed;
       bottom: 18px;
       left: 50%;
       transform: translateX(-50%);
-      background: #1877f2;
-      color: #fff;
-      padding: 9px 18px;
-      border-radius: 20px;
+      background-color: #1c1e21;
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 6px;
       font-size: 12.5px;
-      font-weight: bold;
+      font-weight: 600;
       z-index: 99999;
       display: none;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     }
   </style>
 </head>
 <body>
 
-<div class="mobile-view">
-  <!-- القائمة الجانبية -->
-  <div id="vipDrawerBg" class="vip-drawer-bg" onclick="toggleVipMenu()"></div>
-  <div id="vipDrawerBox" class="vip-drawer-box">
-    <div style="text-align:left; margin-bottom:6px;">
-      <span onclick="toggleVipMenu()" style="display:inline-block; padding:6px 12px; background:#1877f2; color:#fff; border-radius:20px; cursor:pointer;">
-        <i class="fa fa-times"></i>
+<div class="fb-shell">
+  <!-- القائمة الجانبية فيسبوك -->
+  <div id="fbDrawerBg" class="fb-drawer-bg" onclick="toggleFbMenu()"></div>
+  <div id="fbDrawerPanel" class="fb-drawer-panel">
+    <div style="margin-bottom:8px;">
+      <b style="font-size:18px; color:#050505;">القائمة</b>
+      <span onclick="toggleFbMenu()" style="float:left; width:32px; height:32px; line-height:32px; text-align:center; background:#e4e6eb; border-radius:50%; cursor:pointer;">
+        <i class="fas fa-xmark"></i>
       </span>
+      <div class="clear"></div>
     </div>
 
-    <div class="vip-futuristic-card" style="margin:8px 0; text-align:left;">
-      <img id="menuUserAv" src="https://i.imgur.com/3VuCLtW.png" class="avatar" />
-      <div class="user-meta">
-        <strong id="menuUserName" style="display:block; font-size:15px; color:#050505;">زائر Four2</strong>
-        <small id="menuUserRank" style="color:#1877f2; font-weight:bold;">عضو</small>
+    <a href="profile.html" class="fb-menu-item">
+      <img id="drawerAv" src="https://i.imgur.com/3VuCLtW.png" style="float:right; width:38px; height:38px; border-radius:50%; object-fit:cover; margin-left:10px;" />
+      <div>
+        <div id="drawerName" style="font-size:14.5px; font-weight:bold;">زائر Four2</div>
+        <div style="font-size:11.5px; color:#65676b;">عرض ملفك الشخصي</div>
       </div>
-    </div>
+      <div class="clear"></div>
+    </a>
 
-    <a href="index.html" class="vip-drawer-link"><i class="fa fa-home"></i> الرئيسية</a>
-    <a href="profile.html" class="vip-drawer-link"><i class="fa fa-user"></i> ملفي الشخصي</a>
-    <a href="edit-profile.html" class="vip-drawer-link"><i class="fa fa-pen"></i> تعديل ملفي</a>
-    <a href="masegs.html" class="vip-drawer-link"><i class="fa fa-envelope"></i> الرسائل الخاصة</a>
-    <a href="users.html" class="vip-drawer-link"><i class="fa fa-users"></i> الأصدقاء والأعضاء</a>
-    <a href="forum.html" class="vip-drawer-link"><i class="fa fa-comments"></i> المنتديات</a>
-    <a href="chat.html" class="vip-drawer-link"><i class="fa fa-comment-dots"></i> غرفة الدردشة</a>
-    <a href="pic.html" class="vip-drawer-link"><i class="fa fa-image"></i> معرض الصور</a>
-    <a href="online.html" class="vip-drawer-link"><i class="fa fa-circle" style="color:#2ecc71;"></i> المتواجدون الآن</a>
-    <a href="javascript:void(0)" onclick="vipLogout()" class="vip-drawer-link" style="color:#e74c3c;">
-      <i class="fa fa-sign-out-alt" style="color:#e74c3c;"></i> تسجيل خروج
+    <a href="index.html" class="fb-menu-item"><i class="fas fa-newspaper"></i> آخر الأخبار</a>
+    <a href="users.html" class="fb-menu-item"><i class="fas fa-user-group"></i> الأصدقاء والأعضاء</a>
+    <a href="masegs.html" class="fb-menu-item"><i class="fab fa-facebook-messenger"></i> الرسائل (ماسنجر)</a>
+    <a href="chat.html" class="fb-menu-item"><i class="fas fa-comments"></i> غرفة الدردشة</a>
+    <a href="forum.html" class="fb-menu-item"><i class="fas fa-layer-group"></i> المنتديات</a>
+    <a href="pic.html" class="fb-menu-item"><i class="fas fa-images"></i> معرض الصور</a>
+    <a href="online.html" class="fb-menu-item"><i class="fas fa-circle" style="color:#31a24c;"></i> المتواجدون الآن</a>
+    <a href="edit-profile.html" class="fb-menu-item"><i class="fas fa-gear"></i> الإعدادات وتعديل الحساب</a>
+    <a href="javascript:void(0)" onclick="fbLogout()" class="fb-menu-item" style="color:#e41e3f;">
+      <i class="fas fa-right-from-bracket" style="color:#e41e3f;"></i> تسجيل الخروج
     </a>
   </div>
 
-  <!-- شريط التنقل العلوي الأصلي -->
-  <div class="nav-tabs">
-    <a href="index.html" class="tab-icon active"><i class="fa fa-home"></i></a>
-    <a href="users.html" class="tab-icon"><i class="fa fa-users"></i></a>
-    <a href="chat.html" class="tab-icon"><i class="fa fa-video"></i></a>
-    <div class="tab-icon" id="bell-btn">
-      <i class="fa fa-bell"></i>
-      <span id="badge-count" class="notif-badge hidden">0</span>
+  <!-- الهيدر الأزرق والأبيض فيسبوك -->
+  <div class="fb-top-bar">
+    <div class="fb-brand-row">
+      <a href="index.html" class="fb-logo-txt">Four2</a>
+      <span class="fb-circle-btn" onclick="toggleFbMenu()" title="القائمة"><i class="fas fa-bars"></i></span>
+      <a href="masegs.html" class="fb-circle-btn" title="الرسائل"><i class="fab fa-facebook-messenger"></i></a>
+      <a href="users.html" class="fb-circle-btn" title="بحث"><i class="fas fa-magnifying-glass"></i></a>
+      <div class="clear"></div>
     </div>
-    <div class="tab-icon" onclick="toggleVipMenu()"><i class="fa fa-bars"></i></div>
 
-    <div id="notif-list" class="notif-dropdown" onclick="event.stopPropagation()">
-      <div id="notif-items-wrap" style="max-height:250px; overflow-y:auto;">
-        <div id="no-notif" style="text-align: center; color: #90949c; padding: 15px;">لا توجد إشعارات</div>
+    <div class="fb-tabs-row">
+      <a href="index.html" class="fb-tab-cell active"><i class="fas fa-house"></i></a>
+      <a href="users.html" class="fb-tab-cell"><i class="fas fa-user-group"></i></a>
+      <a href="chat.html" class="fb-tab-cell"><i class="fas fa-comment-dots"></i></a>
+      <div class="fb-tab-cell" id="fbBellBtn" onclick="toggleFbNotifs(event)">
+        <i class="fas fa-bell"></i>
+        <span id="fbBellBadge" class="fb-red-dot hidden">0</span>
+      </div>
+      <a href="profile.html" class="fb-tab-cell"><i class="fas fa-circle-user"></i></a>
+    </div>
+
+    <!-- قائمة الإشعارات المنسدلة -->
+    <div id="fbNotifBox" class="fb-notif-box" onclick="event.stopPropagation()">
+      <div style="padding-bottom:6px; border-bottom:1px solid #e4e6eb; margin-bottom:6px;">
+        <b style="font-size:15px;">الإشعارات</b>
+        <span onclick="clearAllFbNotifs()" style="float:left; font-size:12px; color:#1877f2; cursor:pointer;">مسح الكل</span>
+        <div class="clear"></div>
+      </div>
+      <div id="fbNotifList" style="max-height:260px; overflow-y:auto;">
+        <div style="text-align:center; color:#65676b; padding:12px; font-size:13px;">لا توجد إشعارات حالياً</div>
       </div>
     </div>
   </div>
 
   <!-- بطاقة الدخول للزوار -->
-  <div id="vipGuestBox" class="vip-futuristic-card" style="text-align:center;">
-    <div style="font-size:14px; font-weight:bold; color:#1c1e21; margin-bottom:10px;">
-      سجّل دخولك الآن للنشر والتفاعل مع الأعضاء في Four2
-    </div>
-    <a href="sign-in.html" class="st-send" style="width:44%; margin:2px;">تسجيل الدخول</a>
-    <a href="sign-up.html" class="st-send" style="width:44%; margin:2px; background:#45bd62;">حساب جديد</a>
+  <div id="fbGuestCard" class="fb-card" style="text-align:center;">
+    <div style="font-size:14px; font-weight:bold; margin-bottom:8px;">انضم إلى أصدقائك على Four2</div>
+    <a href="sign-in.html" style="display:inline-block; width:46%; background:#1877f2; color:#fff; padding:8px; border-radius:6px; font-weight:bold; font-size:13px;">تسجيل الدخول</a>
+    <a href="sign-up.html" style="display:inline-block; width:46%; background:#42b72a; color:#fff; padding:8px; border-radius:6px; font-weight:bold; font-size:13px;">إنشاء حساب جديد</a>
   </div>
 
-  <!-- صندوق الإرسال الأصلي -->
-  <div id="vipCreateBox" class="vip-futuristic-card create-post hidden">
-    <div class="st-send" id="vipPublishBtn" onclick="publishVipPost()">إرسال</div>
-    <textarea id="vipPostInput" class="st-input" placeholder="بمَ تفكر يا بشير؟"></textarea>
+  <!-- صندوق النشر فيسبوك -->
+  <div id="fbComposerCard" class="fb-card hidden">
+    <div>
+      <img id="composerAv" src="https://i.imgur.com/3VuCLtW.png" class="fb-composer-av" />
+      <span id="composerSendBtn" class="fb-composer-send" onclick="publishFbPost()">نشر</span>
+      <textarea id="composerInput" class="fb-composer-input" placeholder="بمَ تفكر؟"></textarea>
+      <div class="clear"></div>
+    </div>
 
-    <div id="vipImgPreview" class="preview-strip hidden"></div>
-    <input type="file" id="vipFilesInput" style="display:none;" accept="image/*" multiple onchange="uploadVipImages()" />
+    <div id="composerPreview" style="margin-top:8px; text-align:right;" class="hidden"></div>
+    <input type="file" id="composerFiles" style="display:none;" accept="image/*" multiple onchange="uploadComposerImgs()" />
 
-    <div class="st-icons">
-      <div class="st-ico" id="vipCamIcon" onclick="document.getElementById('vipFilesInput').click()"><i class="fa fa-image" style="color: #45bd62;"></i></div>
-      <div class="st-ico" onclick="insertVipEmoji()"><i class="fa-regular fa-face-smile" style="color: #f7b928;"></i></div>
-      <div class="st-ico" onclick="wrapVipBold()"><i class="fa fa-font" style="color: #1877f2;"></i></div>
+    <div class="fb-composer-tools">
+      <div class="fb-tool-btn" id="composerPhotoBtn" onclick="document.getElementById('composerFiles').click()">
+        <i class="fas fa-images" style="color:#45bd62;"></i> صورة
+      </div>
+      <div class="fb-tool-btn" onclick="addFbEmoji()">
+        <i class="fas fa-face-laugh" style="color:#f7b928;"></i> شعور
+      </div>
+      <div class="fb-tool-btn" onclick="addFbBold()">
+        <i class="fas fa-bold" style="color:#1877f2;"></i> نص عريض
+      </div>
     </div>
   </div>
 
-  <!-- المنشورات الحية -->
-  <div id="vipFeedContainer">
-    <div class="vip-futuristic-card" style="text-align:center; color:#70757a;">جاري تحميل المنشورات...</div>
+  <!-- شريط القصص (Stories) من صور الأعضاء -->
+  <div class="fb-stories-strip" id="fbStoriesStrip">
+    <a href="pic.html" class="fb-story-card" style="background:#ffffff; border:1px solid #dddfe2; text-align:center;">
+      <div style="height:105px; background:#1877f2; color:#fff; line-height:105px; font-size:26px;">
+        <i class="fas fa-circle-plus"></i>
+      </div>
+      <div style="padding:6px 4px; font-size:11px; font-weight:bold; color:#050505; white-space:normal;">إضافة قصة</div>
+    </a>
+  </div>
+
+  <!-- ساحة المنشورات فيسبوك -->
+  <div id="fbFeedList">
+    <div class="fb-card" style="text-align:center; color:#65676b; font-size:13px;">جاري تحميل آخر الأخبار...</div>
   </div>
 </div>
 
-<div id="vipToast" class="toast-bar"></div>
+<div id="fbToast" class="fb-toast"></div>
 
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
@@ -522,20 +593,20 @@
 
   const ADMIN_UID = "otdlWaB35AS5cNtnAo2VuUebadz2";
   const IMGBB_KEY = "6062c1a0e81e57b4484980358921462f";
-  const DEFAULT_AVATAR = "https://img.wapka.org/00h263.png";
+  const DEFAULT_AVATAR = "https://i.imgur.com/3VuCLtW.png";
 
-  let usersLiveMap = {};
-  let wallPostsCache = [];
-  let pendingUploadedUrls = [];
+  let usersMap = {};
+  let postsArr = [];
+  let pendingImgs = [];
 
-  function vipToastMsg(txt) {
-    const t = document.getElementById("vipToast");
-    t.innerText = txt;
-    t.style.display = "block";
-    setTimeout(() => { t.style.display = "none"; }, 3000);
+  function showFbToast(txt) {
+    const el = document.getElementById("fbToast");
+    el.innerText = txt;
+    el.style.display = "block";
+    setTimeout(() => { el.style.display = "none"; }, 3000);
   }
 
-  function getRankColorStyle(rank) {
+  function getNameColorStyle(rank) {
     const r = (rank || "").trim();
     if (r.includes("المؤسس")) return "color:#d97706;";
     if (r.includes("مشرف")) return "color:#c0392b;";
@@ -545,7 +616,7 @@
     return "color:#050505;";
   }
 
-  function formatRelTime(ts, fallback) {
+  function relTime(ts, fallback) {
     if (!ts || isNaN(ts)) return fallback || "منذ قليل";
     const diff = Math.floor((Date.now() - Number(ts)) / 1000);
     if (diff < 60) return "الآن";
@@ -565,19 +636,19 @@
     return fallback || `منذ ${d} يوم`;
   }
 
-  function toggleVipMenu() {
-    const box = document.getElementById("vipDrawerBox");
-    const bg = document.getElementById("vipDrawerBg");
-    if (box.classList.contains("open")) {
-      box.classList.remove("open");
+  function toggleFbMenu() {
+    const p = document.getElementById("fbDrawerPanel");
+    const bg = document.getElementById("fbDrawerBg");
+    if (p.classList.contains("open")) {
+      p.classList.remove("open");
       bg.style.display = "none";
     } else {
-      box.classList.add("open");
+      p.classList.add("open");
       bg.style.display = "block";
     }
   }
 
-  function vipLogout() {
+  function fbLogout() {
     const me = auth.currentUser;
     if (me) {
       db.ref("users/" + me.uid + "/lastSeen").set(0).finally(() => auth.signOut());
@@ -586,9 +657,66 @@
     }
   }
 
+  function toggleFbNotifs(e) {
+    e.stopPropagation();
+    const box = document.getElementById("fbNotifBox");
+    box.style.display = (box.style.display === "block") ? "none" : "block";
+  }
+
+  window.onclick = function () {
+    document.getElementById("fbNotifBox").style.display = "none";
+  };
+
+  function openFbNotif(key, link) {
+    const me = auth.currentUser;
+    if (me && key) db.ref("notifications/" + me.uid + "/" + key + "/read").set(true).catch(() => {});
+    window.location.href = link || "index.html";
+  }
+
+  function clearAllFbNotifs() {
+    const me = auth.currentUser;
+    if (me) db.ref("notifications/" + me.uid).remove();
+  }
+
   db.ref("users").on("value", (s) => {
-    usersLiveMap = s.val() || {};
-    if (wallPostsCache.length) renderVipFeed();
+    usersMap = s.val() || {};
+    if (postsArr.length) renderFbFeed();
+  });
+
+  // جلب القصص Stories من أحدث صور المعرض
+  db.ref("pics").limitToLast(10).on("value", (snap) => {
+    const strip = document.getElementById("fbStoriesStrip");
+    let html = `
+      <a href="pic.html" class="fb-story-card" style="background:#ffffff; border:1px solid #dddfe2; text-align:center;">
+        <div style="height:105px; background:#1877f2; color:#fff; line-height:105px; font-size:26px;">
+          <i class="fas fa-circle-plus"></i>
+        </div>
+        <div style="padding:6px 4px; font-size:11px; font-weight:bold; color:#050505; white-space:normal;">إضافة قصة</div>
+      </a>
+    `;
+
+    const stories = [];
+    snap.forEach((c) => {
+      const v = c.val();
+      if (v && typeof v === "object" && (v.url || v.image)) {
+        stories.unshift({ id: c.key, ...v });
+      }
+    });
+
+    stories.forEach((st) => {
+      const u = (st.uid && usersMap[st.uid]) || {};
+      const imgUrl = st.url || st.image;
+      const uAv = u.avatar || DEFAULT_AVATAR;
+      const uName = u.name || st.author || "عضو";
+      html += `
+        <a href="download-pic.html?id=${st.id}" class="fb-story-card" style="background-image:url('${imgUrl}');">
+          <img src="${uAv}" class="fb-story-ring" />
+          <div class="fb-story-name">${uName}</div>
+        </a>
+      `;
+    });
+
+    strip.innerHTML = html;
   });
 
   auth.onAuthStateChanged((user) => {
@@ -596,7 +724,7 @@
       if (user.uid !== ADMIN_UID) {
         db.ref("banned/" + user.uid).on("value", (b) => {
           if (b.exists()) {
-            alert("تم حظرك من الموقع من قبل الإدارة!");
+            alert("تم حظرك وطردك من موقع Four2 من قبل الإدارة!");
             db.ref("users/" + user.uid + "/lastSeen").set(0).finally(() => auth.signOut());
           }
         });
@@ -605,233 +733,200 @@
       }
 
       db.ref("users/" + user.uid + "/lastSeen").set(Date.now()).catch(() => {});
-      document.getElementById("vipGuestBox").classList.add("hidden");
-      document.getElementById("vipCreateBox").classList.remove("hidden");
+      document.getElementById("fbGuestCard").classList.add("hidden");
+      document.getElementById("fbComposerCard").classList.remove("hidden");
 
       db.ref("users/" + user.uid).on("value", (s) => {
         const d = s.val() || {};
-        const myName = d.name || "عضو";
-        document.getElementById("vipPostInput").placeholder = `بمَ تفكر يا ${myName}؟`;
-        document.getElementById("menuUserName").innerText = myName;
-        document.getElementById("menuUserName").style.cssText = "display:block; font-size:15px; " + getRankColorStyle(d.rank);
-        document.getElementById("menuUserRank").innerText = d.rank || "عضو";
-        if (d.avatar) document.getElementById("menuUserAv").src = d.avatar;
+        const name = d.name || "عضو";
+        document.getElementById("composerInput").placeholder = `بمَ تفكر يا ${name}؟`;
+        document.getElementById("drawerName").innerText = name;
+        document.getElementById("drawerName").style.cssText = "font-size:14.5px; font-weight:bold; " + getNameColorStyle(d.rank);
+        if (d.avatar) {
+          document.getElementById("composerAv").src = d.avatar;
+          document.getElementById("drawerAv").src = d.avatar;
+        }
       });
 
       db.ref("notifications/" + user.uid).on("value", (snap) => {
-        const wrap = document.getElementById("notif-items-wrap");
-        const badge = document.getElementById("badge-count");
+        const listEl = document.getElementById("fbNotifList");
+        const badgeEl = document.getElementById("fbBellBadge");
         let unread = 0;
-        const arr = [];
-
+        const list = [];
         snap.forEach((c) => {
           const v = c.val();
           if (v && typeof v === "object") {
             if (v.read === false) unread++;
-            arr.unshift({ key: c.key, ...v });
+            list.unshift({ key: c.key, ...v });
           }
         });
 
         if (unread > 0) {
-          badge.innerText = unread;
-          badge.classList.remove("hidden");
+          badgeEl.innerText = unread;
+          badgeEl.classList.remove("hidden");
         } else {
-          badge.classList.add("hidden");
+          badgeEl.classList.add("hidden");
         }
 
-        if (!arr.length) {
-          wrap.innerHTML = `<div id="no-notif" style="text-align: center; color: #90949c; padding: 15px;">لا توجد إشعارات</div>`;
+        if (!list.length) {
+          listEl.innerHTML = `<div style="text-align:center; color:#65676b; padding:12px; font-size:13px;">لا توجد إشعارات حالياً</div>`;
         } else {
           let h = "";
-          arr.slice(0, 20).forEach((n) => {
-            const fromU = (n.fromUid && usersLiveMap[n.fromUid]) || {};
-            const av = fromU.avatar || DEFAULT_AVATAR;
+          list.slice(0, 20).forEach((n) => {
+            const fromU = (n.fromUid && usersMap[n.fromUid]) || {};
             h += `
-              <div class="notif-item" onclick="openVipNotif('${n.key}', '${n.link || "index.html"}')">
-                <img src="${av}" class="notif-avatar" />
-                <div class="notif-text">${n.title || "إشعار جديد"}</div>
+              <div class="fb-notif-row ${n.read ? '' : 'unread'}" onclick="openFbNotif('${n.key}', '${n.link || "index.html"}')">
+                <img src="${fromU.avatar || DEFAULT_AVATAR}" style="float:right; width:36px; height:36px; border-radius:50%; object-fit:cover; margin-left:8px;" />
+                <div style="overflow:hidden; font-size:12.5px; line-height:1.4;">${n.title || "إشعار جديد"}</div>
+                <div class="clear"></div>
               </div>
             `;
           });
-          wrap.innerHTML = h;
+          listEl.innerHTML = h;
         }
       });
     } else {
-      document.getElementById("vipGuestBox").classList.remove("hidden");
-      document.getElementById("vipCreateBox").classList.add("hidden");
+      document.getElementById("fbGuestCard").classList.remove("hidden");
+      document.getElementById("fbComposerCard").classList.add("hidden");
     }
-    if (wallPostsCache.length) renderVipFeed();
+    if (postsArr.length) renderFbFeed();
   });
 
-  function openVipNotif(key, link) {
-    const me = auth.currentUser;
-    if (me && key) db.ref("notifications/" + me.uid + "/" + key + "/read").set(true).catch(() => {});
-    window.location.href = link || "index.html";
-  }
-
-  document.getElementById("bell-btn").onclick = function (e) {
-    e.stopPropagation();
-    const list = document.getElementById("notif-list");
-    list.style.display = (list.style.display === "block") ? "none" : "block";
-  };
-
-  window.onclick = function () {
-    document.getElementById("notif-list").style.display = "none";
-  };
-
-  function insertVipEmoji() {
-    const emojis = ["❤️", "😊", "🔥", "🌹", "👍", "👑", "✨", "🎉"];
-    const pick = emojis[Math.floor(Math.random() * emojis.length)];
-    const inp = document.getElementById("vipPostInput");
-    inp.value += " " + pick + " ";
+  function addFbEmoji() {
+    const list = ["❤️", "😊", "🔥", "🌹", "👍", "👑", "✨", "🎉"];
+    const inp = document.getElementById("composerInput");
+    inp.value += " " + list[Math.floor(Math.random() * list.length)] + " ";
     inp.focus();
   }
 
-  function wrapVipBold() {
-    const inp = document.getElementById("vipPostInput");
+  function addFbBold() {
+    const inp = document.getElementById("composerInput");
     const s = inp.selectionStart, e = inp.selectionEnd;
     inp.value = inp.value.substring(0, s) + "[b]" + inp.value.substring(s, e) + "[/b]" + inp.value.substring(e);
     inp.focus();
   }
 
-  async function uploadVipImages() {
-    const files = Array.from(document.getElementById("vipFilesInput").files || []).slice(0, 3);
+  async function uploadComposerImgs() {
+    const files = Array.from(document.getElementById("composerFiles").files || []).slice(0, 3);
     if (!files.length) return;
-    const iconEl = document.getElementById("vipCamIcon");
-    iconEl.innerHTML = `<i class="fa fa-spinner fa-spin" style="color:#1877f2;"></i>`;
+    const btn = document.getElementById("composerPhotoBtn");
+    btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> جاري الرفع...`;
 
     try {
       for (const f of files) {
-        if (pendingUploadedUrls.length >= 3) break;
+        if (pendingImgs.length >= 3) break;
         const fd = new FormData();
         fd.append("image", f);
         const res = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_KEY}`, { method: "POST", body: fd });
         const data = await res.json();
         if (data && data.success) {
-          const url = (data.data.image && data.data.image.url) || data.data.display_url || data.data.url;
-          pendingUploadedUrls.push(url);
+          pendingImgs.push((data.data.image && data.data.image.url) || data.data.display_url || data.data.url);
         }
       }
-      drawPendingPreviews();
-      vipToastMsg("تم إرفاق الصور بنجاح!");
+      const prev = document.getElementById("composerPreview");
+      prev.classList.remove("hidden");
+      prev.innerHTML = pendingImgs.map((u) => `<img src="${u}" style="width:56px; height:56px; border-radius:6px; object-fit:cover; margin:2px; border:1px solid #dddfe2;" />`).join("");
+      showFbToast("تم إرفاق الصور!");
     } catch (e) {
-      vipToastMsg("فشل رفع الصورة!");
+      showFbToast("فشل رفع الصورة");
     } finally {
-      document.getElementById("vipFilesInput").value = "";
-      iconEl.innerHTML = `<i class="fa fa-image" style="color: #45bd62;"></i>`;
+      document.getElementById("composerFiles").value = "";
+      btn.innerHTML = `<i class="fas fa-images" style="color:#45bd62;"></i> صورة`;
     }
   }
 
-  function drawPendingPreviews() {
-    const box = document.getElementById("vipImgPreview");
-    if (!pendingUploadedUrls.length) {
-      box.classList.add("hidden");
-      box.innerHTML = "";
-      return;
-    }
-    box.classList.remove("hidden");
-    box.innerHTML = pendingUploadedUrls.map((u) => `<img src="${u}" class="preview-thumb" />`).join("");
-  }
-
-  async function publishVipPost() {
+  async function publishFbPost() {
     const user = auth.currentUser;
-    if (!user) return vipToastMsg("يرجى تسجيل الدخول أولاً!");
-    const inp = document.getElementById("vipPostInput");
+    if (!user) return showFbToast("يرجى تسجيل الدخول!");
+    const inp = document.getElementById("composerInput");
     const txt = inp.value.trim();
-    if (!txt && !pendingUploadedUrls.length) return vipToastMsg("اكتب شيئاً أو أرفق صورة!");
+    if (!txt && !pendingImgs.length) return showFbToast("اكتب شيئاً أو أضف صورة!");
 
-    const btn = document.getElementById("vipPublishBtn");
+    const btn = document.getElementById("composerSendBtn");
     btn.innerText = "...";
 
     try {
-      const me = usersLiveMap[user.uid] || {};
-      const now = new Date();
-      const dateStr = now.toLocaleDateString("ar-IQ") + " " + now.getHours().toString().padStart(2, "0") + ":" + now.getMinutes().toString().padStart(2, "0");
-
+      const me = usersMap[user.uid] || {};
       await db.ref("wall").push({
         uid: user.uid,
         author: me.name || "عضو",
         avatar: me.avatar || DEFAULT_AVATAR,
         text: txt,
-        images: pendingUploadedUrls,
-        date: dateStr,
+        images: pendingImgs,
         likes: 0,
         shares: 0,
         ts: Date.now()
       });
-
       inp.value = "";
-      pendingUploadedUrls = [];
-      drawPendingPreviews();
-      vipToastMsg("تم نشر منشورك بنجاح!");
+      pendingImgs = [];
+      document.getElementById("composerPreview").classList.add("hidden");
+      document.getElementById("composerPreview").innerHTML = "";
+      showFbToast("تم نشر منشورك!");
     } catch (e) {
-      vipToastMsg("خطأ: " + e.message);
+      showFbToast("خطأ: " + e.message);
     } finally {
-      btn.innerText = "إرسال";
+      btn.innerText = "نشر";
     }
   }
 
-  function extractPostImages(w) {
+  function extractImgs(w) {
     const imgs = [];
-    if (Array.isArray(w.images)) {
-      w.images.forEach((u) => { if (u) imgs.push(u); });
-    }
+    if (Array.isArray(w.images)) w.images.forEach((u) => { if (u) imgs.push(u); });
     if (w.image) imgs.push(w.image);
     const matches = String(w.text || "").match(/\[img\](https?:\/\/[^\s\]]+)\[\/img\]/gi) || [];
     matches.forEach((m) => {
-      const cleanUrl = m.replace(/\[\/?img\]/gi, "");
-      if (!imgs.includes(cleanUrl)) imgs.push(cleanUrl);
+      const u = m.replace(/\[\/?img\]/gi, "");
+      if (!imgs.includes(u)) imgs.push(u);
     });
     return imgs.slice(0, 3);
   }
 
-  function formatPostContent(str) {
-    return String(str || "")
-      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-      .replace(/\[img\](https?:\/\/[^\s\]]+)\[\/img\]/gi, "")
-      .replace(/\[b\]([\s\S]*?)\[\/b\]/gi, "<b style='color:#1a5276;'>$1</b>")
-      .replace(/\[i\]([\s\S]*?)\[\/i\]/gi, "<i>$1</i>")
-      .replace(/\n/g, "<br>");
-  }
-
-  function buildImagesGridHtml(imgs) {
+  function renderFbGrid(imgs) {
     if (!imgs.length) return "";
     if (imgs.length === 1) {
-      return `<div class="images-grid"><div class="img-item img-single" style="background-image:url('${imgs[0]}');" onclick="toggleZoom(this)"></div></div>`;
+      return `<div class="fb-media-grid"><div class="fb-img-box fb-img-1" style="background-image:url('${imgs[0]}');" onclick="toggleZoom(this)"></div></div>`;
     }
     if (imgs.length === 2) {
       return `
-        <div class="images-grid">
-          <div class="img-item img-half" style="background-image:url('${imgs[0]}');" onclick="toggleZoom(this)"></div>
-          <div class="img-item img-half" style="background-image:url('${imgs[1]}'); border-right:0;" onclick="toggleZoom(this)"></div>
+        <div class="fb-media-grid">
+          <div class="fb-img-box fb-img-2" style="background-image:url('${imgs[0]}');" onclick="toggleZoom(this)"></div>
+          <div class="fb-img-box fb-img-2" style="background-image:url('${imgs[1]}'); border-left:0;" onclick="toggleZoom(this)"></div>
         </div>`;
     }
     return `
-      <div class="images-grid">
-        <div class="img-item img-main" style="background-image:url('${imgs[0]}');" onclick="toggleZoom(this)"></div>
-        <div class="img-side-col">
-          <div class="img-item img-small" style="background-image:url('${imgs[1]}');" onclick="toggleZoom(this)"></div>
-          <div class="img-item img-small" style="background-image:url('${imgs[2]}'); border-bottom:0;" onclick="toggleZoom(this)"></div>
+      <div class="fb-media-grid">
+        <div class="fb-img-box fb-img-3-main" style="background-image:url('${imgs[0]}');" onclick="toggleZoom(this)"></div>
+        <div class="fb-img-3-side">
+          <div class="fb-img-box fb-img-3-sub" style="background-image:url('${imgs[1]}');" onclick="toggleZoom(this)"></div>
+          <div class="fb-img-box fb-img-3-sub" style="background-image:url('${imgs[2]}'); border-bottom:0;" onclick="toggleZoom(this)"></div>
         </div>
       </div>`;
   }
 
-  function toggleVipLike(postKey, ownerUid) {
+  function formatBody(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/\[img\](https?:\/\/[^\s\]]+)\[\/img\]/gi, "")
+      .replace(/\[b\]([\s\S]*?)\[\/b\]/gi, "<b>$1</b>")
+      .replace(/\n/g, "<br>");
+  }
+
+  function toggleFbLike(key, ownerUid) {
     const user = auth.currentUser;
-    if (!user) return vipToastMsg("يرجى تسجيل الدخول للإعجاب!");
-    const likeRef = db.ref("wall/" + postKey + "/likedBy/" + user.uid);
-    likeRef.once("value", (snap) => {
-      if (snap.exists()) {
-        likeRef.remove();
-        db.ref("wall/" + postKey + "/likes").transaction((v) => Math.max(0, (v || 1) - 1));
+    if (!user) return showFbToast("سجّل دخولك للإعجاب!");
+    const ref = db.ref("wall/" + key + "/likedBy/" + user.uid);
+    ref.once("value", (s) => {
+      if (s.exists()) {
+        ref.remove();
+        db.ref("wall/" + key + "/likes").transaction((v) => Math.max(0, (v || 1) - 1));
       } else {
-        likeRef.set(true);
-        db.ref("wall/" + postKey + "/likes").transaction((v) => (v || 0) + 1);
+        ref.set(true);
+        db.ref("wall/" + key + "/likes").transaction((v) => (v || 0) + 1);
         if (ownerUid && ownerUid !== user.uid) {
-          const meName = (usersLiveMap[user.uid] && usersLiveMap[user.uid].name) || "عضو";
+          const meName = (usersMap[user.uid] && usersMap[user.uid].name) || "عضو";
           db.ref("notifications/" + ownerUid).push({
             fromUid: user.uid,
-            title: `قام <b>${meName}</b> بالإعجاب بمنشورك.`,
+            title: `أعجب <b>${meName}</b> بمنشورك.`,
             link: "index.html",
             read: false,
             ts: Date.now()
@@ -841,20 +936,20 @@
     });
   }
 
-  function toggleVipCommentBox(postKey) {
-    const area = document.getElementById("com-area-" + postKey);
-    if (area) area.style.display = (area.style.display === "block") ? "none" : "block";
+  function toggleFbComments(key) {
+    const el = document.getElementById("fb-com-box-" + key);
+    if (el) el.style.display = (el.style.display === "block") ? "none" : "block";
   }
 
-  function sendVipComment(postKey, ownerUid) {
+  function sendFbComment(key, ownerUid) {
     const user = auth.currentUser;
-    if (!user) return vipToastMsg("يرجى تسجيل الدخول للتعليق!");
-    const inp = document.getElementById("com-inp-" + postKey);
+    if (!user) return showFbToast("سجّل دخولك للتعليق!");
+    const inp = document.getElementById("fb-com-inp-" + key);
     const val = (inp.value || "").trim();
     if (!val) return;
+    const me = usersMap[user.uid] || {};
 
-    const me = usersLiveMap[user.uid] || {};
-    db.ref("wall/" + postKey + "/comments").push({
+    db.ref("wall/" + key + "/comments").push({
       uid: user.uid,
       author: me.name || "عضو",
       avatar: me.avatar || DEFAULT_AVATAR,
@@ -865,121 +960,113 @@
       if (ownerUid && ownerUid !== user.uid) {
         db.ref("notifications/" + ownerUid).push({
           fromUid: user.uid,
-          title: `علّق <b>${me.name || "عضو"}</b>: ${val.substring(0, 40)}`,
+          title: `علّق <b>${me.name || "عضو"}</b> على منشورك: ${val.substring(0, 35)}`,
           link: "index.html",
           read: false,
           ts: Date.now()
         });
       }
-      vipToastMsg("تم إضافة تعليقك!");
     });
   }
 
-  function shareVipPost(postKey, ownerUid) {
-    db.ref("wall/" + postKey + "/shares").transaction((v) => (v || 0) + 1);
-    const user = auth.currentUser;
-    if (user && ownerUid && ownerUid !== user.uid) {
-      const meName = (usersLiveMap[user.uid] && usersLiveMap[user.uid].name) || "عضو";
-      db.ref("notifications/" + ownerUid).push({
-        fromUid: user.uid,
-        title: `قام <b>${meName}</b> بمشاركة منشورك.`,
-        link: "index.html",
-        read: false,
-        ts: Date.now()
-      });
-    }
-    if (navigator.share) {
-      navigator.share({ title: "Four2", url: window.location.href }).catch(() => {});
-    } else if (navigator.clipboard) {
+  function shareFbPost(key, ownerUid) {
+    db.ref("wall/" + key + "/shares").transaction((v) => (v || 0) + 1);
+    if (navigator.clipboard) {
       navigator.clipboard.writeText(window.location.href);
-      vipToastMsg("تم نسخ رابط المنشور للمشاركة!");
+      showFbToast("تم نسخ رابط المنشور للمشاركة!");
     }
   }
 
-  function deleteVipPost(postKey) {
-    if (confirm("هل تريد حذف هذا المنشور؟")) {
-      db.ref("wall/" + postKey).remove().then(() => vipToastMsg("تم حذف المنشور."));
+  function deleteFbPost(key) {
+    if (confirm("حذف هذا المنشور؟")) {
+      db.ref("wall/" + key).remove().then(() => showFbToast("تم حذف المنشور."));
     }
   }
 
   db.ref("wall").on("value", (snap) => {
-    wallPostsCache = [];
+    postsArr = [];
     snap.forEach((c) => {
-      const val = c.val();
-      if (val && typeof val === "object") wallPostsCache.unshift({ key: c.key, ...val });
+      const v = c.val();
+      if (v && typeof v === "object") postsArr.unshift({ key: c.key, ...v });
     });
-    renderVipFeed();
+    renderFbFeed();
   });
 
-  function renderVipFeed() {
-    const box = document.getElementById("vipFeedContainer");
-    if (!wallPostsCache.length) {
-      box.innerHTML = `<div class="vip-futuristic-card" style="text-align:center; color:#70757a;">لا توجد منشورات بعد، كن أول من ينشر!</div>`;
+  function renderFbFeed() {
+    const box = document.getElementById("fbFeedList");
+    if (!postsArr.length) {
+      box.innerHTML = `<div class="fb-card" style="text-align:center; color:#65676b;">لا توجد منشورات بعد، كن أول من ينشر!</div>`;
       return;
     }
 
     const activeUid = auth.currentUser ? auth.currentUser.uid : null;
     let html = "";
 
-    wallPostsCache.slice(0, 30).forEach((w) => {
-      const liveU = (w.uid && usersLiveMap[w.uid]) || {};
-      const liveAvatar = liveU.avatar || w.avatar || DEFAULT_AVATAR;
-      const liveAuthor = liveU.name || w.author || "عضو";
-      const nameColor = getRankColorStyle(liveU.rank);
-      const relTime = formatRelTime(w.ts, w.date);
-      const imgs = extractPostImages(w);
+    postsArr.slice(0, 30).forEach((w) => {
+      const u = (w.uid && usersMap[w.uid]) || {};
+      const av = u.avatar || w.avatar || DEFAULT_AVATAR;
+      const author = u.name || w.author || "عضو";
+      const nameStyle = getNameColorStyle(u.rank);
+      const imgs = extractImgs(w);
       const canDel = activeUid && (activeUid === w.uid || activeUid === ADMIN_UID);
       const iLiked = activeUid && w.likedBy && w.likedBy[activeUid];
 
-      const commentsObj = w.comments || {};
-      const commentsArr = Object.keys(commentsObj).map((k) => commentsObj[k]);
-      let commentsHtml = "";
-      commentsArr.forEach((cm) => {
-        const cmU = (cm.uid && usersLiveMap[cm.uid]) || {};
-        commentsHtml += `
-          <div class="single-com-row">
-            <img src="${cmU.avatar || cm.avatar || DEFAULT_AVATAR}" class="com-av" />
-            <div style="display:inline-block; vertical-align:middle; width:calc(100% - 46px);">
-              <strong style="display:block; font-size:12px; ${getRankColorStyle(cmU.rank)}">${cmU.name || cm.author || "عضو"}</strong>
-              <span style="font-size:12.5px; color:#1c1e21;">${cm.text || ""}</span>
+      const comObj = w.comments || {};
+      const comArr = Object.keys(comObj).map((k) => comObj[k]);
+      let comHtml = "";
+      comArr.forEach((cm) => {
+        const cmU = (cm.uid && usersMap[cm.uid]) || {};
+        comHtml += `
+          <div class="fb-com-item">
+            <img src="${cmU.avatar || cm.avatar || DEFAULT_AVATAR}" class="fb-com-av" />
+            <div class="fb-com-bubble">
+              <b style="display:block; font-size:12.5px; ${getNameColorStyle(cmU.rank)}">${cmU.name || cm.author || "عضو"}</b>
+              <span style="font-size:13px; color:#050505;">${cm.text || ""}</span>
             </div>
+            <div class="clear"></div>
           </div>`;
       });
 
       html += `
-        <div class="vip-futuristic-card">
-          <div class="post-header">
-            <a href="profile.html?uid=${w.uid || ''}"><img src="${liveAvatar}" class="avatar" /></a>
-            <div class="user-meta">
-              <a href="profile.html?uid=${w.uid || ''}" style="display: block; font-size: 15px; font-weight: bold; ${nameColor}">${liveAuthor}</a>
-              <small style="color: #70757a;">${relTime} <i class="fa fa-globe-americas"></i></small>
+        <div class="fb-card">
+          <div class="fb-post-head">
+            ${canDel ? `<span onclick="deleteFbPost('${w.key}')" style="float:left; color:#65676b; padding:4px 8px; cursor:pointer;" title="حذف"><i class="fas fa-trash"></i></span>` : ""}
+            <a href="profile.html?uid=${w.uid || ''}"><img src="${av}" class="fb-post-av" /></a>
+            <div class="fb-post-meta">
+              <a href="profile.html?uid=${w.uid || ''}" class="fb-post-author" style="${nameStyle}">${author}</a>
+              <span class="fb-post-time">${relTime(w.ts, w.date)} • <i class="fas fa-earth-americas"></i></span>
             </div>
-            ${canDel
-              ? `<div onclick="deleteVipPost('${w.key}')" style="position: absolute; right: 5px; top: 10px; color: #e74c3c; cursor: pointer;" title="حذف"><i class="fa fa-trash"></i></div>`
-              : `<div style="position: absolute; right: 5px; top: 10px; color: #90949c;"><i class="fa fa-ellipsis-h"></i></div>`
-            }
+            <div class="clear"></div>
           </div>
 
-          <div class="post-content">${formatPostContent(w.text)}</div>
+          <div class="fb-post-body">${formatBody(w.text)}</div>
 
-          ${buildImagesGridHtml(imgs)}
+          ${renderFbGrid(imgs)}
 
-          <div class="post-stats">
-            <div class="stats-left"><span class="like-badge"><i class="fa fa-thumbs-up"></i></span> <span>${w.likes || 0}</span></div>
-            <div class="stats-right">${commentsArr.length} تعليقاً • ${w.shares || 0} مشاركة</div>
+          <div class="fb-stats-bar">
+            <span style="float:right;"><span class="fb-like-circle"><i class="fas fa-thumbs-up"></i></span> ${w.likes || 0}</span>
+            <span style="float:left;">${comArr.length} تعليق • ${w.shares || 0} مشاركة</span>
+            <div class="clear"></div>
           </div>
 
-          <div class="post-actions">
-            <div class="action-btn ${iLiked ? 'liked' : ''}" onclick="toggleVipLike('${w.key}', '${w.uid || ''}')"><i class="${iLiked ? 'fa-solid' : 'fa-regular'} fa-thumbs-up"></i> أعجبني</div>
-            <div class="action-btn" onclick="toggleVipCommentBox('${w.key}')"><i class="fa-regular fa-comment"></i> تعليق</div>
-            <div class="action-btn" onclick="shareVipPost('${w.key}', '${w.uid || ''}')"><i class="fa-solid fa-share"></i> مشاركة</div>
+          <div class="fb-actions-row">
+            <div class="fb-act-btn ${iLiked ? 'liked' : ''}" onclick="toggleFbLike('${w.key}', '${w.uid || ''}')">
+              <i class="${iLiked ? 'fas' : 'far'} fa-thumbs-up"></i> أعجبني
+            </div>
+            <div class="fb-act-btn" onclick="toggleFbComments('${w.key}')">
+              <i class="far fa-comment"></i> تعليق
+            </div>
+            <div class="fb-act-btn" onclick="shareFbPost('${w.key}', '${w.uid || ''}')">
+              <i class="fas fa-share"></i> مشاركة
+            </div>
           </div>
 
-          <div id="com-area-${w.key}" class="comment-box" style="${commentsArr.length ? 'display:block;' : ''}">
-            ${commentsHtml}
+          <div id="fb-com-box-${w.key}" class="fb-comments-wrap" style="${comArr.length ? 'display:block;' : ''}">
+            ${comHtml}
             <div style="margin-top:6px;">
-              <div class="com-btn" onclick="sendVipComment('${w.key}', '${w.uid || ''}')">إرسال</div>
-              <input type="text" id="com-inp-${w.key}" class="com-input" placeholder="اكتب تعليقك..." />
+              <span class="fb-com-send" onclick="sendFbComment('${w.key}', '${w.uid || ''}')">إرسال</span>
+              <input type="text" id="fb-com-inp-${w.key}" class="fb-com-input" placeholder="اكتب تعليقاً..." />
+              <div class="clear"></div>
             </div>
           </div>
         </div>`;
@@ -993,6 +1080,5 @@
     document.body.style.overflow = img.classList.contains("zoom-active") ? "hidden" : "auto";
   }
 </script>
-
 </body>
 </html>
