@@ -1,13 +1,34 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html>
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>قائمة الأعضاء • Four2</title>
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at center, #e6eef4 0%, #d1dbe5 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #32383e;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    .clear { clear: both; }
+
+    .wrapper {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding-bottom: 24px;
+    }
+
     .u3d-panel {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.75) 0%, rgba(224, 229, 236, 0.95) 100%);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.76) 0%, rgba(224, 229, 236, 0.94) 100%);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
@@ -15,7 +36,8 @@
       border-left: 1.5px solid #FFFFFF;
       border-right: 1px solid #B8BFC9;
       border-bottom: 1.5px solid #B8BFC9;
-      box-shadow: 6px 6px 12px #B8BFC9, -6px -6px 12px #FFFFFF;
+      box-shadow: 7px 7px 15px rgba(166, 180, 200, 0.6), -7px -7px 15px #FFFFFF;
+      text-align: right;
     }
 
     .u3d-gloss-bar {
@@ -23,23 +45,41 @@
       color: #FFFFFF;
       padding: 8px;
       border-radius: 6px;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: bold;
       border-top: 1px solid rgba(255, 255, 255, 0.85);
-      border-bottom: 1px solid #1b4f72;
       box-shadow: 0 3px 8px rgba(52, 152, 219, 0.35);
+      margin-bottom: 6px;
+    }
+    .u3d-gloss-bar i {
+      float: right;
+      margin-left: 7px;
+      line-height: 19px;
+    }
+
+    .u3d-input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid #FFFFFF;
+      background: #E0E5EC;
+      color: #32383e;
+      font-size: 13px;
+      font-weight: bold;
+      text-align: right;
+      unicode-bidi: plaintext;
+      outline: none;
+      box-shadow: inset 3px 3px 6px rgba(166, 180, 200, 0.55), inset -3px -3px 6px #FFFFFF;
     }
 
     .u3d-member-card {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(224, 229, 236, 0.96));
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(224, 229, 236, 0.96));
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
-      border-top: 1.5px solid #FFFFFF;
-      border-left: 1.5px solid #FFFFFF;
-      border-right: 1px solid #B8BFC9;
-      border-bottom: 1.5px solid #B8BFC9;
-      box-shadow: 5px 5px 10px #B8BFC9, -5px -5px 10px #FFFFFF;
+      border: 1.5px solid #FFFFFF;
+      box-shadow: 5px 5px 10px rgba(166, 180, 200, 0.55), -5px -5px 10px #FFFFFF;
+      text-align: right;
     }
 
     .u3d-avatar-box {
@@ -48,33 +88,43 @@
       height: 48px;
       padding: 2px;
       background: #FFFFFF;
-      border-radius: 6px;
+      border-radius: 50%;
       float: right;
-      margin-left: 8px;
-      box-shadow: 3px 3px 6px #B8BFC9;
+      margin-left: 10px;
+      box-shadow: 3px 3px 6px rgba(166, 180, 200, 0.6);
     }
-
     .u3d-avatar-box img {
       width: 100%;
       height: 100%;
-      border-radius: 6px;
+      border-radius: 50%;
       object-fit: cover;
       display: block;
     }
 
     .u3d-status-dot {
       position: absolute;
-      bottom: -2px;
-      left: -2px;
-      width: 11px;
-      height: 11px;
+      bottom: 0;
+      left: 0;
+      width: 12px;
+      height: 12px;
       border-radius: 50%;
       border: 2px solid #FFFFFF;
     }
 
+    .u3d-rank-badge {
+      display: inline-block;
+      background: #E0E5EC;
+      color: #2980b9;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: bold;
+      border: 1px solid #FFFFFF;
+    }
+
     .u3d-actions-wrap {
       float: left;
-      margin-top: 6px;
+      margin-top: 7px;
     }
 
     .u3d-icon-btn {
@@ -87,7 +137,7 @@
       font-size: 14px;
       margin-right: 4px;
       border: 1px solid #FFFFFF;
-      box-shadow: 3px 3px 6px #B8BFC9, -3px -3px 6px #FFFFFF;
+      box-shadow: 3px 3px 6px rgba(166, 180, 200, 0.6), -3px -3px 6px #FFFFFF;
       cursor: pointer;
     }
 
@@ -95,16 +145,14 @@
       background: linear-gradient(180deg, #5dade2 0%, #3498db 50%, #2980b9 100%);
       color: #FFFFFF !important;
     }
-
     .u3d-icon-glass {
       background: #E0E5EC;
-      color: #3498db !important;
+      color: #2980b9 !important;
     }
-
     .u3d-icon-done {
       background: #E0E5EC;
       color: #2ecc71 !important;
-      box-shadow: inset 2px 2px 5px #B8BFC9;
+      box-shadow: inset 2px 2px 5px rgba(166, 180, 200, 0.6);
     }
   </style>
 </head>
@@ -113,14 +161,16 @@
     <div id="site-header"></div>
 
     <div class="u3d-panel">
-      <div class="u3d-gloss-bar" style="margin-bottom:6px;">
-        <i class="fas fa-users"></i> جميع الأعضاء المسجلين (<span id="allUsersCnt">0</span>)
+      <div class="u3d-gloss-bar">
+        <i class="fas fa-users"></i>
+        <span>جميع الأعضاء المسجلين (<span id="allUsersCnt">0</span>)</span>
+        <div class="clear"></div>
       </div>
-      <input type="text" id="memberSearch" class="w-input" style="margin:0;" placeholder="ابحث باسم العضو..." onkeyup="drawMembers()" />
+      <input type="text" id="memberSearch" class="u3d-input" placeholder="ابحث باسم العضو..." onkeyup="drawMembers()" />
     </div>
 
     <div id="membersListArea">
-      <div class="u3d-panel" style="text-align:center;">جاري تحميل جميع الأعضاء...</div>
+      <div class="u3d-panel" style="text-align:center; font-size:13px; color:#5a7d9a;">جاري تحميل جميع الأعضاء...</div>
     </div>
 
     <div id="site-footer"></div>
@@ -129,7 +179,7 @@
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
-  <script src="layout.js?v=2"></script>
+  <script src="layout.js?v=3"></script>
   <script>
     let allUsersArr = [];
     let currentMe = null;
@@ -168,7 +218,6 @@
       }
     });
 
-    // جلب كافة الأعضاء المسجلين بدون أي استثناء
     db.ref("users").on("value", (snap) => {
       allUsersArr = [];
       snap.forEach((c) => {
@@ -209,7 +258,7 @@
       const filtered = q ? allUsersArr.filter((m) => (m.name || "").toLowerCase().includes(q)) : allUsersArr;
 
       if (!filtered.length) {
-        box.innerHTML = `<div class="u3d-panel" style="text-align:center;">لا يوجد أعضاء مطابقون</div>`;
+        box.innerHTML = `<div class="u3d-panel" style="text-align:center; font-size:13px; color:#5a7d9a;">لا يوجد أعضاء مطابقون</div>`;
         return;
       }
 
@@ -224,9 +273,9 @@
               <img src="${u.avatar || DEFAULT_AVATAR}" />
               <span class="u3d-status-dot" style="background:${isOnline ? '#2ecc71' : '#94a3b8'};"></span>
             </a>
-            <div style="padding-top:4px;">
-              <a href="profile.html?uid=${u.uid}" style="font-size:14px; font-weight:bold; color:#32383e;">${u.name || "عضو مسجل"}</a>
-              <div style="margin-top:3px;"><span class="rank-tag">${u.rank || "عضو"}</span></div>
+            <div style="overflow:hidden; padding-top:3px;">
+              <a href="profile.html?uid=${u.uid}" style="font-size:14.5px; font-weight:bold; ${getUserNameStyle(u.rank) || 'color:#32383e;'}">${u.name || "عضو مسجل"}</a>
+              <div style="margin-top:3px;"><span class="u3d-rank-badge">${u.rank || "عضو"}</span></div>
             </div>
             <div class="clear"></div>
           </div>
