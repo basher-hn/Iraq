@@ -1,12 +1,11 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>الملف الشخصي • Four2</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
-    /* التنسيق الأساسي 3D Glassmorphism - الملف الشخصي */
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
@@ -30,14 +29,14 @@
 
     /* شريط علوي 3D */
     .p3d-header {
-      background: rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.78);
       backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
-      padding: 10px 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+      padding: 8px 10px;
+      border-bottom: 1.5px solid #FFFFFF;
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
       text-align: right;
     }
     .p3d-back-btn {
@@ -47,47 +46,47 @@
       line-height: 36px;
       text-align: center;
       border-radius: 50%;
-      background: #e6eef4;
+      background: #E0E5EC;
       color: #2980b9;
       margin-left: 10px;
-      border: 1px solid #FFFFFF;
-      box-shadow: 3px 3px 6px rgba(166, 180, 200, 0.4), -3px -3px 6px #FFFFFF;
+      border: 1.5px solid #FFFFFF;
+      box-shadow: 3px 3px 6px rgba(166, 180, 200, 0.5), -3px -3px 6px #FFFFFF;
       cursor: pointer;
-    }
-    .p3d-back-btn:active {
-      box-shadow: inset 2px 2px 5px rgba(166, 180, 200, 0.6);
     }
 
     /* غلاف وصورة بروفايل 3D زجاجي */
     .p3d-profile-top {
-      background: rgba(255, 255, 255, 0.4);
-      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-      border-radius: 12px;
-      margin: 12px 10px;
-      border: 1px solid rgba(255, 255, 255, 0.55);
-      box-shadow: 8px 8px 18px rgba(166, 180, 200, 0.5), -8px -8px 18px rgba(255, 255, 255, 0.8);
-      padding-bottom: 12px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.72) 0%, rgba(224, 229, 236, 0.92) 100%);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-radius: 6px;
+      margin: 6px;
+      border-top: 1.5px solid #FFFFFF;
+      border-left: 1.5px solid #FFFFFF;
+      border-right: 1px solid #B8BFC9;
+      border-bottom: 1.5px solid #B8BFC9;
+      box-shadow: 7px 7px 15px rgba(166, 180, 200, 0.6), -7px -7px 15px #FFFFFF;
+      padding-bottom: 8px;
     }
     .p3d-cover {
-      height: 160px;
+      height: 165px;
       background-color: #3498db;
       background-size: cover;
       background-position: center;
       position: relative;
-      border-radius: 12px 12px 0 0;
+      border-radius: 6px 6px 0 0;
       border-bottom: 1.5px solid #FFFFFF;
     }
     .p3d-avatar-holder {
       position: absolute;
       bottom: -46px;
-      right: 16px;
+      right: 14px;
       width: 96px;
       height: 96px;
-      background: #ffffff;
+      background: #FFFFFF;
       border-radius: 50%;
       padding: 4px;
       box-shadow: 4px 4px 10px rgba(166, 180, 200, 0.7), -4px -4px 10px #FFFFFF;
-      border: 1.5px solid rgba(255, 255, 255, 0.8);
+      border: 1.5px solid #FFFFFF;
     }
     .p3d-avatar-holder img {
       width: 100%;
@@ -103,12 +102,12 @@
       width: 16px;
       height: 16px;
       border-radius: 50%;
-      border: 3px solid #ffffff;
+      border: 3px solid #FFFFFF;
       background-color: #2ecc71;
     }
 
     .p3d-user-meta {
-      padding: 52px 14px 6px 14px;
+      padding: 52px 12px 6px 12px;
       text-align: right;
     }
     .p3d-name-txt {
@@ -123,13 +122,12 @@
       font-weight: bold;
       color: #FFFFFF;
       background: linear-gradient(180deg, #5dade2, #2980b9);
-      padding: 2px 10px;
-      border-radius: 20px;
+      padding: 2px 12px;
+      border-radius: 6px;
       margin-top: 4px;
       border-top: 1px solid #FFFFFF;
       box-shadow: 2px 2px 5px rgba(41, 128, 185, 0.3);
     }
-
     .p3d-bio-box {
       font-size: 13.5px;
       color: #5a7d9a;
@@ -138,21 +136,21 @@
       line-height: 1.5;
     }
 
-    /* أزرار 3D زجاجية لامعة */
+    /* أزرار 3D مع تثبيت الأيقونة على اليمين */
     .p3d-btns-row {
-      padding: 6px 12px 12px 12px;
+      padding: 6px 10px;
       text-align: right;
     }
     .p3d-btn-primary {
       display: inline-block;
       background: linear-gradient(180deg, #5dade2 0%, #3498db 50%, #2980b9 100%);
       color: #FFFFFF !important;
-      border-top: 1px solid #FFFFFF;
+      border-top: 1.5px solid #FFFFFF;
       padding: 8px 14px;
       margin: 4px 2px;
-      border-radius: 25px;
+      border-radius: 6px;
       font-weight: bold;
-      font-size: 12.5px;
+      font-size: 13px;
       box-shadow: 4px 4px 8px rgba(166, 180, 200, 0.6), -3px -3px 6px #FFFFFF;
       cursor: pointer;
     }
@@ -160,12 +158,12 @@
       display: inline-block;
       background: linear-gradient(180deg, #ffffff 0%, #e4e9f0 50%, #d5dde7 100%);
       color: #2980b9 !important;
-      border: 1px solid #FFFFFF;
+      border: 1.5px solid #FFFFFF;
       padding: 8px 14px;
       margin: 4px 2px;
-      border-radius: 25px;
+      border-radius: 6px;
       font-weight: bold;
-      font-size: 12.5px;
+      font-size: 13px;
       box-shadow: 4px 4px 8px rgba(166, 180, 200, 0.6), -3px -3px 6px #FFFFFF;
       cursor: pointer;
     }
@@ -176,156 +174,179 @@
       border: 1.5px solid #FFFFFF;
       padding: 8px 14px;
       margin: 4px 2px;
-      border-radius: 25px;
+      border-radius: 6px;
       font-weight: bold;
-      font-size: 12.5px;
+      font-size: 13px;
       box-shadow: 4px 4px 8px rgba(166, 180, 200, 0.6), -3px -3px 6px #FFFFFF;
       cursor: pointer;
     }
+    .p3d-btn-primary i, .p3d-btn-glass i, .p3d-btn-danger i {
+      float: right;
+      margin-left: 7px;
+      line-height: 18px;
+    }
 
-    /* تبويبات البروفايل 3D */
-    .p3d-tabs {
-      border-top: 1px solid rgba(0,0,0,0.06);
-      padding: 2px 10px 0 10px;
+    /* بطاقتين إحصائيات (الصور و الأصدقاء) جنب بعض */
+    .p3d-stat-box-row {
+      margin: 6px;
+      font-size: 0;
+    }
+    .p3d-stat-tile {
+      display: inline-block;
+      width: 48.5%;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.78) 0%, rgba(224, 229, 236, 0.94) 100%);
+      border-radius: 6px;
+      padding: 10px 8px;
+      border-top: 1.5px solid #FFFFFF;
+      border-left: 1.5px solid #FFFFFF;
+      border-right: 1px solid #B8BFC9;
+      border-bottom: 1.5px solid #B8BFC9;
+      box-shadow: 6px 6px 14px rgba(166, 180, 200, 0.55), -6px -6px 14px #FFFFFF;
+      vertical-align: top;
       text-align: right;
     }
-    .p3d-tab-item {
-      display: inline-block;
-      padding: 10px 14px;
-      font-size: 13px;
-      font-weight: 800;
-      color: #5a7d9a;
-      border-bottom: 3px solid transparent;
-      cursor: pointer;
-    }
-    .p3d-tab-item.active {
+    .p3d-stat-tile i {
+      float: right;
+      width: 32px;
+      height: 32px;
+      line-height: 32px;
+      text-align: center;
+      border-radius: 6px;
+      background: #E0E5EC;
       color: #2980b9;
-      border-bottom: 3px solid #3498db;
+      font-size: 15px;
+      margin-left: 8px;
+      border: 1px solid #FFFFFF;
+      box-shadow: 2px 2px 5px rgba(166, 180, 200, 0.5);
+    }
+    .p3d-stat-lbl {
+      font-size: 14px;
+      font-weight: 800;
+      color: #32383e;
+      line-height: 32px;
+    }
+    .p3d-stat-num {
+      float: left;
+      background: linear-gradient(180deg, #5dade2, #2980b9);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: bold;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-top: 4px;
+      border-top: 1px solid #FFFFFF;
     }
 
     /* الحاوية الزجاجية المجسمة */
     .p3d-panel {
-      background: rgba(255, 255, 255, 0.72);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.74) 0%, rgba(224, 229, 236, 0.92) 100%);
       backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin: 12px 10px;
-      border: 1px solid rgba(255, 255, 255, 0.65);
-      box-shadow: 8px 8px 18px rgba(166, 180, 200, 0.6), -8px -8px 18px rgba(255, 255, 255, 0.85);
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin: 6px;
+      border-top: 1.5px solid #FFFFFF;
+      border-left: 1.5px solid #FFFFFF;
+      border-right: 1px solid #B8BFC9;
+      border-bottom: 1.5px solid #B8BFC9;
+      box-shadow: 7px 7px 15px rgba(166, 180, 200, 0.6), -7px -7px 15px #FFFFFF;
       text-align: right;
     }
     .p3d-panel-title {
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 800;
       color: #2980b9;
-      margin-bottom: 8px;
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid rgba(184, 191, 201, 0.45);
     }
-
-    .p3d-info-row {
-      font-size: 13.5px;
-      padding: 6px 0;
-      border-bottom: 1px solid rgba(0,0,0,0.03);
-    }
-    .p3d-info-row i {
+    .p3d-panel-title i {
+      float: right;
       width: 24px;
       text-align: center;
-      color: #3498db;
       margin-left: 6px;
+      line-height: 21px;
     }
 
-    /* أصدقاء العضو شبكة 3D */
-    .friend-chip-card {
-      display: inline-block;
-      width: 31%;
-      background: #E0E5EC;
-      border-radius: 10px;
-      padding: 8px 6px;
-      margin: 1%;
-      border: 1px solid #FFFFFF;
-      box-shadow: 4px 4px 8px rgba(184, 191, 201, 0.6), -4px -4px 8px #FFFFFF;
+    /* صف التفاصيل: الأيقونة لاصقة باليمين والنص مقابلها */
+    .p3d-info-row {
+      font-size: 13.5px;
+      padding: 7px 4px;
+      border-bottom: 1px solid rgba(184, 191, 201, 0.35);
+      text-align: right;
+      line-height: 22px;
+    }
+    .p3d-info-row:last-child {
+      border-bottom: none;
+    }
+    .p3d-info-row i {
+      float: right;
+      width: 24px;
       text-align: center;
-      vertical-align: top;
+      color: #2980b9;
+      margin-left: 8px;
+      line-height: 22px;
+      font-size: 14px;
     }
-    .friend-chip-card img {
-      width: 62px;
-      height: 62px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid #FFFFFF;
-      margin: 0 auto 4px auto;
+    .p3d-info-txt {
       display: block;
-    }
-    .friend-chip-name {
-      display: block;
-      font-size: 11.5px;
-      font-weight: bold;
-      color: #32383e;
-      white-space: nowrap;
       overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* معرض صور العضو */
-    .p3d-gallery-wrap {
-      font-size: 0;
-    }
-    .p3d-photo-thumb {
-      display: inline-block;
-      width: 31.3%;
-      height: 105px;
-      margin: 1%;
-      border-radius: 8px;
-      object-fit: cover;
-      border: 2px solid #FFFFFF;
-      box-shadow: 3px 3px 6px rgba(184, 191, 201, 0.5);
+      unicode-bidi: plaintext;
     }
 
     /* طلبات الصداقة الواردة */
     .req-row-3d {
-      background: rgba(255, 255, 255, 0.65);
-      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.72);
+      border-radius: 6px;
       padding: 8px;
       margin: 6px 0;
       border: 1px solid #FFFFFF;
-      box-shadow: 3px 3px 6px rgba(184, 191, 201, 0.4);
+      box-shadow: 3px 3px 6px rgba(184, 191, 201, 0.45);
     }
 
     /* منشورات العضو */
     .post-stub {
-      padding: 10px 0;
-      border-bottom: 1px solid rgba(0,0,0,0.05);
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(184, 191, 201, 0.45);
+    }
+    .post-stub:last-child {
+      border-bottom: none;
     }
 
     /* لوحة تحكم الإدارة بالأسفل */
     .p3d-admin-panel {
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      border-radius: 12px;
-      padding: 12px;
-      margin: 12px 10px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.78) 0%, rgba(224, 229, 236, 0.94) 100%);
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin: 6px;
       border-top: 1.5px solid #FFFFFF;
       border-left: 1.5px solid #FFFFFF;
       border-right: 4px solid #e74c3c;
-      border-bottom: 1.5px solid rgba(184, 191, 201, 0.5);
-      box-shadow: 8px 8px 18px rgba(166, 180, 200, 0.6), -8px -8px 18px rgba(255, 255, 255, 0.85);
+      border-bottom: 1.5px solid #B8BFC9;
+      box-shadow: 7px 7px 15px rgba(166, 180, 200, 0.6), -7px -7px 15px #FFFFFF;
       text-align: right;
     }
     .p3d-admin-title {
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 800;
       color: #e74c3c;
       margin-bottom: 8px;
     }
+    .p3d-admin-title i {
+      float: right;
+      margin-left: 6px;
+      line-height: 20px;
+    }
     .p3d-select {
       width: 100%;
-      padding: 9px;
+      padding: 8px;
       margin: 6px 0;
-      border-radius: 8px;
+      border-radius: 6px;
       border: 1px solid #FFFFFF;
       background: #E0E5EC;
       color: #32383e;
       font-size: 13.5px;
       font-weight: bold;
+      text-align: right;
       box-shadow: inset 3px 3px 6px rgba(184, 191, 201, 0.5), inset -3px -3px 6px #FFFFFF;
       outline: none;
     }
@@ -336,14 +357,14 @@
       left: 50%;
       transform: translateX(-50%);
       background: #2980b9;
-      color: #ffffff;
+      color: #FFFFFF;
       padding: 8px 16px;
-      border-radius: 20px;
+      border-radius: 6px;
       font-size: 12.5px;
       font-weight: bold;
       z-index: 99999;
       display: none;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
     }
   </style>
 </head>
@@ -354,7 +375,7 @@
   <div class="p3d-header">
     <a href="index.html" class="p3d-back-btn"><i class="fas fa-arrow-right"></i></a>
     <b id="topHeaderName" style="font-size: 16.5px; line-height: 36px; color: #2980b9;">الملف الشخصي</b>
-    <a href="index.html" style="float: left; color: #3498db; font-weight: bold; line-height: 36px; font-size: 13.5px;">الرئيسية</a>
+    <a href="index.html" style="float: left; color: #2980b9; font-weight: bold; line-height: 36px; font-size: 13.5px;">الرئيسية</a>
     <div class="clear"></div>
   </div>
 
@@ -408,13 +429,6 @@
     return "color:#32383e;";
   }
 
-  function scrollToSec(id, el) {
-    document.querySelectorAll(".p3d-tab-item").forEach((t) => t.classList.remove("active"));
-    if (el) el.classList.add("active");
-    const target = document.getElementById(id);
-    if (target) target.scrollIntoView({ behavior: "smooth" });
-  }
-
   auth.onAuthStateChanged((user) => {
     loggedUser = user;
     if (user) {
@@ -464,8 +478,8 @@
       if (iAmAdmin) {
         const cleanRank = (u.rank || "عضو").trim();
         adminControlHtml = `
-          <div class="p3d-admin-panel" id="secAdmin">
-            <div class="p3d-admin-title"><i class="fas fa-shield-halved"></i> لوحة تحكم الإدارة (تلوين ورتب)</div>
+          <div class="p3d-admin-panel">
+            <div class="p3d-admin-title"><i class="fas fa-shield-halved"></i> لوحة تحكم الإدارة (تلوين ورتب)<div class="clear"></div></div>
             <label style="font-size: 12px; font-weight: bold; color: #5a7d9a;">ترقية / تغيير رتبة العضو:</label>
             <select id="p3dRankSelect" class="p3d-select">
               <option value="عضو" ${cleanRank === "عضو" ? "selected" : ""}>عضو</option>
@@ -476,7 +490,7 @@
               <option value="المؤسس" ${cleanRank === "المؤسس" ? "selected" : ""}>المؤسس</option>
             </select>
             <div onclick="saveVipRank('${uidToLoad}', '${(u.name || 'عضو').replace(/'/g, '')}')" class="p3d-btn-primary" style="display: block; text-align: center; margin: 6px 0;">
-              <i class="fas fa-check"></i> حفظ التغييرات واللون
+              حفظ التغييرات واللون
             </div>
             ${!isMyProfile ? `<div id="p3dBanDeleteSlot" style="margin-top: 8px;"></div>` : ""}
           </div>
@@ -500,49 +514,58 @@
           </div>
 
           <div class="p3d-btns-row">${actionBtns}</div>
-
-          <div class="p3d-tabs">
-            <span class="p3d-tab-item active" onclick="scrollToSec('secPosts', this)">المنشورات</span>
-            <span class="p3d-tab-item" onclick="scrollToSec('secAbout', this)">حول</span>
-            <span class="p3d-tab-item" onclick="scrollToSec('secFriends', this)">الأصدقاء</span>
-            <span class="p3d-tab-item" onclick="scrollToSec('secPhotos', this)">الصور</span>
-          </div>
         </div>
 
-        <!-- قسم حول -->
-        <div class="p3d-panel" id="secAbout">
-          <div class="p3d-panel-title"><i class="fas fa-circle-info"></i> التفاصيل الشخصية</div>
-          <div class="p3d-info-row"><i class="fas fa-house-chimney"></i> الإقامة: <b>${u.country || "العراق"}</b></div>
-          <div class="p3d-info-row"><i class="fas fa-venus-mars"></i> الجنس: <b>${u.gender || "غير محدد"}</b></div>
-          <div class="p3d-info-row"><i class="fas fa-id-card"></i> المعرّف: <b>#${shortId}</b></div>
-          <div class="p3d-info-row"><i class="fas fa-music"></i> الأغنية: <b>${u.songTitle || "كلاسيكي"}</b></div>
+        <!-- بطاقتين منفصلتين: الصور و الأصدقاء -->
+        <div class="p3d-stat-box-row">
+          <a href="user-pics.html?uid=${uidToLoad}" class="p3d-stat-tile" style="margin-left: 3%;">
+            <i class="fas fa-images"></i>
+            <span class="p3d-stat-num" id="picsCountBadge">0</span>
+            <span class="p3d-stat-lbl">الصور</span>
+            <div class="clear"></div>
+          </a><a href="user-friends.html?uid=${uidToLoad}" class="p3d-stat-tile">
+            <i class="fas fa-user-group"></i>
+            <span class="p3d-stat-num" id="friendsCountBadge">0</span>
+            <span class="p3d-stat-lbl">الأصدقاء</span>
+            <div class="clear"></div>
+          </a>
+        </div>
+
+        <!-- التفاصيل الشخصية: الأيقونة لاصقة باليمين والنص مقابلها -->
+        <div class="p3d-panel">
+          <div class="p3d-panel-title"><i class="fas fa-circle-info"></i> التفاصيل الشخصية<div class="clear"></div></div>
+          <div class="p3d-info-row">
+            <i class="fas fa-house-chimney"></i>
+            <span class="p3d-info-txt">الإقامة: <b>${u.country || "العراق"}</b></span>
+            <div class="clear"></div>
+          </div>
+          <div class="p3d-info-row">
+            <i class="fas fa-venus-mars"></i>
+            <span class="p3d-info-txt">الجنس: <b>${u.gender || "غير محدد"}</b></span>
+            <div class="clear"></div>
+          </div>
+          <div class="p3d-info-row">
+            <i class="fas fa-id-card"></i>
+            <span class="p3d-info-txt">المعرّف: <b>#${shortId}</b></span>
+            <div class="clear"></div>
+          </div>
+          <div class="p3d-info-row">
+            <i class="fas fa-music"></i>
+            <span class="p3d-info-txt">الأغنية: <b>${u.songTitle || "كلاسيكي"}</b></span>
+            <div class="clear"></div>
+          </div>
           ${u.songUrl ? `<audio controls style="width:100%; height:32px; margin-top:6px;"><source src="${u.songUrl}" type="audio/mpeg"></audio>` : ""}
         </div>
 
         <!-- طلبات الصداقة الواردة -->
         <div id="p3dIncomingReqs" class="p3d-panel hidden">
-          <div class="p3d-panel-title"><i class="fas fa-user-plus"></i> طلبات الصداقة الواردة (<span id="reqCnt">0</span>)</div>
+          <div class="p3d-panel-title"><i class="fas fa-user-plus"></i> طلبات الصداقة الواردة (<span id="reqCnt">0</span>)<div class="clear"></div></div>
           <div id="p3dReqList"></div>
         </div>
 
-        <!-- قسم الأصدقاء -->
-        <div class="p3d-panel" id="secFriends">
-          <div class="p3d-panel-title">
-            <i class="fas fa-user-group"></i> الأصدقاء
-            <span id="friendsSubTxt" style="display: block; font-size: 12.5px; font-weight: normal; color: #5a7d9a; margin-top: 2px;">0 صديق</span>
-          </div>
-          <div id="p3dFriendsGrid"></div>
-        </div>
-
-        <!-- قسم الصور -->
-        <div class="p3d-panel" id="secPhotos">
-          <div class="p3d-panel-title"><i class="fas fa-images"></i> الصور (<span id="picsCount">0</span>)</div>
-          <div class="p3d-gallery-wrap" id="p3dPhotosGrid"></div>
-        </div>
-
-        <!-- قسم المنشورات -->
-        <div class="p3d-panel" id="secPosts">
-          <div class="p3d-panel-title"><i class="fas fa-newspaper"></i> منشورات العضو</div>
+        <!-- منشورات العضو -->
+        <div class="p3d-panel">
+          <div class="p3d-panel-title"><i class="fas fa-newspaper"></i> منشورات العضو<div class="clear"></div></div>
           <div id="p3dUserWall"></div>
         </div>
 
@@ -550,9 +573,9 @@
       `;
 
       if (iAmAdmin) initP3dAdminTools(uidToLoad, u, isMyProfile);
-      initP3dFriends(uidToLoad, u, isMyProfile);
-      initP3dPhotos(uidToLoad, u.name);
-      initP3dUserPosts(uidToLoad, u);
+      initP3dFriendsCount(uidToLoad, isMyProfile);
+      initP3dPhotosCount(uidToLoad, u.name);
+      initP3dUserPosts(uidToLoad);
     });
   });
 
@@ -569,10 +592,10 @@
         if (slot) {
           slot.innerHTML = `
             <span onclick="toggleP3dBan('${uid}', '${safeName}', ${isBanned})" class="${isBanned ? 'p3d-btn-primary' : 'p3d-btn-danger'}" style="width:47%; text-align:center;">
-              <i class="fas ${isBanned ? 'fa-unlock' : 'fa-ban'}"></i> ${isBanned ? 'فك الحظر' : 'حظر وطرد'}
+              ${isBanned ? 'فك الحظر' : 'حظر وطرد'}
             </span>
             <span onclick="deleteP3dMember('${uid}', '${safeName}')" class="p3d-btn-danger" style="width:47%; text-align:center;">
-              <i class="fas fa-trash"></i> حذف الحساب
+              حذف الحساب
             </span>
           `;
         }
@@ -608,22 +631,12 @@
     }
   }
 
-  function initP3dFriends(profileUid, profileData, isMyProfile) {
+  function initP3dFriendsCount(profileUid, isMyProfile) {
     db.ref("friends/" + profileUid).on("value", (snap) => {
-      const arr = [];
-      snap.forEach((c) => { if (c.val()) arr.push({ uid: c.key, ...c.val() }); });
-      document.getElementById("friendsSubTxt").innerText = arr.length + " صديق";
-      const grid = document.getElementById("p3dFriendsGrid");
-      if (!arr.length) {
-        grid.innerHTML = `<div style="font-size:13px; color:#5a7d9a;">لا يوجد أصدقاء بعد.</div>`;
-        return;
-      }
-      grid.innerHTML = arr.slice(0, 6).map((f) => `
-        <a href="profile.html?uid=${f.uid}" class="friend-chip-card" title="${f.name || 'صديق'}">
-          <img src="${f.avatar || DEFAULT_AVATAR}" />
-          <span class="friend-chip-name">${f.name || "عضو"}</span>
-        </a>
-      `).join("");
+      let cnt = 0;
+      snap.forEach((c) => { if (c.val()) cnt++; });
+      const b = document.getElementById("friendsCountBadge");
+      if (b) b.innerText = cnt;
     });
 
     if (isMyProfile && loggedUser) {
@@ -656,7 +669,7 @@
         }
         db.ref("friendRequests/" + profileUid + "/" + loggedUser.uid).on("value", (out) => {
           if (out.exists()) {
-            slot.innerHTML = `<span onclick="db.ref('friendRequests/${profileUid}/'+loggedUser.uid).remove()" class="p3d-btn-glass"><i class="fas fa-user-clock"></i> تم إرسال الطلب (إلغاء)</span>`;
+            slot.innerHTML = `<span onclick="db.ref('friendRequests/${profileUid}/'+loggedUser.uid).remove()" class="p3d-btn-glass"><i class="fas fa-user-clock"></i> تم إرسال الطلب</span>`;
           } else {
             slot.innerHTML = `<span onclick="sendFriendReq('${profileUid}')" class="p3d-btn-primary"><i class="fas fa-user-plus"></i> إضافة صديق</span>`;
           }
@@ -687,26 +700,19 @@
     }
   }
 
-  function initP3dPhotos(uid, name) {
+  function initP3dPhotosCount(uid, name) {
     db.ref("pics").on("value", (snap) => {
-      const arr = [];
+      let cnt = 0;
       snap.forEach((c) => {
         const v = c.val();
-        if (v && (v.uid === uid || v.author === name)) arr.unshift({ id: c.key, ...v });
+        if (v && (v.uid === uid || v.author === name)) cnt++;
       });
-      document.getElementById("picsCount").innerText = arr.length;
-      const grid = document.getElementById("p3dPhotosGrid");
-      if (!arr.length) {
-        grid.innerHTML = `<div style="font-size:13px; color:#5a7d9a; padding:6px;">لا توجد صور مرفوعة لهذا العضو بعد.</div>`;
-        return;
-      }
-      grid.innerHTML = arr.slice(0, 6).map((p) => `
-        <a href="download-pic.html?id=${p.id}"><img src="${p.url || p.image}" class="p3d-photo-thumb" /></a>
-      `).join("");
+      const b = document.getElementById("picsCountBadge");
+      if (b) b.innerText = cnt;
     });
   }
 
-  function initP3dUserPosts(uid, uData) {
+  function initP3dUserPosts(uid) {
     db.ref("wall").on("value", (snap) => {
       const list = [];
       snap.forEach((c) => {
@@ -723,9 +729,11 @@
         return `
           <div class="post-stub">
             <div style="font-size:14px; color:#32383e; line-height:1.6;">${(p.text || "").replace(/\n/g, "<br>")}</div>
-            ${firstImg ? `<img src="${firstImg}" style="width:100%; max-height:200px; object-fit:cover; border-radius:8px; margin-top:6px; border:1px solid rgba(255,255,255,0.6);" />` : ""}
+            ${firstImg ? `<img src="${firstImg}" style="width:100%; max-height:200px; object-fit:cover; border-radius:6px; margin-top:6px; border:1px solid #FFFFFF;" />` : ""}
             <div style="font-size:11.5px; color:#5a7d9a; margin-top:6px;">
-              <i class="fas fa-thumbs-up" style="color:#3498db;"></i> ${p.likes || 0} إعجاب
+              <i class="fas fa-thumbs-up" style="color:#2980b9; float:right; margin-left:5px; line-height:16px;"></i>
+              <span>${p.likes || 0} إعجاب</span>
+              <div class="clear"></div>
             </div>
           </div>
         `;
