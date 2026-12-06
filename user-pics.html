@@ -1,1 +1,317 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>صور العضو • Four2</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at center, #e6eef4 0%, #d1dbe5 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #32383e;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    .clear { clear: both; }
+    .hidden { display: none !important; }
 
+    .upics-shell {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding-bottom: 24px;
+    }
+
+    /* الهيدر العلوي */
+    .upics-header {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.78) 0%, rgba(224, 229, 236, 0.94) 100%);
+      backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      border-top: 1.5px solid #FFFFFF;
+      border-left: 1.5px solid #FFFFFF;
+      border-right: 1px solid #B8BFC9;
+      border-bottom: 1.5px solid #B8BFC9;
+      box-shadow: 6px 6px 14px rgba(166, 180, 200, 0.55), -6px -6px 14px #FFFFFF;
+      position: sticky;
+      top: 6px;
+      z-index: 100;
+      text-align: right;
+    }
+    .upics-back-btn {
+      float: right;
+      width: 36px;
+      height: 36px;
+      line-height: 36px;
+      text-align: center;
+      border-radius: 50%;
+      background: #E0E5EC;
+      color: #2980b9;
+      margin-left: 10px;
+      border: 1.5px solid #FFFFFF;
+      box-shadow: 3px 3px 6px rgba(166, 180, 200, 0.5), -3px -3px 6px #FFFFFF;
+      cursor: pointer;
+    }
+    .upics-home-btn {
+      float: left;
+      background: linear-gradient(180deg, #5dade2 0%, #2980b9 100%);
+      color: #FFFFFF !important;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: bold;
+      margin-top: 2px;
+      border-top: 1px solid #FFFFFF;
+      box-shadow: 3px 3px 6px rgba(166, 180, 200, 0.5);
+    }
+
+    /* البطاقة الزجاجية */
+    .upics-panel {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.74) 0%, rgba(224, 229, 236, 0.92) 100%);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      border-top: 1.5px solid #FFFFFF;
+      border-left: 1.5px solid #FFFFFF;
+      border-right: 1px solid #B8BFC9;
+      border-bottom: 1.5px solid #B8BFC9;
+      box-shadow: 7px 7px 15px rgba(166, 180, 200, 0.6), -7px -7px 15px #FFFFFF;
+      text-align: right;
+    }
+
+    .upics-title-row {
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid rgba(184, 191, 201, 0.45);
+      font-size: 15px;
+      font-weight: 800;
+      color: #2980b9;
+    }
+    .upics-title-row i {
+      float: right;
+      margin-left: 7px;
+      line-height: 21px;
+    }
+    .upics-badge {
+      float: left;
+      background: linear-gradient(180deg, #5dade2, #2980b9);
+      color: #FFFFFF;
+      font-size: 12px;
+      padding: 2px 10px;
+      border-radius: 6px;
+      border-top: 1px solid #FFFFFF;
+    }
+
+    /* شبكة الصور */
+    .upics-grid {
+      font-size: 0;
+      text-align: right;
+    }
+    .upics-card {
+      display: inline-block;
+      width: 48%;
+      margin: 1%;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 6px;
+      padding: 6px;
+      border: 1.5px solid #FFFFFF;
+      box-shadow: 4px 4px 10px rgba(166, 180, 200, 0.55), -3px -3px 7px #FFFFFF;
+      vertical-align: top;
+      text-align: right;
+    }
+    .upics-thumb {
+      width: 100%;
+      height: 145px;
+      border-radius: 6px;
+      background-size: cover;
+      background-position: center;
+      border: 1px solid #FFFFFF;
+      cursor: pointer;
+    }
+    .upics-caption {
+      font-size: 12px;
+      font-weight: bold;
+      color: #32383e;
+      margin-top: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      unicode-bidi: plaintext;
+    }
+    .upics-actions {
+      margin-top: 6px;
+      padding-top: 5px;
+      border-top: 1px solid rgba(184, 191, 201, 0.4);
+      font-size: 11.5px;
+    }
+    .upics-view-link {
+      float: right;
+      color: #2980b9;
+      font-weight: bold;
+    }
+    .upics-view-link i {
+      float: right;
+      margin-left: 4px;
+      line-height: 16px;
+    }
+    .upics-del-btn {
+      float: left;
+      color: #e74c3c;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .upics-add-btn {
+      display: block;
+      text-align: center;
+      background: linear-gradient(180deg, #5dade2 0%, #2980b9 100%);
+      color: #FFFFFF !important;
+      padding: 8px;
+      margin: 6px 0;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: bold;
+      border-top: 1.5px solid #FFFFFF;
+      box-shadow: 4px 4px 8px rgba(166, 180, 200, 0.6);
+    }
+
+    .zoom-active {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      z-index: 9999 !important;
+      background-size: contain !important;
+      background-repeat: no-repeat !important;
+      background-color: rgba(0, 0, 0, 0.94) !important;
+      border-radius: 0 !important;
+    }
+  </style>
+</head>
+<body>
+
+<div class="upics-shell">
+  <div class="upics-header">
+    <a id="backToProfBtn" href="profile.html" class="upics-back-btn"><i class="fas fa-arrow-right"></i></a>
+    <b id="headerOwnerName" style="font-size: 16px; line-height: 36px; color: #2980b9;">صور العضو</b>
+    <a href="index.html" class="upics-home-btn">الرئيسية</a>
+    <div class="clear"></div>
+  </div>
+
+  <div class="upics-panel">
+    <div class="upics-title-row">
+      <i class="fas fa-images"></i>
+      <span class="upics-badge" id="totalPicsNum">0</span>
+      <span>ألبوم الصور</span>
+      <div class="clear"></div>
+    </div>
+
+    <a id="uploadNewBtn" href="pic.html" class="upics-add-btn hidden">
+      <i class="fas fa-plus"></i> رفع صورة جديدة إلى ألبومي
+    </a>
+
+    <div id="userPicsGrid" class="upics-grid">
+      <div style="text-align: center; font-size: 13px; color: #5a7d9a; padding: 12px;">جاري تحميل الصور...</div>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyAcWT6udXyxaO-NX85N1v-PFTzVJ9---NM",
+    authDomain: "onchat-ef657.firebaseapp.com",
+    databaseURL: "https://onchat-ef657-default-rtdb.firebaseio.com",
+    projectId: "onchat-ef657",
+    storageBucket: "onchat-ef657.appspot.com",
+    messagingSenderId: "633382463794",
+    appId: "1:633382463794:web:b400aefd8dc6c905390f2b"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const auth = firebase.auth();
+  const db = firebase.database();
+
+  const ADMIN_UID = "otdlWaB35AS5cNtnAo2VuUebadz2";
+  const urlUid = new URLSearchParams(window.location.search).get("uid");
+
+  auth.onAuthStateChanged((user) => {
+    const targetUid = urlUid || (user ? user.uid : null);
+    if (!targetUid) {
+      window.location.href = "sign-in.html";
+      return;
+    }
+
+    document.getElementById("backToProfBtn").href = "profile.html?uid=" + targetUid;
+
+    if (user && user.uid === targetUid) {
+      document.getElementById("uploadNewBtn").classList.remove("hidden");
+    }
+
+    db.ref("users/" + targetUid).once("value", (uSnap) => {
+      const uData = uSnap.val() || {};
+      const ownerName = uData.name || "عضو";
+      document.getElementById("headerOwnerName").innerText = "صور " + ownerName;
+
+      db.ref("pics").on("value", (snap) => {
+        const arr = [];
+        snap.forEach((c) => {
+          const v = c.val();
+          if (v && (v.uid === targetUid || v.author === ownerName)) {
+            arr.unshift({ id: c.key, ...v });
+          }
+        });
+
+        document.getElementById("totalPicsNum").innerText = arr.length;
+        const grid = document.getElementById("userPicsGrid");
+
+        if (!arr.length) {
+          grid.innerHTML = `<div style="text-align: center; font-size: 13px; color: #5a7d9a; padding: 14px;">لا توجد صور مرفوعة لهذا العضو بعد.</div>`;
+          return;
+        }
+
+        const canManage = user && (user.uid === targetUid || user.uid === ADMIN_UID);
+
+        grid.innerHTML = arr.map((p) => {
+          const imgUrl = p.url || p.image;
+          return `
+            <div class="upics-card">
+              <div class="upics-thumb" style="background-image: url('${imgUrl}');" onclick="toggleZoom(this)"></div>
+              <div class="upics-caption">${p.title || p.caption || "صورة بدون عنوان"}</div>
+              <div class="upics-actions">
+                <a href="download-pic.html?id=${p.id}" class="upics-view-link">
+                  <i class="fas fa-download"></i> <span>عرض</span>
+                </a>
+                ${canManage ? `<span class="upics-del-btn" onclick="deleteUserPic('${p.id}')"><i class="fas fa-trash"></i> حذف</span>` : ""}
+                <div class="clear"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      });
+    });
+  });
+
+  function deleteUserPic(picId) {
+    if (confirm("هل تريد حذف هذه الصورة نهائياً؟")) {
+      db.ref("pics/" + picId).remove();
+    }
+  }
+
+  function toggleZoom(el) {
+    el.classList.toggle("zoom-active");
+    document.body.style.overflow = el.classList.contains("zoom-active") ? "hidden" : "auto";
+  }
+</script>
+</body>
+</html>
