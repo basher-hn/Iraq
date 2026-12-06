@@ -25,19 +25,37 @@ const DEFAULT_AVATAR = "https://i.imgur.com/3VuCLtW.png";
   const st = document.createElement("style");
   st.innerHTML = `
     #topNavbar i, .wap-nav-container i { font-family: "Font Awesome 6 Free" !important; font-weight: 900 !important; }
-    .notif-badge-pill {
-      display: inline-block;
+    #navBellBtn { position: relative !important; }
+    .bell-red-badge {
+      position: absolute;
+      top: 2px;
+      right: 6px;
       background: #e74c3c;
-      color: #FFFFFF;
+      color: #FFFFFF !important;
       border-radius: 6px;
-      padding: 0 5px;
+      padding: 1px 5px;
       font-size: 10px;
       font-weight: bold;
-      margin-right: 2px;
-      vertical-align: top;
+      line-height: 1.2;
+      border: 1px solid #FFFFFF;
+      box-shadow: 0 2px 5px rgba(231, 76, 60, 0.5);
+      z-index: 10;
+    }
+    .live-alert-strip {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(224, 229, 236, 0.96));
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      border: 1px solid #FFFFFF;
+      border-right: 4px solid #e74c3c;
+      box-shadow: 5px 5px 10px #B8BFC9, -5px -5px 10px #FFFFFF;
+      font-size: 12px;
+      font-weight: bold;
+      color: #32383e;
+      cursor: pointer;
     }
     .notif-drop-panel {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(224, 229, 236, 0.98));
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(224, 229, 236, 0.98));
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
@@ -70,7 +88,7 @@ const DEFAULT_AVATAR = "https://i.imgur.com/3VuCLtW.png";
     }
     .notif-row-card.unread {
       border-right: 4px solid #3498db;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.9);
     }
   `;
   document.head.appendChild(st);
@@ -102,10 +120,14 @@ document.addEventListener("DOMContentLoaded", () => {
           <i class="fas fa-comments"></i>
         </a>
         <a href="javascript:void(0)" onclick="toggleNotifPanel()" class="nav-item" id="navBellBtn">
-          <span class="label">الإشعارات <span id="navBellCount" class="notif-badge-pill hidden">0</span></span>
+          <span id="navBellCount" class="bell-red-badge hidden">0</span>
+          <span class="label">الإشعارات</span>
           <i class="fas fa-bell"></i>
         </a>
       </div>
+
+      <!-- شريط تنبيه فوري يظهر تلقائياً عند وجود إشعارات أو طلبات صداقة -->
+      <div id="liveSummaryBanner" class="live-alert-strip hidden" onclick="toggleNotifPanel()"></div>
 
       <!-- قائمة الإشعارات المنسدلة 3D -->
       <div id="globalNotifDrop" class="notif-drop-panel hidden">
@@ -174,7 +196,7 @@ function pushNotification(targetUid, title, link, iconClass) {
     icon: iconClass || "fas fa-bell",
     read: false,
     ts: Date.now()
-  });
+  }).catch((e) => console.error("Notif Error:", e));
 }
 
 function toggleNotifPanel() {
@@ -185,112 +207,176 @@ function toggleNotifPanel() {
 function openSingleNotif(key, link) {
   const me = auth.currentUser;
   if (me && key) {
-    db.ref("notifications/" + me.uid + "/" + key + "/read").set(true);
+    db.ref("notifications/" + me.uid + "/" + key + "/read").set(true).catch(() => {});
   }
   window.location.href = link || "index.html";
 }
 
 function clearAllMyNotifs() {
   const me = auth.currentUser;
-  if (me && confirm("مسح جميع الإشعارات؟")) {
-    db.ref("notifications/" + me.uid).remove();
+  if (!me) return showMsg("يرجى تسجيل الدخول!", true);
+  if (confirm("مسح جميع الإشعارات؟")) {
+    db.ref("notifications/" + me.uid).remove().catch((e) => showMsg(e.message, true));
   }
 }
 
 // دوال نظام الصداقة المتكامل
 async function sendFriendReq(targetUid, myName, myAvatar) {
   const me = auth.currentUser;
-  if (!me || !targetUid || me.uid === targetUid) return;
-  await db.ref("friendRequests/" + targetUid + "/" + me.uid).set({
-    uid: me.uid,
-    name: myName || "عضو",
-    avatar: myAvatar || DEFAULT_AVATAR,
-    ts: Date.now()
-  });
-  pushNotification(
-    targetUid,
-    `أرسل لك ${myName || "عضو"} طلب صداقة جديد`,
-    `profile.html`,
-    "fas fa-user-plus"
-  );
-  showMsg("تم إرسال طلب الصداقة بنجاح!");
+  if (!me) return showMsg("يرجى تسجيل الدخول أولاً!", true);
+  if (!targetUid || me.uid === targetUid) return;
+  try {
+    await db.ref("friendRequests/" + targetUid + "/" + me.uid).set({
+      uid: me.uid,
+      name: myName || "عضو",
+      avatar: myAvatar || DEFAULT_AVATAR,
+      ts: Date.now()
+    });
+    pushNotification(
+      targetUid,
+      `أرسل لك ${myName || "عضو"} طلب صداقة جديد`,
+      `profile.html`,
+      "fas fa-user-plus"
+    );
+    showMsg("تم إرسال طلب الصداقة بنجاح!");
+  } catch (e) {
+    showMsg("تعذر إرسال الطلب: " + e.message, true);
+  }
 }
 
 async function cancelFriendReq(targetUid) {
   const me = auth.currentUser;
   if (!me || !targetUid) return;
-  await db.ref("friendRequests/" + targetUid + "/" + me.uid).remove();
-  showMsg("تم إلغاء طلب الصداقة.");
+  try {
+    await db.ref("friendRequests/" + targetUid + "/" + me.uid).remove();
+    showMsg("تم إلغاء طلب الصداقة.");
+  } catch (e) {
+    showMsg("خطأ: " + e.message, true);
+  }
 }
 
 async function acceptFriendReq(senderUid, myName, myAvatar, senderName, senderAvatar) {
   const me = auth.currentUser;
   if (!me || !senderUid) return;
-  const now = Date.now();
-  await db.ref("friends/" + me.uid + "/" + senderUid).set({
-    uid: senderUid,
-    name: senderName || "عضو",
-    avatar: senderAvatar || DEFAULT_AVATAR,
-    ts: now
-  });
-  await db.ref("friends/" + senderUid + "/" + me.uid).set({
-    uid: me.uid,
-    name: myName || "عضو",
-    avatar: myAvatar || DEFAULT_AVATAR,
-    ts: now
-  });
-  await db.ref("friendRequests/" + me.uid + "/" + senderUid).remove();
-  pushNotification(
-    senderUid,
-    `وافق ${myName || "عضو"} على طلب صداقتك!`,
-    `profile.html?uid=${me.uid}`,
-    "fas fa-user-check"
-  );
-  showMsg("أصبحتما أصدقاء الآن!");
+  try {
+    const now = Date.now();
+    await db.ref("friends/" + me.uid + "/" + senderUid).set({
+      uid: senderUid,
+      name: senderName || "عضو",
+      avatar: senderAvatar || DEFAULT_AVATAR,
+      ts: now
+    });
+    await db.ref("friends/" + senderUid + "/" + me.uid).set({
+      uid: me.uid,
+      name: myName || "عضو",
+      avatar: myAvatar || DEFAULT_AVATAR,
+      ts: now
+    });
+    await db.ref("friendRequests/" + me.uid + "/" + senderUid).remove();
+    pushNotification(
+      senderUid,
+      `وافق ${myName || "عضو"} على طلب صداقتك!`,
+      `profile.html?uid=${me.uid}`,
+      "fas fa-user-check"
+    );
+    showMsg("أصبحتما أصدقاء الآن!");
+  } catch (e) {
+    showMsg("خطأ في قبول الصداقة: " + e.message, true);
+  }
 }
 
 async function declineFriendReq(senderUid) {
   const me = auth.currentUser;
   if (!me || !senderUid) return;
-  await db.ref("friendRequests/" + me.uid + "/" + senderUid).remove();
-  showMsg("تم رفض طلب الصداقة.");
+  try {
+    await db.ref("friendRequests/" + me.uid + "/" + senderUid).remove();
+    showMsg("تم رفض طلب الصداقة.");
+  } catch (e) {
+    showMsg("خطأ: " + e.message, true);
+  }
 }
 
 async function removeFriend(friendUid) {
   const me = auth.currentUser;
   if (!me || !friendUid) return;
   if (!confirm("هل تريد إزالة هذا العضو من قائمة أصدقائك؟")) return;
-  await db.ref("friends/" + me.uid + "/" + friendUid).remove();
-  await db.ref("friends/" + friendUid + "/" + me.uid).remove();
-  showMsg("تمت إزالة الصديق.");
+  try {
+    await db.ref("friends/" + me.uid + "/" + friendUid).remove();
+    await db.ref("friends/" + friendUid + "/" + me.uid).remove();
+    showMsg("تمت إزالة الصديق.");
+  } catch (e) {
+    showMsg("خطأ: " + e.message, true);
+  }
+}
+
+let liveUnreadNotifs = 0;
+let livePendingReqs = 0;
+let liveUnreadMsgs = 0;
+
+function updateLiveAlertsUI() {
+  const total = liveUnreadNotifs + livePendingReqs;
+  const badge = document.getElementById("navBellCount");
+  if (badge) {
+    badge.innerText = total;
+    if (total > 0) badge.classList.remove("hidden");
+    else badge.classList.add("hidden");
+  }
+
+  const banner = document.getElementById("liveSummaryBanner");
+  if (banner) {
+    const parts = [];
+    if (livePendingReqs > 0) parts.push(`${livePendingReqs} طلب صداقة`);
+    if (liveUnreadMsgs > 0) parts.push(`${liveUnreadMsgs} رسالة خاصة`);
+    const otherNotifs = Math.max(0, liveUnreadNotifs - livePendingReqs - liveUnreadMsgs);
+    if (otherNotifs > 0) parts.push(`${otherNotifs} تنبيه`);
+
+    if (parts.length > 0) {
+      banner.classList.remove("hidden");
+      banner.innerHTML = `
+        <i class="fas fa-bell" style="color:#e74c3c; margin-left:4px;"></i>
+        لديك: <span style="color:#e74c3c;">${parts.join(" و ")}</span>
+        <span style="float:left; color:#3498db; font-size:11px;">عرض »</span>
+        <div class="clear"></div>
+      `;
+    } else {
+      banner.classList.add("hidden");
+    }
+  }
 }
 
 auth.onAuthStateChanged((user) => {
   if (user) {
-    db.ref("users/" + user.uid + "/lastSeen").set(Date.now());
+    db.ref("users/" + user.uid + "/lastSeen").set(Date.now()).catch(() => {});
     db.ref("users/" + user.uid + "/avatar").on("value", (s) => {
       const av = document.getElementById("navUserAvatar");
       if (av && s.val()) av.src = s.val();
     });
 
+    // مراقبة طلبات الصداقة الواردة
+    db.ref("friendRequests/" + user.uid).on("value", (reqSnap) => {
+      livePendingReqs = reqSnap.numChildren();
+      updateLiveAlertsUI();
+    });
+
     // مراقبة الإشعارات لحظياً
     db.ref("notifications/" + user.uid).on("value", (snap) => {
       let unread = 0;
+      let msgsCnt = 0;
       const list = [];
       snap.forEach((c) => {
         const v = c.val();
         if (v && typeof v === "object") {
-          if (v.read === false) unread++;
+          if (v.read === false) {
+            unread++;
+            if (v.icon && v.icon.includes("envelope")) msgsCnt++;
+          }
           list.unshift({ key: c.key, ...v });
         }
       });
 
-      const badge = document.getElementById("navBellCount");
-      if (badge) {
-        badge.innerText = unread;
-        if (unread > 0) badge.classList.remove("hidden");
-        else badge.classList.add("hidden");
-      }
+      liveUnreadNotifs = unread;
+      liveUnreadMsgs = msgsCnt;
+      updateLiveAlertsUI();
 
       const listBox = document.getElementById("globalNotifList");
       if (listBox) {
