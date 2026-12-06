@@ -196,13 +196,17 @@ const DEFAULT_AVATAR = "https://i.imgur.com/3VuCLtW.png";
       text-align: right;
     }
 
-    .f2-drawer-link i {
+        .f2-drawer-link i {
+      float: right;
       color: #3498db;
-      width: 22px;
+      width: 24px;
+      height: 20px;
+      line-height: 20px;
       text-align: center;
-      margin-left: 6px;
-      font-size: 14px;
+      margin-left: 8px;
+      font-size: 15px;
     }
+
 
     /* شريط التنبيه الحي + قائمة الإشعارات */
     .live-alert-strip {
