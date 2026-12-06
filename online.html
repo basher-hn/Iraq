@@ -1,13 +1,34 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html>
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>المتواجدون الآن • Four2</title>
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at center, #e6eef4 0%, #d1dbe5 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #32383e;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    .clear { clear: both; }
+
+    .wrapper {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding-bottom: 24px;
+    }
+
     .o3d-panel {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.75) 0%, rgba(224, 229, 236, 0.95) 100%);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.74) 0%, rgba(224, 229, 236, 0.94) 100%);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
@@ -15,7 +36,8 @@
       border-left: 1.5px solid #FFFFFF;
       border-right: 1px solid #B8BFC9;
       border-bottom: 1.5px solid #B8BFC9;
-      box-shadow: 6px 6px 12px #B8BFC9, -6px -6px 12px #FFFFFF;
+      box-shadow: 7px 7px 15px rgba(166, 180, 200, 0.6), -7px -7px 15px #FFFFFF;
+      text-align: right;
     }
 
     .o3d-gloss-bar {
@@ -23,23 +45,25 @@
       color: #FFFFFF;
       padding: 8px;
       border-radius: 6px;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: bold;
       border-top: 1px solid rgba(255, 255, 255, 0.85);
-      border-bottom: 1px solid #1b4f72;
       box-shadow: 0 3px 8px rgba(52, 152, 219, 0.35);
+    }
+    .o3d-gloss-bar i {
+      float: right;
+      margin-left: 7px;
+      line-height: 19px;
     }
 
     .o3d-member-card {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(224, 229, 236, 0.96));
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(224, 229, 236, 0.96));
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
-      border-top: 1.5px solid #FFFFFF;
-      border-left: 1.5px solid #FFFFFF;
-      border-right: 1px solid #B8BFC9;
-      border-bottom: 1.5px solid #B8BFC9;
-      box-shadow: 5px 5px 10px #B8BFC9, -5px -5px 10px #FFFFFF;
+      border: 1.5px solid #FFFFFF;
+      box-shadow: 5px 5px 10px rgba(166, 180, 200, 0.55), -5px -5px 10px #FFFFFF;
+      text-align: right;
     }
 
     .o3d-avatar-box {
@@ -48,30 +72,41 @@
       height: 48px;
       padding: 2px;
       background: #FFFFFF;
-      border-radius: 6px;
+      border-radius: 50%;
       float: right;
-      margin-left: 8px;
-      box-shadow: 3px 3px 6px #B8BFC9;
+      margin-left: 10px;
+      box-shadow: 3px 3px 6px rgba(166, 180, 200, 0.6);
     }
 
     .o3d-avatar-box img {
       width: 100%;
       height: 100%;
-      border-radius: 6px;
+      border-radius: 50%;
       object-fit: cover;
       display: block;
     }
 
     .online-dot {
       position: absolute;
-      bottom: -2px;
-      left: -2px;
-      width: 11px;
-      height: 11px;
+      bottom: 0;
+      left: 0;
+      width: 12px;
+      height: 12px;
       border-radius: 50%;
       background: #2ecc71;
       border: 2px solid #FFFFFF;
       box-shadow: 0 0 6px #2ecc71;
+    }
+
+    .o3d-rank-badge {
+      display: inline-block;
+      background: #E0E5EC;
+      color: #2980b9;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: bold;
+      border: 1px solid #FFFFFF;
     }
 
     .o3d-icon-btn {
@@ -84,7 +119,7 @@
       font-size: 14px;
       margin-right: 4px;
       border: 1px solid #FFFFFF;
-      box-shadow: 3px 3px 6px #B8BFC9, -3px -3px 6px #FFFFFF;
+      box-shadow: 3px 3px 6px rgba(166, 180, 200, 0.6), -3px -3px 6px #FFFFFF;
       cursor: pointer;
     }
   </style>
@@ -95,12 +130,14 @@
 
     <div class="o3d-panel">
       <div class="o3d-gloss-bar">
-        <i class="fas fa-circle" style="font-size:9px; color:#2ecc71;"></i> المتواجدون الآن بالموقع (<span id="onlineNum">0</span>)
+        <i class="fas fa-circle" style="font-size:10px; color:#2ecc71;"></i>
+        <span>المتواجدون الآن بالموقع (<span id="onlineNum">0</span>)</span>
+        <div class="clear"></div>
       </div>
     </div>
 
     <div id="onlineUsersList">
-      <div class="o3d-panel" style="text-align:center;">جاري فحص المتواجدين...</div>
+      <div class="o3d-panel" style="text-align:center; font-size:13px; color:#5a7d9a;">جاري فحص المتواجدين...</div>
     </div>
 
     <div id="site-footer"></div>
@@ -109,7 +146,7 @@
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
-  <script src="layout.js?v=2"></script>
+  <script src="layout.js?v=3"></script>
   <script>
     let allUsersCache = [];
     let currentMe = null;
@@ -146,19 +183,17 @@
       renderOnlineUsers();
     });
 
-    // فحص مستمر كل 15 ثانية لإزالة أي عضو غادر الموقع
     setInterval(renderOnlineUsers, 15000);
 
     function renderOnlineUsers() {
       const box = document.getElementById("onlineUsersList");
       const now = Date.now();
-      // يعرض فقط المتواجدين خلال آخر 3 دقائق (180,000 ملي ثانية)
       const onlineList = allUsersCache.filter((u) => u.lastSeen && u.lastSeen > 0 && (now - u.lastSeen) < 180000);
 
       document.getElementById("onlineNum").innerText = onlineList.length;
 
       if (!onlineList.length) {
-        box.innerHTML = `<div class="o3d-panel" style="text-align:center;">لا يوجد أعضاء متصلون حالياً</div>`;
+        box.innerHTML = `<div class="o3d-panel" style="text-align:center; font-size:13px; color:#5a7d9a;">لا يوجد أعضاء متصلون حالياً</div>`;
         return;
       }
 
@@ -176,7 +211,7 @@
           else if (outgoingReqsMap[u.uid]) fBtn = `<a href="javascript:void(0)" onclick="cancelFriendReq('${u.uid}')" class="o3d-icon-btn" style="background:#E0E5EC; color:#3498db;"><i class="fas fa-clock"></i></a>`;
           else if (incomingReqsMap[u.uid]) fBtn = `<a href="javascript:void(0)" onclick="acceptFriendReq('${u.uid}','${safeMyName}','${safeMyAv}','${safeHisName}','${safeHisAv}')" class="o3d-icon-btn" style="background:#3498db; color:#fff;"><i class="fas fa-user-check"></i></a>`;
 
-          actions = `<div style="float:left; margin-top:6px;"><a href="masegs.html?to=${u.uid}" class="o3d-icon-btn" style="background:#E0E5EC; color:#3498db;"><i class="fas fa-envelope"></i></a>${fBtn}</div>`;
+          actions = `<div style="float:left; margin-top:7px;"><a href="masegs.html?to=${u.uid}" class="o3d-icon-btn" style="background:#E0E5EC; color:#2980b9;"><i class="fas fa-envelope"></i></a>${fBtn}</div>`;
         }
 
         html += `
@@ -186,9 +221,9 @@
               <img src="${u.avatar || DEFAULT_AVATAR}" />
               <span class="online-dot"></span>
             </a>
-            <div style="padding-top:4px;">
-              <a href="profile.html?uid=${u.uid}" style="font-size:14px; font-weight:bold; color:#32383e;">${u.name || "عضو"}</a>
-              <div style="margin-top:3px;"><span class="rank-tag">${u.rank || "عضو"}</span></div>
+            <div style="overflow:hidden; padding-top:3px;">
+              <a href="profile.html?uid=${u.uid}" style="font-size:14.5px; font-weight:bold; ${getUserNameStyle(u.rank) || 'color:#32383e;'}">${u.name || "عضو"}</a>
+              <div style="margin-top:3px;"><span class="o3d-rank-badge">${u.rank || "عضو"}</span></div>
             </div>
             <div class="clear"></div>
           </div>
