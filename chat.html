@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>غرفة الدردشة • Four2</title>
+  <title>غرفة الدردشة الملكية • Four2</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -27,9 +27,11 @@
       padding-bottom: 24px;
     }
 
+    /* الحاوية الزجاجية 3D */
     .c3d-panel {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.74) 0%, rgba(224, 229, 236, 0.94) 100%);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.78) 0%, rgba(224, 229, 236, 0.95) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
@@ -40,6 +42,7 @@
       box-shadow: 7px 7px 15px rgba(166, 180, 200, 0.6), -7px -7px 15px #FFFFFF;
       text-align: right;
     }
+
     .c3d-gloss-bar {
       background: linear-gradient(180deg, #5dade2 0%, #3498db 48%, #2980b9 52%, #2471a3 100%);
       color: #FFFFFF;
@@ -51,15 +54,116 @@
       border-bottom: 1px solid #1b4f72;
       box-shadow: 0 4px 10px rgba(52, 152, 219, 0.35);
     }
+
     .c3d-gloss-bar i.bar-ico {
       float: right;
       margin-left: 6px;
       line-height: 19px;
     }
 
+    .admin-wipe-btn {
+      float: left;
+      background: rgba(231, 76, 60, 0.92);
+      color: #FFFFFF !important;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      margin-right: 6px;
+      cursor: pointer;
+    }
+
+    /* شريط المتواجدين الملكي العلوي */
+    .royal-online-strip {
+      margin-top: 8px;
+      background: #E0E5EC;
+      border-radius: 6px;
+      padding: 8px;
+      border: 1px solid #FFFFFF;
+      box-shadow: inset 3px 3px 7px rgba(166, 180, 200, 0.6), inset -3px -3px 7px #FFFFFF;
+    }
+
+    .online-strip-head {
+      font-size: 11.5px;
+      font-weight: bold;
+      color: #1f4e79;
+      margin-bottom: 6px;
+      padding-bottom: 4px;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.45);
+    }
+
+    .online-pulse-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #2ecc71;
+      margin-left: 5px;
+      box-shadow: 0 0 6px #2ecc71;
+    }
+
+    .online-avatars-scroll {
+      white-space: nowrap;
+      overflow-x: auto;
+      padding: 2px 0;
+      text-align: right;
+    }
+
+    .online-user-chip {
+      display: inline-block;
+      width: 56px;
+      text-align: center;
+      margin-left: 6px;
+      vertical-align: top;
+      background: linear-gradient(145deg, #ffffff, #e2e8f0);
+      padding: 5px 3px;
+      border-radius: 6px;
+      border: 1px solid #FFFFFF;
+      box-shadow: 3px 3px 6px rgba(166, 180, 200, 0.55);
+    }
+
+    .online-av-wrap {
+      position: relative;
+      display: inline-block;
+      width: 36px;
+      height: 36px;
+    }
+
+    .online-av-wrap img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid #3498db;
+      display: block;
+    }
+
+    .online-mini-status {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #2ecc71;
+      border: 1.5px solid #FFFFFF;
+    }
+
+    .online-chip-name {
+      display: block;
+      font-size: 10px;
+      font-weight: bold;
+      color: #2c3e50;
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* صندوق كتابة الرسالة الملكي */
     .wa-textarea-big {
       width: 100%;
-      height: 85px;
+      height: 76px;
       background: #E0E5EC;
       border: 1px solid #FFFFFF;
       border-radius: 6px;
@@ -72,12 +176,12 @@
       text-align: right;
       unicode-bidi: plaintext;
       outline: none;
-      line-height: 1.6;
+      line-height: 1.5;
       box-shadow: inset 3px 3px 7px rgba(166, 180, 200, 0.6), inset -3px -3px 7px #FFFFFF;
     }
 
     .c3d-emoji-strip {
-      background: rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.6);
       border-radius: 6px;
       padding: 4px;
       margin-bottom: 6px;
@@ -85,6 +189,7 @@
       box-shadow: inset 2px 2px 5px rgba(166, 180, 200, 0.5);
       text-align: center;
     }
+
     .c3d-emoji-btn {
       display: inline-block;
       width: 30px;
@@ -114,6 +219,7 @@
       box-shadow: 4px 4px 8px rgba(166, 180, 200, 0.6);
       cursor: pointer;
     }
+
     .c3d-btn-cam {
       display: inline-block;
       width: 19%;
@@ -129,66 +235,192 @@
       cursor: pointer;
     }
 
+    /* ساحة الدردشة الملكية */
     .wa-chat-stage {
-      background: linear-gradient(145deg, rgba(215, 222, 231, 0.85), rgba(228, 233, 240, 0.92));
+      background: linear-gradient(145deg, rgba(215, 222, 231, 0.85), rgba(228, 233, 240, 0.94));
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
       border: 1.5px solid #FFFFFF;
       box-shadow: inset 4px 4px 9px rgba(166, 180, 200, 0.55), inset -4px -4px 9px #FFFFFF;
     }
-    .wa-msg-row { margin: 8px 0; }
-    .wa-avatar-right {
-      width: 40px; height: 40px; padding: 2px; background: #FFFFFF; border-radius: 50%;
-      float: right; margin-left: 8px; box-shadow: 3px 3px 6px rgba(166, 180, 200, 0.6);
-    }
-    .wa-avatar-left {
-      width: 40px; height: 40px; padding: 2px; background: #FFFFFF; border-radius: 50%;
-      float: left; margin-right: 8px; box-shadow: 3px 3px 6px rgba(166, 180, 200, 0.6);
-    }
-    .wa-avatar-right img, .wa-avatar-left img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
 
+    .wa-msg-row {
+      margin: 8px 0;
+    }
+
+    .wa-avatar-right {
+      width: 42px;
+      height: 42px;
+      padding: 2px;
+      background: linear-gradient(145deg, #5dade2, #2980b9);
+      border-radius: 50%;
+      float: right;
+      margin-left: 8px;
+      box-shadow: 3px 3px 6px rgba(166, 180, 200, 0.65);
+    }
+
+    .wa-avatar-left {
+      width: 42px;
+      height: 42px;
+      padding: 2px;
+      background: #FFFFFF;
+      border-radius: 50%;
+      float: left;
+      margin-right: 8px;
+      box-shadow: 3px 3px 6px rgba(166, 180, 200, 0.65);
+    }
+
+    .wa-avatar-right img,
+    .wa-avatar-left img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* فقاعة رسائلي الملكية (يمين) */
     .wa-bubble-mine {
-      float: right; max-width: 78%; min-width: 140px;
-      background: linear-gradient(160deg, #5dade2 0%, #3498db 55%, #2980b9 100%);
-      color: #FFFFFF; border-radius: 6px; padding: 8px; position: relative;
-      border: 1px solid rgba(255, 255, 255, 0.75); box-shadow: 5px 5px 10px rgba(166, 180, 200, 0.6); text-align: right;
+      float: right;
+      max-width: 78%;
+      min-width: 150px;
+      background: linear-gradient(160deg, #5dade2 0%, #3498db 52%, #2980b9 100%);
+      color: #FFFFFF;
+      border-radius: 6px;
+      padding: 8px;
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 5px 5px 12px rgba(166, 180, 200, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      text-align: right;
     }
+
+    /* فقاعة رسائل الأعضاء الزجاجية (يسار) */
     .wa-bubble-other {
-      float: left; max-width: 78%; min-width: 140px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(224, 229, 236, 0.98));
-      color: #32383e; border-radius: 6px; padding: 8px; position: relative;
-      border: 1px solid #FFFFFF; box-shadow: 5px 5px 10px rgba(166, 180, 200, 0.6); text-align: right;
+      float: left;
+      max-width: 78%;
+      min-width: 150px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(224, 229, 236, 0.98));
+      color: #32383e;
+      border-radius: 6px;
+      padding: 8px;
+      position: relative;
+      border: 1px solid #FFFFFF;
+      box-shadow: 5px 5px 12px rgba(166, 180, 200, 0.65);
+      text-align: right;
     }
-    .wa-sender-header { font-size: 12px; font-weight: bold; margin-bottom: 4px; padding-bottom: 3px; border-bottom: 1px dashed rgba(148, 163, 184, 0.4); }
+
+    .wa-sender-header {
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 4px;
+      padding-bottom: 4px;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.45);
+    }
+
     .wa-rank-pill {
-      float: left; font-size: 9.5px; padding: 1px 6px; border-radius: 6px;
-      background: #E0E5EC; color: #2980b9; border: 1px solid #FFFFFF;
+      float: left;
+      font-size: 9.5px;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: #E0E5EC;
+      color: #2980b9;
+      border: 1px solid #FFFFFF;
+      box-shadow: 1px 1px 3px rgba(166, 180, 200, 0.5);
     }
-    .wa-msg-body { font-size: 13.5px; font-weight: 600; line-height: 1.6; word-wrap: break-word; unicode-bidi: plaintext; }
-    .wa-msg-body img { display: block; max-width: 100%; max-height: 215px; border-radius: 6px; margin-top: 6px; border: 1.5px solid #FFFFFF; }
-    .wa-msg-footer { margin-top: 6px; padding-top: 4px; border-top: 1px solid rgba(255, 255, 255, 0.25); font-size: 10px; font-weight: bold; }
-    .wa-foot-pill-mine { display: inline-block; background: rgba(0, 0, 0, 0.16); color: #FFFFFF !important; padding: 2px 6px; border-radius: 6px; margin-left: 3px; cursor: pointer; }
-    .wa-foot-pill-other { display: inline-block; background: #E0E5EC; color: #5a7d9a !important; padding: 2px 6px; border-radius: 6px; border: 1px solid #FFFFFF; margin-left: 3px; cursor: pointer; }
+
+    .wa-msg-body {
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.6;
+      word-wrap: break-word;
+      unicode-bidi: plaintext;
+    }
+
+    .wa-msg-body img {
+      display: block;
+      max-width: 100%;
+      max-height: 220px;
+      border-radius: 6px;
+      margin-top: 6px;
+      border: 1.5px solid #FFFFFF;
+    }
+
+    .wa-msg-footer {
+      margin-top: 6px;
+      padding-top: 4px;
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 10px;
+      font-weight: bold;
+    }
+
+    .wa-foot-pill-mine {
+      display: inline-block;
+      background: rgba(0, 0, 0, 0.18);
+      color: #FFFFFF !important;
+      padding: 2px 6px;
+      border-radius: 6px;
+      margin-left: 3px;
+      cursor: pointer;
+    }
+
+    .wa-foot-pill-other {
+      display: inline-block;
+      background: #E0E5EC;
+      color: #5a7d9a !important;
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid #FFFFFF;
+      margin-left: 3px;
+      cursor: pointer;
+    }
+
+    .admin-del-pill {
+      float: left;
+      background: #fee2e2 !important;
+      color: #dc2626 !important;
+      border: 1px solid #fca5a5 !important;
+    }
   </style>
 </head>
 <body>
   <div class="wrapper">
     <div id="site-header"></div>
 
+    <!-- الهيدر الملكي + شريط المتواجدين -->
     <div class="c3d-panel">
       <div class="c3d-gloss-bar">
-        <i class="fas fa-comments bar-ico"></i>
-        <span>غرفة الدردشة المباشرة (<span id="chatTotalCnt">0</span>)</span>
-        <a href="online.html" style="float:left; color:#FFFFFF; font-size:11.5px;"><i class="fas fa-circle" style="color:#2ecc71; font-size:8px; margin-left:4px;"></i>المتواجدون</a>
+        <i class="fas fa-crown bar-ico"></i>
+        <span>الدردشة الملكية (<span id="chatTotalCnt">0</span>)</span>
+        <a href="online.html" style="float:left; color:#FFFFFF; font-size:11.5px;">
+          <i class="fas fa-users" style="margin-left:3px;"></i>الكل
+        </a>
+        <a href="javascript:void(0)" id="wipeChatBtn" onclick="wipeAllChat()" class="admin-wipe-btn hidden">
+          <i class="fas fa-broom"></i> تنظيف
+        </a>
         <div class="clear"></div>
+      </div>
+
+      <!-- شريط المتواجدين المباشر -->
+      <div class="royal-online-strip">
+        <div class="online-strip-head">
+          <span class="online-pulse-dot"></span>
+          المتواجدون الآن (<span id="onlineStripCount">0</span>)
+          <span style="float:left; font-size:10px; color:#5a7d9a;">اضغط على العضو لزيارة ملفه</span>
+          <div class="clear"></div>
+        </div>
+        <div class="online-avatars-scroll" id="royalOnlineStripList">
+          <div style="font-size:11px; color:#5a7d9a; text-align:center; padding:4px;">جاري فحص المتواجدين...</div>
+        </div>
       </div>
     </div>
 
+    <!-- تنبيه الزوار -->
     <div id="chatGuestNotice" class="c3d-panel" style="text-align:center; font-size:13px; font-weight:bold;">
-      يرجى <a href="sign-in.html" style="color:#2980b9;">تسجيل الدخول</a> للمشاركة في الدردشة.
+      يرجى <a href="sign-in.html" style="color:#2980b9;">تسجيل الدخول</a> للمشاركة في الدردشة الملكية.
     </div>
 
+    <!-- صندوق الإرسال والسمايلات -->
     <div id="chatSenderBox" class="c3d-panel hidden">
       <div class="c3d-emoji-strip">
         <span class="c3d-emoji-btn" onclick="addChatEmoji('😊')">😊</span>
@@ -201,18 +433,23 @@
         <span class="c3d-emoji-btn" onclick="addChatEmoji('🎉')">🎉</span>
       </div>
 
-      <textarea id="chatInput" class="wa-textarea-big" placeholder="اكتب رسالتك أو شرحك هنا..."></textarea>
+      <textarea id="chatInput" class="wa-textarea-big" placeholder="اكتب رسالتك الملكية هنا..."></textarea>
       <input type="file" id="chatImgInput" style="display:none;" accept="image/*" onchange="uploadChatImageToBox()" />
 
       <div style="margin-top:6px;">
-        <button type="button" id="sendChatBtn" class="c3d-btn-primary" onclick="sendChatNow()"><i class="fas fa-paper-plane"></i> إرسال</button>
-        <button type="button" id="camChatBtn" class="c3d-btn-cam" onclick="document.getElementById('chatImgInput').click()"><i class="fas fa-camera"></i></button>
+        <button type="button" id="sendChatBtn" class="c3d-btn-primary" onclick="sendChatNow()">
+          <i class="fas fa-paper-plane"></i> إرسال الرسالة
+        </button>
+        <button type="button" id="camChatBtn" class="c3d-btn-cam" onclick="document.getElementById('chatImgInput').click()" title="رفع صورة">
+          <i class="fas fa-camera"></i>
+        </button>
         <div class="clear"></div>
       </div>
     </div>
 
+    <!-- ساحة عرض الرسائل -->
     <div class="wa-chat-stage" id="chatFeedArea">
-      <div style="text-align:center; padding:8px; color:#5a7d9a; font-size:13px;">جاري تحميل الدردشة...</div>
+      <div style="text-align:center; padding:8px; color:#5a7d9a; font-size:13px;">جاري تحميل الرسائل...</div>
     </div>
 
     <div id="site-footer"></div>
@@ -227,21 +464,81 @@
     let usersLiveDirectory = {};
     let chatMsgsCache = [];
 
+    // التحقق الحصري للمؤسس فقط (بشير)
+    function isOnlyFounder(uid) {
+      if (!uid) return false;
+      if (typeof isSuperAdmin === "function") return isSuperAdmin(uid);
+      if (typeof ADMIN_UID !== "undefined") return uid === ADMIN_UID;
+      return false;
+    }
+
+    // تحديث شريط المتواجدين العلوي من جدول users
+    function renderOnlineStrip() {
+      const stripEl = document.getElementById("royalOnlineStripList");
+      const countEl = document.getElementById("onlineStripCount");
+      if (!stripEl) return;
+
+      const now = Date.now();
+      const onlineThreshold = 10 * 60 * 1000; // آخر 10 دقائق
+      const onlineArr = [];
+
+      Object.keys(usersLiveDirectory).forEach((uid) => {
+        const u = usersLiveDirectory[uid];
+        if (!u || typeof u !== "object") return;
+        const lastSeen = Number(u.lastSeen || 0);
+        if (uid === chatUid || (lastSeen > 0 && (now - lastSeen) <= onlineThreshold)) {
+          onlineArr.push({ uid: uid, ...u });
+        }
+      });
+
+      if (countEl) countEl.innerText = onlineArr.length;
+
+      if (!onlineArr.length) {
+        stripEl.innerHTML = `<div style="font-size:11px; color:#5a7d9a; text-align:center; padding:4px;">لا يوجد أعضاء نشطون حالياً</div>`;
+        return;
+      }
+
+      let html = "";
+      onlineArr.forEach((u) => {
+        const av = u.avatar || DEFAULT_AVATAR;
+        const nm = u.name || "عضو";
+        const nameStyle = getUserNameStyle(u.rank) || "color:#2c3e50;";
+        html += `
+          <a href="profile.html?uid=${u.uid}" class="online-user-chip" title="${nm} (${u.rank || 'عضو'})">
+            <div class="online-av-wrap">
+              <img src="${av}" alt="${nm}" />
+              <span class="online-mini-status"></span>
+            </div>
+            <span class="online-chip-name" style="${nameStyle}">${nm}</span>
+          </a>
+        `;
+      });
+      stripEl.innerHTML = html;
+    }
+
     db.ref("users").on("value", (s) => {
       usersLiveDirectory = s.val() || {};
+      renderOnlineStrip();
       if (chatMsgsCache.length) renderChatFeed();
     });
 
     auth.onAuthStateChanged((user) => {
+      const wipeBtn = document.getElementById("wipeChatBtn");
       if (user) {
         chatUid = user.uid;
         document.getElementById("chatGuestNotice").classList.add("hidden");
         document.getElementById("chatSenderBox").classList.remove("hidden");
+        if (wipeBtn) {
+          if (isOnlyFounder(user.uid)) wipeBtn.classList.remove("hidden");
+          else wipeBtn.classList.add("hidden");
+        }
       } else {
         chatUid = null;
         document.getElementById("chatGuestNotice").classList.remove("hidden");
         document.getElementById("chatSenderBox").classList.add("hidden");
+        if (wipeBtn) wipeBtn.classList.add("hidden");
       }
+      renderOnlineStrip();
       if (chatMsgsCache.length) renderChatFeed();
     });
 
@@ -249,6 +546,14 @@
       const inp = document.getElementById("chatInput");
       inp.value += " " + em + " ";
       inp.focus();
+    }
+
+    function replyToUser(authorName) {
+      const inp = document.getElementById("chatInput");
+      if (!inp) return;
+      inp.value = `@${authorName} ` + inp.value;
+      inp.focus();
+      window.scrollTo({ top: inp.offsetTop - 80, behavior: "smooth" });
     }
 
     async function uploadChatImageToBox() {
@@ -263,7 +568,7 @@
         const inp = document.getElementById("chatInput");
         inp.value += (inp.value.trim() ? "\n" : "") + `[img]${imgUrl}[/img]\n`;
         inp.focus();
-        showMsg("تم رفع الصورة! اكتب شرحك واضغط إرسال.");
+        showMsg("تم رفع الصورة! اكتب تعليقك واضغط إرسال.");
       } catch (e) {
         showMsg("فشل رفع الصورة: " + e.message, true);
       } finally {
@@ -313,17 +618,34 @@
           likes: 0,
           ts: Date.now()
         });
+        db.ref("users/" + user.uid + "/lastSeen").set(Date.now()).catch(() => {});
         inp.value = "";
       } catch (e) {
         showMsg("تعذر الإرسال: " + e.message, true);
       } finally {
         btn.disabled = false;
-        btn.innerHTML = `<i class="fas fa-paper-plane"></i> إرسال`;
+        btn.innerHTML = `<i class="fas fa-paper-plane"></i> إرسال الرسالة`;
       }
     }
 
     function delChat(k) {
-      if (confirm("حذف هذه الرسالة؟")) db.ref("chat/" + k).remove();
+      if (confirm("هل أنت متأكد من حذف هذه الرسالة؟")) {
+        db.ref("chat/" + k).remove().then(() => {
+          showMsg("تم حذف الرسالة بنجاح!");
+        }).catch((e) => {
+          showMsg("تعذر الحذف: " + e.message, true);
+        });
+      }
+    }
+
+    function wipeAllChat() {
+      const activeUid = auth.currentUser ? auth.currentUser.uid : chatUid;
+      if (!isOnlyFounder(activeUid)) return;
+      if (confirm("تحذير: هل تريد مسح جميع رسائل الدردشة بالكامل؟")) {
+        db.ref("chat").remove().then(() => {
+          showMsg("تم تنظيف غرفة الدردشة بالكامل!");
+        });
+      }
     }
 
     db.ref("chat").on("value", (snap) => {
@@ -339,19 +661,23 @@
     function renderChatFeed() {
       const box = document.getElementById("chatFeedArea");
       if (!chatMsgsCache.length) {
-        box.innerHTML = `<div style="text-align:center; padding:8px; color:#5a7d9a;">لا توجد رسائل بعد، ابدأ المحادثة!</div>`;
+        box.innerHTML = `<div style="text-align:center; padding:8px; color:#5a7d9a;">لا توجد رسائل بعد، ابدأ المحادثة الملكية!</div>`;
         return;
       }
 
       const activeUid = auth.currentUser ? auth.currentUser.uid : chatUid;
+      const founderAccess = isOnlyFounder(activeUid);
       let html = "";
-      chatMsgsCache.slice(0, 40).forEach((m) => {
+
+      chatMsgsCache.slice(0, 45).forEach((m) => {
         const liveU = (m.uid && usersLiveDirectory[m.uid]) || {};
         const liveAvatar = liveU.avatar || m.avatar || DEFAULT_AVATAR;
         const liveAuthor = liveU.name || m.author || "عضو";
         const liveRank = liveU.rank || m.rank || "عضو";
         const isMine = activeUid && activeUid === m.uid;
-        const canDel = activeUid && (activeUid === m.uid || isSuperAdmin(activeUid));
+        // المؤسس يقدر يحذف أي رسالة بالموقع، والعضو يقدر يحذف رسالته فقط
+        const canDel = activeUid && (founderAccess || activeUid === m.uid);
+        const safeAuthorEsc = liveAuthor.replace(/'/g, "\\'");
 
         if (isMine) {
           html += `
@@ -367,7 +693,7 @@
                 <div class="wa-msg-footer">
                   <span class="wa-foot-pill-mine"><i class="fas fa-clock"></i> ${m.time || ""}</span>
                   <a href="javascript:void(0)" onclick="likeChatMsg('${m.key}')" class="wa-foot-pill-mine"><i class="fas fa-heart"></i> ${m.likes || 0}</a>
-                  <a href="javascript:void(0)" onclick="delChat('${m.key}')" class="wa-foot-pill-mine" style="float:left;"><i class="fas fa-trash"></i></a>
+                  <a href="javascript:void(0)" onclick="delChat('${m.key}')" class="wa-foot-pill-mine" style="float:left;" title="حذف الرسالة"><i class="fas fa-trash"></i></a>
                   <div class="clear"></div>
                 </div>
               </div>
@@ -387,7 +713,8 @@
                 <div class="wa-msg-footer" style="border-top-color: rgba(184, 191, 201, 0.4);">
                   <span class="wa-foot-pill-other"><i class="fas fa-clock" style="color:#3498db;"></i> ${m.time || ""}</span>
                   <a href="javascript:void(0)" onclick="likeChatMsg('${m.key}')" class="wa-foot-pill-other" style="color:#e74c3c !important;"><i class="fas fa-heart"></i> ${m.likes || 0}</a>
-                  ${canDel ? `<a href="javascript:void(0)" onclick="delChat('${m.key}')" class="wa-foot-pill-other" style="float:left; color:#e74c3c !important;"><i class="fas fa-trash"></i></a>` : ""}
+                  <a href="javascript:void(0)" onclick="replyToUser('${safeAuthorEsc}')" class="wa-foot-pill-other" title="رد سريع"><i class="fas fa-reply" style="color:#2980b9;"></i> رد</a>
+                  ${canDel ? `<a href="javascript:void(0)" onclick="delChat('${m.key}')" class="wa-foot-pill-other admin-del-pill" title="حذف الرسالة"><i class="fas fa-trash"></i></a>` : ""}
                   <div class="clear"></div>
                 </div>
               </div>
