@@ -6,7 +6,6 @@
   <title>تفاصيل وتحميل الصورة • Four2</title>
   <link rel="stylesheet" href="styles.css?v=2" />
   <style>
-    /* الحاوية الرئيسية بتصميم نيومورفيزم زجاجي */
     .cloud-card-box {
       margin: 6px;
       background: #E0E5EC;
@@ -34,7 +33,6 @@
       padding: 8px;
     }
 
-    /* إطار عرض الصورة الزجاجي */
     .showcase-frame {
       position: relative;
       margin: 6px;
@@ -104,7 +102,6 @@
       box-shadow: 0 2px 6px rgba(0,0,0,0.2);
     }
 
-    /* عنوان الصورة البارز */
     .pic-main-title-bar {
       margin: 6px;
       padding: 8px;
@@ -118,7 +115,6 @@
       color: #2c3e50;
     }
 
-    /* شبكة المواصفات الأنيقة (2 بـ 2) */
     .specs-grid-wrap {
       text-align: center;
       margin: 6px 0;
@@ -166,7 +162,6 @@
       margin-top: 2px;
     }
 
-    /* شريط مالك الصورة */
     .owner-bar {
       margin: 6px;
       padding: 8px;
@@ -199,7 +194,6 @@
       clear: both;
     }
 
-    /* أزرار التحميل والتحكم العالمية */
     .actions-zone {
       margin: 8px 6px 6px 6px;
       text-align: center;
@@ -263,7 +257,6 @@
       width: 98%;
     }
 
-    /* صندوق روابط المشاركة والنسخ السريع */
     .share-item-group {
       margin: 8px 6px;
       text-align: right;
@@ -366,12 +359,19 @@
     if (!picId) window.location.href = "pic.html";
     db.ref("pics/" + picId + "/views").transaction((v) => (v || 0) + 1);
 
+    // التحقق الحصري للمؤسس فقط (بشير)
+    function isOnlyFounder(uid) {
+      if (!uid) return false;
+      if (typeof isSuperAdmin === "function") return isSuperAdmin(uid);
+      if (typeof ADMIN_UID !== "undefined") return uid === ADMIN_UID;
+      return false;
+    }
+
     auth.onAuthStateChanged((u) => {
       meUid = u ? u.uid : null;
       loadPicDetails();
     });
 
-    // دالة التحميل المباشر إلى الاستوديو (Blob Force Download)
     async function forceDownloadToGallery(btnEl) {
       if (!currentImgUrl) return;
       const originalHtml = btnEl.innerHTML;
@@ -403,7 +403,6 @@
         }, 2500);
 
       } catch (err) {
-        // خطة بديلة إذا السيرفر منع CORS: تحويل الصورة عبر Canvas وتنزيلها فوراً
         try {
           const img = new Image();
           img.crossOrigin = "anonymous";
@@ -427,7 +426,6 @@
             btnEl.innerHTML = originalHtml;
           };
           img.onerror = function () {
-            // إذا تعذر تماماً يفتح رابط التحميل المباشر
             window.location.href = currentImgUrl;
             btnEl.disabled = false;
             btnEl.innerHTML = originalHtml;
@@ -470,7 +468,8 @@
         const p = (typeof raw === "object") ? raw : { url: raw };
         const imgUrl = p.url || p.image || p.img || p.display_url || "";
         const shortId = picId.substring(picId.length - 6).toUpperCase();
-        const isOwner = meUid && (meUid === p.uid || !p.uid);
+        // يحق للمؤسس حذف أي صورة بالموقع، وللعضو حذف صوره الخاصة فقط
+        const canDelete = meUid && (isOnlyFounder(meUid) || meUid === p.uid);
         const safeTitle = p.title || "صورة مميزة";
         const ext = (p.format || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
 
@@ -478,7 +477,6 @@
         currentFileName = "Four2_" + shortId + "." + ext;
 
         box.innerHTML = `
-          <!-- إطار معاينة الصورة -->
           <div class="showcase-frame">
             <div class="showcase-inner">
               <a href="${imgUrl}" target="_blank">
@@ -492,12 +490,10 @@
             </div>
           </div>
 
-          <!-- عنوان الصورة -->
           <div class="pic-main-title-bar">
             <i class="fas fa-image" style="color:#3498db; margin-left:5px;"></i> ${safeTitle}
           </div>
 
-          <!-- شبكة المواصفات 2x2 -->
           <div class="specs-grid-wrap">
             <div class="spec-mini-card">
               <div class="spec-icon-box"><i class="fas fa-file-image"></i></div>
@@ -528,23 +524,21 @@
             </div>
           </div>
 
-          <!-- شريط الناشر -->
           <div class="owner-bar">
             <i class="fas fa-user-circle"></i> تم الرفع بواسطة:
             <a href="profile.html?uid=${p.uid || ''}">${p.author || "بشير"} <i class="fas fa-external-link-alt" style="font-size:10px;"></i></a>
             <div class="clear-fix"></div>
           </div>
 
-          <!-- أزرار التحميل والتحكم -->
           <div class="actions-zone">
             <button type="button" onclick="forceDownloadToGallery(this)" class="royal-dl-btn">
               <i class="fas fa-cloud-download-alt"></i> تنزيل الصورة مباشرة للاستوديو
             </button>
 
-            <a href="pic.html" class="sub-action-btn btn-back-neo ${isOwner ? '' : 'btn-full-width'}">
+            <a href="pic.html" class="sub-action-btn btn-back-neo ${canDelete ? '' : 'btn-full-width'}">
               <i class="fas fa-arrow-right"></i> العودة للمعرض
             </a>
-            ${isOwner ? `<button type="button" onclick="deleteThisPic()" class="sub-action-btn btn-del-neo"><i class="fas fa-trash-alt"></i> حذف الصورة</button>` : ""}
+            ${canDelete ? `<button type="button" onclick="deleteThisPic()" class="sub-action-btn btn-del-neo"><i class="fas fa-trash-alt"></i> حذف الصورة</button>` : ""}
           </div>
         `;
 
@@ -583,6 +577,8 @@
       if (confirm("ضلعي، هل أنت متأكد من حذف هذه الصورة نهائياً؟")) {
         db.ref("pics/" + picId).remove().then(() => {
           window.location.href = "pic.html";
+        }).catch((err) => {
+          alert("تعذر الحذف: " + err.message);
         });
       }
     }
