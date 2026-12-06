@@ -1,13 +1,35 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html>
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>المنتديات • Four2</title>
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at center, #e6eef4 0%, #d1dbe5 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #32383e;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    .clear { clear: both; }
+    .hidden { display: none !important; }
+
+    .wrapper {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding-bottom: 24px;
+    }
+
     .f3d-glass-panel {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.72) 0%, rgba(224, 229, 236, 0.94) 100%);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.76) 0%, rgba(224, 229, 236, 0.94) 100%);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
@@ -15,7 +37,8 @@
       border-left: 1.5px solid #FFFFFF;
       border-right: 1px solid #B8BFC9;
       border-bottom: 1.5px solid #B8BFC9;
-      box-shadow: 7px 7px 15px #B8BFC9, -7px -7px 15px #FFFFFF;
+      box-shadow: 7px 7px 15px rgba(166, 180, 200, 0.6), -7px -7px 15px #FFFFFF;
+      text-align: right;
     }
 
     .f3d-gloss-header {
@@ -23,11 +46,49 @@
       color: #FFFFFF;
       padding: 8px;
       border-radius: 6px;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: bold;
       border-top: 1px solid rgba(255, 255, 255, 0.85);
-      border-bottom: 1px solid #1b4f72;
       box-shadow: 0 4px 10px rgba(52, 152, 219, 0.35);
+      margin-bottom: 6px;
+    }
+    .f3d-gloss-header i.bar-ico {
+      float: right;
+      margin-left: 7px;
+      line-height: 19px;
+    }
+
+    .f3d-input {
+      width: 100%;
+      padding: 8px 10px;
+      margin: 4px 0;
+      border-radius: 6px;
+      border: 1px solid #FFFFFF;
+      background: #E0E5EC;
+      color: #32383e;
+      font-size: 13px;
+      font-weight: bold;
+      font-family: inherit;
+      text-align: right;
+      unicode-bidi: plaintext;
+      outline: none;
+      box-shadow: inset 3px 3px 6px rgba(166, 180, 200, 0.55), inset -3px -3px 6px #FFFFFF;
+    }
+
+    .f3d-btn-primary {
+      display: block;
+      width: 100%;
+      padding: 8px;
+      margin-top: 6px;
+      border-radius: 6px;
+      border: none;
+      border-top: 1.5px solid #FFFFFF;
+      background: linear-gradient(180deg, #5dade2 0%, #3498db 50%, #2980b9 100%);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: bold;
+      box-shadow: 4px 4px 8px rgba(166, 180, 200, 0.6);
+      cursor: pointer;
     }
 
     .f3d-create-btn {
@@ -41,65 +102,63 @@
       font-size: 13.5px;
       font-weight: bold;
       border-top: 1.5px solid #FFFFFF;
-      box-shadow: 5px 5px 12px #B8BFC9, -5px -5px 12px #FFFFFF;
+      box-shadow: 5px 5px 12px rgba(166, 180, 200, 0.6), -5px -5px 12px #FFFFFF;
       cursor: pointer;
     }
 
-    .f3d-filter-table {
-      width: 100%;
-      border-collapse: separate;
-      border-spacing: 6px 0;
+    .f3d-tabs-row {
       margin-top: 6px;
+      font-size: 0;
+      text-align: center;
     }
-
     .f3d-tab {
-      width: 50%;
+      display: inline-block;
+      width: 49%;
+      margin: 0 0.5%;
       background: #E0E5EC;
       color: #5a7d9a;
-      padding: 6px;
+      padding: 7px 4px;
       border-radius: 6px;
       text-align: center;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: bold;
       border: 1px solid #FFFFFF;
-      box-shadow: 3px 3px 6px #B8BFC9, -3px -3px 6px #FFFFFF;
+      box-shadow: 3px 3px 6px rgba(166, 180, 200, 0.55), -3px -3px 6px #FFFFFF;
       cursor: pointer;
     }
-
     .f3d-tab.active {
-      color: #3498db;
-      box-shadow: inset 3px 3px 6px #B8BFC9;
-      background: rgba(255, 255, 255, 0.55);
+      color: #2980b9;
+      box-shadow: inset 3px 3px 6px rgba(166, 180, 200, 0.65);
+      background: rgba(255, 255, 255, 0.72);
     }
 
     .f3d-topic-row {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.78) 0%, rgba(224, 229, 236, 0.96) 100%);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.82) 0%, rgba(224, 229, 236, 0.96) 100%);
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
       border-top: 1.5px solid #FFFFFF;
       border-left: 1.5px solid #FFFFFF;
-      border-right: 4px solid #3498db;
+      border-right: 4px solid #2980b9;
       border-bottom: 1.5px solid #B8BFC9;
-      box-shadow: 5px 5px 10px #B8BFC9, -5px -5px 10px #FFFFFF;
+      box-shadow: 5px 5px 10px rgba(166, 180, 200, 0.55), -5px -5px 10px #FFFFFF;
       text-align: right;
     }
 
     .f3d-avatar-frame {
-      width: 56px;
-      height: 56px;
+      width: 52px;
+      height: 52px;
       padding: 2px;
       background: #FFFFFF;
-      border-radius: 6px;
+      border-radius: 50%;
       float: right;
-      margin-left: 8px;
-      box-shadow: 3px 3px 6px #B8BFC9;
+      margin-left: 10px;
+      box-shadow: 3px 3px 6px rgba(166, 180, 200, 0.6);
     }
-
     .f3d-avatar-frame img {
       width: 100%;
       height: 100%;
-      border-radius: 6px;
+      border-radius: 50%;
       object-fit: cover;
       display: block;
     }
@@ -108,23 +167,21 @@
       overflow: hidden;
       text-align: right;
     }
-
     .f3d-topic-link {
       display: block;
       font-size: 14.5px;
-      font-weight: bold;
-      color: #2980b9;
-      line-height: 1.35;
+      font-weight: 800;
+      color: #1f4e79;
+      line-height: 1.4;
       margin-bottom: 3px;
+      unicode-bidi: plaintext;
     }
-
     .f3d-detail-line {
       font-size: 11.5px;
       font-weight: bold;
       color: #5a7d9a;
       line-height: 1.5;
     }
-
     .f3d-detail-line span.lbl {
       color: #32383e;
     }
@@ -135,32 +192,30 @@
       border-top: 1px dashed rgba(184, 191, 201, 0.6);
       text-align: right;
     }
-
     .f3d-stat-pill {
       display: inline-block;
       background: #E0E5EC;
-      color: #455a64;
+      color: #32383e;
       padding: 2px 8px;
       border-radius: 6px;
       font-size: 11px;
       font-weight: bold;
       border: 1px solid #FFFFFF;
-      box-shadow: inset 1.5px 1.5px 3px #B8BFC9;
+      box-shadow: inset 1.5px 1.5px 3px rgba(166, 180, 200, 0.55);
       margin-left: 4px;
     }
-
     .f3d-del-mini {
       display: inline-block;
-      width: 26px;
-      height: 26px;
-      line-height: 26px;
+      width: 28px;
+      height: 28px;
+      line-height: 28px;
       text-align: center;
       background: #E0E5EC;
       color: #e74c3c !important;
       border-radius: 6px;
-      font-size: 11px;
+      font-size: 11.5px;
       border: 1px solid #FFFFFF;
-      box-shadow: 2px 2px 4px #B8BFC9;
+      box-shadow: 2px 2px 4px rgba(166, 180, 200, 0.55);
       float: left;
     }
 
@@ -171,11 +226,11 @@
       line-height: 34px;
       text-align: center;
       background: #E0E5EC;
-      color: #3498db !important;
+      color: #2980b9 !important;
       border-radius: 6px;
       margin: 2px;
       border: 1px solid #FFFFFF;
-      box-shadow: 3px 3px 6px #B8BFC9;
+      box-shadow: 3px 3px 6px rgba(166, 180, 200, 0.55);
     }
   </style>
 </head>
@@ -184,17 +239,14 @@
     <div id="site-header"></div>
 
     <div class="f3d-glass-panel">
-      <div class="f3d-gloss-header" style="margin-bottom:6px;">
+      <div class="f3d-gloss-header">
         <a href="index.html" style="color:#FFFFFF;"><i class="fas fa-home"></i></a> »
         <span>منتديات Four2 (<span id="topicsTotalCnt">0</span>)</span>
       </div>
-      <input type="text" id="topicSearchInput" class="w-input" style="margin:4px 0;" placeholder="ابحث بعنوان الموضوع أو اسم الكاتب..." onkeyup="applyTopicFilter()" />
-      <table class="f3d-filter-table">
-        <tr>
-          <td id="tabNewest" class="f3d-tab active" onclick="setSortMode('newest')"><i class="fas fa-clock"></i> أحدث المواضيع</td>
-          <td id="tabPopular" class="f3d-tab" onclick="setSortMode('views')"><i class="fas fa-fire"></i> الأكثر مشاهدة</td>
-        </tr>
-      </table>
+      <input type="text" id="topicSearchInput" class="f3d-input" placeholder="ابحث بعنوان الموضوع أو اسم الكاتب..." onkeyup="applyTopicFilter()" />
+      <div class="f3d-tabs-row">
+        <div id="tabNewest" class="f3d-tab active" onclick="setSortMode('newest')"><i class="fas fa-clock"></i> أحدث المواضيع</div><div id="tabPopular" class="f3d-tab" onclick="setSortMode('views')"><i class="fas fa-fire"></i> الأكثر مشاهدة</div>
+      </div>
     </div>
 
     <a href="javascript:void(0)" id="toggleNewTopicBtn" class="f3d-create-btn hidden" onclick="document.getElementById('newTopicPanel').classList.toggle('hidden')">
@@ -202,8 +254,8 @@
     </a>
 
     <div id="newTopicPanel" class="f3d-glass-panel hidden">
-      <div class="f3d-gloss-header" style="margin-bottom:8px;"><i class="fas fa-pen-nib"></i> إضافة موضوع جديد</div>
-      <input type="text" id="tTitle" class="w-input" placeholder="عنوان الموضوع..." />
+      <div class="f3d-gloss-header"><i class="fas fa-pen-nib bar-ico"></i> إضافة موضوع جديد<div class="clear"></div></div>
+      <input type="text" id="tTitle" class="f3d-input" placeholder="عنوان الموضوع..." />
       <div style="text-align:center; margin:6px 0;">
         <a href="javascript:addTag('[b]','[/b]')" class="f3d-tool-btn"><i class="fas fa-bold"></i></a>
         <a href="javascript:addTag('[i]','[/i]')" class="f3d-tool-btn"><i class="fas fa-italic"></i></a>
@@ -212,12 +264,12 @@
         <a href="javascript:document.getElementById('tImgFile').click()" class="f3d-tool-btn" id="upIconBtn"><i class="fas fa-camera"></i></a>
       </div>
       <input type="file" id="tImgFile" style="display:none;" accept="image/*" onchange="uploadTopicImg()" />
-      <textarea id="tBody" class="w-textarea" style="height:120px;" placeholder="اكتب تفاصيل موضوعك هنا..."></textarea>
-      <button type="button" class="w-btn" id="publishBtn" onclick="createTopic()"><i class="fas fa-paper-plane"></i> نشر الموضوع</button>
+      <textarea id="tBody" class="f3d-input" style="height:120px;" placeholder="اكتب تفاصيل موضوعك هنا..."></textarea>
+      <button type="button" class="f3d-btn-primary" id="publishBtn" onclick="createTopic()"><i class="fas fa-paper-plane"></i> نشر الموضوع</button>
     </div>
 
     <div id="topicsList">
-      <div class="f3d-glass-panel" style="text-align:center;">جاري تحميل المواضيع...</div>
+      <div class="f3d-glass-panel" style="text-align:center; font-size:13px; color:#5a7d9a;">جاري تحميل المواضيع...</div>
     </div>
 
     <div id="site-footer"></div>
@@ -226,7 +278,7 @@
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
-  <script src="layout.js?v=2"></script>
+  <script src="layout.js?v=3"></script>
   <script>
     let usersLiveMap = {};
     let allTopicsCache = [];
@@ -355,7 +407,7 @@
       if (currentSort === "views") filtered.sort((a, b) => (b.views || 0) - (a.views || 0));
 
       if (!filtered.length) {
-        box.innerHTML = `<div class="f3d-glass-panel" style="text-align:center;">لا توجد مواضيع مطابقة للبحث</div>`;
+        box.innerHTML = `<div class="f3d-glass-panel" style="text-align:center; font-size:13px; color:#5a7d9a;">لا توجد مواضيع مطابقة للبحث</div>`;
         return;
       }
 
@@ -366,7 +418,8 @@
         const liveU = (t.uid && usersLiveMap[t.uid]) || {};
         const liveAvatar = liveU.avatar || t.avatar || DEFAULT_AVATAR;
         const liveAuthor = liveU.name || t.author || "عضو";
-        const canDel = activeUid && activeUid === t.uid;
+        const liveRank = liveU.rank || t.rank || "عضو";
+        const canDel = activeUid && (activeUid === t.uid || isSuperAdmin(activeUid));
         const rCount = repliesCountMap[t.id] || 0;
         const relTime = formatRelativeTime(t.ts, t.createdAt || t.date);
 
@@ -379,8 +432,8 @@
               <div class="f3d-topic-info">
                 <a href="topic.html?id=${t.id}" class="f3d-topic-link">${t.title || t.subject || "موضوع بدون عنوان"}</a>
                 <div class="f3d-detail-line">
-                  <a href="profile.html?uid=${t.uid || ''}" style="color:#2980b9;">${liveAuthor}</a>
-              </div>
+                  <a href="profile.html?uid=${t.uid || ''}" style="${getUserNameStyle(liveRank) || 'color:#2980b9;'}">${liveAuthor}</a>
+                </div>
                 <div class="f3d-detail-line">
                   <span class="lbl">الوقت :</span> <span>${relTime}</span>
                 </div>
@@ -389,8 +442,8 @@
             </div>
 
             <div class="f3d-bottom-strip">
-              <span class="f3d-stat-pill"><i class="fas fa-comments" style="color:#3498db;"></i> ${rCount}</span>
-              <span class="f3d-stat-pill"><i class="fas fa-eye" style="color:#3498db;"></i> ${t.views || 0}</span>
+              <span class="f3d-stat-pill"><i class="fas fa-comments" style="color:#2980b9;"></i> ${rCount}</span>
+              <span class="f3d-stat-pill"><i class="fas fa-eye" style="color:#2980b9;"></i> ${t.views || 0}</span>
             </div>
           </div>`;
       });
