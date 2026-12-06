@@ -1,27 +1,72 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html>
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>تعديل الموضوع • Four2</title>
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at center, #e6eef4 0%, #d1dbe5 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #32383e;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    .clear { clear: both; }
+
+    .wrapper {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding-bottom: 24px;
+    }
+
     .et3d-panel {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.75) 0%, rgba(224, 229, 236, 0.95) 100%);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.76) 0%, rgba(224, 229, 236, 0.94) 100%);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
       border-radius: 6px; padding: 8px; margin: 6px;
       border-top: 1.5px solid #FFFFFF; border-left: 1.5px solid #FFFFFF;
       border-right: 1px solid #B8BFC9; border-bottom: 1.5px solid #B8BFC9;
-      box-shadow: 7px 7px 15px #B8BFC9, -7px -7px 15px #FFFFFF;
+      box-shadow: 7px 7px 15px rgba(166, 180, 200, 0.6), -7px -7px 15px #FFFFFF;
+      text-align: right;
     }
     .et3d-gloss-bar {
       background: linear-gradient(180deg, #5dade2 0%, #3498db 48%, #2980b9 52%, #2471a3 100%);
-      color: #FFFFFF; padding: 8px; border-radius: 6px; font-size: 13px; font-weight: bold;
+      color: #FFFFFF; padding: 8px; border-radius: 6px; font-size: 13.5px; font-weight: bold;
       border-top: 1px solid rgba(255, 255, 255, 0.85); margin-bottom: 8px;
+    }
+    .et3d-gloss-bar i {
+      float: right; margin-left: 7px; line-height: 19px;
+    }
+    .et3d-label {
+      display: block; font-size: 12.5px; font-weight: bold; color: #2980b9; margin: 6px 0 4px 0;
+    }
+    .et3d-input {
+      width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #FFFFFF;
+      background: #E0E5EC; color: #32383e; font-size: 13.5px; font-weight: bold;
+      font-family: inherit; text-align: right; unicode-bidi: plaintext; outline: none;
+      box-shadow: inset 3px 3px 6px rgba(166, 180, 200, 0.55), inset -3px -3px 6px #FFFFFF;
     }
     .et3d-tool-btn {
       display: inline-block; width: 34px; height: 34px; line-height: 34px; text-align: center;
-      background: #E0E5EC; color: #3498db !important; border-radius: 6px; margin: 2px;
-      border: 1px solid #FFFFFF; box-shadow: 3px 3px 6px #B8BFC9;
+      background: #E0E5EC; color: #2980b9 !important; border-radius: 6px; margin: 2px;
+      border: 1px solid #FFFFFF; box-shadow: 3px 3px 6px rgba(166, 180, 200, 0.55);
+    }
+    .et3d-btn-primary {
+      display: block; width: 100%; padding: 8px; margin-top: 8px; border-radius: 6px; border: none;
+      border-top: 1.5px solid #FFFFFF;
+      background: linear-gradient(180deg, #5dade2 0%, #3498db 50%, #2980b9 100%);
+      color: #FFFFFF; font-size: 13.5px; font-weight: bold; cursor: pointer;
+    }
+    .et3d-btn-glass {
+      display: block; width: 100%; padding: 8px; margin-top: 6px; border-radius: 6px;
+      border: 1px solid #FFFFFF; background: linear-gradient(180deg, #ffffff 0%, #e4e9f0 100%);
+      color: #32383e !important; text-align: center; font-size: 13px; font-weight: bold;
     }
   </style>
 </head>
@@ -30,10 +75,10 @@
     <div id="site-header"></div>
 
     <div class="et3d-panel">
-      <div class="et3d-gloss-bar"><i class="fas fa-pen-to-square"></i> تعديل الموضوع</div>
+      <div class="et3d-gloss-bar"><i class="fas fa-pen-to-square"></i> تعديل الموضوع<div class="clear"></div></div>
 
-      <label><b>عنوان الموضوع:</b></label>
-      <input type="text" id="editTTitle" class="w-input" placeholder="عنوان الموضوع..." />
+      <label class="et3d-label">عنوان الموضوع:</label>
+      <input type="text" id="editTTitle" class="et3d-input" placeholder="عنوان الموضوع..." />
 
       <div style="text-align:center; margin:6px 0;">
         <a href="javascript:eTag('[b]','[/b]')" class="et3d-tool-btn"><i class="fas fa-bold"></i></a>
@@ -44,11 +89,11 @@
       </div>
 
       <input type="file" id="eImgFile" style="display:none;" accept="image/*" onchange="uploadEditImg()" />
-      <label><b>نص الموضوع:</b></label>
-      <textarea id="editTBody" class="w-textarea" style="height:150px;"></textarea>
+      <label class="et3d-label">نص الموضوع:</label>
+      <textarea id="editTBody" class="et3d-input" style="height:150px;"></textarea>
 
-      <button type="button" id="saveEditBtn" class="w-btn" onclick="saveTopicChanges()"><i class="fas fa-check"></i> حفظ التعديلات</button>
-      <a href="forum.html" id="backTopicLink" class="w-btn btn-dark" style="margin-top:6px;">إلغاء والعودة</a>
+      <button type="button" id="saveEditBtn" class="et3d-btn-primary" onclick="saveTopicChanges()"><i class="fas fa-check"></i> حفظ التعديلات</button>
+      <a href="forum.html" id="backTopicLink" class="et3d-btn-glass"><i class="fas fa-arrow-right"></i> إلغاء والعودة</a>
     </div>
 
     <div id="site-footer"></div>
@@ -57,7 +102,7 @@
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
-  <script src="layout.js?v=2"></script>
+  <script src="layout.js?v=3"></script>
   <script>
     const editId = getParam("id");
     if (!editId) window.location.href = "forum.html";
