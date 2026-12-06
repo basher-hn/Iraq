@@ -53,7 +53,6 @@
     /* غلاف وصورة بروفايل فيسبوك */
     .fb-profile-top {
       background-color: #ffffff;
-      padding-bottom: 12px;
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
     }
     .fb-cover {
@@ -62,6 +61,20 @@
       background-size: cover;
       background-position: center;
       position: relative;
+    }
+    .fb-cover-cam {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      width: 34px;
+      height: 34px;
+      line-height: 34px;
+      text-align: center;
+      background-color: #ffffff;
+      color: #050505;
+      border-radius: 50%;
+      font-size: 14px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
     }
     .fb-avatar-wrap {
       position: absolute;
@@ -120,7 +133,7 @@
 
     /* أزرار البروفايل فيسبوك */
     .fb-profile-btns {
-      padding: 8px 14px 4px 14px;
+      padding: 8px 14px 10px 14px;
       text-align: right;
     }
     .fb-btn-blue {
@@ -158,6 +171,26 @@
       margin-left: 6px;
       margin-bottom: 4px;
       cursor: pointer;
+    }
+
+    /* شريط تبويبات البروفايل فيسبوك */
+    .fb-prof-tabs {
+      border-top: 1px solid #e4e6eb;
+      padding: 0 10px;
+      text-align: right;
+    }
+    .fb-ptab {
+      display: inline-block;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #65676b;
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+    }
+    .fb-ptab.active {
+      color: #1877f2;
+      border-bottom: 3px solid #1877f2;
     }
 
     /* بطاقات الأقسام فيسبوك */
@@ -311,6 +344,13 @@
     return "color:#050505;";
   }
 
+  function scrollToSec(id, el) {
+    document.querySelectorAll(".fb-ptab").forEach((t) => t.classList.remove("active"));
+    if (el) el.classList.add("active");
+    const target = document.getElementById(id);
+    if (target) target.scrollIntoView({ behavior: "smooth" });
+  }
+
   auth.onAuthStateChanged((user) => {
     loggedUser = user;
     if (user) {
@@ -356,7 +396,6 @@
         `;
       }
 
-      // لوحة تحكم الأدمن المخفية بالأسفل (تظهر للمؤسس فقط)
       let adminBottomHtml = "";
       if (iAmAdmin) {
         const cleanRank = (u.rank || "عضو").trim();
@@ -383,6 +422,7 @@
       box.innerHTML = `
         <div class="fb-profile-top">
           <div class="fb-cover" style="background-image:url('${u.cover || DEFAULT_COVER}');">
+            ${isMyProfile ? `<a href="edit-profile.html" class="fb-cover-cam" title="تعديل الغلاف"><i class="fas fa-camera"></i></a>` : ""}
             <div class="fb-avatar-wrap">
               <img src="${u.avatar || DEFAULT_AVATAR}" />
               <span class="fb-online-dot" style="background:${isOnline ? '#31a24c' : '#bec3c9'};"></span>
@@ -397,10 +437,16 @@
           </div>
 
           <div class="fb-profile-btns">${actionBtns}</div>
+
+          <div class="fb-prof-tabs">
+            <span class="fb-ptab active" onclick="scrollToSec('secPosts', this)">المنشورات</span>
+            <span class="fb-ptab" onclick="scrollToSec('secAbout', this)">حول</span>
+            <span class="fb-ptab" onclick="scrollToSec('secFriends', this)">الأصدقاء</span>
+            <span class="fb-ptab" onclick="scrollToSec('secPhotos', this)">الصور</span>
+          </div>
         </div>
 
-        <!-- قسم حول (التفاصيل) -->
-        <div class="fb-section-card">
+        <div id="secAbout" class="fb-section-card">
           <div class="fb-sec-title">التفاصيل</div>
           <div class="fb-detail-row"><i class="fas fa-house-chimney"></i> يقيم في <b>${u.country || "العراق"}</b></div>
           <div class="fb-detail-row"><i class="fas fa-user"></i> الجنس: <b>${u.gender || "غير محدد"}</b></div>
@@ -409,14 +455,12 @@
           ${u.songUrl ? `<audio controls style="width:100%; height:34px; margin-top:6px;"><source src="${u.songUrl}" type="audio/mpeg"></audio>` : ""}
         </div>
 
-        <!-- طلبات الصداقة الواردة -->
         <div id="fbIncomingReqsCard" class="fb-section-card hidden">
           <div class="fb-sec-title">طلبات الصداقة (<span id="fbReqCnt">0</span>)</div>
           <div id="fbReqList"></div>
         </div>
 
-        <!-- الأصدقاء -->
-        <div class="fb-section-card">
+        <div id="secFriends" class="fb-section-card">
           <div class="fb-sec-title">
             الأصدقاء
             <span id="fbFriendsSub" style="display:block; font-size:13px; font-weight:normal; color:#65676b;">0 صديق</span>
@@ -424,14 +468,12 @@
           <div id="fbFriendsGrid"></div>
         </div>
 
-        <!-- الصور -->
-        <div class="fb-section-card">
+        <div id="secPhotos" class="fb-section-card">
           <div class="fb-sec-title">الصور (<span id="fbPicsCnt">0</span>)</div>
           <div id="fbPhotosGrid"></div>
         </div>
 
-        <!-- منشورات العضو -->
-        <div class="fb-section-card">
+        <div id="secPosts" class="fb-section-card">
           <div class="fb-sec-title">المنشورات</div>
           <div id="fbUserWallPosts"></div>
         </div>
@@ -607,14 +649,18 @@
         box.innerHTML = `<div style="font-size:13px; color:#65676b;">لا توجد منشورات لهذا العضو بعد.</div>`;
         return;
       }
-      box.innerHTML = list.slice(0, 10).map((p) => `
-        <div style="padding:10px 0; border-bottom:1px solid #e4e6eb;">
-          <div style="font-size:14px; color:#050505; line-height:1.5;">${(p.text || "").replace(/\n/g, "<br>")}</div>
-          <div style="font-size:11.5px; color:#65676b; margin-top:4px;">
-            <i class="fas fa-thumbs-up" style="color:#1877f2;"></i> ${p.likes || 0} إعجاب
+      box.innerHTML = list.slice(0, 10).map((p) => {
+        const firstImg = (Array.isArray(p.images) && p.images[0]) || p.image || "";
+        return `
+          <div style="padding:10px 0; border-bottom:1px solid #e4e6eb;">
+            <div style="font-size:14px; color:#050505; line-height:1.5;">${(p.text || "").replace(/\n/g, "<br>")}</div>
+            ${firstImg ? `<img src="${firstImg}" style="width:100%; max-height:220px; object-fit:cover; border-radius:8px; margin-top:6px;" />` : ""}
+            <div style="font-size:11.5px; color:#65676b; margin-top:6px;">
+              <i class="fas fa-thumbs-up" style="color:#1877f2;"></i> ${p.likes || 0} إعجاب
+            </div>
           </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     });
   }
 </script>
