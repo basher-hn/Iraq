@@ -6,7 +6,6 @@
   <title>Four2 • الرئيسية</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
-    /* التنسيق الأساسي 3D Glassmorphism - الواجهة الرئيسية */
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
@@ -28,7 +27,7 @@
       padding-bottom: 24px;
     }
 
-    /* الهيدر الزجاجي العلوي مثل الصورة تماماً */
+    /* الهيدر الزجاجي العلوي */
     .p3d-top-header {
       background: linear-gradient(145deg, rgba(255, 255, 255, 0.78) 0%, rgba(224, 229, 236, 0.94) 100%);
       backdrop-filter: blur(15px);
@@ -112,7 +111,7 @@
       box-shadow: inset 2px 2px 5px rgba(166, 180, 200, 0.7);
     }
 
-    /* القائمة الجانبية الزجاجية */
+    /* القائمة الجانبية */
     .p3d-drawer-bg {
       position: fixed;
       top: 0; left: 0; right: 0; bottom: 0;
@@ -156,7 +155,7 @@
       line-height: 20px;
     }
 
-    /* قائمة الإشعارات المنسدلة */
+    /* قائمة الإشعارات */
     .p3d-notif-drop {
       position: absolute;
       top: 56px;
@@ -186,7 +185,7 @@
       border-right: 4px solid #2980b9;
     }
 
-    /* بطاقة زجاجية 3D موحدة */
+    /* البطاقة الزجاجية */
     .p3d-glass-card {
       background: linear-gradient(145deg, rgba(255, 255, 255, 0.74) 0%, rgba(224, 229, 236, 0.92) 100%);
       backdrop-filter: blur(14px);
@@ -202,12 +201,12 @@
       text-align: right;
     }
 
-    /* شريط القصص الدائرية مثل الصورة الأولى */
+    /* شريط القصص الدائرية */
     .p3d-stories-bar {
       white-space: nowrap;
       overflow-x: auto;
-      text-align: center;
-      padding: 8px 4px;
+      text-align: right;
+      padding: 6px 4px;
     }
     .p3d-story-node {
       display: inline-block;
@@ -218,17 +217,18 @@
       cursor: pointer;
     }
     .p3d-story-ring {
-      width: 56px;
-      height: 56px;
+      width: 54px;
+      height: 54px;
       border-radius: 50%;
       padding: 3px;
       margin: 0 auto 4px auto;
       background: linear-gradient(180deg, #5dade2, #1f4e79);
       box-shadow: 4px 4px 8px rgba(166, 180, 200, 0.65), -3px -3px 6px #FFFFFF;
+      display: block;
     }
     .p3d-story-ring img {
-      width: 100%;
-      height: 100%;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       object-fit: cover;
       border: 2px solid #FFFFFF;
@@ -244,7 +244,7 @@
       text-overflow: ellipsis;
     }
 
-    /* صندوق النشر "بم تفكر يا بشير؟" */
+    /* صندوق النشر */
     .p3d-composer-av {
       float: right;
       width: 46px;
@@ -273,6 +273,7 @@
       font-size: 13.5px;
       font-family: inherit;
       text-align: right;
+      unicode-bidi: plaintext;
       color: #32383e;
       outline: none;
       resize: none;
@@ -437,20 +438,23 @@
       margin-left: 4px;
     }
 
-    /* أزرار التفاعل السفلية (أعجبني الأزرق البارز + تعليق + مشاركة زجاجية) */
+    /* أزرار التفاعل السفلية - مصفوفة بسطر واحد متساوي 100% */
     .p3d-actions-bar {
       padding-top: 8px;
       text-align: center;
+      font-size: 0;
+      white-space: nowrap;
     }
     .p3d-act-like {
       display: inline-block;
-      width: 31%;
-      padding: 8px 0;
+      vertical-align: middle;
+      width: 31.3%;
+      padding: 8px 2px;
       margin: 0 1%;
       border-radius: 20px;
       background: linear-gradient(180deg, #3498db 0%, #1f4e79 100%);
       color: #FFFFFF !important;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: bold;
       border-top: 1px solid rgba(255, 255, 255, 0.85);
       box-shadow: 3px 3px 7px rgba(31, 78, 121, 0.35), -2px -2px 5px #FFFFFF;
@@ -462,13 +466,14 @@
     }
     .p3d-act-glass {
       display: inline-block;
-      width: 31%;
-      padding: 8px 0;
+      vertical-align: middle;
+      width: 31.3%;
+      padding: 8px 2px;
       margin: 0 1%;
       border-radius: 20px;
       background: linear-gradient(180deg, #ffffff 0%, #e4e9f0 100%);
       color: #32383e !important;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: bold;
       border: 1px solid #FFFFFF;
       box-shadow: 3px 3px 7px rgba(166, 180, 200, 0.55), -3px -3px 6px #FFFFFF;
@@ -593,7 +598,7 @@
     </a>
   </div>
 
-  <!-- الهيدر الزجاجي العلوي (شعار Four2 + الأيقونات الدائرية + الجرس) -->
+  <!-- الهيدر الزجاجي العلوي -->
   <div class="p3d-top-header">
     <a href="index.html" class="p3d-logo-center">Four2</a>
 
@@ -622,11 +627,11 @@
     </div>
   </div>
 
-  <!-- شريط القصص الدائرية (Stories) من صور المعرض والأعضاء -->
+  <!-- شريط القصص الدائرية -->
   <div class="p3d-glass-card" style="padding:6px;">
     <div class="p3d-stories-bar" id="p3dStoriesBar">
       <a href="pic.html" class="p3d-story-node">
-        <div class="p3d-story-ring" style="background:linear-gradient(180deg,#5dade2,#1f4e79); text-align:center; line-height:50px; color:#fff; font-size:20px;">
+        <div class="p3d-story-ring" style="background:linear-gradient(180deg,#5dade2,#1f4e79); text-align:center; line-height:48px; color:#fff; font-size:20px;">
           <i class="fas fa-plus"></i>
         </div>
         <span class="p3d-story-label">إضافة قصة</span>
@@ -639,11 +644,11 @@
     <div style="font-size:13.5px; font-weight:bold; color:#1f4e79; margin-bottom:8px;">
       مرحباً بك في Four2 • سجّل دخولك للتفاعل والنشر
     </div>
-    <a href="sign-in.html" class="p3d-act-like" style="width:45%;">تسجيل الدخول</a>
-    <a href="sign-up.html" class="p3d-act-glass" style="width:45%;">إنشاء حساب</a>
+    <a href="sign-in.html" class="p3d-act-like" style="width:45%; font-size:13px;">تسجيل الدخول</a>
+    <a href="sign-up.html" class="p3d-act-glass" style="width:45%; font-size:13px;">إنشاء حساب</a>
   </div>
 
-  <!-- صندوق النشر الزجاجي "بمَ تفكر يا بشير؟" -->
+  <!-- صندوق النشر الزجاجي -->
   <div id="p3dComposerCard" class="p3d-glass-card hidden">
     <div>
       <div class="p3d-composer-av"><img id="composerAv" src="https://i.imgur.com/3VuCLtW.png" /></div>
@@ -786,12 +791,11 @@
     if (postsArr.length) renderP3dFeed();
   });
 
-  // جلب القصص الدائرية من أحدث صور المعرض
   db.ref("pics").limitToLast(12).on("value", (snap) => {
     const bar = document.getElementById("p3dStoriesBar");
     let html = `
       <a href="pic.html" class="p3d-story-node">
-        <div class="p3d-story-ring" style="background:linear-gradient(180deg,#5dade2,#1f4e79); text-align:center; line-height:50px; color:#fff; font-size:20px;">
+        <div class="p3d-story-ring" style="background:linear-gradient(180deg,#5dade2,#1f4e79); text-align:center; line-height:48px; color:#fff; font-size:20px;">
           <i class="fas fa-plus"></i>
         </div>
         <span class="p3d-story-label">إضافة قصة</span>
@@ -1188,11 +1192,9 @@
           <div class="p3d-actions-bar">
             <div class="p3d-act-like ${iLiked ? 'liked' : ''}" onclick="toggleP3dLike('${w.key}', '${w.uid || ''}')">
               <i class="${iLiked ? 'fas' : 'far'} fa-thumbs-up"></i> أعجبني
-            </div>
-            <div class="p3d-act-glass" onclick="toggleP3dComments('${w.key}')">
+            </div><div class="p3d-act-glass" onclick="toggleP3dComments('${w.key}')">
               <i class="far fa-comment"></i> تعليق
-            </div>
-            <div class="p3d-act-glass" onclick="shareP3dPost('${w.key}')">
+            </div><div class="p3d-act-glass" onclick="shareP3dPost('${w.key}')">
               <i class="fas fa-share"></i> مشاركة
             </div>
           </div>
