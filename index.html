@@ -2,525 +2,1042 @@
 <html lang="ar">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Four2 • الصفحة الرئيسية</title>
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Four2 • الرئيسية</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
   <style>
-    /* الحاوية الكلاسيكية 3D بألوانك */
-    .c3d-box {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.78) 0%, rgba(224, 229, 236, 0.95) 100%);
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px;
-      border-top: 1.5px solid #FFFFFF;
-      border-left: 1.5px solid #FFFFFF;
-      border-right: 1px solid #B8BFC9;
-      border-bottom: 1.5px solid #B8BFC9;
-      box-shadow: 6px 6px 12px #B8BFC9, -6px -6px 12px #FFFFFF;
+    /* التنسيق الأساسي Futuristic VIP - بألوانه الأصلية */
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at center, #e6eef4 0%, #d1dbe5 100%);
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; }
+    .clear { clear: both; }
+    .hidden { display: none !important; }
+
+    .mobile-view {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding-bottom: 20px;
+      position: relative;
     }
 
-    .c3d-title-bar {
-      background: linear-gradient(180deg, #5dade2 0%, #3498db 48%, #2980b9 52%, #2471a3 100%);
-      color: #FFFFFF;
-      padding: 8px;
-      border-radius: 6px;
-      font-size: 13px;
-      font-weight: bold;
-      border-top: 1px solid rgba(255, 255, 255, 0.85);
-      border-bottom: 1px solid #1b4f72;
-      box-shadow: 0 3px 8px rgba(52, 152, 219, 0.3);
-      margin-bottom: 6px;
-    }
-
-    /* بطاقة العضو الكلاسيكية (مطابقة للصورة) */
-    .classic-user-avatar {
-      width: 68px;
-      height: 68px;
-      border-radius: 6px;
-      object-fit: cover;
-      float: right;
-      margin-left: 8px;
-      border: 2px solid #FFFFFF;
-      box-shadow: 4px 4px 8px #B8BFC9, -3px -3px 6px #FFFFFF;
-    }
-
-    .classic-rank-pill {
-      display: inline-block;
-      background: linear-gradient(180deg, #f7dc6f, #f1c40f);
-      color: #1a2a3a;
-      padding: 2px 10px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: bold;
-      border: 1px solid #FFFFFF;
-      margin-top: 3px;
-    }
-
-    .classic-action-row {
-      margin-top: 8px;
-      padding-top: 6px;
-      border-top: 1px dashed #B8BFC9;
-      text-align: center;
-    }
-
-    .classic-pill-btn {
-      display: inline-block;
-      background: linear-gradient(180deg, #ffffff 0%, #e4e9f0 50%, #d5dde7 100%);
-      color: #2980b9 !important;
-      padding: 6px 10px;
-      margin: 2px;
-      border-radius: 6px;
-      font-size: 11.5px;
-      font-weight: bold;
-      border: 1px solid #3498db;
-      box-shadow: 3px 3px 6px #B8BFC9, -2px -2px 5px #FFFFFF;
-    }
-
-    /* قائمة الأقسام الطولية الكلاسيكية (4 صفوف مطابقة للصورة) */
-    .classic-menu-row {
+    /* شريط التنقل العلوي */
+    .nav-tabs {
       display: block;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(224, 229, 236, 0.96) 100%);
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px;
-      border-top: 1.5px solid #FFFFFF;
-      border-left: 1.5px solid #FFFFFF;
-      border-right: 1px solid #B8BFC9;
-      border-bottom: 1.5px solid #B8BFC9;
-      box-shadow: 5px 5px 10px #B8BFC9, -5px -5px 10px #FFFFFF;
-      color: #32383e !important;
-      font-size: 14px;
-      font-weight: bold;
-    }
-
-    .classic-menu-icon {
-      float: right;
-      width: 30px;
-      height: 30px;
-      line-height: 30px;
+      background: #e6eef4;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.6);
       text-align: center;
-      background: #E0E5EC;
-      color: #3498db;
-      border-radius: 6px;
-      margin-left: 8px;
-      border: 1px solid #FFFFFF;
-      box-shadow: inset 2px 2px 4px #B8BFC9, inset -2px -2px 4px #FFFFFF;
-      font-size: 14px;
+      padding: 14px 0;
+      width: 100%;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+      position: sticky;
+      top: 0;
+      z-index: 100;
     }
-
-    .classic-menu-cnt {
-      float: left;
-      background: #E0E5EC;
-      color: #32383e;
-      padding: 3px 9px;
-      border-radius: 6px;
-      font-size: 12px;
+    .tab-icon {
+      display: inline-block;
+      width: 18.5%;
+      color: #90949c;
+      font-size: 20px;
+      position: relative;
+      cursor: pointer;
+      vertical-align: middle;
+    }
+    .tab-icon.active {
+      color: #1877f2;
+      transform: scale(1.1);
+    }
+    .notif-badge {
+      position: absolute;
+      top: -7px;
+      right: 12px;
+      background: #ff453a;
+      color: #ffffff;
+      font-size: 10px;
       font-weight: bold;
-      border: 1px solid #FFFFFF;
-      box-shadow: inset 2px 2px 4px #B8BFC9, inset -2px -2px 4px #FFFFFF;
-      margin-top: 2px;
+      padding: 1px 5px;
+      border-radius: 10px;
+      border: 1px solid #ffffff;
     }
 
-    /* صفوف أحدث مواضيع المنتدى */
-    .classic-topic-item {
+    /* قائمة الإشعارات المنسدلة */
+    .notif-dropdown {
+      position: absolute;
+      top: 54px;
+      left: 10px;
+      right: 10px;
+      background: rgba(230, 238, 244, 0.97);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+      display: none;
+      z-index: 1000;
+      padding: 8px;
+      text-align: right;
+    }
+    .notif-item {
+      padding: 8px;
+      margin: 6px 0;
       background: rgba(255, 255, 255, 0.65);
       border-radius: 6px;
-      padding: 8px;
-      margin: 6px 0;
-      border: 1px solid #FFFFFF;
-      box-shadow: 2px 2px 5px #B8BFC9;
+      text-align: right;
+      display: block;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.8);
     }
-
-    .classic-topic-av {
+    .notif-avatar {
       width: 36px;
       height: 36px;
-      border-radius: 6px;
+      border-radius: 50%;
       object-fit: cover;
       float: right;
       margin-left: 8px;
-      border: 1.5px solid #FFFFFF;
+    }
+    .notif-text {
+      overflow: hidden;
+      font-size: 12.5px;
+      color: #1c1e21;
+      line-height: 1.4;
     }
 
-    /* ساحة المشاركة والتفاعل (مطابقة للصورة) */
-    .classic-tools-bar {
-      margin-top: 6px;
+    /* القائمة الجانبية VIP */
+    .vip-drawer-bg {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 998;
+      display: none;
     }
-
-    .classic-tool-sq {
-      display: inline-block;
-      width: 32px;
-      height: 32px;
-      line-height: 32px;
-      text-align: center;
-      background: #E0E5EC;
-      color: #32383e !important;
-      border-radius: 6px;
-      border: 1px solid #FFFFFF;
-      box-shadow: 3px 3px 6px #B8BFC9, -2px -2px 5px #FFFFFF;
-      margin-left: 3px;
-      cursor: pointer;
+    .vip-drawer-box {
+      position: fixed;
+      top: 0;
+      right: -280px;
+      width: 265px;
+      height: 100%;
+      background: #e6eef4;
+      box-shadow: -8px 0 24px rgba(0, 0, 0, 0.2);
+      z-index: 999;
+      padding: 8px;
+      overflow-y: auto;
+      transition: right 0.25s ease;
+      text-align: right;
     }
-
-    .classic-wall-row {
-      background: rgba(255, 255, 255, 0.72);
-      border-radius: 6px;
+    .vip-drawer-box.open { right: 0; }
+    .vip-drawer-link {
+      display: block;
+      background: rgba(255, 255, 255, 0.75);
+      color: #1c1e21;
       padding: 8px;
       margin: 6px 0;
-      border: 1px solid #FFFFFF;
-      box-shadow: 3px 3px 6px #B8BFC9, -2px -2px 5px #FFFFFF;
-    }
-
-    .classic-wall-actions {
-      float: left;
-    }
-
-    .classic-wall-btn {
-      display: inline-block;
-      min-width: 30px;
-      height: 30px;
-      line-height: 30px;
-      padding: 0 6px;
-      text-align: center;
-      background: #E0E5EC;
       border-radius: 6px;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: bold;
-      border: 1px solid #FFFFFF;
-      box-shadow: 2px 2px 5px #B8BFC9, -2px -2px 5px #FFFFFF;
-      margin-right: 3px;
+      border: 1px solid #ffffff;
+      box-shadow: 3px 3px 6px rgba(166, 180, 200, 0.45), -3px -3px 6px rgba(255, 255, 255, 0.8);
+    }
+    .vip-drawer-link i {
+      float: right;
+      width: 24px;
+      text-align: center;
+      color: #1877f2;
+      margin-left: 8px;
+      line-height: 18px;
+    }
+
+    /* الكارت الزجاجي VIP */
+    .vip-futuristic-card {
+      background: rgba(230, 238, 244, 0.55);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border-radius: 6px;
+      padding: 8px;
+      margin: 8px 6px;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 8px 8px 18px rgba(166, 180, 200, 0.7), -8px -8px 18px rgba(255, 255, 255, 0.85);
+      display: block;
+    }
+
+    /* صندوق الإرسال */
+    .create-post { text-align: right; }
+    .st-input {
+      width: calc(100% - 86px);
+      height: 46px;
+      display: inline-block;
+      vertical-align: middle;
+      background: #e6eef4;
+      padding: 10px 14px;
+      border-radius: 6px;
+      border: none;
+      box-shadow: inset 4px 4px 8px rgba(166, 180, 200, 0.55), inset -4px -4px 8px rgba(255, 255, 255, 0.85);
+      font-size: 13.5px;
+      font-family: inherit;
+      text-align: right;
+      color: #1c1e21;
+      resize: none;
+      outline: none;
+    }
+    .st-send {
+      width: 76px;
+      display: inline-block;
+      vertical-align: middle;
+      background: linear-gradient(145deg, #1980ff, #1565c0);
+      color: #ffffff;
+      padding: 12px 0;
+      border-radius: 6px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: bold;
+      margin-right: 6px;
+      box-shadow: 4px 4px 10px rgba(24, 119, 242, 0.35);
+      cursor: pointer;
+    }
+    .st-icons {
+      display: block;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+      text-align: center;
+    }
+    .st-ico {
+      display: inline-block;
+      margin: 0 14px;
+      font-size: 19px;
       cursor: pointer;
     }
 
-    .classic-wall-text {
+    /* معاينة الصور المرفقة قبل النشر */
+    .preview-strip {
       margin-top: 6px;
-      font-size: 13px;
-      font-weight: bold;
-      color: #32383e;
-      line-height: 1.55;
+      text-align: right;
+    }
+    .preview-thumb {
+      display: inline-block;
+      width: 54px;
+      height: 54px;
+      border-radius: 6px;
+      object-fit: cover;
+      margin: 3px;
+      border: 2px solid #ffffff;
+      box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    /* المنشور */
+    .post-header {
+      display: block;
+      min-height: 48px;
+      position: relative;
+      margin-bottom: 8px;
+      text-align: right;
+    }
+    .avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid #ffffff;
+      float: right;
+      margin-left: 10px;
+      box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.12);
+    }
+    .user-meta {
+      overflow: hidden;
+      padding-top: 3px;
+      text-align: right;
+    }
+    .post-del-btn {
+      float: left;
+      color: #90949c;
+      font-size: 15px;
+      padding: 6px;
+      cursor: pointer;
+    }
+    .post-content {
+      font-size: 14.5px;
+      line-height: 1.75;
+      margin: 8px 0;
+      color: #1c1e21;
+      text-align: right;
+      font-weight: 500;
       word-wrap: break-word;
     }
 
-    .classic-wall-text img {
-      max-width: 100%;
-      border-radius: 6px;
-      margin-top: 6px;
+    /* شبكة الصور Grid (صورة، صورتين، أو 3 صور) */
+    .images-grid {
       display: block;
-      border: 1px solid #FFFFFF;
+      width: 100%;
+      margin-top: 8px;
+      font-size: 0;
+      overflow: hidden;
+      border-radius: 6px;
+      border: 2px solid #e6eef4;
+    }
+    .img-item {
+      background-size: cover;
+      background-position: center;
+      cursor: pointer;
+    }
+    .img-single { width: 100%; height: 260px; display: block; }
+    .img-half { width: 50%; height: 220px; display: inline-block; vertical-align: top; border-left: 1px solid #e6eef4; }
+    .img-main { width: 66%; height: 250px; display: inline-block; vertical-align: top; border-left: 2px solid #e6eef4; }
+    .img-side-col { width: 34%; display: inline-block; vertical-align: top; }
+    .img-small { width: 100%; height: 124px; display: block; border-bottom: 2px solid #e6eef4; }
+
+    /* شريط الإحصائيات */
+    .post-stats {
+      display: block;
+      padding: 8px 4px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      margin-top: 4px;
+    }
+    .stats-left {
+      display: inline-block;
+      width: 40%;
+      font-size: 12.5px;
+      color: #65676b;
+      text-align: left;
+    }
+    .stats-right {
+      display: inline-block;
+      width: 59%;
+      text-align: right;
+      font-size: 12.5px;
+      color: #65676b;
+    }
+    .like-badge {
+      background: linear-gradient(145deg, #1e90ff, #1877f2);
+      color: white;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      display: inline-block;
+      text-align: center;
+      line-height: 19px;
+      font-size: 10px;
+      margin-right: 4px;
+      box-shadow: 0 2px 5px rgba(24, 119, 242, 0.4);
+    }
+
+    /* الأزرار */
+    .post-actions {
+      display: block;
+      padding: 8px 0 2px 0;
+      text-align: center;
+    }
+    .action-btn {
+      display: inline-block;
+      width: 31%;
+      color: #65676b;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 0;
+      border-radius: 6px;
+      margin: 0 1%;
+      background: #e6eef4;
+      box-shadow: 3px 3px 6px rgba(166, 180, 200, 0.5), -3px -3px 6px rgba(255, 255, 255, 0.85);
+      cursor: pointer;
+    }
+    .liked {
+      color: #1877f2 !important;
+      box-shadow: inset 2px 2px 5px rgba(166, 180, 200, 0.8) !important;
+    }
+
+    /* التعليقات الحية */
+    .comment-box {
+      display: none;
+      margin-top: 8px;
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+      padding-top: 8px;
+      text-align: right;
+    }
+    .com-input {
+      width: calc(100% - 74px);
+      display: inline-block;
+      vertical-align: middle;
+      background: #e6eef4;
+      padding: 9px 12px;
+      border-radius: 6px;
+      border: none;
+      outline: none;
+      text-align: right;
+      font-size: 12.5px;
+      box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.1), inset -3px -3px 6px rgba(255, 255, 255, 0.8);
+    }
+    .com-btn {
+      width: 66px;
+      display: inline-block;
+      vertical-align: middle;
+      background: #1877f2;
+      color: #fff;
+      padding: 9px 0;
+      border-radius: 6px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: bold;
+      margin-right: 4px;
+      cursor: pointer;
+    }
+    .single-com-row {
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 6px;
+      padding: 6px 8px;
+      margin: 6px 0;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      text-align: right;
+    }
+    .com-av {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      object-fit: cover;
+      float: right;
+      margin-left: 8px;
+    }
+
+    .zoom-active {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      z-index: 9999 !important;
+      background-size: contain !important;
+      background-repeat: no-repeat !important;
+      background-color: rgba(0, 0, 0, 0.92) !important;
+      border-radius: 0 !important;
+    }
+
+    .toast-bar {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1877f2;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: bold;
+      z-index: 99999;
+      display: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     }
   </style>
 </head>
 <body>
-  <div class="wrapper">
-    <!-- الهيدر الموحد + القائمة الجانبية -->
-    <div id="site-header"></div>
 
-    <!-- 1. بطاقة الترحيب للزائر -->
-    <div id="guestWelcomeCard" class="c3d-box" style="text-align:center;">
-      <div class="c3d-title-bar">
-        <i class="fas fa-crown"></i> أهلاً بك في مجتمع Four2
-      </div>
-      <div style="font-size:13px; font-weight:bold; margin:6px 0;">
-        سجّل دخولك الآن للمشاركة في الساحة، الدردشة، والمنتديات!
-      </div>
-      <a href="sign-up.html" class="w-btn" style="display:inline-block; width:46%; margin:4px;">إنشاء حساب</a>
-      <a href="sign-in.html" class="w-btn btn-dark" style="display:inline-block; width:46%; margin:4px;">تسجيل الدخول</a>
+<div class="mobile-view">
+  <!-- القائمة الجانبية VIP -->
+  <div id="vipDrawerBg" class="vip-drawer-bg" onclick="toggleVipMenu()"></div>
+  <div id="vipDrawerBox" class="vip-drawer-box">
+    <div style="text-align:left; margin-bottom:6px;">
+      <span onclick="toggleVipMenu()" style="display:inline-block; padding:6px 10px; background:#1877f2; color:#fff; border-radius:6px; cursor:pointer;">
+        <i class="fas fa-xmark"></i>
+      </span>
     </div>
 
-    <!-- 1. بطاقة العضو الكلاسيكية (مطابقة للصورة) -->
-    <div id="memberWelcomeCard" class="c3d-box hidden">
-      <div>
-        <a href="profile.html">
-          <img id="mCardAvatar" src="https://i.imgur.com/3VuCLtW.png" class="classic-user-avatar" />
-        </a>
-        <div style="padding-top:4px;">
-          <a href="profile.html" id="mCardName" style="font-size:16px; font-weight:bold; color:#32383e;">عضو مميز</a>
-          <div><span class="classic-rank-pill" id="mCardRank">عضو</span></div>
-          <div style="font-size:11.5px; color:#5a7d9a; font-weight:bold; margin-top:4px;">
-            <i class="fas fa-user-group" style="color:#3498db;"></i> الأصدقاء: <span id="myHomeFriendsCnt">0</span>
-          </div>
-        </div>
-        <div class="clear"></div>
+    <div class="vip-futuristic-card" style="margin:6px 0; text-align:right;">
+      <img id="menuUserAv" src="https://i.imgur.com/3VuCLtW.png" class="avatar" />
+      <div class="user-meta">
+        <strong id="menuUserName" style="display:block; font-size:14px; color:#050505;">زائر Four2</strong>
+        <small id="menuUserRank" style="color:#1877f2; font-weight:bold;">عضو</small>
       </div>
-
-      <div class="classic-action-row">
-        <a href="edit-profile.html" class="classic-pill-btn">تعديل</a>
-        <a href="masegs.html" class="classic-pill-btn">رسائل</a>
-        <a href="users.html" class="classic-pill-btn">أصدقاء</a>
-        <a href="javascript:void(0)" onclick="auth.signOut()" class="classic-pill-btn" style="color:#e74c3c !important; border-color:#e74c3c;">خروج</a>
-      </div>
+      <div class="clear"></div>
     </div>
 
-    <!-- 2. قائمة الأقسام الطولية الكلاسيكية (4 صفوف مطابقة للصورة) -->
-    <a href="chat.html" class="classic-menu-row">
-      <span class="classic-menu-icon"><i class="fas fa-comments"></i></span>
-      <span class="classic-menu-cnt" id="cntChat">0</span>
-      <div style="line-height:30px;">غرفة الدردشة</div>
-      <div class="clear"></div>
+    <a href="index.html" class="vip-drawer-link"><i class="fas fa-home"></i> الرئيسية</a>
+    <a href="profile.html" class="vip-drawer-link"><i class="fas fa-user"></i> ملفي الشخصي</a>
+    <a href="edit-profile.html" class="vip-drawer-link"><i class="fas fa-pen"></i> تعديل ملفي</a>
+    <a href="masegs.html" class="vip-drawer-link"><i class="fas fa-envelope"></i> الرسائل الخاصة</a>
+    <a href="users.html" class="vip-drawer-link"><i class="fas fa-user-group"></i> الأصدقاء والأعضاء</a>
+    <a href="forum.html" class="vip-drawer-link"><i class="fas fa-comments"></i> المنتديات</a>
+    <a href="chat.html" class="vip-drawer-link"><i class="fas fa-comment-dots"></i> غرفة الدردشة</a>
+    <a href="pic.html" class="vip-drawer-link"><i class="fas fa-image"></i> <span style="unicode-bidi:embed;">معرض الصور 3D</span></a>
+    <a href="online.html" class="vip-drawer-link"><i class="fas fa-circle" style="color:#2ecc71;"></i> المتواجدون الآن</a>
+    <a href="javascript:void(0)" onclick="vipLogout()" class="vip-drawer-link" style="color:#e74c3c;">
+      <i class="fas fa-right-from-bracket" style="color:#e74c3c;"></i> تسجيل خروج
     </a>
-
-    <a href="forum.html" class="classic-menu-row">
-      <span class="classic-menu-icon"><i class="fas fa-layer-group"></i></span>
-      <span class="classic-menu-cnt" id="cntTopics">0</span>
-      <div style="line-height:30px;">المنتديات العامة</div>
-      <div class="clear"></div>
-    </a>
-
-    <a href="pic.html" class="classic-menu-row">
-      <span class="classic-menu-icon"><i class="fas fa-image"></i></span>
-      <span class="classic-menu-cnt" id="cntPics">0</span>
-      <div style="line-height:30px;">معرض الصور 3D</div>
-      <div class="clear"></div>
-    </a>
-
-    <a href="users.html" class="classic-menu-row">
-      <span class="classic-menu-icon"><i class="fas fa-address-book"></i></span>
-      <span class="classic-menu-cnt" id="cntUsers">0</span>
-      <div style="line-height:30px;">قائمة الأعضاء</div>
-      <div class="clear"></div>
-    </a>
-
-    <!-- 3. أحدث مواضيع المنتدى -->
-    <div class="c3d-box">
-      <div class="c3d-title-bar">
-        <i class="fas fa-newspaper"></i> أحدث مواضيع المنتدى
-        <a href="forum.html" style="float:left; color:#FFFFFF; font-size:11px;">الكل »</a>
-        <div class="clear"></div>
-      </div>
-      <div id="latestForumBox">
-        <div style="text-align:center; font-size:12px; color:#5a7d9a; padding:6px;">جاري تحميل المواضيع...</div>
-      </div>
-    </div>
-
-    <!-- 4. ساحة المشاركة والتفاعل -->
-    <div class="c3d-box">
-      <div class="c3d-title-bar">
-        <i class="fas fa-fire"></i> ساحة المشاركة والتفاعل (<span id="wallTotalCnt">0</span>)
-      </div>
-
-      <div id="wallCreatorBox" class="hidden" style="margin-bottom:8px;">
-        <textarea id="wallMsg" class="w-textarea" style="margin:0; height:64px;" placeholder="اكتب مشاركتك هنا..."></textarea>
-        <input type="file" id="wallFile" style="display:none;" accept="image/*" onchange="uploadWallImg()" />
-
-        <div class="classic-tools-bar">
-          <a href="javascript:wTag('[b]','[/b]')" class="classic-tool-sq" title="عريض"><i class="fas fa-bold"></i></a>
-          <a href="javascript:wTag('[i]','[/i]')" class="classic-tool-sq" title="مائل"><i class="fas fa-italic"></i></a>
-          <a href="javascript:wTag('[u]','[/u]')" class="classic-tool-sq" title="تسطير"><i class="fas fa-underline"></i></a>
-          <a href="javascript:document.getElementById('wallFile').click()" id="wallCamBtn" class="classic-tool-sq" title="إرفاق صورة"><i class="fas fa-camera"></i></a>
-
-          <button type="button" id="postWallBtn" onclick="postWall()" class="w-btn" style="display:inline-block; width:auto; padding:6px 18px; float:left; margin:0;">نشر</button>
-          <div class="clear"></div>
-        </div>
-      </div>
-
-      <div id="wallPostsList">
-        <div class="classic-wall-row" style="text-align:center;">جاري تحميل المشاركات...</div>
-      </div>
-    </div>
-
-    <!-- الفوتر الموحد -->
-    <div id="site-footer"></div>
   </div>
 
-  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
-  <script src="layout.js?v=2"></script>
-  <script>
-    let wUid = null;
-    let wName = "عضو";
-    let wAvatar = DEFAULT_AVATAR;
+  <!-- شريط التنقل العلوي VIP -->
+  <div class="nav-tabs">
+    <a href="index.html" class="tab-icon active" title="الرئيسية"><i class="fa fa-home"></i></a>
+    <a href="users.html" class="tab-icon" title="الأعضاء"><i class="fa fa-users"></i></a>
+    <a href="chat.html" class="tab-icon" title="غرفة الدردشة"><i class="fa fa-comment-dots"></i></a>
+    <div class="tab-icon" id="bell-btn" title="الإشعارات">
+      <i class="fa fa-bell"></i>
+      <span id="badge-count" class="notif-badge hidden">0</span>
+    </div>
+    <div class="tab-icon" onclick="toggleVipMenu()" title="القائمة"><i class="fa fa-bars"></i></div>
 
-    auth.onAuthStateChanged((user) => {
-      if (user) {
-        wUid = user.uid;
-        wName = user.email ? user.email.split("@")[0] : "عضو";
-        document.getElementById("guestWelcomeCard").classList.add("hidden");
-        document.getElementById("memberWelcomeCard").classList.remove("hidden");
-        document.getElementById("wallCreatorBox").classList.remove("hidden");
-        document.getElementById("mCardName").innerText = wName;
+    <div id="notif-list" class="notif-dropdown" onclick="event.stopPropagation()">
+      <div style="padding:4px 6px; border-bottom:1px solid rgba(0,0,0,0.08); margin-bottom:4px;">
+        <b style="font-size:12.5px; color:#1877f2;">الإشعارات</b>
+        <span onclick="clearVipNotifs()" style="float:left; font-size:11px; color:#e74c3c; cursor:pointer;">مسح الكل</span>
+        <div class="clear"></div>
+      </div>
+      <div id="notif-items-wrap" style="max-height:240px; overflow-y:auto;">
+        <div style="text-align:center; color:#90949c; padding:12px; font-size:12.5px;">لا توجد إشعارات</div>
+      </div>
+    </div>
+  </div>
 
-        db.ref("users/" + user.uid).on("value", (s) => {
-          const d = s.val();
-          if (d) {
-            if (d.name) {
-              wName = d.name;
-              document.getElementById("mCardName").innerText = d.name;
-            }
-            if (d.avatar) {
-              wAvatar = d.avatar;
-              document.getElementById("mCardAvatar").src = d.avatar;
-            }
-            if (d.rank) {
-              document.getElementById("mCardRank").innerText = d.rank;
-            }
+  <!-- بطاقة تسجيل الدخول للزوار -->
+  <div id="vipGuestBox" class="vip-futuristic-card" style="text-align:center;">
+    <div style="font-size:13.5px; font-weight:bold; color:#1c1e21; margin-bottom:8px;">
+      سجّل دخولك الآن للنشر والتفاعل مع الأعضاء في Four2
+    </div>
+    <a href="sign-in.html" class="st-send" style="width:45%; margin:2px;">تسجيل الدخول</a>
+    <a href="sign-up.html" class="st-send" style="width:45%; margin:2px; background:#45bd62;">حساب جديد</a>
+  </div>
+
+  <!-- صندوق الإرسال VIP -->
+  <div id="vipCreateBox" class="vip-futuristic-card create-post hidden">
+    <div>
+      <div class="st-send" id="vipPublishBtn" onclick="publishVipPost()">إرسال</div>
+      <textarea id="vipPostInput" class="st-input" placeholder="بمَ تفكر يا بشير؟"></textarea>
+    </div>
+
+    <div id="vipImgPreview" class="preview-strip hidden"></div>
+    <input type="file" id="vipFilesInput" style="display:none;" accept="image/*" multiple onchange="uploadVipImages()" />
+
+    <div class="st-icons">
+      <div class="st-ico" id="vipCamIcon" onclick="document.getElementById('vipFilesInput').click()" title="إضافة صور (حتى 3 صور)">
+        <i class="fa fa-image" style="color: #45bd62;"></i>
+      </div>
+      <div class="st-ico" onclick="insertVipEmoji()" title="إضافة إيموجي">
+        <i class="fa-regular fa-face-smile" style="color: #f7b928;"></i>
+      </div>
+      <div class="st-ico" onclick="wrapVipBold()" title="خط عريض">
+        <i class="fa fa-font" style="color: #1877f2;"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- ساحة المنشورات الحية -->
+  <div id="vipFeedContainer">
+    <div class="vip-futuristic-card" style="text-align:center; color:#65676b; font-size:13px;">
+      جاري تحميل المنشورات...
+    </div>
+  </div>
+</div>
+
+<div id="vipToast" class="toast-bar"></div>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyAcWT6udXyxaO-NX85N1v-PFTzVJ9---NM",
+    authDomain: "onchat-ef657.firebaseapp.com",
+    databaseURL: "https://onchat-ef657-default-rtdb.firebaseio.com",
+    projectId: "onchat-ef657",
+    storageBucket: "onchat-ef657.appspot.com",
+    messagingSenderId: "633382463794",
+    appId: "1:633382463794:web:b400aefd8dc6c905390f2b"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const auth = firebase.auth();
+  const db = firebase.database();
+
+  const ADMIN_UID = "otdlWaB35AS5cNtnAo2VuUebadz2";
+  const IMGBB_KEY = "6062c1a0e81e57b4484980358921462f";
+  const DEFAULT_AVATAR = "https://i.imgur.com/3VuCLtW.png";
+
+  let usersLiveMap = {};
+  let wallPostsCache = [];
+  let pendingUploadedUrls = [];
+
+  function vipToastMsg(txt) {
+    const t = document.getElementById("vipToast");
+    t.innerText = txt;
+    t.style.display = "block";
+    setTimeout(() => { t.style.display = "none"; }, 3200);
+  }
+
+  function getRankColorStyle(rank) {
+    const r = (rank || "").trim();
+    if (r.includes("المؤسس")) return "color:#d97706;";
+    if (r.includes("مشرف")) return "color:#c0392b;";
+    if (r.includes("مراقب")) return "color:#16a34a;";
+    if (r.includes("VIP")) return "color:#8e44ad;";
+    if (r.includes("مصمم")) return "color:#0284c7;";
+    return "color:#050505;";
+  }
+
+  function formatRelTime(ts, fallback) {
+    if (!ts || isNaN(ts)) return fallback || "منذ قليل";
+    const diff = Math.floor((Date.now() - Number(ts)) / 1000);
+    if (diff < 60) return "الآن";
+    const m = Math.floor(diff / 60);
+    if (m === 1) return "منذ دقيقة";
+    if (m === 2) return "منذ دقيقتين";
+    if (m <= 10) return `منذ ${m} دقائق`;
+    if (m < 60) return `منذ ${m} دقيقة`;
+    const h = Math.floor(m / 60);
+    if (h === 1) return "منذ ساعة";
+    if (h === 2) return "منذ ساعتين";
+    if (h <= 10) return `منذ ${h} ساعات`;
+    if (h < 24) return `منذ ${h} ساعة`;
+    const d = Math.floor(h / 24);
+    if (d === 1) return "منذ يوم";
+    if (d === 2) return "منذ يومين";
+    return fallback || `منذ ${d} يوم`;
+  }
+
+  function toggleVipMenu() {
+    const box = document.getElementById("vipDrawerBox");
+    const bg = document.getElementById("vipDrawerBg");
+    const isOpen = box.classList.contains("open");
+    if (isOpen) {
+      box.classList.remove("open");
+      bg.style.display = "none";
+    } else {
+      box.classList.add("open");
+      bg.style.display = "block";
+    }
+  }
+
+  function vipLogout() {
+    const me = auth.currentUser;
+    if (me) {
+      db.ref("users/" + me.uid + "/lastSeen").set(0).finally(() => auth.signOut());
+    } else {
+      auth.signOut();
+    }
+  }
+
+  // جلب بيانات الأعضاء الحية لتحديث الصور والأسماء والألوان تلقائياً
+  db.ref("users").on("value", (s) => {
+    usersLiveMap = s.val() || {};
+    if (wallPostsCache.length) renderVipFeed();
+  });
+
+  auth.onAuthStateChanged((user) => {
+    if (user) {
+      if (user.uid !== ADMIN_UID) {
+        db.ref("banned/" + user.uid).on("value", (b) => {
+          if (b.exists()) {
+            alert("تم حظرك من الموقع من قبل الإدارة!");
+            db.ref("users/" + user.uid + "/lastSeen").set(0).finally(() => auth.signOut());
+          }
+        });
+      } else {
+        db.ref("users/" + user.uid + "/rank").set("المؤسس").catch(() => {});
+      }
+
+      db.ref("users/" + user.uid + "/lastSeen").set(Date.now()).catch(() => {});
+      document.getElementById("vipGuestBox").classList.add("hidden");
+      document.getElementById("vipCreateBox").classList.remove("hidden");
+
+      db.ref("users/" + user.uid).on("value", (s) => {
+        const d = s.val() || {};
+        const myName = d.name || "عضو";
+        document.getElementById("vipPostInput").placeholder = `بمَ تفكر يا ${myName}؟`;
+        document.getElementById("menuUserName").innerText = myName;
+        document.getElementById("menuUserName").style.cssText = "display:block; font-size:14px; " + getRankColorStyle(d.rank);
+        document.getElementById("menuUserRank").innerText = d.rank || "عضو";
+        if (d.avatar) document.getElementById("menuUserAv").src = d.avatar;
+      });
+
+      // مراقبة الإشعارات الحية على الجرس
+      db.ref("notifications/" + user.uid).on("value", (snap) => {
+        const wrap = document.getElementById("notif-items-wrap");
+        const badge = document.getElementById("badge-count");
+        let unread = 0;
+        const arr = [];
+
+        snap.forEach((c) => {
+          const v = c.val();
+          if (v && typeof v === "object") {
+            if (v.read === false) unread++;
+            arr.unshift({ key: c.key, ...v });
           }
         });
 
-        db.ref("friends/" + user.uid).on("value", (fSnap) => {
-          const fEl = document.getElementById("myHomeFriendsCnt");
-          if (fEl) fEl.innerText = fSnap.numChildren();
-        });
-      } else {
-        wUid = null;
-        document.getElementById("guestWelcomeCard").classList.remove("hidden");
-        document.getElementById("memberWelcomeCard").classList.add("hidden");
-        document.getElementById("wallCreatorBox").classList.add("hidden");
-      }
-    });
+        if (unread > 0) {
+          badge.innerText = unread;
+          badge.classList.remove("hidden");
+        } else {
+          badge.classList.add("hidden");
+        }
 
-    function wTag(o, c) {
-      const a = document.getElementById("wallMsg");
-      const s = a.selectionStart, e = a.selectionEnd;
-      a.value = a.value.substring(0, s) + o + a.value.substring(s, e) + c + a.value.substring(e);
-      a.focus();
-    }
-
-    async function uploadWallImg() {
-      const f = document.getElementById("wallFile").files[0];
-      if (!f) return;
-      const btn = document.getElementById("wallCamBtn");
-      btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i>`;
-      try {
-        const url = await uploadToImgBB(f);
-        document.getElementById("wallMsg").value += `\n[img]${url}[/img]\n`;
-        showMsg("تم إرفاق الصورة!");
-      } catch (e) {
-        showMsg(e.message, true);
-      } finally {
-        btn.innerHTML = `<i class="fas fa-camera"></i>`;
-      }
-    }
-
-    async function postWall() {
-      const user = auth.currentUser;
-      if (!user) return showMsg("يرجى تسجيل الدخول أولاً!", true);
-      const txt = document.getElementById("wallMsg").value.trim();
-      const btn = document.getElementById("postWallBtn");
-      if (!txt) return showMsg("اكتب شيئاً للنشر!", true);
-
-      btn.disabled = true;
-      btn.innerText = "...";
-
-      try {
-        const now = new Date();
-        const dateStr = now.toLocaleDateString("ar-IQ") + " " + now.getHours().toString().padStart(2, "0") + ":" + now.getMinutes().toString().padStart(2, "0");
-
-        await db.ref("wall").push({
-          uid: user.uid,
-          author: wName,
-          avatar: wAvatar,
-          text: txt,
-          date: dateStr,
-          likes: 0,
-          ts: Date.now()
-        });
-
-        document.getElementById("wallMsg").value = "";
-        showMsg("تم نشر مشاركتك!");
-      } catch (e) {
-        showMsg("خطأ: " + e.message, true);
-      } finally {
-        btn.disabled = false;
-        btn.innerText = "نشر";
-      }
-    }
-
-    function likeWallPost(k) {
-      if (!auth.currentUser) return showMsg("يرجى تسجيل الدخول للإعجاب!", true);
-      db.ref("wall/" + k + "/likes").transaction((v) => (v || 0) + 1);
-    }
-
-    function delWall(k) {
-      if (confirm("حذف هذه المشاركة؟")) db.ref("wall/" + k).remove();
-    }
-
-    function formatWallText(str) {
-      return (str || "")
-        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-        .replace(/\[b\]([\s\S]*?)\[\/b\]/gi, "<b>$1</b>")
-        .replace(/\[i\]([\s\S]*?)\[\/i\]/gi, "<i>$1</i>")
-        .replace(/\[u\]([\s\S]*?)\[\/u\]/gi, "<u>$1</u>")
-        .replace(/\[img\](https?:\/\/[^\s\]]+)\[\/img\]/gi, "<img src='$1' />")
-        .replace(/\n/g, "<br>");
-    }
-
-    db.ref("wall").on("value", (snap) => {
-      const box = document.getElementById("wallPostsList");
-      const list = [];
-      snap.forEach((c) => {
-        const val = c.val();
-        if (val && typeof val === "object") {
-          list.unshift({ key: c.key, ...val });
+        if (!arr.length) {
+          wrap.innerHTML = `<div style="text-align:center; color:#90949c; padding:12px; font-size:12.5px;">لا توجد إشعارات</div>`;
+        } else {
+          let h = "";
+          arr.slice(0, 20).forEach((n) => {
+            const fromU = (n.fromUid && usersLiveMap[n.fromUid]) || {};
+            const av = fromU.avatar || DEFAULT_AVATAR;
+            h += `
+              <div class="notif-item" onclick="openVipNotif('${n.key}', '${n.link || "index.html"}')">
+                <img src="${av}" class="notif-avatar" />
+                <div class="notif-text">${n.title || "إشعار جديد"}</div>
+                <div class="clear"></div>
+              </div>
+            `;
+          });
+          wrap.innerHTML = h;
         }
       });
+    } else {
+      document.getElementById("vipGuestBox").classList.remove("hidden");
+      document.getElementById("vipCreateBox").classList.add("hidden");
+    }
+    if (wallPostsCache.length) renderVipFeed();
+  });
 
-      document.getElementById("wallTotalCnt").innerText = list.length;
+  function openVipNotif(key, link) {
+    const me = auth.currentUser;
+    if (me && key) db.ref("notifications/" + me.uid + "/" + key + "/read").set(true).catch(() => {});
+    window.location.href = link || "index.html";
+  }
 
-      if (!list.length) {
-        box.innerHTML = `<div class="classic-wall-row" style="text-align:center;">لا توجد مشاركات بعد</div>`;
-        return;
+  function clearVipNotifs() {
+    const me = auth.currentUser;
+    if (me) db.ref("notifications/" + me.uid).remove();
+  }
+
+  document.getElementById("bell-btn").onclick = function (e) {
+    e.stopPropagation();
+    const list = document.getElementById("notif-list");
+    list.style.display = (list.style.display === "block") ? "none" : "block";
+  };
+
+  window.onclick = function () {
+    document.getElementById("notif-list").style.display = "none";
+  };
+
+  function insertVipEmoji() {
+    const emojis = ["❤️", "😊", "🔥", "🌹", "👍", "👑", "✨", "🎉"];
+    const pick = emojis[Math.floor(Math.random() * emojis.length)];
+    const inp = document.getElementById("vipPostInput");
+    inp.value += " " + pick + " ";
+    inp.focus();
+  }
+
+  function wrapVipBold() {
+    const inp = document.getElementById("vipPostInput");
+    const s = inp.selectionStart, e = inp.selectionEnd;
+    inp.value = inp.value.substring(0, s) + "[b]" + inp.value.substring(s, e) + "[/b]" + inp.value.substring(e);
+    inp.focus();
+  }
+
+  async function uploadVipImages() {
+    const files = Array.from(document.getElementById("vipFilesInput").files || []).slice(0, 3);
+    if (!files.length) return;
+    const iconEl = document.getElementById("vipCamIcon");
+    iconEl.innerHTML = `<i class="fas fa-spinner fa-spin" style="color:#1877f2;"></i>`;
+
+    try {
+      for (const f of files) {
+        if (pendingUploadedUrls.length >= 3) break;
+        const fd = new FormData();
+        fd.append("image", f);
+        const res = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_KEY}`, { method: "POST", body: fd });
+        const data = await res.json();
+        if (data && data.success) {
+          const url = (data.data.image && data.data.image.url) || data.data.display_url || data.data.url;
+          pendingUploadedUrls.push(url);
+        }
       }
+      drawPendingPreviews();
+      vipToastMsg("تم إرفاق الصور بنجاح!");
+    } catch (e) {
+      vipToastMsg("فشل رفع الصورة!");
+    } finally {
+      document.getElementById("vipFilesInput").value = "";
+      iconEl.innerHTML = `<i class="fa fa-image" style="color: #45bd62;"></i>`;
+    }
+  }
 
-      const activeUid = auth.currentUser ? auth.currentUser.uid : wUid;
-      let html = "";
-      list.slice(0, 25).forEach((w) => {
-        const canDel = activeUid && activeUid === w.uid;
-        html += `
-          <div class="classic-wall-row">
-            <div>
-              <div class="classic-wall-actions">
-                <a href="javascript:void(0)" onclick="likeWallPost('${w.key}')" class="classic-wall-btn" style="color:#e74c3c;" title="إعجاب">
-                  <i class="fas fa-heart"></i> ${w.likes || 0}
-                </a>
-                ${canDel ? `<a href="javascript:void(0)" onclick="delWall('${w.key}')" class="classic-wall-btn" style="color:#32383e;" title="حذف"><i class="fas fa-trash"></i></a>` : ""}
-              </div>
-              <img src="${w.avatar || DEFAULT_AVATAR}" class="avatar-sm" />
-              <a href="profile.html?uid=${w.uid || ''}" style="font-size:13.5px; font-weight:bold; color:#32383e;">${w.author || "عضو"}</a>
-              <div style="font-size:10px; color:#5a7d9a;">${w.date || ""}</div>
-              <div class="clear"></div>
-            </div>
-            <div class="classic-wall-text">${formatWallText(w.text)}</div>
-          </div>
-        `;
+  function drawPendingPreviews() {
+    const box = document.getElementById("vipImgPreview");
+    if (!pendingUploadedUrls.length) {
+      box.classList.add("hidden");
+      box.innerHTML = "";
+      return;
+    }
+    box.classList.remove("hidden");
+    box.innerHTML = pendingUploadedUrls.map((u) => `<img src="${u}" class="preview-thumb" />`).join("");
+  }
+
+  async function publishVipPost() {
+    const user = auth.currentUser;
+    if (!user) return vipToastMsg("يرجى تسجيل الدخول أولاً!");
+    const inp = document.getElementById("vipPostInput");
+    const txt = inp.value.trim();
+    if (!txt && !pendingUploadedUrls.length) return vipToastMsg("اكتب شيئاً أو أرفق صورة!");
+
+    const btn = document.getElementById("vipPublishBtn");
+    btn.innerText = "...";
+
+    try {
+      const me = usersLiveMap[user.uid] || {};
+      const now = new Date();
+      const dateStr = now.toLocaleDateString("ar-IQ") + " " + now.getHours().toString().padStart(2, "0") + ":" + now.getMinutes().toString().padStart(2, "0");
+
+      await db.ref("wall").push({
+        uid: user.uid,
+        author: me.name || "عضو",
+        avatar: me.avatar || DEFAULT_AVATAR,
+        text: txt,
+        images: pendingUploadedUrls,
+        date: dateStr,
+        likes: 0,
+        shares: 0,
+        ts: Date.now()
       });
-      box.innerHTML = html;
+
+      inp.value = "";
+      pendingUploadedUrls = [];
+      drawPendingPreviews();
+      vipToastMsg("تم نشر منشورك بنجاح!");
+    } catch (e) {
+      vipToastMsg("خطأ في النشر: " + e.message);
+    } finally {
+      btn.innerText = "إرسال";
+    }
+  }
+
+  function extractPostImages(w) {
+    const imgs = [];
+    if (Array.isArray(w.images)) {
+      w.images.forEach((u) => { if (u) imgs.push(u); });
+    }
+    if (w.image) imgs.push(w.image);
+    const matches = String(w.text || "").match(/\[img\](https?:\/\/[^\s\]]+)\[\/img\]/gi) || [];
+    matches.forEach((m) => {
+      const cleanUrl = m.replace(/\[\/?img\]/gi, "");
+      if (!imgs.includes(cleanUrl)) imgs.push(cleanUrl);
     });
+    return imgs.slice(0, 3);
+  }
 
-    db.ref("pics").on("value", (s) => document.getElementById("cntPics").innerText = s.numChildren());
-    db.ref("chat").on("value", (s) => document.getElementById("cntChat").innerText = s.numChildren());
-    db.ref("users").on("value", (s) => document.getElementById("cntUsers").innerText = s.numChildren());
+  function formatPostContent(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/\[img\](https?:\/\/[^\s\]]+)\[\/img\]/gi, "")
+      .replace(/\[b\]([\s\S]*?)\[\/b\]/gi, "<b style='color:#1a5276;'>$1</b>")
+      .replace(/\[i\]([\s\S]*?)\[\/i\]/gi, "<i>$1</i>")
+      .replace(/\n/g, "<br>");
+  }
 
-    db.ref("topics").on("value", (s) => {
-      document.getElementById("cntTopics").innerText = s.numChildren();
-      const tBox = document.getElementById("latestForumBox");
-      const tArr = [];
-      s.forEach((c) => {
-        const v = c.val();
-        if (v && typeof v === "object") tArr.unshift({ id: c.key, ...v });
+  function buildImagesGridHtml(imgs) {
+    if (!imgs.length) return "";
+    if (imgs.length === 1) {
+      return `<div class="images-grid"><div class="img-item img-single" style="background-image:url('${imgs[0]}');" onclick="toggleZoom(this)"></div></div>`;
+    }
+    if (imgs.length === 2) {
+      return `
+        <div class="images-grid">
+          <div class="img-item img-half" style="background-image:url('${imgs[0]}');" onclick="toggleZoom(this)"></div>
+          <div class="img-item img-half" style="background-image:url('${imgs[1]}'); border-left:0;" onclick="toggleZoom(this)"></div>
+        </div>`;
+    }
+    return `
+      <div class="images-grid">
+        <div class="img-item img-main" style="background-image:url('${imgs[0]}');" onclick="toggleZoom(this)"></div>
+        <div class="img-side-col">
+          <div class="img-item img-small" style="background-image:url('${imgs[1]}');" onclick="toggleZoom(this)"></div>
+          <div class="img-item img-small" style="background-image:url('${imgs[2]}'); border-bottom:0;" onclick="toggleZoom(this)"></div>
+        </div>
+      </div>`;
+  }
+
+  function toggleVipLike(postKey, ownerUid) {
+    const user = auth.currentUser;
+    if (!user) return vipToastMsg("يرجى تسجيل الدخول للإعجاب!");
+    const likeRef = db.ref("wall/" + postKey + "/likedBy/" + user.uid);
+    likeRef.once("value", (snap) => {
+      if (snap.exists()) {
+        likeRef.remove();
+        db.ref("wall/" + postKey + "/likes").transaction((v) => Math.max(0, (v || 1) - 1));
+      } else {
+        likeRef.set(true);
+        db.ref("wall/" + postKey + "/likes").transaction((v) => (v || 0) + 1);
+        if (ownerUid && ownerUid !== user.uid) {
+          const meName = (usersLiveMap[user.uid] && usersLiveMap[user.uid].name) || "عضو";
+          db.ref("notifications/" + ownerUid).push({
+            fromUid: user.uid,
+            title: `قام <b>${meName}</b> بالإعجاب بمنشورك.`,
+            link: "index.html",
+            read: false,
+            ts: Date.now()
+          });
+        }
+      }
+    });
+  }
+
+  function toggleVipCommentBox(postKey) {
+    const area = document.getElementById("com-area-" + postKey);
+    if (area) area.style.display = (area.style.display === "block") ? "none" : "block";
+  }
+
+  function sendVipComment(postKey, ownerUid) {
+    const user = auth.currentUser;
+    if (!user) return vipToastMsg("يرجى تسجيل الدخول للتعليق!");
+    const inp = document.getElementById("com-inp-" + postKey);
+    const val = (inp.value || "").trim();
+    if (!val) return;
+
+    const me = usersLiveMap[user.uid] || {};
+    db.ref("wall/" + postKey + "/comments").push({
+      uid: user.uid,
+      author: me.name || "عضو",
+      avatar: me.avatar || DEFAULT_AVATAR,
+      text: val,
+      ts: Date.now()
+    }).then(() => {
+      inp.value = "";
+      if (ownerUid && ownerUid !== user.uid) {
+        db.ref("notifications/" + ownerUid).push({
+          fromUid: user.uid,
+          title: `علّق <b>${me.name || "عضو"}</b>: ${val.substring(0, 40)}`,
+          link: "index.html",
+          read: false,
+          ts: Date.now()
+        });
+      }
+      vipToastMsg("تم إضافة تعليقك!");
+    });
+  }
+
+  function shareVipPost(postKey, ownerUid) {
+    db.ref("wall/" + postKey + "/shares").transaction((v) => (v || 0) + 1);
+    const user = auth.currentUser;
+    if (user && ownerUid && ownerUid !== user.uid) {
+      const meName = (usersLiveMap[user.uid] && usersLiveMap[user.uid].name) || "عضو";
+      db.ref("notifications/" + ownerUid).push({
+        fromUid: user.uid,
+        title: `قام <b>${meName}</b> بمشاركة منشورك.`,
+        link: "index.html",
+        read: false,
+        ts: Date.now()
+      });
+    }
+    if (navigator.share) {
+      navigator.share({ title: "Four2", url: window.location.href }).catch(() => {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(window.location.href);
+      vipToastMsg("تم نسخ رابط المنشور للمشاركة!");
+    }
+  }
+
+  function deleteVipPost(postKey) {
+    if (confirm("هل تريد حذف هذا المنشور؟")) {
+      db.ref("wall/" + postKey).remove().then(() => vipToastMsg("تم حذف المنشور."));
+    }
+  }
+
+  db.ref("wall").on("value", (snap) => {
+    wallPostsCache = [];
+    snap.forEach((c) => {
+      const val = c.val();
+      if (val && typeof val === "object") wallPostsCache.unshift({ key: c.key, ...val });
+    });
+    renderVipFeed();
+  });
+
+  function renderVipFeed() {
+    const box = document.getElementById("vipFeedContainer");
+    if (!wallPostsCache.length) {
+      box.innerHTML = `<div class="vip-futuristic-card" style="text-align:center; color:#65676b;">لا توجد منشورات بعد، كن أول من ينشر!</div>`;
+      return;
+    }
+
+    const activeUid = auth.currentUser ? auth.currentUser.uid : null;
+    let html = "";
+
+    wallPostsCache.slice(0, 30).forEach((w) => {
+      const liveU = (w.uid && usersLiveMap[w.uid]) || {};
+      const liveAvatar = liveU.avatar || w.avatar || DEFAULT_AVATAR;
+      const liveAuthor = liveU.name || w.author || "عضو";
+      const nameColor = getRankColorStyle(liveU.rank);
+      const relTime = formatRelTime(w.ts, w.date);
+      const imgs = extractPostImages(w);
+      const canDel = activeUid && (activeUid === w.uid || activeUid === ADMIN_UID);
+      const iLiked = activeUid && w.likedBy && w.likedBy[activeUid];
+
+      const commentsObj = w.comments || {};
+      const commentsArr = Object.keys(commentsObj).map((k) => commentsObj[k]);
+      let commentsHtml = "";
+      commentsArr.forEach((cm) => {
+        const cmU = (cm.uid && usersLiveMap[cm.uid]) || {};
+        commentsHtml += `
+          <div class="single-com-row">
+            <img src="${cmU.avatar || cm.avatar || DEFAULT_AVATAR}" class="com-av" />
+            <div style="overflow:hidden;">
+              <strong style="font-size:12px; ${getRankColorStyle(cmU.rank)}">${cmU.name || cm.author || "عضو"}</strong>
+              <div style="font-size:12.5px; color:#1c1e21; margin-top:2px;">${cm.text || ""}</div>
+            </div>
+            <div class="clear"></div>
+          </div>`;
       });
 
-      if (!tArr.length) {
-        tBox.innerHTML = `<div style="text-align:center; font-size:12px; color:#5a7d9a; padding:6px;">لا توجد مواضيع منشورة بعد</div>`;
-        return;
-      }
-
-      let tHtml = "";
-      tArr.slice(0, 3).forEach((t) => {
-        tHtml += `
-          <div class="classic-topic-item">
-            <img src="${t.authorAvatar || DEFAULT_AVATAR}" class="classic-topic-av" />
-            <a href="topic.html?id=${t.id}" style="font-size:13px; font-weight:bold; color:#32383e; display:block;">
-              ${t.title || t.subject || "موضوع"}
-            </a>
-            <div style="font-size:10.5px; color:#5a7d9a; margin-top:2px;">
-              ${t.author || "عضو"} • ${t.createdAt || t.date || ""}
+      html += `
+        <div class="vip-futuristic-card">
+          <div class="post-header">
+            ${canDel ? `<div class="post-del-btn" onclick="deleteVipPost('${w.key}')" title="حذف"><i class="fa fa-trash"></i></div>` : ""}
+            <a href="profile.html?uid=${w.uid || ''}"><img src="${liveAvatar}" class="avatar" /></a>
+            <div class="user-meta">
+              <a href="profile.html?uid=${w.uid || ''}" style="display:block; font-size:15px; font-weight:bold; ${nameColor}">${liveAuthor}</a>
+              <small style="color:#70757a;">${relTime} <i class="fa fa-globe-americas"></i></small>
             </div>
             <div class="clear"></div>
           </div>
-        `;
-      });
-      tBox.innerHTML = tHtml;
+
+          <div class="post-content">${formatPostContent(w.text)}</div>
+
+          ${buildImagesGridHtml(imgs)}
+
+          <div class="post-stats">
+            <div class="stats-left"><span class="like-badge"><i class="fa fa-thumbs-up"></i></span> ${w.likes || 0}</div>
+            <div class="stats-right">${commentsArr.length} تعليقاً • ${w.shares || 0} مشاركة</div>
+          </div>
+
+          <div class="post-actions">
+            <div class="action-btn ${iLiked ? 'liked' : ''}" onclick="toggleVipLike('${w.key}', '${w.uid || ''}')">
+              <i class="${iLiked ? 'fa-solid' : 'fa-regular'} fa-thumbs-up"></i> أعجبني
+            </div>
+            <div class="action-btn" onclick="toggleVipCommentBox('${w.key}')">
+              <i class="fa-regular fa-comment"></i> تعليق
+            </div>
+            <div class="action-btn" onclick="shareVipPost('${w.key}', '${w.uid || ''}')">
+              <i class="fa-solid fa-share"></i> مشاركة
+            </div>
+          </div>
+
+          <div id="com-area-${w.key}" class="comment-box" style="${commentsArr.length ? 'display:block;' : ''}">
+            <div>${commentsHtml}</div>
+            <div style="margin-top:6px;">
+              <div class="com-btn" onclick="sendVipComment('${w.key}', '${w.uid || ''}')">إرسال</div>
+              <input type="text" id="com-inp-${w.key}" class="com-input" placeholder="اكتب تعليقك..." />
+            </div>
+          </div>
+        </div>`;
     });
-  </script>
+
+    box.innerHTML = html;
+  }
+
+  function toggleZoom(img) {
+    img.classList.toggle("zoom-active");
+    document.body.style.overflow = img.classList.contains("zoom-active") ? "hidden" : "auto";
+  }
+</script>
+
 </body>
 </html>
