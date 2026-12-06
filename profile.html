@@ -6,7 +6,6 @@
   <title>الملف الشخصي • Four2</title>
   <link rel="stylesheet" href="styles.css?v=2" />
   <style>
-    /* حاوية البروفايل الزجاجية 3D */
     .p3d-panel {
       background: linear-gradient(145deg, rgba(255, 255, 255, 0.72) 0%, rgba(224, 229, 236, 0.94) 60%, rgba(210, 217, 226, 0.96) 100%);
       border-radius: 6px;
@@ -80,14 +79,14 @@
 
     .Be-name-txt {
       display: block;
-      font-size: 18px;
-      font-weight: 800;
+      font-size: 19px;
+      font-weight: 900;
       color: #32383e;
     }
 
     .Be-rank-badge {
       display: inline-block;
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: bold;
       color: #FFFFFF;
       background: linear-gradient(180deg, #5dade2, #2980b9);
@@ -97,7 +96,6 @@
       border-top: 1px solid #FFFFFF;
     }
 
-    /* أزرار البروفايل 3D */
     .p3d-btn-primary {
       display: inline-block;
       background: linear-gradient(180deg, #5dade2 0%, #3498db 50%, #2980b9 100%);
@@ -139,6 +137,33 @@
       font-size: 12px;
       box-shadow: 4px 4px 8px #B8BFC9, -3px -3px 6px #FFFFFF;
       cursor: pointer;
+    }
+
+    /* لوحة تحكم الأدمن داخل البروفايل */
+    .p3d-admin-panel {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.85) 0%, rgba(224, 229, 236, 0.98) 100%);
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      border-top: 1.5px solid #FFFFFF;
+      border-left: 1.5px solid #FFFFFF;
+      border-right: 4px solid #e74c3c;
+      border-bottom: 1.5px solid #B8BFC9;
+      box-shadow: 7px 7px 15px #B8BFC9, -7px -7px 15px #FFFFFF;
+    }
+
+    .p3d-rank-select {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 8px;
+      margin: 6px 0;
+      border-radius: 6px;
+      border: 1px solid #FFFFFF;
+      background: #E0E5EC;
+      color: #32383e;
+      font-size: 13px;
+      font-weight: bold;
+      box-shadow: inset 3px 3px 6px #B8BFC9, inset -3px -3px 6px #FFFFFF;
     }
 
     .bio-well-3d {
@@ -190,7 +215,6 @@
       box-shadow: inset 2px 2px 5px #B8BFC9;
     }
 
-    /* شبكة الأصدقاء وطلبات الصداقة */
     .friend-chip-card {
       display: inline-block;
       width: 82px;
@@ -312,13 +336,15 @@
         const u = snap.val();
         const box = document.getElementById("profileContainer");
         if (!u) {
-          box.innerHTML = `<div class="p3d-panel" style="text-align:center;">العضو غير موجود.</div>`;
+          box.innerHTML = `<div class="p3d-panel" style="text-align:center;">العضو غير موجود أو تم حذف حسابه.</div>`;
           return;
         }
 
-        const isOnline = u.lastSeen && (Date.now() - u.lastSeen) < 600000;
+        const isOnline = u.lastSeen && (Date.now() - u.lastSeen) < 180000;
         const isMyProfile = user && user.uid === uidToLoad;
+        const iAmAdmin = user && typeof isSuperAdmin === "function" && isSuperAdmin(user.uid);
         const shortId = uidToLoad.substring(0, 6).toUpperCase();
+        const nameStyle = typeof getUserNameStyle === "function" ? getUserNameStyle(u.rank) : "";
 
         let baseActions = "";
         if (isMyProfile) {
@@ -333,6 +359,37 @@
           `;
         }
 
+        // لوحة تحكم الأدمن المباشرة داخل البروفايل (تظهر للمؤسس فقط)
+        let adminControlHtml = "";
+        if (iAmAdmin) {
+          const cleanRank = (u.rank || "عضو").trim();
+          adminControlHtml = `
+            <div class="p3d-admin-panel">
+              <div class="p3d-gloss-bar" style="margin-bottom:6px;">
+                <i class="fas fa-shield-halved"></i> تحكم الإدارة بالحساب
+              </div>
+
+              <label style="font-size:12px; font-weight:bold; color:#32383e;">ترقية / تغيير رتبة العضو (تلوّن اسم المشترك):</label>
+              <select id="adminRankSelect" class="p3d-rank-select">
+                <option value="عضو" ${cleanRank === "عضو" ? "selected" : ""}>عضو (لون افتراضي)</option>
+                <option value="مصمم" ${cleanRank === "مصمم" ? "selected" : ""}>مصمم (لون أزرق فيروزي)</option>
+                <option value="VIP" ${cleanRank === "VIP" ? "selected" : ""}>VIP (لون بنفسجي ملكي)</option>
+                <option value="مراقب" ${cleanRank === "مراقب" ? "selected" : ""}>مراقب (لون أخضر زمردي)</option>
+                <option value="مشرف عام" ${cleanRank === "مشرف عام" ? "selected" : ""}>مشرف عام (لون أحمر عنابي)</option>
+                <option value="المؤسس" ${cleanRank === "المؤسس" ? "selected" : ""}>المؤسس (لون ذهبي ملكي)</option>
+              </select>
+
+              <a href="javascript:void(0)" onclick="applyMemberRank('${uidToLoad}', '${(u.name || 'عضو').replace(/'/g, '')}')" class="p3d-btn-primary" style="display:block; text-align:center; margin:4px 0;">
+                <i class="fas fa-check"></i> حفظ الرتبة واللون
+              </a>
+
+              ${!isMyProfile ? `
+                <div id="adminBanAndDeleteSlot" style="margin-top:6px; padding-top:6px; border-top:1px dashed #B8BFC9; text-align:center;"></div>
+              ` : ""}
+            </div>
+          `;
+        }
+
         let musicHtml = `
           <div class="Be-music-player">
             <div style="font-weight:bold; font-size:12px; color:#334155;">
@@ -343,6 +400,8 @@
         `;
 
         box.innerHTML = `
+          ${adminControlHtml}
+
           <div class="p3d-panel">
             <div class="Be-cover-bg" style="background-image: url('${u.cover || DEFAULT_COVER}');">
               <div class="Be-avatar-holder">
@@ -352,8 +411,9 @@
             </div>
 
             <div class="Be-user-meta">
-              <span class="Be-name-txt">${u.name}</span>
+              <span class="Be-name-txt" style="${nameStyle}">${u.name}</span>
               <span class="Be-rank-badge">${u.rank || "عضو"}</span>
+              <span id="bannedTagSlot"></span>
             </div>
 
             <div style="margin:6px 0;">${baseActions}</div>
@@ -389,7 +449,6 @@
             ${musicHtml}
           </div>
 
-          <!-- طلبات الصداقة الواردة (تظهر لصاحب البروفايل فقط) -->
           <div id="incomingRequestsPanel" class="p3d-panel hidden">
             <div class="p3d-gloss-bar" style="margin-bottom:6px;">
               <i class="fas fa-user-plus"></i> طلبات الصداقة الواردة (<span id="reqTotalCnt">0</span>)
@@ -397,7 +456,6 @@
             <div id="incomingRequestsList"></div>
           </div>
 
-          <!-- قائمة أصدقاء العضو -->
           <div class="p3d-panel">
             <div class="p3d-gloss-bar" style="margin-bottom:6px;">
               <i class="fas fa-user-group"></i> أصدقاء ${u.name} (<span id="friendsBoxCnt">0</span>)
@@ -407,7 +465,6 @@
             </div>
           </div>
 
-          <!-- آخر 6 صور للعضو -->
           <div class="p3d-panel">
             <div class="p3d-gloss-bar">
               <i class="fas fa-images"></i> صور ${u.name} (<span id="userPicsCount">0</span>)
@@ -416,13 +473,79 @@
           </div>
         `;
 
+        if (iAmAdmin) {
+          setupAdminControlsForTarget(uidToLoad, u, isMyProfile);
+        }
+
         setupFriendshipSystem(uidToLoad, u, isMyProfile);
         loadUserPhotos(uidToLoad, u.name);
       });
     });
 
+    // دوال تحكم المؤسس بالحساب من البروفايل مباشرة
+    function setupAdminControlsForTarget(uid, userData, isMyProfile) {
+      db.ref("banned/" + uid).on("value", (bSnap) => {
+        const isBanned = bSnap.exists();
+        const tagSlot = document.getElementById("bannedTagSlot");
+        if (tagSlot) {
+          tagSlot.innerHTML = isBanned
+            ? `<span style="display:inline-block; background:#e74c3c; color:#FFFFFF; padding:2px 8px; border-radius:6px; font-size:10.5px; font-weight:bold; margin-right:4px;">محظور</span>`
+            : "";
+        }
+
+        if (!isMyProfile) {
+          const actionSlot = document.getElementById("adminBanAndDeleteSlot");
+          if (actionSlot) {
+            const safeName = (userData.name || "عضو").replace(/'/g, "");
+            actionSlot.innerHTML = `
+              <a href="javascript:void(0)" onclick="toggleBanFromProfile('${uid}', '${safeName}', ${isBanned})" class="${isBanned ? 'p3d-btn-primary' : 'p3d-btn-danger'}" style="width:45%; text-align:center;">
+                <i class="fas ${isBanned ? 'fa-unlock' : 'fa-ban'}"></i> ${isBanned ? 'فك الحظر' : 'حظر وطرد'}
+              </a>
+              <a href="javascript:void(0)" onclick="deleteMemberFromProfile('${uid}', '${safeName}')" class="p3d-btn-danger" style="width:45%; text-align:center;">
+                <i class="fas fa-trash"></i> حذف المشترك
+              </a>
+            `;
+          }
+        }
+      });
+    }
+
+    function applyMemberRank(uid, memberName) {
+      const sel = document.getElementById("adminRankSelect");
+      if (!sel) return;
+      const chosenRank = sel.value;
+      db.ref("users/" + uid + "/rank").set(chosenRank).then(() => {
+        if (typeof pushNotification === "function") {
+          pushNotification(uid, `تمت ترقيتك من قبل الإدارة إلى رتبة: ${chosenRank}`, `profile.html?uid=${uid}`, "fas fa-award");
+        }
+        showMsg(`تم تحديث رتبة (${memberName}) إلى "${chosenRank}" وتلوين اسمه!`);
+      }).catch((e) => showMsg("خطأ: " + e.message, true));
+    }
+
+    function toggleBanFromProfile(uid, memberName, currentlyBanned) {
+      if (typeof isSuperAdmin === "function" && isSuperAdmin(uid)) return;
+      if (currentlyBanned) {
+        db.ref("banned/" + uid).remove().then(() => showMsg(`تم رفع الحظر عن (${memberName}) بنجاح.`));
+      } else {
+        if (confirm(`هل أنت متأكد من حظر وطرد (${memberName}) من الموقع؟`)) {
+          db.ref("banned/" + uid).set({ name: memberName, ts: Date.now() });
+          db.ref("users/" + uid + "/lastSeen").set(0);
+          showMsg(`تم طرد وحظر (${memberName}) من الموقع!`);
+        }
+      }
+    }
+
+    function deleteMemberFromProfile(uid, memberName) {
+      if (typeof isSuperAdmin === "function" && isSuperAdmin(uid)) return;
+      if (confirm(`تحذير: هل تريد حذف حساب وبيانات (${memberName}) نهائياً؟`)) {
+        db.ref("users/" + uid).remove();
+        db.ref("banned/" + uid).set({ name: memberName, deleted: true, ts: Date.now() });
+        showMsg(`تم حذف حساب (${memberName}) وطرده نهائياً.`);
+        setTimeout(() => { window.location.href = "users.html"; }, 1200);
+      }
+    }
+
     function setupFriendshipSystem(profileUid, profileData, isMyProfile) {
-      // 1. جلب وعرض أصدقاء العضو + تحديث العداد
       db.ref("friends/" + profileUid).on("value", (snap) => {
         const listBox = document.getElementById("userFriendsList");
         const cntTop = document.getElementById("profileFriendsCnt");
@@ -455,7 +578,6 @@
         listBox.innerHTML = html;
       });
 
-      // 2. إذا كان بروفايلي الشخصي -> عرض طلبات الصداقة الواردة
       if (isMyProfile && loggedUser) {
         db.ref("friendRequests/" + loggedUser.uid).on("value", (snap) => {
           const panel = document.getElementById("incomingRequestsPanel");
@@ -507,12 +629,10 @@
         return;
       }
 
-      // 3. إذا كنت أتصفح بروفايل عضو آخر -> تحديد حالة الزر التفاعلي
       if (loggedUser && !isMyProfile) {
         const slot = document.getElementById("friendActionSlot");
         if (!slot) return;
 
-        // فحص هل نحن أصدقاء أصلاً
         db.ref("friends/" + loggedUser.uid + "/" + profileUid).on("value", (fSnap) => {
           if (fSnap.exists()) {
             slot.innerHTML = `
@@ -523,7 +643,6 @@
             return;
           }
 
-          // فحص هل أرسلت له طلب صداقة
           db.ref("friendRequests/" + profileUid + "/" + loggedUser.uid).on("value", (outSnap) => {
             if (outSnap.exists()) {
               slot.innerHTML = `
@@ -534,7 +653,6 @@
               return;
             }
 
-            // فحص هل هو أرسل لي طلب صداقة
             db.ref("friendRequests/" + loggedUser.uid + "/" + profileUid).on("value", (inSnap) => {
               const mySafeName = (loggedProfile.name || "عضو").replace(/'/g, "");
               const mySafeAv = (loggedProfile.avatar || DEFAULT_AVATAR).replace(/'/g, "");
