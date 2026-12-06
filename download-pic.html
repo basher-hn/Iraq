@@ -1,132 +1,326 @@
 <!DOCTYPE html>
-<html>
+<html lang="ar">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>تفاصيل الصورة • Four2</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تفاصيل وتحميل الصورة • Four2</title>
+  <link rel="stylesheet" href="styles.css?v=2" />
   <style>
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
-      margin: 0;
-      padding: 0;
-      background: radial-gradient(circle at center, #e6eef4 0%, #d1dbe5 100%);
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      color: #32383e;
-      overflow-x: hidden;
-    }
-    a { text-decoration: none; color: inherit; }
-    .clear { clear: both; }
-
-    .wrapper {
-      width: 100%;
-      max-width: 480px;
-      margin: 0 auto;
-      min-height: 100vh;
-      padding-bottom: 24px;
-    }
-
-    .dp3d-panel {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.76) 0%, rgba(224, 229, 236, 0.94) 100%);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      border-radius: 6px;
-      padding: 8px;
+    /* الحاوية الرئيسية بتصميم نيومورفيزم زجاجي */
+    .cloud-card-box {
       margin: 6px;
-      border-top: 1.5px solid #FFFFFF;
-      border-left: 1.5px solid #FFFFFF;
-      border-right: 1px solid #B8BFC9;
-      border-bottom: 1.5px solid #B8BFC9;
-      box-shadow: 7px 7px 15px rgba(166, 180, 200, 0.6), -7px -7px 15px #FFFFFF;
+      background: #E0E5EC;
+      border-radius: 6px;
+      box-shadow: 6px 6px 14px #B8BFC9, -6px -6px 14px #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      overflow: hidden;
+    }
+
+    .cloud-card-header {
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      color: #ffffff;
+      padding: 8px;
+      font-size: 13px;
+      font-weight: bold;
+      text-align: center;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .cloud-card-header i {
+      margin-left: 5px;
+    }
+
+    .cloud-card-body {
+      padding: 8px;
+    }
+
+    /* إطار عرض الصورة الزجاجي */
+    .showcase-frame {
+      position: relative;
+      margin: 6px;
+      padding: 8px;
+      border-radius: 6px;
+      background: #E0E5EC;
+      box-shadow: inset 4px 4px 10px #B8BFC9, inset -4px -4px 10px #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      text-align: center;
+    }
+
+    .showcase-inner {
+      position: relative;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #cbd5e1;
+      box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .showcase-inner img {
+      display: block;
+      width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+      background: #d5dce6;
+      border-radius: 6px;
+    }
+
+    .glass-top-glare {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 35%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0) 100%);
+      pointer-events: none;
+    }
+
+    .id-glass-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(224, 229, 236, 0.88);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      color: #2980b9;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+
+    .zoom-glass-btn {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      background: rgba(52, 152, 219, 0.9);
+      color: #ffffff !important;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 4px 9px;
+      border-radius: 6px;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    /* عنوان الصورة البارز */
+    .pic-main-title-bar {
+      margin: 6px;
+      padding: 8px;
+      border-radius: 6px;
+      background: linear-gradient(145deg, #e6ebf2, #d6dde7);
+      border: 1px solid #FFFFFF;
+      box-shadow: 4px 4px 8px #B8BFC9, -4px -4px 8px #FFFFFF;
+      text-align: center;
+      font-size: 14px;
+      font-weight: bold;
+      color: #2c3e50;
+    }
+
+    /* شبكة المواصفات الأنيقة (2 بـ 2) */
+    .specs-grid-wrap {
+      text-align: center;
+      margin: 6px 0;
+    }
+
+    .spec-mini-card {
+      display: inline-block;
+      width: 46%;
+      box-sizing: border-box;
+      margin: 6px 1.2%;
+      padding: 8px;
+      border-radius: 6px;
+      background: #E0E5EC;
+      box-shadow: inset 3px 3px 6px #B8BFC9, inset -3px -3px 6px #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      text-align: right;
+      vertical-align: top;
+    }
+
+    .spec-icon-box {
+      float: left;
+      width: 28px;
+      height: 28px;
+      line-height: 28px;
+      text-align: center;
+      border-radius: 6px;
+      background: linear-gradient(145deg, #3498db, #2980b9);
+      color: #ffffff;
+      font-size: 12px;
+      box-shadow: 2px 2px 5px #B8BFC9;
+    }
+
+    .spec-label {
+      font-size: 10px;
+      color: #5d6d7e;
+      font-weight: bold;
+      display: block;
+    }
+
+    .spec-val {
+      font-size: 12px;
+      color: #2c3e50;
+      font-weight: bold;
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* شريط مالك الصورة */
+    .owner-bar {
+      margin: 6px;
+      padding: 8px;
+      border-radius: 6px;
+      background: #E0E5EC;
+      box-shadow: inset 3px 3px 6px #B8BFC9, inset -3px -3px 6px #FFFFFF;
+      font-size: 12px;
+      color: #34495e;
+      font-weight: bold;
       text-align: right;
     }
 
-    .dp3d-gloss-bar {
-      background: linear-gradient(180deg, #5dade2 0%, #3498db 48%, #2980b9 52%, #2471a3 100%);
-      color: #FFFFFF;
-      padding: 8px;
-      border-radius: 6px;
-      font-size: 13.5px;
-      font-weight: bold;
-      border-top: 1px solid rgba(255, 255, 255, 0.85);
-      margin-bottom: 8px;
-    }
-    .dp3d-gloss-bar i {
-      float: right;
-      margin-left: 7px;
-      line-height: 19px;
+    .owner-bar i {
+      color: #3498db;
+      margin-left: 5px;
     }
 
-    .detail-row {
-      background: #E0E5EC;
-      margin: 6px 0;
-      padding: 8px;
-      border-radius: 6px;
-      font-size: 13px;
-      border: 1px solid #FFFFFF;
-      box-shadow: inset 3px 3px 6px rgba(166, 180, 200, 0.55), inset -3px -3px 6px #FFFFFF;
-    }
-    .detail-row i {
-      float: right;
+    .owner-bar a {
       color: #2980b9;
-      margin-left: 7px;
-      line-height: 18px;
+      text-decoration: none;
+      float: left;
+      background: #E0E5EC;
+      padding: 2px 8px;
+      border-radius: 6px;
+      box-shadow: 2px 2px 5px #B8BFC9, -2px -2px 5px #FFFFFF;
+      border: 1px solid #fff;
     }
 
-    .dp3d-input {
+    .clear-fix {
+      clear: both;
+    }
+
+    /* أزرار التحميل والتحكم العالمية */
+    .actions-zone {
+      margin: 8px 6px 6px 6px;
+      text-align: center;
+    }
+
+    .royal-dl-btn {
+      display: block;
       width: 100%;
-      padding: 8px;
-      margin: 4px 0 8px 0;
+      box-sizing: border-box;
+      padding: 10px 8px;
+      margin: 6px 0;
       border-radius: 6px;
-      border: 1px solid #FFFFFF;
-      background: #E0E5EC;
-      color: #32383e;
+      background: linear-gradient(145deg, #3498db, #2980b9);
+      color: #ffffff !important;
+      font-size: 14px;
+      font-weight: bold;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 5px 5px 12px #B8BFC9, -5px -5px 12px #FFFFFF, inset 0 1px 1px rgba(255,255,255,0.5);
+      transition: transform 0.15s ease;
+    }
+
+    .royal-dl-btn:disabled {
+      opacity: 0.75;
+      cursor: wait;
+    }
+
+    .royal-dl-btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .sub-action-btn {
+      display: inline-block;
+      width: 47%;
+      box-sizing: border-box;
+      padding: 8px;
+      margin: 6px 1%;
+      border-radius: 6px;
       font-size: 12px;
       font-weight: bold;
-      text-align: left;
-      outline: none;
-      box-shadow: inset 3px 3px 6px rgba(166, 180, 200, 0.55);
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid #FFFFFF;
+      box-shadow: 4px 4px 8px #B8BFC9, -4px -4px 8px #FFFFFF;
     }
 
-    .dp3d-btn-primary {
-      display: block;
-      width: 100%;
-      padding: 8px;
-      margin-top: 8px;
-      border-radius: 6px;
-      border-top: 1.5px solid #FFFFFF;
-      background: linear-gradient(180deg, #5dade2 0%, #3498db 50%, #2980b9 100%);
-      color: #FFFFFF !important;
-      text-align: center;
-      font-size: 13.5px;
-      font-weight: bold;
-      box-shadow: 4px 4px 8px rgba(166, 180, 200, 0.6);
+    .btn-back-neo {
+      background: #E0E5EC;
+      color: #2c3e50 !important;
     }
-    .dp3d-btn-red {
+
+    .btn-del-neo {
+      background: #E0E5EC;
+      color: #e74c3c !important;
+    }
+
+    .btn-full-width {
+      width: 98%;
+    }
+
+    /* صندوق روابط المشاركة والنسخ السريع */
+    .share-item-group {
+      margin: 8px 6px;
+      text-align: right;
+    }
+
+    .share-item-label {
       display: block;
-      width: 100%;
-      padding: 8px;
-      margin-top: 6px;
+      font-size: 11px;
+      font-weight: bold;
+      color: #34495e;
+      margin-bottom: 4px;
+    }
+
+    .share-item-label i {
+      color: #3498db;
+      margin-left: 4px;
+    }
+
+    .copy-row-box {
+      position: relative;
+      background: #E0E5EC;
       border-radius: 6px;
-      border: 1px solid #FFFFFF;
-      background: #ffebe8;
-      color: #e74c3c;
-      text-align: center;
-      font-size: 13px;
+      padding: 4px;
+      box-shadow: inset 3px 3px 6px #B8BFC9, inset -3px -3px 6px #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .copy-input-field {
+      width: 74%;
+      box-sizing: border-box;
+      border: none;
+      background: transparent;
+      padding: 6px;
+      font-size: 11px;
+      color: #2c3e50;
+      outline: none;
+      font-family: monospace;
+      text-align: left;
+    }
+
+    .copy-trigger-btn {
+      float: right;
+      width: 23%;
+      padding: 6px 0;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      background: linear-gradient(145deg, #3498db, #2980b9);
+      color: #ffffff;
+      font-size: 11px;
       font-weight: bold;
       cursor: pointer;
-    }
-    .dp3d-btn-glass {
-      display: block;
-      width: 100%;
-      padding: 8px;
-      margin-top: 6px;
-      border-radius: 6px;
-      border: 1px solid #FFFFFF;
-      background: linear-gradient(180deg, #ffffff 0%, #e4e9f0 100%);
-      color: #32383e !important;
       text-align: center;
-      font-size: 13px;
-      font-weight: bold;
+      box-shadow: 2px 2px 5px #B8BFC9;
+    }
+
+    .copy-trigger-btn.copied {
+      background: linear-gradient(145deg, #27ae60, #219150);
     }
   </style>
 </head>
@@ -134,16 +328,26 @@
   <div class="wrapper">
     <div id="site-header"></div>
 
-    <div class="dp3d-panel">
-      <div class="dp3d-gloss-bar"><i class="fas fa-image"></i> تفاصيل الصورة<div class="clear"></div></div>
-      <div id="picDetailsContainer">
-        <div style="text-align:center; padding:10px; font-size:13px; color:#5a7d9a;">جاري تحميل تفاصيل الصورة...</div>
+    <!-- بطاقة تفاصيل وتحميل الصورة -->
+    <div class="cloud-card-box">
+      <div class="cloud-card-header">
+        مركز التحميل السحابي • تفاصيل الملف <i class="fas fa-cloud-download-alt"></i>
+      </div>
+      <div class="cloud-card-body" id="picDetailsContainer">
+        <div style="text-align:center; padding:16px; color:#5d6d7e; font-weight:bold;">
+          <i class="fas fa-spinner fa-spin" style="color:#3498db;"></i> جاري جلب بيانات الملف من السيرفر...
+        </div>
       </div>
     </div>
 
-    <div class="dp3d-panel">
-      <div class="dp3d-gloss-bar"><i class="fas fa-share-alt"></i> روابط المشاركة<div class="clear"></div></div>
-      <div id="shareLinksBox"></div>
+    <!-- بطاقة روابط المشاركة السريعة -->
+    <div class="cloud-card-box">
+      <div class="cloud-card-header">
+        روابط المشاركة المباشرة للمنتديات والمواقع <i class="fas fa-share-alt"></i>
+      </div>
+      <div class="cloud-card-body" id="shareLinksBox">
+        <div style="text-align:center; padding:8px; color:#5d6d7e; font-size:12px;">جاري تجهيز الروابط...</div>
+      </div>
     </div>
 
     <div id="site-footer"></div>
@@ -152,10 +356,12 @@
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
-  <script src="layout.js?v=3"></script>
+  <script src="layout.js?v=2"></script>
   <script>
     const picId = getParam("id");
     let meUid = null;
+    let currentImgUrl = "";
+    let currentFileName = "Four2-Image.jpg";
 
     if (!picId) window.location.href = "pic.html";
     db.ref("pics/" + picId + "/views").transaction((v) => (v || 0) + 1);
@@ -165,50 +371,216 @@
       loadPicDetails();
     });
 
+    // دالة التحميل المباشر إلى الاستوديو (Blob Force Download)
+    async function forceDownloadToGallery(btnEl) {
+      if (!currentImgUrl) return;
+      const originalHtml = btnEl.innerHTML;
+      btnEl.disabled = true;
+      btnEl.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري تنزيل الصورة للاستوديو...';
+
+      try {
+        const response = await fetch(currentImgUrl, { mode: "cors" });
+        if (!response.ok) throw new Error("Network error");
+        const blob = await response.blob();
+        const blobUrl = window.URL.createObjectURL(blob);
+
+        const a = document.createElement("a");
+        a.style.display = "none";
+        a.href = blobUrl;
+        a.download = currentFileName;
+        document.body.appendChild(a);
+        a.click();
+
+        setTimeout(() => {
+          window.URL.revokeObjectURL(blobUrl);
+          document.body.removeChild(a);
+        }, 1500);
+
+        btnEl.innerHTML = '<i class="fas fa-check-circle"></i> تم حفظ الصورة بالاستوديو!';
+        setTimeout(() => {
+          btnEl.disabled = false;
+          btnEl.innerHTML = originalHtml;
+        }, 2500);
+
+      } catch (err) {
+        // خطة بديلة إذا السيرفر منع CORS: تحويل الصورة عبر Canvas وتنزيلها فوراً
+        try {
+          const img = new Image();
+          img.crossOrigin = "anonymous";
+          img.onload = function () {
+            const canvas = document.createElement("canvas");
+            canvas.width = img.naturalWidth;
+            canvas.height = img.naturalHeight;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0);
+            canvas.toBlob((blob) => {
+              const url = window.URL.createObjectURL(blob);
+              const a = document.createElement("a");
+              a.href = url;
+              a.download = currentFileName;
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+              window.URL.revokeObjectURL(url);
+            }, "image/jpeg", 0.95);
+            btnEl.disabled = false;
+            btnEl.innerHTML = originalHtml;
+          };
+          img.onerror = function () {
+            // إذا تعذر تماماً يفتح رابط التحميل المباشر
+            window.location.href = currentImgUrl;
+            btnEl.disabled = false;
+            btnEl.innerHTML = originalHtml;
+          };
+          img.src = currentImgUrl;
+        } catch (e2) {
+          window.location.href = currentImgUrl;
+          btnEl.disabled = false;
+          btnEl.innerHTML = originalHtml;
+        }
+      }
+    }
+
+    function copyShareLink(inputId, btnEl) {
+      const inp = document.getElementById(inputId);
+      inp.select();
+      inp.setSelectionRange(0, 99999);
+      navigator.clipboard.writeText(inp.value).catch(() => {
+        document.execCommand("copy");
+      });
+
+      const oldHtml = btnEl.innerHTML;
+      btnEl.classList.add("copied");
+      btnEl.innerHTML = '<i class="fas fa-check"></i> تم';
+      setTimeout(() => {
+        btnEl.classList.remove("copied");
+        btnEl.innerHTML = oldHtml;
+      }, 1500);
+    }
+
     function loadPicDetails() {
       db.ref("pics/" + picId).on("value", (snap) => {
         const raw = snap.val();
         const box = document.getElementById("picDetailsContainer");
         if (!raw) {
-          box.innerHTML = `<div style="text-align:center; padding:10px;">الصورة غير موجودة أو تم حذفها.</div>`;
+          box.innerHTML = `<div style="text-align:center; padding:16px; color:#b91c1c; font-weight:bold;">عذراً ضلعي، الصورة غير موجودة أو تم حذفها.</div>`;
           return;
         }
 
         const p = (typeof raw === "object") ? raw : { url: raw };
         const imgUrl = p.url || p.image || p.img || p.display_url || "";
         const shortId = picId.substring(picId.length - 6).toUpperCase();
-        const isOwner = meUid && (meUid === p.uid || isSuperAdmin(meUid) || !p.uid);
+        const isOwner = meUid && (meUid === p.uid || !p.uid);
+        const safeTitle = p.title || "صورة مميزة";
+        const ext = (p.format || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
+
+        currentImgUrl = imgUrl;
+        currentFileName = "Four2_" + shortId + "." + ext;
 
         box.innerHTML = `
-          <a href="${imgUrl}" target="_blank">
-            <img src="${imgUrl}" style="width:100%; border-radius:6px; border:1.5px solid #FFFFFF; margin-bottom:8px; box-shadow: 4px 4px 10px rgba(166, 180, 200, 0.5);" />
-          </a>
-          <div class="detail-row"><i class="fas fa-hashtag"></i> <span>رقم المعرف: <b>#${shortId}</b></span><div class="clear"></div></div>
-          <div class="detail-row"><i class="fas fa-tag"></i> <span>اسم الصورة: <b>${p.title || "صورة مميزة"}</b></span><div class="clear"></div></div>
-          <div class="detail-row"><i class="fas fa-file-image"></i> <span>الصيغة: <b>${p.format || "JPG/PNG"}</b></span><div class="clear"></div></div>
-          <div class="detail-row"><i class="fas fa-weight-hanging"></i> <span>الحجم: <b>${p.size || "غير محدد"}</b></span><div class="clear"></div></div>
-          <div class="detail-row"><i class="fas fa-calendar"></i> <span>التاريخ: <b>${p.date || ""}</b></span><div class="clear"></div></div>
-          <div class="detail-row"><i class="fas fa-eye"></i> <span>المشاهدات: <b>${p.views || 0}</b></span><div class="clear"></div></div>
-          <div class="detail-row"><i class="fas fa-user"></i> <span>مالك الصورة: <a href="profile.html?uid=${p.uid || ''}" style="color:#2980b9; font-weight:bold;">${p.author || "عضو"}</a></span><div class="clear"></div></div>
+          <!-- إطار معاينة الصورة -->
+          <div class="showcase-frame">
+            <div class="showcase-inner">
+              <a href="${imgUrl}" target="_blank">
+                <img src="${imgUrl}" alt="${safeTitle}" />
+              </a>
+              <div class="glass-top-glare"></div>
+              <div class="id-glass-badge">ID #${shortId}</div>
+              <a href="${imgUrl}" target="_blank" class="zoom-glass-btn">
+                <i class="fas fa-expand-arrows-alt"></i> الحجم الكامل
+              </a>
+            </div>
+          </div>
 
-          <a href="${imgUrl}" target="_blank" download class="dp3d-btn-primary"><i class="fas fa-download"></i> تنزيل الصورة</a>
-          ${isOwner ? `<button type="button" onclick="deleteThisPic()" class="dp3d-btn-red"><i class="fas fa-trash"></i> حذف الصورة</button>` : ""}
-          <a href="pic.html" class="dp3d-btn-glass"><i class="fas fa-arrow-right"></i> العودة للمعرض</a>
+          <!-- عنوان الصورة -->
+          <div class="pic-main-title-bar">
+            <i class="fas fa-image" style="color:#3498db; margin-left:5px;"></i> ${safeTitle}
+          </div>
+
+          <!-- شبكة المواصفات 2x2 -->
+          <div class="specs-grid-wrap">
+            <div class="spec-mini-card">
+              <div class="spec-icon-box"><i class="fas fa-file-image"></i></div>
+              <span class="spec-label">صيغة الملف</span>
+              <span class="spec-val">${p.format || "JPG / PNG"}</span>
+              <div class="clear-fix"></div>
+            </div>
+
+            <div class="spec-mini-card">
+              <div class="spec-icon-box"><i class="fas fa-hdd"></i></div>
+              <span class="spec-label">حجم الصورة</span>
+              <span class="spec-val">${p.size || "غير محدد"}</span>
+              <div class="clear-fix"></div>
+            </div>
+
+            <div class="spec-mini-card">
+              <div class="spec-icon-box"><i class="fas fa-eye"></i></div>
+              <span class="spec-label">المشاهدات</span>
+              <span class="spec-val">${p.views || 0} مشاهدة</span>
+              <div class="clear-fix"></div>
+            </div>
+
+            <div class="spec-mini-card">
+              <div class="spec-icon-box"><i class="fas fa-calendar-alt"></i></div>
+              <span class="spec-label">تاريخ الرفع</span>
+              <span class="spec-val">${p.date || "اليوم"}</span>
+              <div class="clear-fix"></div>
+            </div>
+          </div>
+
+          <!-- شريط الناشر -->
+          <div class="owner-bar">
+            <i class="fas fa-user-circle"></i> تم الرفع بواسطة:
+            <a href="profile.html?uid=${p.uid || ''}">${p.author || "بشير"} <i class="fas fa-external-link-alt" style="font-size:10px;"></i></a>
+            <div class="clear-fix"></div>
+          </div>
+
+          <!-- أزرار التحميل والتحكم -->
+          <div class="actions-zone">
+            <button type="button" onclick="forceDownloadToGallery(this)" class="royal-dl-btn">
+              <i class="fas fa-cloud-download-alt"></i> تنزيل الصورة مباشرة للاستوديو
+            </button>
+
+            <a href="pic.html" class="sub-action-btn btn-back-neo ${isOwner ? '' : 'btn-full-width'}">
+              <i class="fas fa-arrow-right"></i> العودة للمعرض
+            </a>
+            ${isOwner ? `<button type="button" onclick="deleteThisPic()" class="sub-action-btn btn-del-neo"><i class="fas fa-trash-alt"></i> حذف الصورة</button>` : ""}
+          </div>
         `;
 
         document.getElementById("shareLinksBox").innerHTML = `
-          <label style="font-size:12px; font-weight:bold; color:#2980b9;">رابط مباشر:</label>
-          <input type="text" class="dp3d-input" readonly onclick="this.select()" value="${imgUrl}" />
-          <label style="font-size:12px; font-weight:bold; color:#2980b9;">كود المنتديات:</label>
-          <input type="text" class="dp3d-input" readonly onclick="this.select()" value="[img]${imgUrl}[/img]" />
-          <label style="font-size:12px; font-weight:bold; color:#2980b9;">رابط مع صورة:</label>
-          <input type="text" class="dp3d-input" readonly onclick="this.select()" value="[url=${imgUrl}][img]${imgUrl}[/img][/url]" />
+          <div class="share-item-group">
+            <label class="share-item-label"><i class="fas fa-link"></i> رابط الصورة المباشر:</label>
+            <div class="copy-row-box">
+              <button type="button" class="copy-trigger-btn" onclick="copyShareLink('linkDirect', this)"><i class="fas fa-copy"></i> نسخ</button>
+              <input type="text" id="linkDirect" class="copy-input-field" readonly onclick="this.select()" value="${imgUrl}" />
+              <div class="clear-fix"></div>
+            </div>
+          </div>
+
+          <div class="share-item-group">
+            <label class="share-item-label"><i class="fas fa-code"></i> كود المنتديات (BBCode):</label>
+            <div class="copy-row-box">
+              <button type="button" class="copy-trigger-btn" onclick="copyShareLink('linkForum', this)"><i class="fas fa-copy"></i> نسخ</button>
+              <input type="text" id="linkForum" class="copy-input-field" readonly onclick="this.select()" value="[img]${imgUrl}[/img]" />
+              <div class="clear-fix"></div>
+            </div>
+          </div>
+
+          <div class="share-item-group">
+            <label class="share-item-label"><i class="fas fa-external-link-square-alt"></i> رابط مع معاينة مصغرة:</label>
+            <div class="copy-row-box">
+              <button type="button" class="copy-trigger-btn" onclick="copyShareLink('linkThumb', this)"><i class="fas fa-copy"></i> نسخ</button>
+              <input type="text" id="linkThumb" class="copy-input-field" readonly onclick="this.select()" value="[url=${imgUrl}][img]${imgUrl}[/img][/url]" />
+              <div class="clear-fix"></div>
+            </div>
+          </div>
         `;
       });
     }
 
     function deleteThisPic() {
-      if (confirm("هل أنت متأكد من حذف هذه الصورة؟")) {
+      if (confirm("ضلعي، هل أنت متأكد من حذف هذه الصورة نهائياً؟")) {
         db.ref("pics/" + picId).remove().then(() => {
           window.location.href = "pic.html";
         });
