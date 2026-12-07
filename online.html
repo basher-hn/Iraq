@@ -3,47 +3,57 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>المتواجدون الآن • Four2</title>
+  <title>المتواجدون الآن • ملتقانا</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
       padding: 0;
-      background: radial-gradient(circle at center, #e6eef4 0%, #d1dbe5 100%);
+      background: radial-gradient(circle at 20% 0%, #ffffff 0%, #f4f7f5 50%, #e7efec 100%);
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      color: #32383e;
+      color: #1e293b;
+      overflow-x: hidden;
     }
     a { text-decoration: none; color: inherit; }
     .clear { clear: both; }
-    .wrapper { width: 100%; max-width: 480px; margin: 0 auto; padding-bottom: 24px; }
+    .wrapper { width: 100%; max-width: 480px; margin: 0 auto; padding-bottom: 84px; }
 
     .on-panel {
       margin: 6px;
       padding: 8px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.8), rgba(224, 229, 236, 0.95));
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(244, 247, 245, 0.98) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-radius: 6px;
-      border: 1px solid #FFFFFF;
-      box-shadow: 6px 6px 14px rgba(166, 180, 200, 0.55), -6px -6px 14px #FFFFFF;
+      border-top: 1.5px solid #FFFFFF;
+      border-left: 1.5px solid #FFFFFF;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1.5px solid #cbd5e1;
+      box-shadow: 5px 5px 14px rgba(148, 163, 184, 0.22), -4px -4px 10px #FFFFFF;
       text-align: right;
     }
 
     .on-head {
-      background: linear-gradient(135deg, #3498db, #2980b9);
-      color: #fff;
+      background: linear-gradient(180deg, #14b8a6 0%, #0f766e 100%);
+      color: #FFFFFF;
       padding: 8px;
       border-radius: 6px;
       font-size: 13.5px;
       font-weight: bold;
+      border-top: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 3px 8px rgba(13, 148, 136, 0.28);
       margin-bottom: 8px;
     }
 
     .on-card {
-      background: #E0E5EC;
+      background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
       margin: 6px 0;
       padding: 8px;
       border-radius: 6px;
-      border: 1px solid #FFFFFF;
-      box-shadow: 4px 4px 8px #B8BFC9, -4px -4px 8px #FFFFFF;
+      border: 1px solid #e2e8f0;
+      border-right: 3px solid #22c55e;
+      box-shadow: 3px 3px 8px rgba(148, 163, 184, 0.18);
       display: block;
     }
   </style>
@@ -54,11 +64,11 @@
 
     <div class="on-panel">
       <div class="on-head">
-        <i class="fas fa-circle" style="color:#2ecc71; font-size:10px; margin-left:5px;"></i>
-        المتواجدون حالياً (<span id="onNowCount">0</span>)
+        <i class="fas fa-circle" style="color:#86efac; font-size:10px; margin-left:5px;"></i>
+        المتواجدون حالياً في ملتقانا (<span id="onNowCount">0</span>)
       </div>
       <div id="onlineUsersBox">
-        <div style="text-align:center; padding:12px; color:#5a7d9a;">جاري فحص المتصلين...</div>
+        <div style="text-align:center; padding:12px; color:#64748b;">جاري فحص المتصلين...</div>
       </div>
     </div>
 
@@ -68,7 +78,7 @@
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
-  <script src="layout.js?v=3"></script>
+  <script src="layout.js?v=4"></script>
   <script>
     db.ref("users").on("value", (snap) => {
       const box = document.getElementById("onlineUsersBox");
@@ -85,11 +95,11 @@
           count++;
           html += `
             <a href="profile.html?uid=${c.key}" class="on-card">
-              <span style="float:left; font-size:11px; color:#27ae60; font-weight:bold; margin-top:10px;">متصل الآن</span>
-              <img src="${u.avatar || DEFAULT_AVATAR}" style="float:right; width:42px; height:42px; border-radius:50%; object-fit:cover; margin-left:8px; border:2px solid #2ecc71;" />
+              <span style="float:left; font-size:11px; color:#0d9488; font-weight:bold; margin-top:10px;">متصل الآن</span>
+              <img src="${u.avatar || DEFAULT_AVATAR}" style="float:right; width:42px; height:42px; border-radius:6px; object-fit:cover; margin-left:8px; border:2px solid #22c55e;" />
               <div style="overflow:hidden; padding-top:2px;">
-                <b style="font-size:14px; ${getUserNameStyle(u.rank)}">${u.name || "عضو"}</b>
-                <div style="font-size:11px; color:#5a7d9a; font-weight:bold;">${u.rank || "عضو"}</div>
+                <b style="font-size:14px; ${getUserNameStyle(u.rank) || 'color:#0f172a;'}">${u.name || "عضو"}</b>
+                <div style="font-size:11px; color:#64748b; font-weight:bold;">${u.rank || "عضو"}</div>
               </div>
               <div class="clear"></div>
             </a>
@@ -98,7 +108,7 @@
       });
 
       document.getElementById("onNowCount").innerText = count;
-      box.innerHTML = html || `<div style="text-align:center; padding:12px; color:#5a7d9a;">لا يوجد أعضاء متصلون حالياً.</div>`;
+      box.innerHTML = html || `<div style="text-align:center; padding:12px; color:#64748b;">لا يوجد أعضاء متصلون حالياً.</div>`;
     });
   </script>
 </body>
