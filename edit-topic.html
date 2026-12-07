@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>تعديل الموضوع الملكي • Four2</title>
+  <title>تعديل الموضوع • ملتقانا</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
       padding: 0;
-      background: radial-gradient(circle at center, #e6eef4 0%, #d1dbe5 100%);
+      background: radial-gradient(circle at 20% 0%, #ffffff 0%, #f4f7f5 50%, #e7efec 100%);
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      color: #32383e;
+      color: #1e293b;
       overflow-x: hidden;
     }
     a { text-decoration: none; color: inherit; }
@@ -24,12 +24,12 @@
       max-width: 480px;
       margin: 0 auto;
       min-height: 100vh;
-      padding-bottom: 24px;
+      padding-bottom: 84px;
     }
 
     /* الحاوية الزجاجية 3D */
     .et3d-panel {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.82) 0%, rgba(224, 229, 236, 0.96) 100%);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(244, 247, 245, 0.98) 100%);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-radius: 6px;
@@ -37,23 +37,22 @@
       margin: 6px;
       border-top: 1.5px solid #FFFFFF;
       border-left: 1.5px solid #FFFFFF;
-      border-right: 1px solid #B8BFC9;
-      border-bottom: 1.5px solid #B8BFC9;
-      box-shadow: 7px 7px 15px rgba(166, 180, 200, 0.6), -7px -7px 15px #FFFFFF;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1.5px solid #cbd5e1;
+      box-shadow: 5px 5px 14px rgba(148, 163, 184, 0.22), -4px -4px 10px #FFFFFF;
       text-align: right;
     }
 
-    /* الشريط الأزرق الزجاجي اللامع */
+    /* الشريط الزمردي الزجاجي */
     .et3d-gloss-bar {
-      background: linear-gradient(180deg, #5dade2 0%, #3498db 48%, #2980b9 52%, #2471a3 100%);
+      background: linear-gradient(180deg, #14b8a6 0%, #0f766e 100%);
       color: #FFFFFF;
       padding: 8px;
       border-radius: 6px;
       font-size: 13.5px;
       font-weight: bold;
       border-top: 1px solid rgba(255, 255, 255, 0.85);
-      border-bottom: 1px solid #1b4f72;
-      box-shadow: 0 4px 10px rgba(52, 152, 219, 0.35);
+      box-shadow: 0 3px 8px rgba(13, 148, 136, 0.28);
       margin-bottom: 8px;
     }
 
@@ -61,26 +60,26 @@
       display: block;
       font-size: 12.5px;
       font-weight: bold;
-      color: #1f4e79;
+      color: #0f766e;
       margin: 6px 0 3px 0;
     }
 
     /* حقول الإدخال المحفورة 3D */
     .et3d-input, .et3d-textarea {
       width: 100%;
-      background: #E0E5EC;
-      border: 1px solid #FFFFFF;
+      background: #f1f5f4;
+      border: 1px solid #cbd5e1;
       border-radius: 6px;
       padding: 8px;
       margin: 4px 0 6px 0;
       font-size: 13.5px;
       font-weight: bold;
       font-family: inherit;
-      color: #32383e;
+      color: #1e293b;
       text-align: right;
       unicode-bidi: plaintext;
       outline: none;
-      box-shadow: inset 3px 3px 7px rgba(166, 180, 200, 0.6), inset -3px -3px 7px #FFFFFF;
+      box-shadow: inset 2px 2px 5px rgba(148, 163, 184, 0.25);
     }
 
     .et3d-textarea {
@@ -91,12 +90,11 @@
 
     /* شريط أدوات التنسيق */
     .et3d-toolbar-strip {
-      background: rgba(255, 255, 255, 0.6);
+      background: #f8fafc;
       border-radius: 6px;
       padding: 4px;
       margin: 6px 0;
-      border: 1px solid #FFFFFF;
-      box-shadow: inset 2px 2px 5px rgba(166, 180, 200, 0.5);
+      border: 1px solid #e2e8f0;
       text-align: center;
     }
 
@@ -106,12 +104,12 @@
       height: 34px;
       line-height: 34px;
       text-align: center;
-      background: #E0E5EC;
-      color: #2980b9 !important;
+      background: #FFFFFF;
+      color: #0d9488 !important;
       border-radius: 6px;
       margin: 2px;
-      border: 1px solid #FFFFFF;
-      box-shadow: 2px 2px 4px rgba(166, 180, 200, 0.6);
+      border: 1px solid #cbd5e1;
+      box-shadow: 2px 2px 4px rgba(148, 163, 184, 0.2);
       cursor: pointer;
     }
 
@@ -124,16 +122,13 @@
       border-radius: 6px;
       border: none;
       border-top: 1.5px solid #FFFFFF;
-      background: linear-gradient(180deg, #5dade2 0%, #3498db 50%, #2980b9 100%);
+      background: linear-gradient(180deg, #14b8a6 0%, #0d9488 100%);
       color: #FFFFFF;
       font-size: 13.5px;
       font-weight: bold;
-      box-shadow: 4px 4px 8px rgba(166, 180, 200, 0.6);
+      box-shadow: 3px 3px 8px rgba(13, 148, 136, 0.35);
       cursor: pointer;
       text-align: center;
-    }
-    .et3d-btn-primary:active {
-      box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.35);
     }
 
     .et3d-btn-glass {
@@ -142,12 +137,11 @@
       padding: 8px;
       margin-top: 6px;
       border-radius: 6px;
-      border: 1px solid #FFFFFF;
-      background: linear-gradient(180deg, #ffffff 0%, #e4e9f0 100%);
-      color: #32383e !important;
+      border: 1px solid #cbd5e1;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f4 100%);
+      color: #1e293b !important;
       font-size: 13px;
       font-weight: bold;
-      box-shadow: 4px 4px 8px rgba(166, 180, 200, 0.55);
       text-align: center;
       cursor: pointer;
     }
@@ -194,7 +188,7 @@
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
-  <script src="layout.js?v=3"></script>
+  <script src="layout.js?v=4"></script>
   <script>
     const editId = getParam("id");
     if (!editId) window.location.href = "forum.html";
