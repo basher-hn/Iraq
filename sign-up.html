@@ -27,7 +27,6 @@
       text-align: right;
     }
 
-    /* زر الرجوع العلوي البسيط مثل الصورة */
     .auth-top-nav {
       padding: 6px 0 14px 0;
     }
@@ -45,7 +44,6 @@
       box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
     }
 
-    /* العنوان الكبير الجريء */
     .auth-hero-box {
       padding: 6px 4px 18px 4px;
     }
@@ -63,7 +61,6 @@
       color: #64748b;
     }
 
-    /* حقول الإدخال البيضاء ذات التسمية العلوية المصغرة وعلامة الصح */
     .auth-field-card {
       position: relative;
       background: #FFFFFF;
@@ -72,7 +69,6 @@
       margin: 10px 0;
       border: 1px solid #e2e8f0;
       box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
-      transition: border-color 0.2s ease;
     }
     .auth-field-card:focus-within {
       border-color: #0d9488;
@@ -125,7 +121,6 @@
       cursor: pointer;
     }
 
-    /* رابط لديك حساب بالفعل */
     .auth-switch-row {
       padding: 6px 2px 16px 2px;
       font-size: 12.5px;
@@ -141,7 +136,6 @@
       font-size: 11px;
     }
 
-    /* الزر الرئيسي العريض */
     .auth-submit-btn {
       display: block;
       width: 100%;
@@ -177,9 +171,9 @@
     .auth-alert.err { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
     .auth-alert.ok { background: #ccfbf1; color: #0f766e; border: 1px solid #99f6e4; }
 
-    /* قسم الروابط السريعة بالأسفل */
+    /* أزرار التسجيل السريع عبر Google و Facebook */
     .auth-bottom-zone {
-      margin-top: 30px;
+      margin-top: 26px;
       text-align: center;
     }
     .auth-bottom-hint {
@@ -188,18 +182,23 @@
       color: #64748b;
       margin-bottom: 12px;
     }
-    .auth-quick-tile {
+    .auth-social-btn {
       display: inline-block;
-      width: 68px;
-      height: 52px;
-      line-height: 50px;
+      width: 74px;
+      height: 54px;
+      line-height: 52px;
       margin: 0 6px;
       border-radius: 6px;
       background: #FFFFFF;
       border: 1px solid #e2e8f0;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
-      font-size: 18px;
+      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.06);
+      font-size: 20px;
+      cursor: pointer;
       vertical-align: middle;
+    }
+    .auth-social-btn:active {
+      background: #f8fafc;
+      transform: scale(0.97);
     }
   </style>
 </head>
@@ -246,9 +245,13 @@
   </button>
 
   <div class="auth-bottom-zone">
-    <div class="auth-bottom-hint">أو تصفح أقسام ملتقانا مباشرة</div>
-    <a href="index.html" class="auth-quick-tile" style="color:#0d9488;" title="الرئيسية"><i class="fas fa-home"></i></a>
-    <a href="forum.html" class="auth-quick-tile" style="color:#f59e0b;" title="المنتديات"><i class="fas fa-comments"></i></a>
+    <div class="auth-bottom-hint">أو سجّل مباشرة عبر حسابك</div>
+    <span class="auth-social-btn" onclick="socialSignUp('google')" title="التسجيل بحساب Google" style="color:#ea4335;">
+      <i class="fab fa-google"></i>
+    </span>
+    <span class="auth-social-btn" onclick="socialSignUp('facebook')" title="التسجيل بحساب Facebook" style="color:#1877f2;">
+      <i class="fab fa-facebook-f"></i>
+    </span>
   </div>
 </div>
 
@@ -326,6 +329,37 @@
       showRegAlert("تعذر التسجيل: " + e.message, true);
       btn.disabled = false;
       btn.innerText = "تسجيل الحساب الآن";
+    }
+  }
+
+  async function socialSignUp(providerName) {
+    const provider = (providerName === "google")
+      ? new firebase.auth.GoogleAuthProvider()
+      : new firebase.auth.FacebookAuthProvider();
+
+    try {
+      const res = await auth.signInWithPopup(provider);
+      const u = res.user;
+      const snap = await db.ref("users/" + u.uid).once("value");
+
+      if (!snap.exists()) {
+        await db.ref("users/" + u.uid).set({
+          name: u.displayName || "عضو ملتقانا",
+          email: u.email || "",
+          rank: "عضو",
+          country: "العراق",
+          avatar: u.photoURL || DEFAULT_AVATAR,
+          bio: "عضو جديد في مجتمع ملتقانا!",
+          lastSeen: Date.now()
+        });
+      } else {
+        await db.ref("users/" + u.uid + "/lastSeen").set(Date.now());
+      }
+
+      showRegAlert("تم التسجيل بنجاح! جاري الدخول...", false);
+      setTimeout(() => { window.location.href = "index.html"; }, 700);
+    } catch (e) {
+      showRegAlert("تأكد من تفعيل خدمة " + (providerName === "google" ? "Google" : "Facebook") + " في إعدادات Firebase!", true);
     }
   }
 </script>
