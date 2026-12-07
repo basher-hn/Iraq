@@ -81,21 +81,15 @@ function getUserNameStyle(rank) {
     .f2-pill-brand {
       display: inline-block;
       line-height: 34px;
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 900;
       color: #0f766e !important;
       text-decoration: none;
     }
-    .f2-pill-brand span {
-      display: inline-block;
-      background: linear-gradient(180deg, #14b8a6 0%, #0d9488 100%);
-      color: #FFFFFF !important;
-      font-size: 11px;
-      padding: 2px 7px;
-      border-radius: 6px;
-      margin-right: 6px;
-      vertical-align: middle;
-      line-height: 1.3;
+    .f2-pill-brand i {
+      color: #0d9488;
+      margin-left: 5px;
+      font-size: 17px;
     }
 
     .f2-pill-menu-btn {
@@ -411,7 +405,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       <div class="f2-pill-header">
         <a href="users.html" class="f2-pill-search" title="البحث والأعضاء"><i class="fas fa-magnifying-glass"></i></a>
-        <a href="index.html" class="f2-pill-brand">ملتقانا <span>Four2</span></a>
+        <a href="index.html" class="f2-pill-brand"><i class="fas fa-comments"></i> ملتقانا</a>
         <a href="javascript:void(0)" onclick="toggleSideDrawer()" class="f2-pill-menu-btn" title="القائمة"><i class="fas fa-bars"></i></a>
         <div style="clear:both;"></div>
       </div>
@@ -448,7 +442,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <a href="online.html">المتواجدون</a> |
           <a href="users.html">الأعضاء</a>
         </div>
-        <div style="margin-top:4px;">ملتقانا • Multaqana © 2026</div>
+        <div style="margin-top:4px;">ملتقانا © 2026</div>
       </div>
     `;
   }
