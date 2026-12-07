@@ -2,28 +2,49 @@
 <html lang="ar">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>معرض الصور 3D • Four2</title>
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>معرض الصور 3D • ملتقانا</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
-    /* صندوق رفع الصور العالمي */
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at 20% 0%, #ffffff 0%, #f4f7f5 50%, #e7efec 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    .wrapper { width: 100%; max-width: 480px; margin: 0 auto; padding-bottom: 84px; }
+
+    /* صندوق رفع الصور السحابي */
     .bashir-upload-box {
       margin: 6px;
-      background: #E0E5EC;
+      padding: 8px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(244, 247, 245, 0.98) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-radius: 6px;
-      box-shadow: 6px 6px 14px #B8BFC9, -6px -6px 14px #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-top: 1.5px solid #FFFFFF;
+      border-left: 1.5px solid #FFFFFF;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1.5px solid #cbd5e1;
+      box-shadow: 5px 5px 14px rgba(148, 163, 184, 0.22), -4px -4px 10px #FFFFFF;
       overflow: hidden;
     }
 
     .bashir-upload-head {
-      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
-      color: #ffffff;
+      background: linear-gradient(180deg, #14b8a6 0%, #0f766e 100%);
+      color: #FFFFFF;
       padding: 8px;
+      border-radius: 6px;
       font-size: 13px;
       font-weight: bold;
       text-align: center;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      border-top: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 3px 8px rgba(13, 148, 136, 0.28);
+      margin-bottom: 6px;
     }
 
     .bashir-upload-head i {
@@ -31,79 +52,75 @@
     }
 
     .bashir-upload-body {
-      padding: 8px;
+      padding: 2px;
       text-align: right;
     }
 
-    /* منطقة السحب والإفلات مثل السيرفرات العالمية */
+    /* منطقة السحب والإفلات */
     .pro-dropzone {
       position: relative;
-      margin: 6px;
+      margin: 6px 0;
       padding: 16px 8px;
       border-radius: 6px;
-      background: #E0E5EC;
-      border: 2px dashed #95a5a6;
-      box-shadow: inset 4px 4px 9px #B8BFC9, inset -4px -4px 9px #FFFFFF;
+      background: #f1f5f4;
+      border: 2px dashed #94a3b8;
+      box-shadow: inset 2px 2px 5px rgba(148, 163, 184, 0.25);
       text-align: center;
       cursor: pointer;
-      transition: all 0.25s ease;
     }
 
     .pro-dropzone:hover,
     .pro-dropzone.dragover {
-      border-color: #3498db;
-      background: #dce6f2;
-      box-shadow: inset 3px 3px 8px #aeb9c7, inset -3px -3px 8px #FFFFFF, 0 0 12px rgba(52, 152, 219, 0.25);
+      border-color: #0d9488;
+      background: #ccfbf1;
     }
 
     .dropzone-icon-circle {
       display: inline-block;
-      width: 48px;
-      height: 48px;
-      line-height: 48px;
-      border-radius: 50%;
-      background: linear-gradient(145deg, #3498db, #2980b9);
-      color: #ffffff;
+      width: 46px;
+      height: 46px;
+      line-height: 46px;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #14b8a6, #0d9488);
+      color: #FFFFFF;
       font-size: 20px;
       margin-bottom: 6px;
-      box-shadow: 4px 4px 10px #B8BFC9, -4px -4px 10px #FFFFFF, inset 0 1px 1px rgba(255,255,255,0.5);
+      box-shadow: 0 3px 8px rgba(13, 148, 136, 0.3);
     }
 
     .dropzone-title {
       font-size: 13px;
       font-weight: bold;
-      color: #2c3e50;
+      color: #1e293b;
       margin: 4px 0;
     }
 
     .dropzone-sub {
       font-size: 11px;
-      color: #5d6d7e;
+      color: #64748b;
     }
 
     /* صندوق المعاينة الفورية قبل الرفع */
     .preview-stage {
       display: none;
-      margin: 6px;
+      margin: 6px 0;
       padding: 8px;
       border-radius: 6px;
-      background: linear-gradient(145deg, #e6ebf2, #d6dde7);
-      border: 1px solid #FFFFFF;
-      box-shadow: 4px 4px 10px #B8BFC9, -4px -4px 10px #FFFFFF;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
       text-align: right;
       position: relative;
     }
 
     .preview-thumb-box {
       display: inline-block;
-      width: 68px;
-      height: 68px;
+      width: 66px;
+      height: 66px;
       border-radius: 6px;
       overflow: hidden;
       vertical-align: middle;
-      border: 2px solid #FFFFFF;
-      box-shadow: 3px 3px 7px #B8BFC9;
-      background: #cbd5e1;
+      border: 2px solid #0d9488;
+      background: #e2e8f0;
       float: right;
       margin-left: 10px;
     }
@@ -123,7 +140,7 @@
     .preview-filename {
       font-size: 12px;
       font-weight: bold;
-      color: #2c3e50;
+      color: #1e293b;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -133,8 +150,8 @@
 
     .preview-badge {
       display: inline-block;
-      background: #3498db;
-      color: #fff;
+      background: #0d9488;
+      color: #FFFFFF;
       font-size: 10px;
       font-weight: bold;
       padding: 2px 7px;
@@ -144,7 +161,7 @@
 
     .preview-ready-txt {
       font-size: 11px;
-      color: #27ae60;
+      color: #16a34a;
       font-weight: bold;
     }
 
@@ -157,13 +174,12 @@
       line-height: 22px;
       text-align: center;
       border-radius: 6px;
-      background: #E0E5EC;
-      color: #e74c3c;
+      background: #fef2f2;
+      color: #dc2626;
       font-weight: bold;
       font-size: 13px;
       cursor: pointer;
-      border: 1px solid #fff;
-      box-shadow: 2px 2px 5px #B8BFC9, -2px -2px 5px #FFFFFF;
+      border: 1px solid #fecaca;
     }
 
     .clear-fix {
@@ -172,47 +188,49 @@
 
     /* حقل عنوان الصورة */
     .neo-input {
-      width: 96%;
+      width: 100%;
       box-sizing: border-box;
-      margin: 6px auto;
+      margin: 6px 0;
       display: block;
       padding: 8px;
       border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.7);
-      background: #E0E5EC;
-      color: #2c3e50;
+      border: 1px solid #cbd5e1;
+      background: #f1f5f4;
+      color: #1e293b;
       font-size: 13px;
+      font-weight: bold;
+      font-family: inherit;
       text-align: right;
-      box-shadow: inset 3px 3px 7px #B8BFC9, inset -3px -3px 7px #FFFFFF;
+      unicode-bidi: plaintext;
+      box-shadow: inset 2px 2px 5px rgba(148, 163, 184, 0.25);
       outline: none;
     }
 
     .neo-input:focus {
-      border-color: #3498db;
+      border-color: #0d9488;
     }
 
-    /* شريط التقدم (Seek Bar) الاحترافي */
+    /* شريط التقدم (Seek Bar) */
     .seekbar-container {
       display: none;
-      margin: 8px 6px;
+      margin: 6px 0;
       padding: 8px;
       border-radius: 6px;
-      background: #E0E5EC;
-      border: 1px solid #FFFFFF;
-      box-shadow: 4px 4px 10px #B8BFC9, -4px -4px 10px #FFFFFF;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
     }
 
     .seekbar-info {
       font-size: 11px;
       font-weight: bold;
-      color: #2c3e50;
+      color: #1e293b;
       margin-bottom: 6px;
       text-align: right;
     }
 
     .seekbar-percent {
       float: left;
-      color: #3498db;
+      color: #0d9488;
       font-weight: bold;
     }
 
@@ -220,8 +238,7 @@
       width: 100%;
       height: 14px;
       border-radius: 6px;
-      background: #E0E5EC;
-      box-shadow: inset 3px 3px 6px #B8BFC9, inset -3px -3px 6px #FFFFFF;
+      background: #e2e8f0;
       overflow: hidden;
       padding: 2px;
       box-sizing: border-box;
@@ -231,11 +248,10 @@
       width: 0%;
       height: 100%;
       border-radius: 6px;
-      background: linear-gradient(90deg, #3498db, #5dade2, #2980b9);
+      background: linear-gradient(90deg, #0d9488, #14b8a6, #0f766e);
       background-size: 200% 100%;
       animation: glassFlow 1.5s linear infinite;
       transition: width 0.35s ease;
-      box-shadow: 0 0 8px rgba(52, 152, 219, 0.6), inset 0 1px 0 rgba(255,255,255,0.6);
     }
 
     @keyframes glassFlow {
@@ -243,21 +259,20 @@
       100% { background-position: -100% 0; }
     }
 
-    /* زر الرفع الملكي */
+    /* زر الرفع */
     .neo-upload-btn {
-      width: 96%;
+      width: 100%;
       display: block;
-      margin: 8px auto 6px auto;
+      margin: 6px 0 2px 0;
       padding: 8px;
       border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.5);
-      background: linear-gradient(145deg, #3498db, #2980b9);
-      color: #ffffff;
-      font-size: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      background: linear-gradient(180deg, #14b8a6 0%, #0d9488 100%);
+      color: #FFFFFF;
+      font-size: 13.5px;
       font-weight: bold;
       cursor: pointer;
-      box-shadow: 4px 4px 10px #B8BFC9, -4px -4px 10px #FFFFFF, inset 0 1px 1px rgba(255,255,255,0.45);
-      transition: all 0.2s ease;
+      box-shadow: 3px 3px 8px rgba(13, 148, 136, 0.32);
     }
 
     .neo-upload-btn:disabled {
@@ -265,13 +280,9 @@
       cursor: not-allowed;
     }
 
-    .neo-upload-btn:active:not(:disabled) {
-      box-shadow: inset 3px 3px 6px #1f6391, inset -3px -3px 6px #3ca4e8;
-    }
-
     #picStatusNote {
       padding: 8px;
-      margin: 6px;
+      margin: 6px 0 0 0;
       border-radius: 6px;
       font-size: 12px;
       font-weight: bold;
@@ -284,42 +295,41 @@
       margin: 6px;
       padding: 8px;
       border-radius: 6px;
-      background: #E0E5EC;
-      color: #2c3e50;
+      background: #FFFFFF;
+      color: #0f766e;
       font-size: 13px;
       font-weight: bold;
       text-align: center;
-      border: 1px solid #FFFFFF;
-      box-shadow: 4px 4px 10px #B8BFC9, -4px -4px 10px #FFFFFF;
+      border: 1px solid #e2e8f0;
+      box-shadow: 4px 4px 10px rgba(148, 163, 184, 0.18);
     }
 
     .gallery-banner span.count-pill {
-      background: #3498db;
-      color: #fff;
+      background: linear-gradient(180deg, #fbbf24, #f59e0b);
+      color: #FFFFFF;
       padding: 2px 8px;
       border-radius: 6px;
       font-size: 11px;
       margin: 0 4px;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.4);
     }
 
     /* حاوية المعرض الرئيسية */
     .bashir-gallery-wrap {
       margin: 6px;
       padding: 8px 4px;
-      background: #E0E5EC;
+      background: rgba(235, 241, 239, 0.85);
       border-radius: 6px;
-      box-shadow: inset 4px 4px 10px #B8BFC9, inset -4px -4px 10px #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.7);
+      border: 1.5px solid #FFFFFF;
+      box-shadow: inset 3px 3px 7px rgba(148, 163, 184, 0.25);
       text-align: center;
     }
 
     /* شبكة متناسقة (بطاقتين بالصف) */
     .card-slot {
       display: inline-block;
-      width: 46%;
-      max-width: 210px;
-      margin: 6px 1.2%;
+      width: 46.5%;
+      max-width: 215px;
+      margin: 6px 1%;
       vertical-align: top;
     }
 
@@ -353,9 +363,9 @@
       padding: 8px;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      background: #E0E5EC;
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 5px 5px 12px #B8BFC9, -5px -5px 12px #FFFFFF;
+      background: #FFFFFF;
+      border: 1px solid #cbd5e1;
+      box-shadow: 4px 4px 10px rgba(148, 163, 184, 0.22);
     }
 
     /* الوجه الأمامي */
@@ -365,8 +375,7 @@
       height: 100%;
       border-radius: 6px;
       overflow: hidden;
-      background: #cbd5e1;
-      box-shadow: inset 2px 2px 5px rgba(0,0,0,0.15);
+      background: #e2e8f0;
     }
 
     .front-side .photo-frame img {
@@ -383,7 +392,7 @@
       left: 0;
       width: 100%;
       height: 45%;
-      background: linear-gradient(180deg, rgba(255,255,255,0.32) 0%, rgba(255,255,255,0) 100%);
+      background: linear-gradient(180deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0) 100%);
       pointer-events: none;
     }
 
@@ -391,16 +400,13 @@
       position: absolute;
       top: 6px;
       left: 6px;
-      background: rgba(224, 229, 236, 0.85);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      color: #2980b9;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #cbd5e1;
+      color: #0f766e;
       font-size: 10px;
       font-weight: bold;
       padding: 2px 7px;
       border-radius: 6px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
     }
 
     .flip-hint-icon {
@@ -412,10 +418,10 @@
       line-height: 24px;
       text-align: center;
       border-radius: 6px;
-      background: rgba(52, 152, 219, 0.88);
-      color: #fff;
+      background: #0d9488;
+      color: #FFFFFF;
       font-size: 11px;
-      border: 1px solid rgba(255,255,255,0.6);
+      border: 1px solid rgba(255,255,255,0.7);
     }
 
     .front-glass-caption {
@@ -425,8 +431,8 @@
       width: 100%;
       box-sizing: border-box;
       padding: 6px 8px;
-      background: linear-gradient(0deg, rgba(20, 30, 40, 0.78) 0%, rgba(20, 30, 40, 0.25) 75%, transparent 100%);
-      color: #ffffff;
+      background: linear-gradient(0deg, rgba(15, 23, 42, 0.84) 0%, rgba(15, 23, 42, 0.25) 75%, transparent 100%);
+      color: #FFFFFF;
       font-size: 11px;
       font-weight: bold;
       text-align: right;
@@ -438,12 +444,12 @@
     /* الوجه الخلفي */
     .back-side {
       transform: rotateY(180deg);
-      background: linear-gradient(145deg, #e6ebf2, #d5dce6);
+      background: linear-gradient(145deg, #ffffff, #f1f5f4);
     }
 
     .back-top-bar {
-      background: linear-gradient(145deg, #3498db, #2980b9);
-      color: #fff;
+      background: linear-gradient(180deg, #14b8a6, #0f766e);
+      color: #FFFFFF;
       padding: 6px 8px;
       border-radius: 6px;
       font-size: 11px;
@@ -453,19 +459,18 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      box-shadow: 2px 2px 6px #B8BFC9, inset 0 1px 0 rgba(255,255,255,0.4);
     }
 
     .info-pill {
-      background: #E0E5EC;
+      background: #f1f5f4;
       margin: 6px 0;
       padding: 7px 8px;
       border-radius: 6px;
       font-size: 11px;
-      color: #34495e;
+      color: #334155;
       font-weight: bold;
       text-align: right;
-      box-shadow: inset 3px 3px 6px #B8BFC9, inset -3px -3px 6px #FFFFFF;
+      border: 1px solid #e2e8f0;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -473,7 +478,7 @@
 
     .info-pill i {
       float: left;
-      color: #3498db;
+      color: #0d9488;
       margin-top: 2px;
     }
 
@@ -492,24 +497,19 @@
       font-size: 15px;
       text-align: center;
       text-decoration: none;
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      transition: transform 0.15s ease;
-    }
-
-    .neo-action-btn:active {
-      transform: scale(0.94);
+      border: 1px solid #cbd5e1;
     }
 
     .btn-dl-royal {
-      background: linear-gradient(145deg, #3498db, #2980b9);
-      color: #ffffff !important;
-      box-shadow: 4px 4px 8px #B8BFC9, -3px -3px 8px #FFFFFF;
+      background: linear-gradient(180deg, #14b8a6, #0d9488);
+      color: #FFFFFF !important;
+      border-color: #0d9488;
     }
 
     .btn-del-royal {
-      background: #E0E5EC;
-      color: #e74c3c !important;
-      box-shadow: 4px 4px 8px #B8BFC9, -4px -4px 8px #FFFFFF;
+      background: #fef2f2;
+      color: #dc2626 !important;
+      border-color: #fecaca;
     }
   </style>
 </head>
@@ -517,10 +517,10 @@
   <div class="wrapper">
     <div id="site-header"></div>
 
-    <!-- منفذ الرفع العالمي -->
+    <!-- منفذ الرفع السحابي -->
     <div class="bashir-upload-box">
       <div class="bashir-upload-head">
-        مركز رفع الصور السحابي <i class="fas fa-cloud-upload-alt"></i>
+        مركز رفع الصور في ملتقانا <i class="fas fa-cloud-upload-alt"></i>
       </div>
       <div class="bashir-upload-body">
         <input type="file" id="picFile" accept="image/*" style="display:none;" onchange="handleFileSelect(this.files[0])" />
@@ -551,7 +551,7 @@
         <div class="seekbar-container" id="seekBarBox">
           <div class="seekbar-info">
             <span class="seekbar-percent" id="seekPercent">0%</span>
-            <span id="seekStatusText"><i class="fas fa-sync fa-spin" style="color:#3498db;"></i> جاري الاتصال بالسيرفر...</span>
+            <span id="seekStatusText"><i class="fas fa-sync fa-spin" style="color:#0d9488;"></i> جاري الاتصال بالسيرفر...</span>
           </div>
           <div class="seekbar-track">
             <div class="seekbar-fill" id="seekFill"></div>
@@ -566,16 +566,16 @@
       </div>
     </div>
 
-    <!-- شريط المعرض -->
+    <!-- شريط عنوان المعرض -->
     <div class="gallery-banner">
-      <i class="fas fa-images" style="color:#3498db;"></i>
-      معرض الصور <span class="count-pill" id="picsTotalCount">0</span>
-      <span style="font-size:11px; color:#5d6d7e;">• المس الصورة لقلبها 3D</span>
+      <i class="fas fa-images" style="color:#0d9488;"></i>
+      معرض صور ملتقانا <span class="count-pill" id="picsTotalCount">0</span>
+      <span style="font-size:11px; color:#64748b;">• المس الصورة لقلبها 3D</span>
     </div>
 
     <!-- شبكة البطاقات -->
     <div class="bashir-gallery-wrap" id="cardsGrid">
-      <div style="padding:12px; color:#455a64; font-weight:bold;">جاري تحميل البطاقات...</div>
+      <div style="padding:12px; color:#64748b; font-weight:bold;">جاري تحميل البطاقات...</div>
     </div>
 
     <div id="site-footer"></div>
@@ -584,7 +584,7 @@
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
-  <script src="layout.js?v=2"></script>
+  <script src="layout.js?v=4"></script>
   <script>
     let currentUserUid = null;
     let currentUserName = "عضو";
@@ -592,7 +592,6 @@
     let selectedFileObj = null;
     let progressTimer = null;
 
-    // التحقق الحصري للمؤسس فقط (بشير)
     function isOnlyFounder(uid) {
       if (!uid) return false;
       if (typeof isSuperAdmin === "function") return isSuperAdmin(uid);
@@ -685,7 +684,7 @@
     async function directUploadPic() {
       const user = auth.currentUser;
       if (!user) {
-        setNote("يجب تسجيل الدخول أولاً حتى تكدر ترفع صور!", true);
+        setNote("يجب تسجيل الدخول أولاً حتى تتمكن من رفع الصور!", true);
         return;
       }
 
@@ -703,13 +702,13 @@
       document.getElementById("picStatusNote").style.display = "none";
 
       let currentProgress = 8;
-      updateSeekBar(currentProgress, '<i class="fas fa-cog fa-spin" style="color:#3498db;"></i> جاري تهيئة الصورة...');
+      updateSeekBar(currentProgress, '<i class="fas fa-cog fa-spin" style="color:#0d9488;"></i> جاري تهيئة الصورة...');
 
       progressTimer = setInterval(() => {
         if (currentProgress < 82) {
           currentProgress += Math.floor(Math.random() * 9) + 4;
           if (currentProgress > 82) currentProgress = 82;
-          updateSeekBar(currentProgress, '<i class="fas fa-cloud-upload-alt" style="color:#3498db;"></i> جاري الرفع إلى السيرفر...');
+          updateSeekBar(currentProgress, '<i class="fas fa-cloud-upload-alt" style="color:#0d9488;"></i> جاري الرفع إلى السيرفر...');
         }
       }, 350);
 
@@ -717,7 +716,7 @@
         const directImgUrl = await uploadToImgBB(file);
         clearInterval(progressTimer);
 
-        updateSeekBar(92, '<i class="fas fa-database" style="color:#3498db;"></i> جاري تثبيت الصورة بالمعرض...');
+        updateSeekBar(92, '<i class="fas fa-database" style="color:#0d9488;"></i> جاري تثبيت الصورة بالمعرض...');
 
         const sizeKB = Math.round(file.size / 1024) + " KB";
         const ext = file.name.split(".").pop().toUpperCase();
@@ -733,14 +732,14 @@
           views: 0
         });
 
-        updateSeekBar(100, '<i class="fas fa-check-circle" style="color:#27ae60;"></i> اكتمل الرفع بنجاح!');
+        updateSeekBar(100, '<i class="fas fa-check-circle" style="color:#16a34a;"></i> اكتمل الرفع بنجاح!');
 
         setTimeout(() => {
           document.getElementById("seekBarBox").style.display = "none";
           document.getElementById("seekFill").style.width = "0%";
           document.getElementById("picName").value = "";
           clearSelectedFile();
-          setNote("تم رفع ونشر صورتك في المعرض بنجاح!", false);
+          setNote("تم رفع ونشر صورتك في معرض ملتقانا بنجاح!", false);
         }, 900);
 
       } catch (err) {
@@ -755,7 +754,7 @@
 
     function delPic(e, key) {
       e.stopPropagation();
-      if (confirm("ضلعي، متأكد من حذف هذه الصورة نهائياً من المعرض؟")) {
+      if (confirm("هل أنت متأكد من حذف هذه الصورة نهائياً من المعرض؟")) {
         db.ref("pics/" + key).remove().then(() => {
           if (typeof showMsg === "function") showMsg("تم حذف الصورة بنجاح!");
         }).catch((err) => {
@@ -785,7 +784,7 @@
       grid.innerHTML = "";
 
       if (!cachedPicsList.length) {
-        grid.innerHTML = `<div style="padding:12px; color:#5d6d7e;">لا توجد صور مرفوعة بعد</div>`;
+        grid.innerHTML = `<div style="padding:12px; color:#64748b;">لا توجد صور مرفوعة بعد</div>`;
         return;
       }
 
@@ -794,7 +793,6 @@
 
       cachedPicsList.forEach((p) => {
         const imgSrc = extractImgUrl(p);
-        // يحق للمؤسس حذف أي صورة بالموقع، وللعضو حذف صوره الخاصة فقط
         const canDel = activeUid && (founderAccess || activeUid === p.uid);
         const safeTitle = p.title || "صورة مميزة";
 
@@ -816,7 +814,7 @@
                 <!-- الوجه الخلفي -->
                 <div class="card-side back-side">
                   <div class="back-top-bar">${safeTitle}</div>
-                  <div class="info-pill"><i class="fas fa-user"></i> ${p.author || "بشير"}</div>
+                  <div class="info-pill"><i class="fas fa-user"></i> ${p.author || "عضو"}</div>
                   <div class="info-pill"><i class="fas fa-calendar-alt"></i> ${p.date || "اليوم"}</div>
                   <div class="info-pill"><i class="fas fa-file-image"></i> ${p.format || "JPG"} • ${p.size || ""}</div>
 
@@ -845,7 +843,7 @@
       renderGalleryCards();
     }, (err) => {
       document.getElementById("cardsGrid").innerHTML =
-        `<div style="padding:12px; color:#b91c1c;">خطأ في تحميل الصور: ${err.message}</div>`;
+        `<div style="padding:12px; color:#dc2626;">خطأ في تحميل الصور: ${err.message}</div>`;
     });
   </script>
 </body>
