@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>صور العضو • Four2</title>
+  <title>صور العضو • ملتقانا</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
       padding: 0;
-      background: radial-gradient(circle at center, #e6eef4 0%, #d1dbe5 100%);
+      background: radial-gradient(circle at 20% 0%, #ffffff 0%, #f4f7f5 50%, #e7efec 100%);
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      color: #32383e;
+      color: #1e293b;
       overflow-x: hidden;
     }
     a { text-decoration: none; color: inherit; }
@@ -24,21 +24,21 @@
       max-width: 480px;
       margin: 0 auto;
       min-height: 100vh;
-      padding-bottom: 24px;
+      padding-bottom: 84px;
     }
 
     /* الهيدر العلوي */
     .upics-header {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.78) 0%, rgba(224, 229, 236, 0.94) 100%);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(241, 245, 243, 0.96) 100%);
       backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
       border-top: 1.5px solid #FFFFFF;
       border-left: 1.5px solid #FFFFFF;
-      border-right: 1px solid #B8BFC9;
-      border-bottom: 1.5px solid #B8BFC9;
-      box-shadow: 6px 6px 14px rgba(166, 180, 200, 0.55), -6px -6px 14px #FFFFFF;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1.5px solid #cbd5e1;
+      box-shadow: 4px 4px 12px rgba(15, 23, 42, 0.06), -4px -4px 12px #FFFFFF;
       position: sticky;
       top: 6px;
       z-index: 100;
@@ -46,67 +46,64 @@
     }
     .upics-back-btn {
       float: right;
-      width: 36px;
-      height: 36px;
-      line-height: 36px;
+      width: 34px;
+      height: 34px;
+      line-height: 34px;
       text-align: center;
-      border-radius: 50%;
-      background: #E0E5EC;
-      color: #2980b9;
+      border-radius: 6px;
+      background: #f1f5f4;
+      color: #0d9488;
       margin-left: 10px;
-      border: 1.5px solid #FFFFFF;
-      box-shadow: 3px 3px 6px rgba(166, 180, 200, 0.5), -3px -3px 6px #FFFFFF;
+      border: 1px solid #FFFFFF;
       cursor: pointer;
     }
     .upics-home-btn {
       float: left;
-      background: linear-gradient(180deg, #5dade2 0%, #2980b9 100%);
+      background: linear-gradient(180deg, #14b8a6 0%, #0d9488 100%);
       color: #FFFFFF !important;
       padding: 6px 12px;
       border-radius: 6px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: bold;
-      margin-top: 2px;
-      border-top: 1px solid #FFFFFF;
-      box-shadow: 3px 3px 6px rgba(166, 180, 200, 0.5);
+      margin-top: 1px;
     }
 
     /* البطاقة الزجاجية */
     .upics-panel {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.74) 0%, rgba(224, 229, 236, 0.92) 100%);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(244, 247, 245, 0.98) 100%);
       backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
       border-top: 1.5px solid #FFFFFF;
       border-left: 1.5px solid #FFFFFF;
-      border-right: 1px solid #B8BFC9;
-      border-bottom: 1.5px solid #B8BFC9;
-      box-shadow: 7px 7px 15px rgba(166, 180, 200, 0.6), -7px -7px 15px #FFFFFF;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1.5px solid #cbd5e1;
+      box-shadow: 5px 5px 14px rgba(148, 163, 184, 0.22), -4px -4px 10px #FFFFFF;
       text-align: right;
     }
 
     .upics-title-row {
       padding-bottom: 6px;
       margin-bottom: 8px;
-      border-bottom: 1px solid rgba(184, 191, 201, 0.45);
-      font-size: 15px;
+      border-bottom: 1px dashed #cbd5e1;
+      font-size: 14.5px;
       font-weight: 800;
-      color: #2980b9;
+      color: #0f766e;
     }
     .upics-title-row i {
       float: right;
       margin-left: 7px;
-      line-height: 21px;
+      line-height: 20px;
+      color: #0d9488;
     }
     .upics-badge {
       float: left;
-      background: linear-gradient(180deg, #5dade2, #2980b9);
+      background: linear-gradient(180deg, #fbbf24, #f59e0b);
       color: #FFFFFF;
-      font-size: 12px;
-      padding: 2px 10px;
+      font-size: 11.5px;
+      padding: 2px 9px;
       border-radius: 6px;
-      border-top: 1px solid #FFFFFF;
     }
 
     /* شبكة الصور */
@@ -118,11 +115,11 @@
       display: inline-block;
       width: 48%;
       margin: 1%;
-      background: rgba(255, 255, 255, 0.8);
+      background: #FFFFFF;
       border-radius: 6px;
       padding: 6px;
-      border: 1.5px solid #FFFFFF;
-      box-shadow: 4px 4px 10px rgba(166, 180, 200, 0.55), -3px -3px 7px #FFFFFF;
+      border: 1px solid #e2e8f0;
+      box-shadow: 3px 3px 8px rgba(148, 163, 184, 0.18);
       vertical-align: top;
       text-align: right;
     }
@@ -132,13 +129,13 @@
       border-radius: 6px;
       background-size: cover;
       background-position: center;
-      border: 1px solid #FFFFFF;
+      border: 1px solid #f1f5f4;
       cursor: pointer;
     }
     .upics-caption {
       font-size: 12px;
       font-weight: bold;
-      color: #32383e;
+      color: #1e293b;
       margin-top: 6px;
       white-space: nowrap;
       overflow: hidden;
@@ -148,12 +145,12 @@
     .upics-actions {
       margin-top: 6px;
       padding-top: 5px;
-      border-top: 1px solid rgba(184, 191, 201, 0.4);
+      border-top: 1px dashed #cbd5e1;
       font-size: 11.5px;
     }
     .upics-view-link {
       float: right;
-      color: #2980b9;
+      color: #0d9488;
       font-weight: bold;
     }
     .upics-view-link i {
@@ -163,7 +160,7 @@
     }
     .upics-del-btn {
       float: left;
-      color: #e74c3c;
+      color: #dc2626;
       font-weight: bold;
       cursor: pointer;
     }
@@ -171,15 +168,14 @@
     .upics-add-btn {
       display: block;
       text-align: center;
-      background: linear-gradient(180deg, #5dade2 0%, #2980b9 100%);
+      background: linear-gradient(180deg, #14b8a6 0%, #0d9488 100%);
       color: #FFFFFF !important;
       padding: 8px;
       margin: 6px 0;
       border-radius: 6px;
       font-size: 13px;
       font-weight: bold;
-      border-top: 1.5px solid #FFFFFF;
-      box-shadow: 4px 4px 8px rgba(166, 180, 200, 0.6);
+      box-shadow: 3px 3px 8px rgba(13, 148, 136, 0.3);
     }
 
     .zoom-active {
@@ -201,8 +197,8 @@
 <div class="upics-shell">
   <div class="upics-header">
     <a id="backToProfBtn" href="profile.html" class="upics-back-btn"><i class="fas fa-arrow-right"></i></a>
-    <b id="headerOwnerName" style="font-size: 16px; line-height: 36px; color: #2980b9;">صور العضو</b>
-    <a href="index.html" class="upics-home-btn">الرئيسية</a>
+    <b id="headerOwnerName" style="font-size: 15.5px; line-height: 34px; color: #0f766e;">صور العضو</b>
+    <a href="index.html" class="upics-home-btn">ملتقانا</a>
     <div class="clear"></div>
   </div>
 
@@ -219,7 +215,7 @@
     </a>
 
     <div id="userPicsGrid" class="upics-grid">
-      <div style="text-align: center; font-size: 13px; color: #5a7d9a; padding: 12px;">جاري تحميل الصور...</div>
+      <div style="text-align: center; font-size: 13px; color: #64748b; padding: 12px;">جاري تحميل الصور...</div>
     </div>
   </div>
 </div>
@@ -276,7 +272,7 @@
         const grid = document.getElementById("userPicsGrid");
 
         if (!arr.length) {
-          grid.innerHTML = `<div style="text-align: center; font-size: 13px; color: #5a7d9a; padding: 14px;">لا توجد صور مرفوعة لهذا العضو بعد.</div>`;
+          grid.innerHTML = `<div style="text-align: center; font-size: 13px; color: #64748b; padding: 14px;">لا توجد صور مرفوعة لهذا العضو بعد.</div>`;
           return;
         }
 
