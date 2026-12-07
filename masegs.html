@@ -2,150 +2,28 @@
 <html lang="ar">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>الرسائل الخاصة • Four2</title>
-  <style>
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
-      margin: 0;
-      padding: 0;
-      background: radial-gradient(circle at center, #e6eef4 0%, #d1dbe5 100%);
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      color: #32383e;
-      overflow-x: hidden;
-    }
-    a { text-decoration: none; color: inherit; }
-    .clear { clear: both; }
-    .hidden { display: none !important; }
-    .wrapper {
-      width: 100%;
-      max-width: 480px;
-      margin: 0 auto;
-      min-height: 100vh;
-      padding-bottom: 24px;
-    }
-
-    .msg-panel {
-      margin: 6px;
-      padding: 8px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.8), rgba(224, 229, 236, 0.95));
-      border-radius: 6px;
-      border: 1px solid #FFFFFF;
-      box-shadow: 6px 6px 14px rgba(166, 180, 200, 0.55), -6px -6px 14px #FFFFFF;
-      text-align: right;
-    }
-
-    .msg-head-bar {
-      background: linear-gradient(135deg, #3498db, #2980b9);
-      color: #ffffff;
-      padding: 8px;
-      border-radius: 6px;
-      font-size: 13.5px;
-      font-weight: bold;
-      margin-bottom: 8px;
-    }
-
-    .conv-row {
-      background: #E0E5EC;
-      margin: 6px 0;
-      padding: 8px;
-      border-radius: 6px;
-      border: 1px solid #FFFFFF;
-      box-shadow: 3px 3px 7px #B8BFC9, -3px -3px 7px #FFFFFF;
-      display: block;
-    }
-
-    .pm-stage {
-      background: #E0E5EC;
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px 0;
-      max-height: 360px;
-      overflow-y: auto;
-      box-shadow: inset 3px 3px 7px #B8BFC9, inset -3px -3px 7px #FFFFFF;
-    }
-
-    .pm-row { margin: 6px 0; }
-    .pm-mine {
-      float: right;
-      max-width: 78%;
-      background: linear-gradient(145deg, #3498db, #2980b9);
-      color: #ffffff;
-      padding: 8px;
-      border-radius: 6px;
-      font-size: 13px;
-      box-shadow: 3px 3px 7px #B8BFC9;
-      word-wrap: break-word;
-      unicode-bidi: plaintext;
-    }
-    .pm-other {
-      float: left;
-      max-width: 78%;
-      background: #ffffff;
-      color: #32383e;
-      padding: 8px;
-      border-radius: 6px;
-      font-size: 13px;
-      border: 1px solid #d5dde7;
-      box-shadow: 3px 3px 7px #B8BFC9;
-      word-wrap: break-word;
-      unicode-bidi: plaintext;
-    }
-
-    .pm-inp {
-      width: calc(100% - 72px);
-      padding: 8px;
-      border-radius: 6px;
-      border: 1px solid #FFFFFF;
-      background: #E0E5EC;
-      font-size: 13px;
-      text-align: right;
-      unicode-bidi: plaintext;
-      box-shadow: inset 3px 3px 6px #B8BFC9, inset -3px -3px 6px #FFFFFF;
-      outline: none;
-    }
-
-    .pm-send {
-      float: left;
-      width: 66px;
-      padding: 8px 0;
-      border-radius: 6px;
-      border: 1px solid #FFFFFF;
-      background: linear-gradient(145deg, #3498db, #2980b9);
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
   <div class="wrapper">
     <div id="site-header"></div>
 
-    <!-- قائمة المحادثات -->
-    <div id="inboxPanel" class="msg-panel">
-      <div class="msg-head-bar"><i class="fas fa-envelope"></i> الرسائل الخاصة</div>
-      <div id="inboxList">
-        <div style="text-align:center; padding:12px; color:#5a7d9a;">جاري تحميل المحادثات...</div>
-      </div>
+    <div class="bar-title"><i class="fas fa-envelope"></i> إرسال رسالة خاصة</div>
+    <div class="glass-box">
+      <label><b>إلى العضو:</b></label>
+      <select id="toUserSelect" class="w-input">
+        <option value="">-- اختر العضو --</option>
+      </select>
+      <label><b>نص الرسالة:</b></label>
+      <textarea id="pmBody" class="w-textarea" placeholder="اكتب رسالتك الخاصة هنا..."></textarea>
+      <button type="button" class="w-btn" onclick="sendPmNow()">إرسال الرسالة <i class="fas fa-paper-plane"></i></button>
     </div>
 
-    <!-- نافذة المحادثة المباشرة -->
-    <div id="chatRoomPanel" class="msg-panel hidden">
-      <div class="msg-head-bar">
-        <span id="partnerTitle">محادثة خاصة</span>
-        <a href="masegs.html" style="float:left; color:#fff; font-size:11.5px;">الرجوع »</a>
-        <div class="clear"></div>
-      </div>
-
-      <div id="pmMessagesStage" class="pm-stage"></div>
-
-      <div style="margin-top:6px;">
-        <button type="button" class="pm-send" onclick="sendPrivateMsg()">إرسال</button>
-        <input type="text" id="pmInput" class="pm-inp" placeholder="اكتب رسالتك الخاصة..." />
-        <div class="clear"></div>
-      </div>
+    <div class="bar-title"><i class="fas fa-inbox"></i> صندوق الرسائل</div>
+    <div id="pmInboxList">
+      <div class="glass-box" style="text-align:center;">جاري تحميل الرسائل...</div>
     </div>
 
     <div id="site-footer"></div>
@@ -154,120 +32,99 @@
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
-  <script src="layout.js?v=3"></script>
+  <script src="layout.js?v=2"></script>
   <script>
-    const targetUid = getParam("uid");
+    const targetTo = getParam("to");
+    let meObj = null;
     let usersDir = {};
 
-    db.ref("users").on("value", (s) => {
-      usersDir = s.val() || {};
-      if (auth.currentUser) initMessagesView(auth.currentUser);
-    });
-
-    auth.onAuthStateChanged((u) => {
-      if (!u) {
-        document.getElementById("inboxList").innerHTML = `<div style="text-align:center; padding:12px;">يرجى <a href="sign-in.html" style="color:#2980b9; font-weight:bold;">تسجيل الدخول</a> لعرض رسائلك.</div>`;
+    auth.onAuthStateChanged((user) => {
+      if (!user) {
+        window.location.href = "sign-in.html";
         return;
       }
-      initMessagesView(u);
+
+      db.ref("users").once("value", (snap) => {
+        const sel = document.getElementById("toUserSelect");
+        snap.forEach((c) => {
+          usersDir[c.key] = c.val();
+          if (c.key !== user.uid) {
+            const opt = document.createElement("option");
+            opt.value = c.key;
+            opt.innerText = c.val().name;
+            if (targetTo === c.key) opt.selected = true;
+            sel.appendChild(opt);
+          }
+        });
+        meObj = { uid: user.uid, ...(usersDir[user.uid] || { name: "عضو", avatar: DEFAULT_AVATAR }) };
+        loadMyPms();
+      });
     });
 
-    function getRoomId(uid1, uid2) {
-      return uid1 < uid2 ? `${uid1}_${uid2}` : `${uid2}_${uid1}`;
-    }
+    function sendPmNow() {
+      if (!meObj) return;
+      const toUid = document.getElementById("toUserSelect").value;
+      const text = document.getElementById("pmBody").value.trim();
+      if (!toUid) return showMsg("اختر العضو المرسل إليه!", true);
+      if (!text) return showMsg("اكتب نص الرسالة!", true);
 
-    function initMessagesView(me) {
-      if (targetUid && targetUid !== me.uid) {
-        document.getElementById("inboxPanel").classList.add("hidden");
-        document.getElementById("chatRoomPanel").classList.remove("hidden");
-
-        const partner = usersDir[targetUid] || {};
-        document.getElementById("partnerTitle").innerText = partner.name || "عضو Four2";
-
-        // تصفير إشعارات الرسائل الواردة من هذا العضو
-        db.ref("notifications/" + me.uid).once("value", (snap) => {
-          snap.forEach((c) => {
-            const v = c.val();
-            if (v && v.fromUid === targetUid && v.read === false) {
-              db.ref("notifications/" + me.uid + "/" + c.key + "/read").set(true);
-            }
-          });
-        });
-
-        const roomId = getRoomId(me.uid, targetUid);
-        db.ref("messages/" + roomId).on("value", (snap) => {
-          const stage = document.getElementById("pmMessagesStage");
-          let html = "";
-          snap.forEach((c) => {
-            const m = c.val();
-            if (!m || typeof m !== "object") return;
-            const isMine = m.from === me.uid;
-            html += `
-              <div class="pm-row">
-                <div class="${isMine ? 'pm-mine' : 'pm-other'}">
-                  ${String(m.text || "").replace(/</g, "&lt;").replace(/>/g, "&gt;")}
-                  <div style="font-size:9.5px; opacity:0.8; margin-top:3px;">${m.time || ""}</div>
-                </div>
-                <div class="clear"></div>
-              </div>
-            `;
-          });
-          stage.innerHTML = html || `<div style="text-align:center; color:#5a7d9a; font-size:12px;">ابدأ المحادثة الآن...</div>`;
-          stage.scrollTop = stage.scrollHeight;
-        });
-      } else {
-        document.getElementById("inboxPanel").classList.remove("hidden");
-        document.getElementById("chatRoomPanel").classList.add("hidden");
-
-        db.ref("messages").on("value", (snap) => {
-          const listEl = document.getElementById("inboxList");
-          let html = "";
-          snap.forEach((roomSnap) => {
-            const key = roomSnap.key;
-            if (!key.includes(me.uid)) return;
-            const parts = key.split("_");
-            const otherUid = parts[0] === me.uid ? parts[1] : parts[0];
-            const otherU = usersDir[otherUid] || {};
-            let lastMsg = "";
-            roomSnap.forEach((m) => { if (m.val() && m.val().text) lastMsg = m.val().text; });
-
-            html += `
-              <a href="masegs.html?uid=${otherUid}" class="conv-row">
-                <img src="${otherU.avatar || DEFAULT_AVATAR}" style="float:right; width:40px; height:40px; border-radius:50%; object-fit:cover; margin-left:8px; border:1.5px solid #fff;" />
-                <div style="overflow:hidden;">
-                  <b style="font-size:13.5px; ${getUserNameStyle(otherU.rank)}">${otherU.name || "عضو"}</b>
-                  <div style="font-size:11.5px; color:#5a7d9a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${lastMsg || "فتح المحادثة"}</div>
-                </div>
-                <div class="clear"></div>
-              </a>
-            `;
-          });
-          listEl.innerHTML = html || `<div style="text-align:center; padding:12px; color:#5a7d9a;">لا توجد رسائل خاصة بعد.</div>`;
-        });
-      }
-    }
-
-    function sendPrivateMsg() {
-      const me = auth.currentUser;
-      if (!me || !targetUid) return;
-      const inp = document.getElementById("pmInput");
-      const txt = inp.value.trim();
-      if (!txt) return;
-
-      const roomId = getRoomId(me.uid, targetUid);
       const now = new Date();
-      const tStr = now.getHours().toString().padStart(2, "0") + ":" + now.getMinutes().toString().padStart(2, "0");
+      const timeStr = now.toLocaleDateString("ar-IQ") + " " + now.getHours().toString().padStart(2, "0") + ":" + now.getMinutes().toString().padStart(2, "0");
 
-      db.ref("messages/" + roomId).push({
-        from: me.uid,
-        to: targetUid,
-        text: txt,
-        time: tStr,
-        ts: Date.now()
-      }).then(() => {
-        inp.value = "";
-        const myName = (usersDir[me.uid] && usersDir[me.uid].name) || "عضو";
-        pushNotification(targetUid, `رسالة خاصة جديدة من ${myName}`, `masegs.html?uid=${me.uid}`, "fas fa-envelope");
+      const data = {
+        fromUid: meObj.uid,
+        fromName: meObj.name,
+        fromAvatar: meObj.avatar || DEFAULT_AVATAR,
+        toUid: toUid,
+        toName: (usersDir[toUid] && usersDir[toUid].name) || "عضو",
+        text: text,
+        time: timeStr
+      };
+
+      db.ref("messages/" + meObj.uid).push(data);
+      db.ref("messages/" + toUid).push(data).then(() => {
+        pushNotification(
+          toUid,
+          `رسالة خاصة جديدة من ${meObj.name}`,
+          "masegs.html",
+          "fas fa-envelope"
+        );
+        document.getElementById("pmBody").value = "";
+        showMsg("تم إرسال رسالتك الخاصة!");
+      });
+    }
+
+    function loadMyPms() {
+      db.ref("messages/" + meObj.uid).on("value", (snap) => {
+        const box = document.getElementById("pmInboxList");
+        const list = [];
+        snap.forEach((c) => list.unshift(c.val()));
+
+        if (!list.length) {
+          box.innerHTML = `<div class="glass-box" style="text-align:center;">لا توجد رسائل خاصة</div>`;
+          return;
+        }
+
+        let html = "";
+        list.forEach((m) => {
+          const isOut = m.fromUid === meObj.uid;
+          const label = isOut ? `📤 صادر إلى: ${m.toName}` : `📥 وارد من: ${m.fromName}`;
+          const replyTo = isOut ? m.toUid : m.fromUid;
+
+          html += `
+            <div class="glass-box">
+              <img src="${m.fromAvatar || DEFAULT_AVATAR}" class="avatar-sm" />
+              <div style="font-size:12px; color:#3498db; font-weight:bold;">${label}</div>
+              <div style="font-size:10px; color:#64748b;">${m.time || ""}</div>
+              <div style="margin-top:6px; font-size:13px;">${m.text}</div>
+              <div style="margin-top:6px;">
+                <a href="masegs.html?to=${replyTo}" style="font-size:11px;">↩️ رد سريع</a>
+              </div>
+              <div class="clear"></div>
+            </div>
+          `;
+        });
+        box.innerHTML = html;
       });
     }
   </script>
