@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>الملف الشخصي • Four2</title>
+  <title>الملف الشخصي • ملتقانا</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
       padding: 0;
-      background: radial-gradient(circle at center, #e6eef4 0%, #d1dbe5 100%);
+      background: radial-gradient(circle at 20% 0%, #ffffff 0%, #f4f7f5 50%, #e7efec 100%);
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       overflow-x: hidden;
-      color: #32383e;
+      color: #1e293b;
     }
     a { text-decoration: none; color: inherit; }
     .clear { clear: both; }
@@ -24,52 +24,57 @@
       max-width: 480px;
       margin: 0 auto;
       min-height: 100vh;
-      padding-bottom: 24px;
+      padding-bottom: 84px;
     }
 
-    /* شريط علوي 3D */
+    /* كبسولة الشريط العلوي 3D */
     .p3d-header {
-      background: rgba(255, 255, 255, 0.78);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(241, 245, 243, 0.96) 100%);
       backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
-      padding: 8px 10px;
-      border-bottom: 1.5px solid #FFFFFF;
+      padding: 8px;
+      margin: 6px;
+      border-radius: 6px;
+      border-top: 1.5px solid #FFFFFF;
+      border-left: 1.5px solid #FFFFFF;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1.5px solid #cbd5e1;
       position: sticky;
-      top: 0;
+      top: 6px;
       z-index: 100;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      box-shadow: 4px 4px 12px rgba(15, 23, 42, 0.06), -4px -4px 12px #FFFFFF;
       text-align: right;
     }
     .p3d-back-btn {
       float: right;
-      width: 36px;
-      height: 36px;
-      line-height: 36px;
+      width: 34px;
+      height: 34px;
+      line-height: 34px;
       text-align: center;
-      border-radius: 50%;
-      background: #E0E5EC;
-      color: #2980b9;
+      border-radius: 6px;
+      background: #f1f5f4;
+      color: #0d9488;
       margin-left: 10px;
-      border: 1.5px solid #FFFFFF;
-      box-shadow: 3px 3px 6px rgba(166, 180, 200, 0.5), -3px -3px 6px #FFFFFF;
+      border: 1px solid #FFFFFF;
+      box-shadow: 2px 2px 5px rgba(148, 163, 184, 0.25), -2px -2px 5px #FFFFFF;
       cursor: pointer;
     }
 
     /* غلاف وصورة بروفايل 3D زجاجي */
     .p3d-profile-top {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.72) 0%, rgba(224, 229, 236, 0.92) 100%);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(244, 247, 245, 0.98) 100%);
       backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
       border-radius: 6px;
       margin: 6px;
       border-top: 1.5px solid #FFFFFF;
       border-left: 1.5px solid #FFFFFF;
-      border-right: 1px solid #B8BFC9;
-      border-bottom: 1.5px solid #B8BFC9;
-      box-shadow: 7px 7px 15px rgba(166, 180, 200, 0.6), -7px -7px 15px #FFFFFF;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1.5px solid #cbd5e1;
+      box-shadow: 5px 5px 14px rgba(148, 163, 184, 0.22), -4px -4px 10px #FFFFFF;
       padding-bottom: 8px;
     }
     .p3d-cover {
       height: 165px;
-      background-color: #3498db;
+      background: linear-gradient(135deg, #14b8a6, #0f766e);
       background-size: cover;
       background-position: center;
       position: relative;
@@ -78,42 +83,42 @@
     }
     .p3d-avatar-holder {
       position: absolute;
-      bottom: -46px;
-      right: 14px;
-      width: 96px;
-      height: 96px;
+      bottom: -44px;
+      right: 12px;
+      width: 92px;
+      height: 92px;
       background: #FFFFFF;
-      border-radius: 50%;
-      padding: 4px;
-      box-shadow: 4px 4px 10px rgba(166, 180, 200, 0.7), -4px -4px 10px #FFFFFF;
-      border: 1.5px solid #FFFFFF;
+      border-radius: 6px;
+      padding: 3px;
+      box-shadow: 4px 4px 10px rgba(15, 23, 42, 0.16);
+      border: 1.5px solid #0d9488;
     }
     .p3d-avatar-holder img {
       width: 100%;
       height: 100%;
-      border-radius: 50%;
+      border-radius: 5px;
       object-fit: cover;
       display: block;
     }
     .p3d-online-dot {
       position: absolute;
-      bottom: 4px;
-      left: 4px;
-      width: 16px;
-      height: 16px;
+      bottom: -3px;
+      left: -3px;
+      width: 15px;
+      height: 15px;
       border-radius: 50%;
-      border: 3px solid #FFFFFF;
-      background-color: #2ecc71;
+      border: 2.5px solid #FFFFFF;
+      background-color: #22c55e;
     }
 
     .p3d-user-meta {
-      padding: 52px 12px 6px 12px;
+      padding: 50px 10px 6px 10px;
       text-align: right;
     }
     .p3d-name-txt {
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 800;
-      color: #32383e;
+      color: #0f172a;
       display: block;
     }
     .p3d-rank-badge {
@@ -121,16 +126,16 @@
       font-size: 11px;
       font-weight: bold;
       color: #FFFFFF;
-      background: linear-gradient(180deg, #5dade2, #2980b9);
-      padding: 2px 12px;
+      background: linear-gradient(180deg, #14b8a6 0%, #0d9488 100%);
+      padding: 2px 10px;
       border-radius: 6px;
       margin-top: 4px;
-      border-top: 1px solid #FFFFFF;
-      box-shadow: 2px 2px 5px rgba(41, 128, 185, 0.3);
+      border-top: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 2px 2px 5px rgba(13, 148, 136, 0.3);
     }
     .p3d-bio-box {
-      font-size: 13.5px;
-      color: #5a7d9a;
+      font-size: 13px;
+      color: #475569;
       margin-top: 8px;
       font-weight: bold;
       line-height: 1.5;
@@ -138,52 +143,52 @@
 
     /* أزرار 3D مع تثبيت الأيقونة على اليمين */
     .p3d-btns-row {
-      padding: 6px 10px;
+      padding: 6px 8px;
       text-align: right;
     }
     .p3d-btn-primary {
       display: inline-block;
-      background: linear-gradient(180deg, #5dade2 0%, #3498db 50%, #2980b9 100%);
+      background: linear-gradient(180deg, #14b8a6 0%, #0d9488 100%);
       color: #FFFFFF !important;
-      border-top: 1.5px solid #FFFFFF;
-      padding: 8px 14px;
-      margin: 4px 2px;
+      border-top: 1px solid rgba(255, 255, 255, 0.85);
+      padding: 8px 12px;
+      margin: 3px 2px;
       border-radius: 6px;
       font-weight: bold;
-      font-size: 13px;
-      box-shadow: 4px 4px 8px rgba(166, 180, 200, 0.6), -3px -3px 6px #FFFFFF;
+      font-size: 12.5px;
+      box-shadow: 3px 3px 7px rgba(13, 148, 136, 0.3);
       cursor: pointer;
     }
     .p3d-btn-glass {
       display: inline-block;
-      background: linear-gradient(180deg, #ffffff 0%, #e4e9f0 50%, #d5dde7 100%);
-      color: #2980b9 !important;
-      border: 1.5px solid #FFFFFF;
-      padding: 8px 14px;
-      margin: 4px 2px;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f4 100%);
+      color: #0f766e !important;
+      border: 1px solid #cbd5e1;
+      padding: 8px 12px;
+      margin: 3px 2px;
       border-radius: 6px;
       font-weight: bold;
-      font-size: 13px;
-      box-shadow: 4px 4px 8px rgba(166, 180, 200, 0.6), -3px -3px 6px #FFFFFF;
+      font-size: 12.5px;
+      box-shadow: 2px 2px 6px rgba(148, 163, 184, 0.22);
       cursor: pointer;
     }
     .p3d-btn-danger {
       display: inline-block;
-      background: #ffebe8;
+      background: #fef2f2;
       color: #e74c3c !important;
-      border: 1.5px solid #FFFFFF;
-      padding: 8px 14px;
-      margin: 4px 2px;
+      border: 1px solid #fecaca;
+      padding: 8px 12px;
+      margin: 3px 2px;
       border-radius: 6px;
       font-weight: bold;
-      font-size: 13px;
-      box-shadow: 4px 4px 8px rgba(166, 180, 200, 0.6), -3px -3px 6px #FFFFFF;
+      font-size: 12.5px;
+      box-shadow: 2px 2px 6px rgba(148, 163, 184, 0.2);
       cursor: pointer;
     }
     .p3d-btn-primary i, .p3d-btn-glass i, .p3d-btn-danger i {
       float: right;
-      margin-left: 7px;
-      line-height: 18px;
+      margin-left: 6px;
+      line-height: 17px;
     }
 
     /* بطاقتين إحصائيات (الصور و الأصدقاء) جنب بعض */
@@ -194,14 +199,14 @@
     .p3d-stat-tile {
       display: inline-block;
       width: 48.5%;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.78) 0%, rgba(224, 229, 236, 0.94) 100%);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(244, 247, 245, 0.98) 100%);
       border-radius: 6px;
-      padding: 10px 8px;
+      padding: 8px;
       border-top: 1.5px solid #FFFFFF;
       border-left: 1.5px solid #FFFFFF;
-      border-right: 1px solid #B8BFC9;
-      border-bottom: 1.5px solid #B8BFC9;
-      box-shadow: 6px 6px 14px rgba(166, 180, 200, 0.55), -6px -6px 14px #FFFFFF;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1.5px solid #cbd5e1;
+      box-shadow: 4px 4px 10px rgba(148, 163, 184, 0.2), -3px -3px 8px #FFFFFF;
       vertical-align: top;
       text-align: right;
     }
@@ -212,66 +217,65 @@
       line-height: 32px;
       text-align: center;
       border-radius: 6px;
-      background: #E0E5EC;
-      color: #2980b9;
-      font-size: 15px;
+      background: #f1f5f4;
+      color: #0d9488;
+      font-size: 14px;
       margin-left: 8px;
       border: 1px solid #FFFFFF;
-      box-shadow: 2px 2px 5px rgba(166, 180, 200, 0.5);
     }
     .p3d-stat-lbl {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 800;
-      color: #32383e;
+      color: #1e293b;
       line-height: 32px;
     }
     .p3d-stat-num {
       float: left;
-      background: linear-gradient(180deg, #5dade2, #2980b9);
+      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
       color: #FFFFFF;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: bold;
-      padding: 3px 9px;
+      padding: 3px 8px;
       border-radius: 6px;
       margin-top: 4px;
-      border-top: 1px solid #FFFFFF;
     }
 
     /* الحاوية الزجاجية المجسمة */
     .p3d-panel {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.74) 0%, rgba(224, 229, 236, 0.92) 100%);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(244, 247, 245, 0.98) 100%);
       backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
       border-radius: 6px;
-      padding: 8px 10px;
+      padding: 8px;
       margin: 6px;
       border-top: 1.5px solid #FFFFFF;
       border-left: 1.5px solid #FFFFFF;
-      border-right: 1px solid #B8BFC9;
-      border-bottom: 1.5px solid #B8BFC9;
-      box-shadow: 7px 7px 15px rgba(166, 180, 200, 0.6), -7px -7px 15px #FFFFFF;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1.5px solid #cbd5e1;
+      box-shadow: 5px 5px 14px rgba(148, 163, 184, 0.22), -4px -4px 10px #FFFFFF;
       text-align: right;
     }
     .p3d-panel-title {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
-      color: #2980b9;
+      color: #0f766e;
       padding-bottom: 6px;
       margin-bottom: 6px;
-      border-bottom: 1px solid rgba(184, 191, 201, 0.45);
+      border-bottom: 1px dashed #cbd5e1;
     }
     .p3d-panel-title i {
       float: right;
       width: 24px;
       text-align: center;
       margin-left: 6px;
-      line-height: 21px;
+      line-height: 20px;
+      color: #0d9488;
     }
 
     /* صف التفاصيل: الأيقونة لاصقة باليمين والنص مقابلها */
     .p3d-info-row {
-      font-size: 13.5px;
+      font-size: 13px;
       padding: 7px 4px;
-      border-bottom: 1px solid rgba(184, 191, 201, 0.35);
+      border-bottom: 1px solid #e2e8f0;
       text-align: right;
       line-height: 22px;
     }
@@ -282,7 +286,7 @@
       float: right;
       width: 24px;
       text-align: center;
-      color: #2980b9;
+      color: #0d9488;
       margin-left: 8px;
       line-height: 22px;
       font-size: 14px;
@@ -295,18 +299,17 @@
 
     /* طلبات الصداقة الواردة */
     .req-row-3d {
-      background: rgba(255, 255, 255, 0.72);
+      background: #f8fafc;
       border-radius: 6px;
       padding: 8px;
       margin: 6px 0;
-      border: 1px solid #FFFFFF;
-      box-shadow: 3px 3px 6px rgba(184, 191, 201, 0.45);
+      border: 1px solid #e2e8f0;
     }
 
     /* منشورات العضو */
     .post-stub {
       padding: 8px 0;
-      border-bottom: 1px solid rgba(184, 191, 201, 0.45);
+      border-bottom: 1px dashed #cbd5e1;
     }
     .post-stub:last-child {
       border-bottom: none;
@@ -314,21 +317,21 @@
 
     /* لوحة تحكم الإدارة بالأسفل */
     .p3d-admin-panel {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.78) 0%, rgba(224, 229, 236, 0.94) 100%);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(244, 247, 245, 0.98) 100%);
       border-radius: 6px;
-      padding: 8px 10px;
+      padding: 8px;
       margin: 6px;
       border-top: 1.5px solid #FFFFFF;
       border-left: 1.5px solid #FFFFFF;
-      border-right: 4px solid #e74c3c;
-      border-bottom: 1.5px solid #B8BFC9;
-      box-shadow: 7px 7px 15px rgba(166, 180, 200, 0.6), -7px -7px 15px #FFFFFF;
+      border-right: 4px solid #f59e0b;
+      border-bottom: 1.5px solid #cbd5e1;
+      box-shadow: 5px 5px 14px rgba(148, 163, 184, 0.22), -4px -4px 10px #FFFFFF;
       text-align: right;
     }
     .p3d-admin-title {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
-      color: #e74c3c;
+      color: #d97706;
       margin-bottom: 8px;
     }
     .p3d-admin-title i {
@@ -341,22 +344,59 @@
       padding: 8px;
       margin: 6px 0;
       border-radius: 6px;
-      border: 1px solid #FFFFFF;
-      background: #E0E5EC;
-      color: #32383e;
-      font-size: 13.5px;
+      border: 1px solid #cbd5e1;
+      background: #f1f5f4;
+      color: #1e293b;
+      font-size: 13px;
       font-weight: bold;
       text-align: right;
-      box-shadow: inset 3px 3px 6px rgba(184, 191, 201, 0.5), inset -3px -3px 6px #FFFFFF;
       outline: none;
+    }
+
+    /* كبسولة التنقل العائمة بالأسفل */
+    .p3d-floating-dock {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 250px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 6px;
+      padding: 6px;
+      border-top: 1.5px solid #FFFFFF;
+      border-left: 1.5px solid #FFFFFF;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1.5px solid #cbd5e1;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+      z-index: 850;
+      text-align: center;
+      font-size: 0;
+    }
+    .p3d-fdock-btn {
+      display: inline-block;
+      width: 31%;
+      margin: 0 1.1%;
+      height: 38px;
+      line-height: 38px;
+      border-radius: 6px;
+      color: #64748b;
+      font-size: 16px;
+      vertical-align: middle;
+    }
+    .p3d-fdock-btn.active {
+      background: linear-gradient(180deg, #14b8a6 0%, #0d9488 100%);
+      color: #FFFFFF;
+      box-shadow: 0 3px 8px rgba(13, 148, 136, 0.35);
     }
 
     .toast-bar {
       position: fixed;
-      bottom: 20px;
+      bottom: 70px;
       left: 50%;
       transform: translateX(-50%);
-      background: #2980b9;
+      background: #0f766e;
       color: #FFFFFF;
       padding: 8px 16px;
       border-radius: 6px;
@@ -374,13 +414,24 @@
   <!-- الشريط العلوي -->
   <div class="p3d-header">
     <a href="index.html" class="p3d-back-btn"><i class="fas fa-arrow-right"></i></a>
-    <b id="topHeaderName" style="font-size: 16.5px; line-height: 36px; color: #2980b9;">الملف الشخصي</b>
-    <a href="index.html" style="float: left; color: #2980b9; font-weight: bold; line-height: 36px; font-size: 13.5px;">الرئيسية</a>
+    <b id="topHeaderName" style="font-size: 16px; line-height: 34px; color: #0f766e;">الملف الشخصي</b>
+    <a href="index.html" style="float: left; color: #0d9488; font-weight: bold; line-height: 34px; font-size: 13px;">ملتقانا</a>
     <div class="clear"></div>
   </div>
 
   <div id="p3dProfileContent">
-    <div class="p3d-panel" style="text-align: center; color: #5a7d9a;">جاري تحميل الملف الشخصي...</div>
+    <div class="p3d-panel" style="text-align: center; color: #64748b;">جاري تحميل الملف الشخصي...</div>
+  </div>
+
+  <!-- كبسولة التنقل العائمة -->
+  <div class="p3d-floating-dock">
+    <a href="profile.html" class="p3d-fdock-btn active" title="حسابي">
+      <i class="fas fa-user"></i>
+    </a><a href="forum.html" class="p3d-fdock-btn" title="المنتديات">
+      <i class="fas fa-comments"></i>
+    </a><a href="index.html" class="p3d-fdock-btn" title="الرئيسية">
+      <i class="fas fa-home"></i>
+    </a>
   </div>
 </div>
 
@@ -423,10 +474,10 @@
     const r = (rank || "").trim();
     if (r.includes("المؤسس")) return "color:#d97706;";
     if (r.includes("مشرف")) return "color:#c0392b;";
-    if (r.includes("مراقب")) return "color:#16a34a;";
+    if (r.includes("مراقب")) return "color:#0d9488;";
     if (r.includes("VIP")) return "color:#8e44ad;";
     if (r.includes("مصمم")) return "color:#0284c7;";
-    return "color:#32383e;";
+    return "color:#0f172a;";
   }
 
   auth.onAuthStateChanged((user) => {
@@ -480,7 +531,7 @@
         adminControlHtml = `
           <div class="p3d-admin-panel">
             <div class="p3d-admin-title"><i class="fas fa-shield-halved"></i> لوحة تحكم الإدارة (تلوين ورتب)<div class="clear"></div></div>
-            <label style="font-size: 12px; font-weight: bold; color: #5a7d9a;">ترقية / تغيير رتبة العضو:</label>
+            <label style="font-size: 12px; font-weight: bold; color: #64748b;">ترقية / تغيير رتبة العضو:</label>
             <select id="p3dRankSelect" class="p3d-select">
               <option value="عضو" ${cleanRank === "عضو" ? "selected" : ""}>عضو</option>
               <option value="مصمم" ${cleanRank === "مصمم" ? "selected" : ""}>مصمم</option>
@@ -502,7 +553,7 @@
           <div class="p3d-cover" style="background-image: url('${u.cover || DEFAULT_COVER}');">
             <div class="p3d-avatar-holder">
               <img src="${u.avatar || DEFAULT_AVATAR}" />
-              <span class="p3d-online-dot" style="background-color: ${isOnline ? '#2ecc71' : '#bdc3c7'};"></span>
+              <span class="p3d-online-dot" style="background-color: ${isOnline ? '#22c55e' : '#cbd5e1'};"></span>
             </div>
           </div>
 
@@ -510,7 +561,7 @@
             <span class="p3d-name-txt" style="${nameColor}">${u.name}</span>
             <span class="p3d-rank-badge">${u.rank || "عضو"}</span>
             <span id="p3dBannedTag"></span>
-            <div class="p3d-bio-box">${u.bio || "مرحباً بكم في بروفايلي الشخصي!"}</div>
+            <div class="p3d-bio-box">${u.bio || "مرحباً بكم في بروفايلي الشخصي في ملتقانا!"}</div>
           </div>
 
           <div class="p3d-btns-row">${actionBtns}</div>
@@ -531,7 +582,7 @@
           </a>
         </div>
 
-        <!-- التفاصيل الشخصية: الأيقونة لاصقة باليمين والنص مقابلها -->
+        <!-- التفاصيل الشخصية -->
         <div class="p3d-panel">
           <div class="p3d-panel-title"><i class="fas fa-circle-info"></i> التفاصيل الشخصية<div class="clear"></div></div>
           <div class="p3d-info-row">
@@ -614,7 +665,7 @@
     if (uid === ADMIN_UID) return;
     if (isBanned) {
       db.ref("banned/" + uid).remove().then(() => showToast(`تم رفع الحظر عن (${name}) بنجاح.`));
-    } else if (confirm(`هل أنت متأكد من حظر وطرد (${name}) من الموقع؟`)) {
+    } else if (confirm(`هل أنت متأكد من حظر وطرد (${name}) من ملتقانا؟`)) {
       db.ref("banned/" + uid).set({ name: name, ts: Date.now() });
       db.ref("users/" + uid + "/lastSeen").set(0);
       showToast(`تم طرد وحظر (${name}) من الموقع!`);
@@ -650,9 +701,9 @@
         document.getElementById("reqCnt").innerText = reqs.length;
         list.innerHTML = reqs.map((r) => `
           <div class="req-row-3d">
-            <img src="${r.avatar || DEFAULT_AVATAR}" style="float:right; width:44px; height:44px; border-radius:50%; object-fit:cover; margin-left:10px;" />
+            <img src="${r.avatar || DEFAULT_AVATAR}" style="float:right; width:44px; height:44px; border-radius:6px; object-fit:cover; margin-left:10px; border:1px solid #0d9488;" />
             <div style="overflow:hidden;">
-              <b style="display:block; font-size:14px; color:#32383e; margin-bottom:4px;">${r.name || "عضو"}</b>
+              <b style="display:block; font-size:14px; color:#0f172a; margin-bottom:4px;">${r.name || "عضو"}</b>
               <span onclick="acceptFriendReq('${r.uid}','${(r.name||'عضو').replace(/'/g,'')}','${r.avatar||DEFAULT_AVATAR}')" class="p3d-btn-primary" style="padding:4px 10px; margin:0;">قبول</span>
               <span onclick="db.ref('friendRequests/'+loggedUser.uid+'/${r.uid}').remove()" class="p3d-btn-danger" style="padding:4px 10px; margin:0;">حذف</span>
             </div>
@@ -721,17 +772,17 @@
       });
       const box = document.getElementById("p3dUserWall");
       if (!list.length) {
-        box.innerHTML = `<div style="font-size:13px; color:#5a7d9a; padding:6px;">لا توجد منشورات لهذا العضو بعد.</div>`;
+        box.innerHTML = `<div style="font-size:13px; color:#64748b; padding:6px;">لا توجد منشورات لهذا العضو بعد.</div>`;
         return;
       }
       box.innerHTML = list.slice(0, 10).map((p) => {
         const firstImg = (Array.isArray(p.images) && p.images[0]) || p.image || "";
         return `
           <div class="post-stub">
-            <div style="font-size:14px; color:#32383e; line-height:1.6;">${(p.text || "").replace(/\n/g, "<br>")}</div>
+            <div style="font-size:13.5px; color:#1e293b; line-height:1.6; font-weight:600;">${(p.text || "").replace(/\n/g, "<br>")}</div>
             ${firstImg ? `<img src="${firstImg}" style="width:100%; max-height:200px; object-fit:cover; border-radius:6px; margin-top:6px; border:1px solid #FFFFFF;" />` : ""}
-            <div style="font-size:11.5px; color:#5a7d9a; margin-top:6px;">
-              <i class="fas fa-thumbs-up" style="color:#2980b9; float:right; margin-left:5px; line-height:16px;"></i>
+            <div style="font-size:11.5px; color:#64748b; margin-top:6px;">
+              <i class="fas fa-heart" style="color:#ef4444; float:right; margin-left:5px; line-height:16px;"></i>
               <span>${p.likes || 0} إعجاب</span>
               <div class="clear"></div>
             </div>
