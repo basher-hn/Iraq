@@ -62,21 +62,15 @@
     .p3d-pill-brand {
       display: inline-block;
       line-height: 34px;
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 900;
       color: #0f766e;
       letter-spacing: -0.3px;
     }
-    .p3d-pill-brand span {
-      display: inline-block;
-      background: linear-gradient(180deg, #14b8a6 0%, #0d9488 100%);
-      color: #FFFFFF;
-      font-size: 11px;
-      padding: 2px 7px;
-      border-radius: 6px;
-      margin-right: 6px;
-      vertical-align: middle;
-      line-height: 1.3;
+    .p3d-pill-brand i {
+      color: #0d9488;
+      margin-left: 5px;
+      font-size: 17px;
     }
 
     .p3d-pill-menu-btn {
@@ -157,7 +151,7 @@
       vertical-align: middle;
     }
 
-    /* شريط مشاركات مميزة اليوم (نمط المجلات الأفقي) */
+    /* شريط مشاركات مميزة اليوم */
     .p3d-featured-wrap {
       margin: 6px;
       white-space: nowrap;
@@ -304,13 +298,13 @@
     }
     .p3d-tool-chip i { margin-left: 4px; }
 
-    /* بطاقة النقاش/المنشور العصرية مع شريط كهرماني جانبي وكبسولات تفاعل عائمة */
+    /* بطاقة المنشور - متوازنة وكل أزرارها داخل الإطار */
     .p3d-editorial-card {
       position: relative;
       background: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(244, 247, 245, 0.98) 100%);
       border-radius: 6px;
       padding: 8px;
-      margin: 6px 6px 18px 6px;
+      margin: 6px;
       border-top: 1.5px solid #FFFFFF;
       border-left: 1.5px solid #FFFFFF;
       border-right: 1px solid #cbd5e1;
@@ -322,15 +316,15 @@
     .p3d-amber-tab {
       float: left;
       width: 26px;
-      height: 54px;
-      line-height: 54px;
+      height: 38px;
+      line-height: 38px;
       text-align: center;
       border-radius: 6px;
       background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
       color: #FFFFFF;
-      font-size: 13px;
+      font-size: 12px;
       margin-right: 8px;
-      box-shadow: 2px 2px 6px rgba(245, 158, 11, 0.35);
+      box-shadow: 2px 2px 6px rgba(245, 158, 11, 0.3);
       cursor: pointer;
     }
 
@@ -380,14 +374,14 @@
       font-size: 13.5px;
       line-height: 1.65;
       color: #1e293b;
-      margin: 6px 0 12px 0;
+      margin: 6px 0 8px 0;
       font-weight: 600;
       word-wrap: break-word;
       unicode-bidi: plaintext;
     }
 
     .p3d-media-grid {
-      margin: 6px 0 12px 0;
+      margin: 6px 0 8px 0;
       font-size: 0;
       border-radius: 6px;
       overflow: hidden;
@@ -400,22 +394,27 @@
     .p3d-img-3-side { width: 35%; display: inline-block; vertical-align: top; }
     .p3d-img-3-sub { width: 100%; height: 104px; display: block; border-bottom: 2px solid #FFFFFF; }
 
-    /* كبسولات التفاعل العائمة أسفل البطاقة كما في التصميم الجديد */
+    /* شريط أزرار التفاعل داخل البطاقة بشكل ثابت وموزون */
     .p3d-floating-pills {
-      margin-bottom: -18px;
-      padding: 0 4px;
+      padding-top: 8px;
+      margin-top: 6px;
+      border-top: 1px dashed #cbd5e1;
     }
     .p3d-react-capsule {
       display: inline-block;
       background: #FFFFFF;
       border: 1px solid #e2e8f0;
       border-radius: 6px;
-      padding: 4px 10px;
-      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.1);
+      padding: 5px 10px;
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.06);
       font-size: 12px;
       font-weight: 800;
       color: #1e293b;
       cursor: pointer;
+      vertical-align: middle;
+    }
+    .p3d-react-capsule:active {
+      background: #f1f5f9;
     }
     .p3d-react-capsule.liked {
       background: #0d9488;
@@ -427,7 +426,7 @@
     /* التعليقات */
     .p3d-comments-box {
       display: none;
-      margin-top: 22px;
+      margin-top: 8px;
       padding-top: 8px;
       border-top: 1px dashed #cbd5e1;
       text-align: right;
@@ -654,7 +653,7 @@
   <!-- كبسولة الشعار والبحث العائمة -->
   <div class="p3d-top-pill">
     <a href="users.html" class="p3d-pill-search" title="البحث والأعضاء"><i class="fas fa-magnifying-glass"></i></a>
-    <a href="index.html" class="p3d-pill-brand">ملتقانا <span>Four2</span></a>
+    <a href="index.html" class="p3d-pill-brand"><i class="fas fa-comments"></i> ملتقانا</a>
     <span class="p3d-pill-menu-btn" onclick="toggleP3dMenu()" title="القائمة"><i class="fas fa-bars"></i></span>
     <div class="clear"></div>
   </div>
@@ -680,7 +679,7 @@
     </a>
   </div>
 
-  <!-- شريط مشاركات مميزة اليوم بنمط المجلات -->
+  <!-- شريط مشاركات مميزة اليوم -->
   <div class="p3d-featured-wrap" id="p3dFeaturedBar">
     <a href="pic.html" class="p3d-feat-card" style="background:linear-gradient(135deg,#0d9488,#0f766e);">
       <div class="p3d-feat-overlay">
