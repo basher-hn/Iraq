@@ -3,37 +3,46 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>الأعضاء والأصدقاء • Four2</title>
+  <title>الأعضاء والأصدقاء • ملتقانا</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
       padding: 0;
-      background: radial-gradient(circle at center, #e6eef4 0%, #d1dbe5 100%);
+      background: radial-gradient(circle at 20% 0%, #ffffff 0%, #f4f7f5 50%, #e7efec 100%);
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      color: #32383e;
+      color: #1e293b;
+      overflow-x: hidden;
     }
     a { text-decoration: none; color: inherit; }
     .clear { clear: both; }
-    .wrapper { width: 100%; max-width: 480px; margin: 0 auto; padding-bottom: 24px; }
+    .wrapper { width: 100%; max-width: 480px; margin: 0 auto; padding-bottom: 84px; }
 
     .usr-panel {
       margin: 6px;
       padding: 8px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.8), rgba(224, 229, 236, 0.95));
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(244, 247, 245, 0.98) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-radius: 6px;
-      border: 1px solid #FFFFFF;
-      box-shadow: 6px 6px 14px rgba(166, 180, 200, 0.55), -6px -6px 14px #FFFFFF;
+      border-top: 1.5px solid #FFFFFF;
+      border-left: 1.5px solid #FFFFFF;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1.5px solid #cbd5e1;
+      box-shadow: 5px 5px 14px rgba(148, 163, 184, 0.22), -4px -4px 10px #FFFFFF;
       text-align: right;
     }
 
     .usr-head {
-      background: linear-gradient(135deg, #3498db, #2980b9);
-      color: #fff;
+      background: linear-gradient(180deg, #14b8a6 0%, #0f766e 100%);
+      color: #FFFFFF;
       padding: 8px;
       border-radius: 6px;
       font-size: 13.5px;
       font-weight: bold;
+      border-top: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 3px 8px rgba(13, 148, 136, 0.28);
       margin-bottom: 8px;
     }
 
@@ -42,31 +51,36 @@
       padding: 8px;
       margin: 6px 0;
       border-radius: 6px;
-      border: 1px solid #FFFFFF;
-      background: #E0E5EC;
+      border: 1px solid #cbd5e1;
+      background: #f1f5f4;
+      color: #1e293b;
       font-size: 13px;
+      font-weight: bold;
+      font-family: inherit;
       text-align: right;
-      box-shadow: inset 3px 3px 6px #B8BFC9, inset -3px -3px 6px #FFFFFF;
+      unicode-bidi: plaintext;
+      box-shadow: inset 2px 2px 5px rgba(148, 163, 184, 0.25);
       outline: none;
     }
 
     .usr-card {
-      background: #E0E5EC;
+      background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
       margin: 6px 0;
       padding: 8px;
       border-radius: 6px;
-      border: 1px solid #FFFFFF;
-      box-shadow: 4px 4px 8px #B8BFC9, -4px -4px 8px #FFFFFF;
+      border: 1px solid #e2e8f0;
+      border-right: 3px solid #0d9488;
+      box-shadow: 3px 3px 8px rgba(148, 163, 184, 0.18);
     }
 
     .usr-av {
       float: right;
       width: 44px;
       height: 44px;
-      border-radius: 50%;
+      border-radius: 6px;
       object-fit: cover;
       margin-left: 8px;
-      border: 1.5px solid #FFFFFF;
+      border: 1.5px solid #0d9488;
     }
 
     .usr-mini-btn {
@@ -74,12 +88,12 @@
       padding: 6px 9px;
       margin-right: 4px;
       border-radius: 6px;
-      border: 1px solid #FFFFFF;
-      background: linear-gradient(145deg, #3498db, #2980b9);
-      color: #fff !important;
+      border: 1px solid #0d9488;
+      background: linear-gradient(180deg, #14b8a6 0%, #0d9488 100%);
+      color: #FFFFFF !important;
       font-size: 11px;
       font-weight: bold;
-      box-shadow: 2px 2px 5px #B8BFC9;
+      box-shadow: 2px 2px 5px rgba(13, 148, 136, 0.25);
     }
   </style>
 </head>
@@ -89,11 +103,11 @@
 
     <div class="usr-panel">
       <div class="usr-head">
-        <i class="fas fa-users"></i> أعضاء مجتمع Four2 (<span id="totalUsersCnt">0</span>)
+        <i class="fas fa-users" style="margin-left:5px;"></i> أعضاء مجتمع ملتقانا (<span id="totalUsersCnt">0</span>)
       </div>
       <input type="text" id="usrSearchInp" class="usr-search" placeholder="ابحث عن عضو بالاسم..." oninput="renderUsersList()" />
       <div id="usersDirectoryList">
-        <div style="text-align:center; padding:12px; color:#5a7d9a;">جاري تحميل الأعضاء...</div>
+        <div style="text-align:center; padding:12px; color:#64748b;">جاري تحميل الأعضاء...</div>
       </div>
     </div>
 
@@ -103,7 +117,7 @@
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
-  <script src="layout.js?v=3"></script>
+  <script src="layout.js?v=4"></script>
   <script>
     let allMembers = {};
 
@@ -128,18 +142,18 @@
         html += `
           <div class="usr-card">
             ${meUid && meUid !== uid ? `<a href="masegs.html?uid=${uid}" class="usr-mini-btn"><i class="fas fa-envelope"></i></a>` : ""}
-            <a href="profile.html?uid=${uid}" class="usr-mini-btn" style="background:#E0E5EC; color:#2980b9 !important;">الملف</a>
+            <a href="profile.html?uid=${uid}" class="usr-mini-btn" style="background:#f1f5f4; color:#0f766e !important; border-color:#cbd5e1;">الملف</a>
             <img src="${u.avatar || DEFAULT_AVATAR}" class="usr-av" />
             <div style="overflow:hidden; padding-top:2px;">
-              <a href="profile.html?uid=${uid}" style="font-size:14px; font-weight:bold; ${getUserNameStyle(u.rank)}">${name}</a>
-              <div style="font-size:11px; color:#5a7d9a; font-weight:bold; margin-top:2px;">${u.rank || "عضو"} • ${u.city || "العراق"}</div>
+              <a href="profile.html?uid=${uid}" style="font-size:14px; font-weight:bold; ${getUserNameStyle(u.rank) || 'color:#0f172a;'}">${name}</a>
+              <div style="font-size:11px; color:#64748b; font-weight:bold; margin-top:2px;">${u.rank || "عضو"} • ${u.city || u.country || "العراق"}</div>
             </div>
             <div class="clear"></div>
           </div>
         `;
       });
 
-      box.innerHTML = html || `<div style="text-align:center; padding:12px;">لا يوجد أعضاء مطابقون</div>`;
+      box.innerHTML = html || `<div style="text-align:center; padding:12px; color:#64748b;">لا يوجد أعضاء مطابقون</div>`;
     }
   </script>
 </body>
