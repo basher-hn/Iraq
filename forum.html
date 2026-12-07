@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>المنتديات الملكية • Four2</title>
+  <title>المنتديات • ملتقانا</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
       padding: 0;
-      background: radial-gradient(circle at center, #e6eef4 0%, #d1dbe5 100%);
+      background: radial-gradient(circle at 20% 0%, #ffffff 0%, #f4f7f5 50%, #e7efec 100%);
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      color: #32383e;
+      color: #1e293b;
       overflow-x: hidden;
     }
     a { text-decoration: none; color: inherit; }
@@ -24,12 +24,12 @@
       max-width: 480px;
       margin: 0 auto;
       min-height: 100vh;
-      padding-bottom: 24px;
+      padding-bottom: 84px;
     }
 
-    /* الحاوية الزجاجية 3D */
+    /* الحاوية الزجاجية 3D بنمط Bento */
     .f3d-glass-panel {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.8) 0%, rgba(224, 229, 236, 0.95) 100%);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(244, 247, 245, 0.98) 100%);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-radius: 6px;
@@ -37,41 +37,40 @@
       margin: 6px;
       border-top: 1.5px solid #FFFFFF;
       border-left: 1.5px solid #FFFFFF;
-      border-right: 1px solid #B8BFC9;
-      border-bottom: 1.5px solid #B8BFC9;
-      box-shadow: 7px 7px 15px rgba(166, 180, 200, 0.6), -7px -7px 15px #FFFFFF;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1.5px solid #cbd5e1;
+      box-shadow: 5px 5px 14px rgba(148, 163, 184, 0.22), -4px -4px 10px #FFFFFF;
       text-align: right;
     }
 
-    /* الشريط الأزرق الزجاجي اللامع */
+    /* الشريط الزمردي الزجاجي */
     .f3d-gloss-header {
-      background: linear-gradient(180deg, #5dade2 0%, #3498db 48%, #2980b9 52%, #2471a3 100%);
+      background: linear-gradient(180deg, #14b8a6 0%, #0f766e 100%);
       color: #FFFFFF;
       padding: 8px;
       border-radius: 6px;
       font-size: 13.5px;
       font-weight: bold;
       border-top: 1px solid rgba(255, 255, 255, 0.85);
-      border-bottom: 1px solid #1b4f72;
-      box-shadow: 0 4px 10px rgba(52, 152, 219, 0.35);
+      box-shadow: 0 3px 8px rgba(13, 148, 136, 0.28);
     }
 
     /* حقول الإدخال المحفورة 3D */
     .f3d-input, .f3d-textarea {
       width: 100%;
-      background: #E0E5EC;
-      border: 1px solid #FFFFFF;
+      background: #f1f5f4;
+      border: 1px solid #cbd5e1;
       border-radius: 6px;
       padding: 8px;
       margin: 6px 0;
       font-size: 13px;
       font-weight: bold;
       font-family: inherit;
-      color: #32383e;
+      color: #1e293b;
       text-align: right;
       unicode-bidi: plaintext;
       outline: none;
-      box-shadow: inset 3px 3px 7px rgba(166, 180, 200, 0.6), inset -3px -3px 7px #FFFFFF;
+      box-shadow: inset 2px 2px 5px rgba(148, 163, 184, 0.25);
     }
 
     .f3d-textarea {
@@ -80,10 +79,10 @@
       resize: vertical;
     }
 
-    /* زر إنشاء موضوع ملكي */
+    /* زر إنشاء موضوع جديد */
     .f3d-create-btn {
       display: block;
-      background: linear-gradient(180deg, #5dade2 0%, #3498db 50%, #2980b9 100%);
+      background: linear-gradient(180deg, #14b8a6 0%, #0d9488 100%);
       color: #FFFFFF !important;
       padding: 8px;
       margin: 6px;
@@ -92,11 +91,11 @@
       font-size: 13.5px;
       font-weight: bold;
       border-top: 1.5px solid #FFFFFF;
-      box-shadow: 5px 5px 12px rgba(166, 180, 200, 0.6), -5px -5px 12px #FFFFFF;
+      box-shadow: 3px 3px 8px rgba(13, 148, 136, 0.32);
       cursor: pointer;
     }
     .f3d-create-btn:active {
-      box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.35);
+      box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.25);
     }
 
     /* تبويبات الفرز */
@@ -109,32 +108,31 @@
       display: inline-block;
       width: 49%;
       margin: 0 0.5%;
-      background: #E0E5EC;
-      color: #5a7d9a;
+      background: #f1f5f4;
+      color: #475569;
       padding: 7px 4px;
       border-radius: 6px;
       text-align: center;
       font-size: 12px;
       font-weight: bold;
-      border: 1px solid #FFFFFF;
-      box-shadow: 3px 3px 6px rgba(166, 180, 200, 0.55), -3px -3px 6px #FFFFFF;
+      border: 1px solid #cbd5e1;
+      box-shadow: 2px 2px 5px rgba(148, 163, 184, 0.2);
       cursor: pointer;
     }
     .f3d-tab.active {
-      background: linear-gradient(180deg, #5dade2 0%, #3498db 50%, #2980b9 100%);
+      background: linear-gradient(180deg, #14b8a6 0%, #0d9488 100%);
       color: #FFFFFF;
       border-top: 1px solid #FFFFFF;
-      box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.2), 3px 3px 6px rgba(166, 180, 200, 0.55);
+      box-shadow: 0 3px 8px rgba(13, 148, 136, 0.32);
     }
 
     /* شريط أدوات التنسيق */
     .f3d-toolbar-strip {
-      background: rgba(255, 255, 255, 0.58);
+      background: #f8fafc;
       border-radius: 6px;
       padding: 4px;
       margin: 6px 0;
-      border: 1px solid #FFFFFF;
-      box-shadow: inset 2px 2px 5px rgba(166, 180, 200, 0.5);
+      border: 1px solid #e2e8f0;
       text-align: center;
     }
     .f3d-tool-btn {
@@ -143,44 +141,44 @@
       height: 34px;
       line-height: 34px;
       text-align: center;
-      background: #E0E5EC;
-      color: #2980b9 !important;
+      background: #FFFFFF;
+      color: #0d9488 !important;
       border-radius: 6px;
       margin: 2px;
-      border: 1px solid #FFFFFF;
-      box-shadow: 2px 2px 4px rgba(166, 180, 200, 0.6);
+      border: 1px solid #cbd5e1;
+      box-shadow: 2px 2px 4px rgba(148, 163, 184, 0.2);
       cursor: pointer;
     }
 
-    /* بطاقة الموضوع الملكية 3D */
+    /* بطاقة الموضوع 3D */
     .f3d-topic-row {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.85) 0%, rgba(224, 229, 236, 0.96) 100%);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(244, 247, 245, 0.98) 100%);
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
       border-top: 1.5px solid #FFFFFF;
       border-left: 1.5px solid #FFFFFF;
-      border-right: 4px solid #3498db;
-      border-bottom: 1.5px solid #B8BFC9;
-      box-shadow: 6px 6px 12px rgba(166, 180, 200, 0.6), -6px -6px 12px #FFFFFF;
+      border-right: 4px solid #0d9488;
+      border-bottom: 1.5px solid #cbd5e1;
+      box-shadow: 5px 5px 12px rgba(148, 163, 184, 0.22), -4px -4px 10px #FFFFFF;
       text-align: right;
     }
 
     .f3d-avatar-frame {
-      width: 52px;
-      height: 52px;
+      width: 50px;
+      height: 50px;
       padding: 2px;
-      background: linear-gradient(145deg, #5dade2, #2980b9);
+      background: linear-gradient(145deg, #14b8a6, #0f766e);
       border-radius: 6px;
       float: right;
       margin-left: 8px;
-      box-shadow: 3px 3px 6px rgba(166, 180, 200, 0.65);
+      box-shadow: 2px 2px 6px rgba(13, 148, 136, 0.25);
     }
 
     .f3d-avatar-frame img {
       width: 100%;
       height: 100%;
-      border-radius: 6px;
+      border-radius: 5px;
       object-fit: cover;
       border: 1.5px solid #FFFFFF;
       display: block;
@@ -195,7 +193,7 @@
       display: block;
       font-size: 14.5px;
       font-weight: 800;
-      color: #1f4e79;
+      color: #0f766e;
       line-height: 1.4;
       margin-bottom: 4px;
     }
@@ -203,51 +201,49 @@
     .f3d-detail-line {
       font-size: 11.5px;
       font-weight: bold;
-      color: #5a7d9a;
+      color: #64748b;
       line-height: 1.5;
     }
 
     .f3d-rank-tag {
       display: inline-block;
-      background: #E0E5EC;
-      color: #2980b9;
+      background: #f1f5f4;
+      color: #0d9488;
       font-size: 9.5px;
       padding: 1px 6px;
       border-radius: 6px;
-      border: 1px solid #FFFFFF;
+      border: 1px solid #cbd5e1;
       margin-right: 4px;
     }
 
     .f3d-bottom-strip {
       margin-top: 7px;
       padding-top: 6px;
-      border-top: 1px dashed rgba(148, 163, 184, 0.5);
+      border-top: 1px dashed #cbd5e1;
       text-align: right;
     }
 
     .f3d-stat-pill {
       display: inline-block;
-      background: #E0E5EC;
-      color: #32383e;
+      background: #f1f5f4;
+      color: #334155;
       padding: 3px 8px;
       border-radius: 6px;
       font-size: 11px;
       font-weight: bold;
-      border: 1px solid #FFFFFF;
-      box-shadow: inset 1.5px 1.5px 3px rgba(166, 180, 200, 0.55);
+      border: 1px solid #e2e8f0;
       margin-left: 4px;
     }
 
     .f3d-read-pill {
       float: left;
-      background: linear-gradient(180deg, #5dade2, #2980b9);
+      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
       color: #FFFFFF !important;
       padding: 3px 10px;
       border-radius: 6px;
       font-size: 11px;
       font-weight: bold;
-      border-top: 1px solid #FFFFFF;
-      box-shadow: 2px 2px 5px rgba(166, 180, 200, 0.6);
+      box-shadow: 2px 2px 5px rgba(245, 158, 11, 0.3);
     }
 
     .f3d-del-mini {
@@ -256,12 +252,11 @@
       height: 28px;
       line-height: 28px;
       text-align: center;
-      background: #fee2e2;
+      background: #fef2f2;
       color: #dc2626 !important;
       border-radius: 6px;
       font-size: 11px;
-      border: 1px solid #fca5a5;
-      box-shadow: 2px 2px 4px rgba(166, 180, 200, 0.55);
+      border: 1px solid #fecaca;
       float: left;
     }
   </style>
@@ -270,12 +265,12 @@
   <div class="wrapper">
     <div id="site-header"></div>
 
-    <!-- الهيدر الملكي وشريط البحث والفرز -->
+    <!-- الهيدر وشريط البحث والفرز -->
     <div class="f3d-glass-panel">
       <div class="f3d-gloss-header" style="margin-bottom:6px;">
         <a href="index.html" style="color:#FFFFFF;"><i class="fas fa-home"></i></a> »
-        <span>منتديات Four2 الملكية (<span id="topicsTotalCnt">0</span>)</span>
-        <span style="float:left; font-size:11px; opacity:0.9;"><i class="fas fa-crown"></i></span>
+        <span>منتديات ملتقانا (<span id="topicsTotalCnt">0</span>)</span>
+        <span style="float:left; font-size:11px; opacity:0.95;"><i class="fas fa-comments"></i></span>
         <div class="clear"></div>
       </div>
 
@@ -298,7 +293,7 @@
     <!-- لوحة كتابة الموضوع الجديد -->
     <div id="newTopicPanel" class="f3d-glass-panel hidden">
       <div class="f3d-gloss-header" style="margin-bottom:6px;">
-        <i class="fas fa-pen-nib"></i> إضافة موضوع جديد
+        <i class="fas fa-pen-nib"></i> إضافة موضوع جديد في ملتقانا
       </div>
 
       <input type="text" id="tTitle" class="f3d-input" placeholder="اكتب عنوان الموضوع هنا..." />
@@ -321,7 +316,7 @@
 
     <!-- قائمة المواضيع -->
     <div id="topicsList">
-      <div class="f3d-glass-panel" style="text-align:center; color:#5a7d9a;">جاري تحميل المواضيع...</div>
+      <div class="f3d-glass-panel" style="text-align:center; color:#64748b;">جاري تحميل المواضيع...</div>
     </div>
 
     <div id="site-footer"></div>
@@ -330,7 +325,7 @@
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
-  <script src="layout.js?v=3"></script>
+  <script src="layout.js?v=4"></script>
   <script>
     let usersLiveMap = {};
     let allTopicsCache = [];
@@ -437,7 +432,7 @@
         document.getElementById("tTitle").value = "";
         document.getElementById("tBody").value = "";
         document.getElementById("newTopicPanel").classList.add("hidden");
-        showMsg("تم نشر الموضوع بنجاح!");
+        showMsg("تم نشر الموضوع في ملتقانا بنجاح!");
       } catch (e) {
         showMsg("حدث خطأ أثناء النشر: " + e.message, true);
       } finally {
@@ -468,7 +463,7 @@
       if (currentSort === "views") filtered.sort((a, b) => (b.views || 0) - (a.views || 0));
 
       if (!filtered.length) {
-        box.innerHTML = `<div class="f3d-glass-panel" style="text-align:center; color:#5a7d9a;">لا توجد مواضيع مطابقة للبحث</div>`;
+        box.innerHTML = `<div class="f3d-glass-panel" style="text-align:center; color:#64748b;">لا توجد مواضيع مطابقة للبحث</div>`;
         return;
       }
 
@@ -494,19 +489,19 @@
               <div class="f3d-topic-info">
                 <a href="topic.html?id=${t.id}" class="f3d-topic-link">${t.title || t.subject || "موضوع بدون عنوان"}</a>
                 <div class="f3d-detail-line">
-                  <a href="profile.html?uid=${t.uid || ''}" style="${getUserNameStyle(liveRank) || 'color:#2980b9;'}">${liveAuthor}</a>
+                  <a href="profile.html?uid=${t.uid || ''}" style="${getUserNameStyle(liveRank) || 'color:#0d9488;'}">${liveAuthor}</a>
                   <span class="f3d-rank-tag">${liveRank}</span>
                 </div>
                 <div class="f3d-detail-line">
-                  <i class="fas fa-clock" style="color:#3498db; margin-left:3px;"></i> ${relTime}
+                  <i class="fas fa-clock" style="color:#0d9488; margin-left:3px;"></i> ${relTime}
                 </div>
               </div>
               <div class="clear"></div>
             </div>
 
             <div class="f3d-bottom-strip">
-              <span class="f3d-stat-pill"><i class="fas fa-comments" style="color:#3498db;"></i> ${rCount} ردود</span>
-              <span class="f3d-stat-pill"><i class="fas fa-eye" style="color:#3498db;"></i> ${t.views || 0} مشاهدة</span>
+              <span class="f3d-stat-pill"><i class="fas fa-comments" style="color:#0d9488;"></i> ${rCount} ردود</span>
+              <span class="f3d-stat-pill"><i class="fas fa-eye" style="color:#f59e0b;"></i> ${t.views || 0} مشاهدة</span>
               <a href="topic.html?id=${t.id}" class="f3d-read-pill">قراءة الموضوع »</a>
               <div class="clear"></div>
             </div>
