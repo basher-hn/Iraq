@@ -1,9 +1,17 @@
 <!DOCTYPE html>
-<html>
+<html lang="ar">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ملتقانا • الرئيسية</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <link rel="apple-touch-icon" href="./icon.png" />
+  <meta name="theme-color" content="#0d9488" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="ملتقانا" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -25,6 +33,7 @@
       margin: 0 auto;
       min-height: 100vh;
       padding-bottom: 92px;
+      text-align: right;
     }
 
     /* كبسولة البحث والشعار العائمة */
@@ -208,7 +217,7 @@
       margin-top: 2px;
     }
 
-    /* بطاقة نشر سريعة مدمجة */
+    /* بطاقة زجاجية عامة */
     .p3d-glass-card {
       background: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(244, 247, 245, 0.96) 100%);
       border-radius: 6px;
@@ -298,7 +307,7 @@
     }
     .p3d-tool-chip i { margin-left: 4px; }
 
-    /* بطاقة المنشور - متوازنة وكل أزرارها داخل الإطار */
+    /* بطاقة المنشور */
     .p3d-editorial-card {
       position: relative;
       background: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(244, 247, 245, 0.98) 100%);
@@ -394,7 +403,7 @@
     .p3d-img-3-side { width: 35%; display: inline-block; vertical-align: top; }
     .p3d-img-3-sub { width: 100%; height: 104px; display: block; border-bottom: 2px solid #FFFFFF; }
 
-    /* شريط أزرار التفاعل داخل البطاقة بشكل ثابت وموزون */
+    /* أزرار التفاعل داخل البطاقة */
     .p3d-floating-pills {
       padding-top: 8px;
       margin-top: 6px;
@@ -412,6 +421,7 @@
       color: #1e293b;
       cursor: pointer;
       vertical-align: middle;
+      text-align: center;
     }
     .p3d-react-capsule:active {
       background: #f1f5f9;
@@ -453,6 +463,7 @@
       border-radius: 6px;
       padding: 7px 10px;
       font-size: 12px;
+      font-family: inherit;
       text-align: right;
       unicode-bidi: plaintext;
       outline: none;
@@ -702,7 +713,7 @@
   <!-- صندوق النشر -->
   <div id="p3dComposerCard" class="p3d-glass-card hidden">
     <div class="p3d-composer-top">
-      <div class="p3d-composer-av"><img id="composerAv" src="https://i.imgur.com/3VuCLtW.png" /></div>
+      <div class="p3d-composer-av"><img id="composerAv" src="https://i.imgur.com/3VuCLtW.png" alt="صورة العضو" /></div>
       <span id="composerSendBtn" class="p3d-publish-pill" onclick="publishP3dPost()">نشر</span>
       <textarea id="composerInput" class="p3d-composer-well" placeholder="شارك فكرتك في ملتقانا..."></textarea>
       <div class="clear"></div>
@@ -768,7 +779,9 @@
     appId: "1:633382463794:web:b400aefd8dc6c905390f2b"
   };
 
-  firebase.initializeApp(firebaseConfig);
+  if (!firebase.apps.length) {
+    firebase.initializeApp(firebaseConfig);
+  }
   const auth = firebase.auth();
   const db = firebase.database();
 
@@ -784,7 +797,8 @@
     const el = document.getElementById("p3dToast");
     el.innerText = txt;
     el.style.display = "block";
-    setTimeout(() => { el.style.display = "none"; }, 3000);
+    clearTimeout(window._p3dToastTimer);
+    window._p3dToastTimer = setTimeout(() => { el.style.display = "none"; }, 3000);
   }
 
   function getRankNameStyle(rank) {
@@ -845,7 +859,8 @@
   }
 
   window.onclick = function () {
-    document.getElementById("p3dNotifDrop").style.display = "none";
+    const drop = document.getElementById("p3dNotifDrop");
+    if (drop) drop.style.display = "none";
   };
 
   function openP3dNotif(key, link) {
@@ -974,6 +989,12 @@
     } else {
       document.getElementById("p3dGuestCard").classList.remove("hidden");
       document.getElementById("p3dComposerCard").classList.add("hidden");
+      document.getElementById("drawerName").innerText = "زائر ملتقانا";
+      document.getElementById("drawerName").style.cssText = "font-size:14.5px; font-weight:bold; color:#0f172a;";
+      document.getElementById("drawerRank").innerText = "عضو";
+      document.getElementById("drawerAv").src = DEFAULT_AVATAR;
+      document.getElementById("p3dBellBadge").classList.add("hidden");
+      document.getElementById("p3dNotifList").innerHTML = `<div style="text-align:center; color:#64748b; padding:10px; font-size:12.5px;">لا توجد إشعارات حالياً</div>`;
     }
     if (postsArr.length) renderP3dFeed();
   });
@@ -987,7 +1008,8 @@
 
   function addP3dBold() {
     const inp = document.getElementById("composerInput");
-    const s = inp.selectionStart, e = inp.selectionEnd;
+    const s = inp.selectionStart || 0;
+    const e = inp.selectionEnd || 0;
     inp.value = inp.value.substring(0, s) + "[b]" + inp.value.substring(s, e) + "[/b]" + inp.value.substring(e);
     inp.focus();
   }
@@ -1182,7 +1204,7 @@
   function shareP3dPost(key) {
     db.ref("wall/" + key + "/shares").transaction((v) => (v || 0) + 1);
     if (navigator.clipboard) {
-      navigator.clipboard.writeText(window.location.href);
+      navigator.clipboard.writeText(window.location.href).catch(() => {});
       showP3dToast("تم نسخ رابط المشاركة!");
     }
   }
@@ -1297,6 +1319,12 @@
   function toggleZoom(img) {
     img.classList.toggle("zoom-active");
     document.body.style.overflow = img.classList.contains("zoom-active") ? "hidden" : "auto";
+  }
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
   }
 </script>
 </body>
