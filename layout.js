@@ -46,18 +46,15 @@ function getUserNameStyle(rank) {
       font-weight: 900 !important;
     }
 
-    /* الهيدر العلوي الفاتح بلمسة كحلية */
+    /* الهيدر العلوي الشفاف المطابق للصورة الثانية */
     .f2-glass-header {
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(244, 248, 253, 0.85);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      padding: 10px 8px 6px 8px;
+      margin: 0 6px;
       position: sticky;
-      top: 6px;
+      top: 0;
       z-index: 900;
       text-align: center;
     }
@@ -65,7 +62,7 @@ function getUserNameStyle(rank) {
     .f2-left-tools {
       float: left;
       font-size: 0;
-      padding-top: 2px;
+      padding-top: 6px;
     }
 
     .f2-orb-btn {
@@ -75,76 +72,93 @@ function getUserNameStyle(rank) {
       height: 36px;
       line-height: 36px;
       text-align: center;
-      border-radius: 6px;
-      background: #f8fafc;
       color: #0b2447 !important;
-      font-size: 16px;
-      margin-right: 6px;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.05);
+      font-size: 20px;
+      margin-right: 8px;
       cursor: pointer;
       vertical-align: middle;
       text-decoration: none;
     }
     .f2-orb-btn:active {
-      background: #e2e8f0;
+      opacity: 0.7;
     }
 
     .f2-brand-center {
       display: inline-block;
-      line-height: 1.1;
+      line-height: 1.05;
       vertical-align: middle;
       text-decoration: none;
+      padding-top: 2px;
+    }
+    .f2-brand-logo-wrap {
+      display: inline-block;
+      vertical-align: middle;
+      margin-left: 6px;
+      width: 34px;
+      height: 34px;
+      line-height: 34px;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #163a70 0%, #0b2447 100%);
+      color: #FFFFFF !important;
+      font-size: 18px;
+      font-weight: 900;
+      box-shadow: 0 3px 8px rgba(11, 36, 71, 0.25);
+    }
+    .f2-brand-text-wrap {
+      display: inline-block;
+      vertical-align: middle;
+      text-align: right;
     }
     .f2-brand-main {
       display: block;
-      font-size: 20px;
+      font-size: 22px;
       font-weight: 900;
       color: #0b2447 !important;
       letter-spacing: -0.5px;
     }
     .f2-brand-sub {
       display: block;
-      font-size: 9px;
+      font-size: 8.5px;
       font-weight: 800;
-      color: #3b82f6;
-      letter-spacing: 2.5px;
+      color: #0b2447;
+      letter-spacing: 3px;
     }
 
     .f2-header-profile-wrap {
       float: right;
       position: relative;
-      width: 40px;
-      height: 40px;
+      width: 46px;
+      height: 46px;
       cursor: pointer;
     }
     .f2-header-profile-wrap img {
-      width: 40px;
-      height: 40px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid #0b2447;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 3px 10px rgba(11, 36, 71, 0.16);
       display: block;
     }
     .f2-crown-badge {
       position: absolute;
-      bottom: -2px;
+      bottom: 0;
       left: -2px;
-      width: 16px;
-      height: 16px;
-      line-height: 16px;
+      width: 18px;
+      height: 18px;
+      line-height: 18px;
       text-align: center;
       border-radius: 50%;
-      background: linear-gradient(180deg, #facc15, #ca8a04);
+      background: linear-gradient(180deg, #e2c08d, #b88c4a);
       color: #FFFFFF;
-      font-size: 8px;
+      font-size: 9px;
       border: 1.5px solid #FFFFFF;
     }
 
     .bell-red-badge {
       position: absolute;
-      top: -4px;
-      right: -4px;
+      top: 1px;
+      right: 1px;
       background: #e74c3c;
       color: #FFFFFF !important;
       border-radius: 10px;
@@ -172,8 +186,8 @@ function getUserNameStyle(rank) {
       right: -285px;
       width: 268px;
       height: 100%;
-      background: #f8fafc;
-      border-left: 1px solid #e2e8f0;
+      background: #f4f7fb;
+      border-left: 1px solid #dce5f0;
       box-shadow: -8px 0 22px rgba(0, 0, 0, 0.2);
       z-index: 9999;
       padding: 8px;
@@ -207,14 +221,14 @@ function getUserNameStyle(rank) {
     .f2-drawer-link {
       display: block;
       background: #FFFFFF;
-      color: #1e293b !important;
+      color: #0b2447 !important;
       padding: 8px;
       margin: 6px 0;
       border-radius: 6px;
       font-size: 13px;
       font-weight: bold;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.04);
+      border: 1px solid #e6edf5;
+      box-shadow: 0 2px 6px rgba(11, 36, 71, 0.04);
       text-align: right;
       text-decoration: none;
     }
@@ -234,12 +248,12 @@ function getUserNameStyle(rank) {
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
-      border: 1px solid #e2e8f0;
+      border: 1px solid #e6edf5;
       border-right: 4px solid #e74c3c;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 2px 8px rgba(11, 36, 71, 0.05);
       font-size: 12px;
       font-weight: bold;
-      color: #1e293b;
+      color: #0b2447;
       cursor: pointer;
       text-align: right;
     }
@@ -249,8 +263,8 @@ function getUserNameStyle(rank) {
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
-      border: 1px solid #cbd5e1;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
+      border: 1px solid #dce5f0;
+      box-shadow: 0 12px 28px rgba(11, 36, 71, 0.14);
       text-align: right;
     }
 
@@ -265,19 +279,19 @@ function getUserNameStyle(rank) {
     }
 
     .notif-row-card {
-      background: #f1f5f9;
+      background: #f4f7fb;
       border-radius: 6px;
       padding: 8px;
       margin: 6px 0;
-      border: 1px solid #e2e8f0;
+      border: 1px solid #e6edf5;
       cursor: pointer;
       font-size: 12px;
       font-weight: bold;
-      color: #1e293b;
+      color: #0b2447;
     }
     .notif-row-card.unread {
       border-right: 4px solid #0b2447;
-      background: #eff6ff;
+      background: #eaf2ff;
     }
 
     .msg-alert {
@@ -300,11 +314,9 @@ function getUserNameStyle(rank) {
       right: 0;
       max-width: 480px;
       margin: 0 auto;
-      background: rgba(255, 255, 255, 0.97);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-top: 1px solid #e2e8f0;
-      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+      background: #FFFFFF;
+      border-top: 1px solid #e6edf5;
+      box-shadow: 0 -6px 20px rgba(11, 36, 71, 0.08);
       padding: 6px 4px 8px 4px;
       z-index: 880;
       text-align: center;
@@ -314,28 +326,28 @@ function getUserNameStyle(rank) {
       display: inline-block;
       width: 19%;
       padding: 4px 2px;
-      color: #64748b !important;
-      font-size: 10.5px;
-      font-weight: bold;
+      color: #475569 !important;
+      font-size: 11px;
+      font-weight: 700;
       vertical-align: bottom;
       text-decoration: none;
       box-sizing: border-box;
     }
     .f2-dock-tab i {
       display: block;
-      font-size: 17px;
-      margin-bottom: 3px;
+      font-size: 18px;
+      margin-bottom: 4px;
     }
     .f2-dock-tab.active {
       color: #0b2447 !important;
     }
     .f2-dock-tab.active .f2-active-bar {
       display: block;
-      width: 28px;
+      width: 34px;
       height: 3px;
       background: #0b2447;
       border-radius: 3px;
-      margin: 3px auto 0 auto;
+      margin: 4px auto 0 auto;
     }
 
     .f2-dock-center-wrap {
@@ -346,16 +358,16 @@ function getUserNameStyle(rank) {
     }
     .f2-dock-plus-orb {
       display: block;
-      width: 50px;
-      height: 50px;
-      line-height: 46px;
-      margin: -22px auto 2px auto;
+      width: 54px;
+      height: 54px;
+      line-height: 48px;
+      margin: -26px auto 2px auto;
       border-radius: 50%;
-      background: linear-gradient(180deg, #163a70 0%, #0b2447 100%);
+      background: radial-gradient(circle at 30% 30%, #163a70, #0b2447);
       color: #FFFFFF !important;
-      font-size: 22px;
-      border: 3px solid #FFFFFF;
-      box-shadow: 0 6px 14px rgba(11, 36, 71, 0.35);
+      font-size: 24px;
+      border: 4px solid #eef3f9;
+      box-shadow: 0 6px 16px rgba(11, 36, 71, 0.35);
       text-decoration: none;
     }
 
@@ -445,8 +457,10 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
 
         <a href="index.html" class="f2-brand-center">
-          <span class="f2-brand-main">Four2</span>
-          <span class="f2-brand-sub">COMMUNITY</span>
+          <span class="f2-brand-logo-wrap">F2</span><span class="f2-brand-text-wrap">
+            <span class="f2-brand-main">فور تو</span>
+            <span class="f2-brand-sub">FOUR2</span>
+          </span>
         </a>
 
         <div class="f2-header-profile-wrap" onclick="toggleSideDrawer()" title="القائمة وحسابي">
@@ -495,17 +509,17 @@ document.addEventListener("DOMContentLoaded", () => {
     dock.className = "f2-bottom-dock";
     dock.innerHTML = `
       <a href="profile.html" class="f2-dock-tab ${isProfile ? 'active' : ''}">
-        <i class="fas fa-user"></i>
+        <i class="far fa-user"></i>
         حسابي
         ${isProfile ? '<span class="f2-active-bar"></span>' : ''}
       </a><a href="forum.html" class="f2-dock-tab ${isForum ? 'active' : ''}">
-        <i class="fas fa-comments"></i>
+        <i class="fas fa-user-group"></i>
         المنتديات
         ${isForum ? '<span class="f2-active-bar"></span>' : ''}
       </a><div class="f2-dock-center-wrap">
         <a href="index.html" class="f2-dock-plus-orb" title="إضافة منشور"><i class="fas fa-plus"></i></a>
       </div><a href="online.html" class="f2-dock-tab ${isOnline ? 'active' : ''}">
-        <i class="fas fa-compass"></i>
+        <i class="far fa-compass"></i>
         المتواجدين
         ${isOnline ? '<span class="f2-active-bar"></span>' : ''}
       </a><a href="index.html" class="f2-dock-tab ${isHome ? 'active' : ''}">
