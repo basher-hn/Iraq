@@ -2,27 +2,49 @@
 <html lang="ar">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>تفاصيل وتحميل الصورة • Four2</title>
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>تفاصيل وتحميل الصورة • ملتقانا</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at 20% 0%, #ffffff 0%, #f4f7f5 50%, #e7efec 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    .clear { clear: both; }
+    .wrapper { width: 100%; max-width: 480px; margin: 0 auto; padding-bottom: 84px; }
+
     .cloud-card-box {
       margin: 6px;
-      background: #E0E5EC;
+      padding: 8px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(244, 247, 245, 0.98) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-radius: 6px;
-      box-shadow: 6px 6px 14px #B8BFC9, -6px -6px 14px #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-top: 1.5px solid #FFFFFF;
+      border-left: 1.5px solid #FFFFFF;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1.5px solid #cbd5e1;
+      box-shadow: 5px 5px 14px rgba(148, 163, 184, 0.22), -4px -4px 10px #FFFFFF;
       overflow: hidden;
     }
 
     .cloud-card-header {
-      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
-      color: #ffffff;
+      background: linear-gradient(180deg, #14b8a6 0%, #0f766e 100%);
+      color: #FFFFFF;
       padding: 8px;
+      border-radius: 6px;
       font-size: 13px;
       font-weight: bold;
       text-align: center;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      border-top: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 3px 8px rgba(13, 148, 136, 0.28);
+      margin-bottom: 6px;
     }
 
     .cloud-card-header i {
@@ -30,17 +52,17 @@
     }
 
     .cloud-card-body {
-      padding: 8px;
+      padding: 2px;
     }
 
     .showcase-frame {
       position: relative;
-      margin: 6px;
+      margin: 6px 0;
       padding: 8px;
       border-radius: 6px;
-      background: #E0E5EC;
-      box-shadow: inset 4px 4px 10px #B8BFC9, inset -4px -4px 10px #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.7);
+      background: #f1f5f4;
+      border: 1px solid #e2e8f0;
+      box-shadow: inset 2px 2px 5px rgba(148, 163, 184, 0.25);
       text-align: center;
     }
 
@@ -48,8 +70,8 @@
       position: relative;
       border-radius: 6px;
       overflow: hidden;
-      background: #cbd5e1;
-      box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.15);
+      background: #e2e8f0;
+      border: 1px solid #FFFFFF;
     }
 
     .showcase-inner img {
@@ -57,7 +79,7 @@
       width: 100%;
       max-height: 360px;
       object-fit: contain;
-      background: #d5dce6;
+      background: #f8fafc;
       border-radius: 6px;
     }
 
@@ -75,61 +97,59 @@
       position: absolute;
       top: 8px;
       left: 8px;
-      background: rgba(224, 229, 236, 0.88);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      color: #2980b9;
+      background: rgba(255, 255, 255, 0.92);
+      color: #0f766e;
       font-size: 11px;
       font-weight: bold;
       padding: 3px 8px;
       border-radius: 6px;
-      border: 1px solid #FFFFFF;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
     }
 
     .zoom-glass-btn {
       position: absolute;
       bottom: 8px;
       left: 8px;
-      background: rgba(52, 152, 219, 0.9);
-      color: #ffffff !important;
+      background: linear-gradient(180deg, #14b8a6, #0d9488);
+      color: #FFFFFF !important;
       font-size: 11px;
       font-weight: bold;
       padding: 4px 9px;
       border-radius: 6px;
       text-decoration: none;
-      border: 1px solid rgba(255, 255, 255, 0.7);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 2px 6px rgba(13, 148, 136, 0.3);
     }
 
     .pic-main-title-bar {
-      margin: 6px;
+      margin: 6px 0;
       padding: 8px;
       border-radius: 6px;
-      background: linear-gradient(145deg, #e6ebf2, #d6dde7);
-      border: 1px solid #FFFFFF;
-      box-shadow: 4px 4px 8px #B8BFC9, -4px -4px 8px #FFFFFF;
+      background: #FFFFFF;
+      border: 1px solid #e2e8f0;
+      border-right: 3px solid #0d9488;
       text-align: center;
       font-size: 14px;
       font-weight: bold;
-      color: #2c3e50;
+      color: #0f766e;
     }
 
     .specs-grid-wrap {
       text-align: center;
       margin: 6px 0;
+      font-size: 0;
     }
 
     .spec-mini-card {
       display: inline-block;
-      width: 46%;
+      width: 48.5%;
       box-sizing: border-box;
-      margin: 6px 1.2%;
+      margin: 4px 0.75%;
       padding: 8px;
       border-radius: 6px;
-      background: #E0E5EC;
-      box-shadow: inset 3px 3px 6px #B8BFC9, inset -3px -3px 6px #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.6);
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
       text-align: right;
       vertical-align: top;
     }
@@ -141,53 +161,51 @@
       line-height: 28px;
       text-align: center;
       border-radius: 6px;
-      background: linear-gradient(145deg, #3498db, #2980b9);
-      color: #ffffff;
+      background: linear-gradient(180deg, #14b8a6, #0d9488);
+      color: #FFFFFF;
       font-size: 12px;
-      box-shadow: 2px 2px 5px #B8BFC9;
     }
 
     .spec-label {
       font-size: 10px;
-      color: #5d6d7e;
+      color: #64748b;
       font-weight: bold;
       display: block;
     }
 
     .spec-val {
       font-size: 12px;
-      color: #2c3e50;
+      color: #1e293b;
       font-weight: bold;
       display: block;
       margin-top: 2px;
     }
 
     .owner-bar {
-      margin: 6px;
+      margin: 6px 0;
       padding: 8px;
       border-radius: 6px;
-      background: #E0E5EC;
-      box-shadow: inset 3px 3px 6px #B8BFC9, inset -3px -3px 6px #FFFFFF;
+      background: #f1f5f4;
+      border: 1px solid #e2e8f0;
       font-size: 12px;
-      color: #34495e;
+      color: #334155;
       font-weight: bold;
       text-align: right;
     }
 
     .owner-bar i {
-      color: #3498db;
+      color: #0d9488;
       margin-left: 5px;
     }
 
     .owner-bar a {
-      color: #2980b9;
+      color: #0f766e;
       text-decoration: none;
       float: left;
-      background: #E0E5EC;
+      background: #FFFFFF;
       padding: 2px 8px;
       border-radius: 6px;
-      box-shadow: 2px 2px 5px #B8BFC9, -2px -2px 5px #FFFFFF;
-      border: 1px solid #fff;
+      border: 1px solid #cbd5e1;
     }
 
     .clear-fix {
@@ -195,7 +213,7 @@
     }
 
     .actions-zone {
-      margin: 8px 6px 6px 6px;
+      margin: 8px 0 4px 0;
       text-align: center;
     }
 
@@ -206,16 +224,15 @@
       padding: 10px 8px;
       margin: 6px 0;
       border-radius: 6px;
-      background: linear-gradient(145deg, #3498db, #2980b9);
-      color: #ffffff !important;
+      background: linear-gradient(180deg, #14b8a6 0%, #0d9488 100%);
+      color: #FFFFFF !important;
       font-size: 14px;
       font-weight: bold;
       text-decoration: none;
       text-align: center;
       cursor: pointer;
-      border: 1px solid rgba(255, 255, 255, 0.6);
-      box-shadow: 5px 5px 12px #B8BFC9, -5px -5px 12px #FFFFFF, inset 0 1px 1px rgba(255,255,255,0.5);
-      transition: transform 0.15s ease;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 3px 3px 8px rgba(13, 148, 136, 0.32);
     }
 
     .royal-dl-btn:disabled {
@@ -223,42 +240,39 @@
       cursor: wait;
     }
 
-    .royal-dl-btn:active:not(:disabled) {
-      transform: scale(0.98);
-    }
-
     .sub-action-btn {
       display: inline-block;
-      width: 47%;
+      width: 48.5%;
       box-sizing: border-box;
       padding: 8px;
-      margin: 6px 1%;
+      margin: 6px 0.75%;
       border-radius: 6px;
       font-size: 12px;
       font-weight: bold;
       text-align: center;
       text-decoration: none;
       cursor: pointer;
-      border: 1px solid #FFFFFF;
-      box-shadow: 4px 4px 8px #B8BFC9, -4px -4px 8px #FFFFFF;
+      border: 1px solid #cbd5e1;
     }
 
     .btn-back-neo {
-      background: #E0E5EC;
-      color: #2c3e50 !important;
+      background: #FFFFFF;
+      color: #1e293b !important;
     }
 
     .btn-del-neo {
-      background: #E0E5EC;
-      color: #e74c3c !important;
+      background: #fef2f2;
+      color: #dc2626 !important;
+      border-color: #fecaca;
     }
 
     .btn-full-width {
-      width: 98%;
+      width: 100%;
+      margin: 6px 0;
     }
 
     .share-item-group {
-      margin: 8px 6px;
+      margin: 8px 0;
       text-align: right;
     }
 
@@ -266,22 +280,21 @@
       display: block;
       font-size: 11px;
       font-weight: bold;
-      color: #34495e;
+      color: #334155;
       margin-bottom: 4px;
     }
 
     .share-item-label i {
-      color: #3498db;
+      color: #0d9488;
       margin-left: 4px;
     }
 
     .copy-row-box {
       position: relative;
-      background: #E0E5EC;
+      background: #f1f5f4;
       border-radius: 6px;
       padding: 4px;
-      box-shadow: inset 3px 3px 6px #B8BFC9, inset -3px -3px 6px #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.7);
+      border: 1px solid #cbd5e1;
     }
 
     .copy-input-field {
@@ -291,7 +304,7 @@
       background: transparent;
       padding: 6px;
       font-size: 11px;
-      color: #2c3e50;
+      color: #1e293b;
       outline: none;
       font-family: monospace;
       text-align: left;
@@ -302,18 +315,17 @@
       width: 23%;
       padding: 6px 0;
       border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.7);
-      background: linear-gradient(145deg, #3498db, #2980b9);
-      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+      color: #FFFFFF;
       font-size: 11px;
       font-weight: bold;
       cursor: pointer;
       text-align: center;
-      box-shadow: 2px 2px 5px #B8BFC9;
     }
 
     .copy-trigger-btn.copied {
-      background: linear-gradient(145deg, #27ae60, #219150);
+      background: linear-gradient(180deg, #14b8a6, #0d9488);
     }
   </style>
 </head>
@@ -327,8 +339,8 @@
         مركز التحميل السحابي • تفاصيل الملف <i class="fas fa-cloud-download-alt"></i>
       </div>
       <div class="cloud-card-body" id="picDetailsContainer">
-        <div style="text-align:center; padding:16px; color:#5d6d7e; font-weight:bold;">
-          <i class="fas fa-spinner fa-spin" style="color:#3498db;"></i> جاري جلب بيانات الملف من السيرفر...
+        <div style="text-align:center; padding:16px; color:#64748b; font-weight:bold;">
+          <i class="fas fa-spinner fa-spin" style="color:#0d9488;"></i> جاري جلب بيانات الملف من السيرفر...
         </div>
       </div>
     </div>
@@ -339,7 +351,7 @@
         روابط المشاركة المباشرة للمنتديات والمواقع <i class="fas fa-share-alt"></i>
       </div>
       <div class="cloud-card-body" id="shareLinksBox">
-        <div style="text-align:center; padding:8px; color:#5d6d7e; font-size:12px;">جاري تجهيز الروابط...</div>
+        <div style="text-align:center; padding:8px; color:#64748b; font-size:12px;">جاري تجهيز الروابط...</div>
       </div>
     </div>
 
@@ -349,17 +361,16 @@
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
-  <script src="layout.js?v=2"></script>
+  <script src="layout.js?v=4"></script>
   <script>
     const picId = getParam("id");
     let meUid = null;
     let currentImgUrl = "";
-    let currentFileName = "Four2-Image.jpg";
+    let currentFileName = "Multaqana-Image.jpg";
 
     if (!picId) window.location.href = "pic.html";
     db.ref("pics/" + picId + "/views").transaction((v) => (v || 0) + 1);
 
-    // التحقق الحصري للمؤسس فقط (بشير)
     function isOnlyFounder(uid) {
       if (!uid) return false;
       if (typeof isSuperAdmin === "function") return isSuperAdmin(uid);
@@ -461,20 +472,19 @@
         const raw = snap.val();
         const box = document.getElementById("picDetailsContainer");
         if (!raw) {
-          box.innerHTML = `<div style="text-align:center; padding:16px; color:#b91c1c; font-weight:bold;">عذراً ضلعي، الصورة غير موجودة أو تم حذفها.</div>`;
+          box.innerHTML = `<div style="text-align:center; padding:16px; color:#dc2626; font-weight:bold;">عذراً، الصورة غير موجودة أو تم حذفها.</div>`;
           return;
         }
 
         const p = (typeof raw === "object") ? raw : { url: raw };
         const imgUrl = p.url || p.image || p.img || p.display_url || "";
         const shortId = picId.substring(picId.length - 6).toUpperCase();
-        // يحق للمؤسس حذف أي صورة بالموقع، وللعضو حذف صوره الخاصة فقط
         const canDelete = meUid && (isOnlyFounder(meUid) || meUid === p.uid);
         const safeTitle = p.title || "صورة مميزة";
         const ext = (p.format || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
 
         currentImgUrl = imgUrl;
-        currentFileName = "Four2_" + shortId + "." + ext;
+        currentFileName = "Multaqana_" + shortId + "." + ext;
 
         box.innerHTML = `
           <div class="showcase-frame">
@@ -491,7 +501,7 @@
           </div>
 
           <div class="pic-main-title-bar">
-            <i class="fas fa-image" style="color:#3498db; margin-left:5px;"></i> ${safeTitle}
+            <i class="fas fa-image" style="color:#0d9488; margin-left:5px;"></i> ${safeTitle}
           </div>
 
           <div class="specs-grid-wrap">
@@ -526,7 +536,7 @@
 
           <div class="owner-bar">
             <i class="fas fa-user-circle"></i> تم الرفع بواسطة:
-            <a href="profile.html?uid=${p.uid || ''}">${p.author || "بشير"} <i class="fas fa-external-link-alt" style="font-size:10px;"></i></a>
+            <a href="profile.html?uid=${p.uid || ''}">${p.author || "عضو ملتقانا"} <i class="fas fa-external-link-alt" style="font-size:10px;"></i></a>
             <div class="clear-fix"></div>
           </div>
 
@@ -574,7 +584,7 @@
     }
 
     function deleteThisPic() {
-      if (confirm("ضلعي، هل أنت متأكد من حذف هذه الصورة نهائياً؟")) {
+      if (confirm("هل أنت متأكد من حذف هذه الصورة نهائياً؟")) {
         db.ref("pics/" + picId).remove().then(() => {
           window.location.href = "pic.html";
         }).catch((err) => {
