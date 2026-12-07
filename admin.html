@@ -2,95 +2,134 @@
 <html lang="ar">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>لوحة تحكم الإدارة • Four2</title>
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>لوحة تحكم المؤسس • Four2</title>
   <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at center, #e6eef4 0%, #d1dbe5 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #32383e;
+      overflow-x: hidden;
+    }
+    .clear { clear: both; }
+    .hidden { display: none !important; }
+    .wrapper {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding-bottom: 24px;
+    }
+
     .adm-panel {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.78) 0%, rgba(224, 229, 236, 0.96) 100%);
-      border-radius: 6px;
-      padding: 8px;
       margin: 6px;
+      padding: 8px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.8) 0%, rgba(224, 229, 236, 0.95) 100%);
+      border-radius: 6px;
       border-top: 1.5px solid #FFFFFF;
       border-left: 1.5px solid #FFFFFF;
       border-right: 1px solid #B8BFC9;
       border-bottom: 1.5px solid #B8BFC9;
-      box-shadow: 6px 6px 12px #B8BFC9, -6px -6px 12px #FFFFFF;
+      box-shadow: 6px 6px 14px rgba(166, 180, 200, 0.55), -6px -6px 14px #FFFFFF;
+      text-align: right;
     }
 
-    .adm-gloss-bar {
-      background: linear-gradient(180deg, #5dade2 0%, #3498db 48%, #2980b9 52%, #2471a3 100%);
-      color: #FFFFFF;
+    .adm-head-bar {
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      color: #ffffff;
       padding: 8px;
       border-radius: 6px;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: bold;
-      border-top: 1px solid rgba(255, 255, 255, 0.85);
-      margin-bottom: 6px;
+      text-align: center;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      margin-bottom: 8px;
+    }
+
+    .adm-search-inp {
+      width: 100%;
+      padding: 8px;
+      margin: 6px 0;
+      border-radius: 6px;
+      border: 1px solid #FFFFFF;
+      background: #E0E5EC;
+      color: #2c3e50;
+      font-size: 13px;
+      text-align: right;
+      box-shadow: inset 3px 3px 6px #B8BFC9, inset -3px -3px 6px #FFFFFF;
+      outline: none;
     }
 
     .adm-user-card {
-      background: rgba(255, 255, 255, 0.65);
-      border-radius: 6px;
-      padding: 8px;
+      background: #E0E5EC;
       margin: 6px 0;
+      padding: 8px;
+      border-radius: 6px;
       border: 1px solid #FFFFFF;
-      box-shadow: 3px 3px 6px #B8BFC9;
+      box-shadow: 4px 4px 8px #B8BFC9, -4px -4px 8px #FFFFFF;
     }
 
-    .adm-btn-mini {
+    .adm-av {
+      float: right;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-left: 8px;
+      border: 2px solid #FFFFFF;
+      box-shadow: 2px 2px 5px #B8BFC9;
+    }
+
+    .adm-rank-select {
+      padding: 6px;
+      margin: 6px 0;
+      border-radius: 6px;
+      border: 1px solid #FFFFFF;
+      background: #E0E5EC;
+      color: #2c3e50;
+      font-size: 12px;
+      font-weight: bold;
+      box-shadow: inset 2px 2px 5px #B8BFC9, inset -2px -2px 5px #FFFFFF;
+    }
+
+    .adm-btn {
       display: inline-block;
-      padding: 5px 8px;
+      padding: 6px 10px;
+      margin: 4px 2px;
       border-radius: 6px;
-      font-size: 11px;
-      font-weight: bold;
-      margin: 2px;
       border: 1px solid #FFFFFF;
-      box-shadow: 2px 2px 4px #B8BFC9;
+      font-size: 11.5px;
+      font-weight: bold;
       cursor: pointer;
+      box-shadow: 3px 3px 6px #B8BFC9, -2px -2px 5px #FFFFFF;
     }
 
-    .adm-clean-btn {
-      display: block;
-      background: linear-gradient(180deg, #ec7063 0%, #e74c3c 50%, #c0392b 100%);
-      color: #FFFFFF !important;
-      padding: 8px;
-      margin: 6px 0;
-      border-radius: 6px;
-      text-align: center;
-      font-size: 12.5px;
-      font-weight: bold;
-      border-top: 1px solid #FFFFFF;
-    }
+    .btn-save { background: linear-gradient(145deg, #3498db, #2980b9); color: #fff; }
+    .btn-ban { background: #fee2e2; color: #b91c1c; }
+    .btn-unban { background: #d1fae5; color: #065f46; }
   </style>
 </head>
 <body>
   <div class="wrapper">
     <div id="site-header"></div>
 
-    <div id="adminAccessDenied" class="adm-panel" style="text-align:center; color:#e74c3c; font-weight:bold;">
-      جاري التحقق من صلاحيات المؤسس...
+    <div id="admDeniedBox" class="adm-panel hidden" style="text-align:center; color:#b91c1c; font-weight:bold; padding:16px;">
+      <i class="fas fa-lock" style="font-size:24px; display:block; margin-bottom:6px;"></i>
+      عذراً، هذه الصفحة مخصصة للمؤسس فقط!
     </div>
 
-    <div id="adminDashboard" class="hidden">
-      <!-- أدوات التنظيف السريع للموقع -->
-      <div class="adm-panel">
-        <div class="adm-gloss-bar"><i class="fas fa-broom"></i> أدوات تنظيف الموقع السريعة</div>
-        <a href="javascript:void(0)" onclick="wipeSection('chat', 'جميع رسائل الدردشة')" class="adm-clean-btn">
-          <i class="fas fa-trash"></i> تصفير ومسح سجل الدردشة بالكامل
-        </a>
-        <a href="javascript:void(0)" onclick="wipeSection('wall', 'جميع منشورات الساحة')" class="adm-clean-btn">
-          <i class="fas fa-trash"></i> مسح جميع منشورات الساحة (Wall)
-        </a>
+    <div id="admMainBox" class="adm-panel hidden">
+      <div class="adm-head-bar">
+        <i class="fas fa-crown"></i> لوحة تحكم المؤسس وإدارة الأعضاء
       </div>
 
-      <!-- إدارة الأعضاء والحظر والرتب -->
-      <div class="adm-panel">
-        <div class="adm-gloss-bar">
-          <i class="fas fa-users-gear"></i> إدارة الأعضاء والطرد والرتب (<span id="admUsersTotal">0</span>)
-        </div>
-        <input type="text" id="admSearchUser" class="w-input" style="margin-bottom:6px;" placeholder="ابحث عن عضو للتحكم بحسابه..." onkeyup="renderAdminUsers()" />
-        <div id="admUsersList"></div>
+      <input type="text" id="admSearch" class="adm-search-inp" placeholder="ابحث باسم العضو أو الإيميل..." oninput="renderAdminUsers()" />
+
+      <div id="admUsersList">
+        <div style="text-align:center; padding:12px; color:#5a7d9a;">جاري تحميل قائمة الأعضاء...</div>
       </div>
     </div>
 
@@ -100,110 +139,100 @@
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
-  <script src="layout.js?v=2"></script>
+  <script src="layout.js?v=3"></script>
   <script>
-    let admUsersArr = [];
-    let bannedMap = {};
+    let allUsersCache = {};
+    let bannedCache = {};
 
     auth.onAuthStateChanged((user) => {
-      if (!user || !isSuperAdmin(user.uid)) {
-        document.getElementById("adminAccessDenied").innerText = "عذراً! هذه الصفحة مخصصة للمؤسس والأدمن العام فقط.";
-        setTimeout(() => { window.location.href = "index.html"; }, 1500);
-        return;
+      if (user && isSuperAdmin(user.uid)) {
+        document.getElementById("admDeniedBox").classList.add("hidden");
+        document.getElementById("admMainBox").classList.remove("hidden");
+        loadAdminData();
+      } else {
+        document.getElementById("admMainBox").classList.add("hidden");
+        document.getElementById("admDeniedBox").classList.remove("hidden");
       }
-      document.getElementById("adminAccessDenied").classList.add("hidden");
-      document.getElementById("adminDashboard").classList.remove("hidden");
-
-      db.ref("banned").on("value", (s) => {
-        bannedMap = s.val() || {};
-        renderAdminUsers();
-      });
-
-      db.ref("users").on("value", (snap) => {
-        admUsersArr = [];
-        snap.forEach((c) => {
-          const val = c.val();
-          if (val && typeof val === "object") admUsersArr.push({ uid: c.key, ...val });
-        });
-        document.getElementById("admUsersTotal").innerText = admUsersArr.length;
-        renderAdminUsers();
-      });
     });
 
-    function wipeSection(path, label) {
-      if (confirm(`هل أنت متأكد 100% من حذف ${label}؟ لا يمكن التراجع!`)) {
-        db.ref(path).remove().then(() => showMsg(`تم مسح ${label} بنجاح!`));
-      }
-    }
-
-    function changeUserRank(uid, newRank) {
-      db.ref("users/" + uid + "/rank").set(newRank).then(() => showMsg("تم تغيير رتبة العضو بنجاح!"));
-    }
-
-    function toggleBanUser(uid, name) {
-      if (isSuperAdmin(uid)) return showMsg("لا يمكن حظر المؤسس!", true);
-      if (bannedMap[uid]) {
-        db.ref("banned/" + uid).remove().then(() => showMsg(`تم رفع الحظر عن ${name}`));
-      } else {
-        if (confirm(`هل تريد طرد وحظر العضو (${name}) من الموقع نهائياً؟`)) {
-          db.ref("banned/" + uid).set({ name: name, ts: Date.now() });
-          db.ref("users/" + uid + "/lastSeen").set(0);
-          showMsg(`تم طرد وحظر ${name} من الموقع!`);
-        }
-      }
-    }
-
-    function deleteUserProfileData(uid, name) {
-      if (isSuperAdmin(uid)) return;
-      if (confirm(`حذف بيانات العضو (${name}) من قائمة الأعضاء؟`)) {
-        db.ref("users/" + uid).remove().then(() => showMsg("تم حذف بيانات العضو."));
-      }
+    function loadAdminData() {
+      db.ref("banned").on("value", (s) => {
+        bannedCache = s.val() || {};
+        renderAdminUsers();
+      });
+      db.ref("users").on("value", (s) => {
+        allUsersCache = s.val() || {};
+        renderAdminUsers();
+      });
     }
 
     function renderAdminUsers() {
       const box = document.getElementById("admUsersList");
-      const q = (document.getElementById("admSearchUser").value || "").trim().toLowerCase();
-      const filtered = q ? admUsersArr.filter((u) => (u.name || "").toLowerCase().includes(q)) : admUsersArr;
-
+      const q = (document.getElementById("admSearch").value || "").trim().toLowerCase();
+      const uids = Object.keys(allUsersCache);
       let html = "";
-      filtered.forEach((u) => {
-        const isMe = isSuperAdmin(u.uid);
-        const isBanned = !!bannedMap[u.uid];
+
+      uids.forEach((uid) => {
+        const u = allUsersCache[uid];
+        if (!u || typeof u !== "object") return;
+        const name = u.name || "عضو";
+        const email = u.email || "";
+        if (q && !name.toLowerCase().includes(q) && !email.toLowerCase().includes(q)) return;
+
+        const isMe = isSuperAdmin(uid);
+        const isBanned = !!bannedCache[uid];
+        const rank = u.rank || "عضو";
 
         html += `
-          <div class="adm-user-card" style="${isBanned ? 'border-right:4px solid #e74c3c;' : ''}">
-            <img src="${u.avatar || DEFAULT_AVATAR}" class="avatar-sm" />
-            <div>
-              <a href="profile.html?uid=${u.uid}" style="font-size:14px; font-weight:bold; color:#32383e;">${u.name || "عضو"}</a>
-              <span class="rank-tag" style="margin-right:4px;">${u.rank || "عضو"}</span>
-              ${isBanned ? `<span style="background:#e74c3c; color:#fff; padding:1px 6px; border-radius:6px; font-size:10px; font-weight:bold;">محظور</span>` : ""}
+          <div class="adm-user-card">
+            <img src="${u.avatar || DEFAULT_AVATAR}" class="adm-av" />
+            <div style="overflow:hidden;">
+              <b style="font-size:14px; ${getUserNameStyle(rank)}">${name}</b>
+              <span style="float:left; font-size:11px; color:#2980b9; font-weight:bold;">${rank}</span>
+              <div style="font-size:11px; color:#5a7d9a; margin-top:2px;">${email || uid}</div>
             </div>
             <div class="clear"></div>
 
             ${!isMe ? `
               <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #B8BFC9;">
-                <select onchange="changeUserRank('${u.uid}', this.value)" style="padding:4px; border-radius:6px; font-size:11px; font-weight:bold;">
-                  <option value="">-- تغيير الرتبة --</option>
-                  <option value="مشرف عام 🛡️">مشرف عام 🛡️</option>
-                  <option value="مراقب ⭐">مراقب ⭐</option>
-                  <option value="VIP 💎">VIP 💎</option>
-                  <option value="مصمم 🎨">مصمم 🎨</option>
-                  <option value="عضو">عضو</option>
+                <select id="rankSel_${uid}" class="adm-rank-select">
+                  <option value="عضو" ${rank === "عضو" ? "selected" : ""}>عضو</option>
+                  <option value="VIP" ${rank === "VIP" ? "selected" : ""}>VIP</option>
+                  <option value="مصمم" ${rank === "مصمم" ? "selected" : ""}>مصمم</option>
+                  <option value="مراقب" ${rank === "مراقب" ? "selected" : ""}>مراقب</option>
+                  <option value="مشرف" ${rank === "مشرف" ? "selected" : ""}>مشرف</option>
                 </select>
-
-                <a href="javascript:void(0)" onclick="toggleBanUser('${u.uid}', '${(u.name || 'عضو').replace(/'/g, '')}')" class="adm-btn-mini" style="background:${isBanned ? '#2ecc71' : '#e74c3c'}; color:#FFFFFF;">
-                  <i class="fas ${isBanned ? 'fa-unlock' : 'fa-ban'}"></i> ${isBanned ? 'فك الحظر' : 'طرد وحظر'}
-                </a>
-
-                <a href="javascript:void(0)" onclick="deleteUserProfileData('${u.uid}', '${(u.name || 'عضو').replace(/'/g, '')}')" class="adm-btn-mini" style="background:#E0E5EC; color:#e74c3c;">
-                  <i class="fas fa-trash"></i>
-                </a>
+                <button type="button" class="adm-btn btn-save" onclick="updateUserRank('${uid}')">حفظ الرتبة</button>
+                ${isBanned
+                  ? `<button type="button" class="adm-btn btn-unban" onclick="toggleBanUser('${uid}', false)">فك الحظر</button>`
+                  : `<button type="button" class="adm-btn btn-ban" onclick="toggleBanUser('${uid}', true)">حظر وطرد</button>`
+                }
               </div>
-            ` : `<div style="font-size:11px; color:#2980b9; font-weight:bold; margin-top:4px;">حساب المؤسس (صلاحيات كاملة)</div>`}
+            ` : `<div style="font-size:11px; color:#d97706; font-weight:bold; margin-top:4px;">حساب المؤسس المحمي</div>`}
           </div>
         `;
       });
-      box.innerHTML = html;
+
+      box.innerHTML = html || `<div style="text-align:center; padding:12px;">لا توجد نتائج مطابقة</div>`;
+    }
+
+    function updateUserRank(targetUid) {
+      if (!auth.currentUser || !isSuperAdmin(auth.currentUser.uid)) return;
+      const newRank = document.getElementById("rankSel_" + targetUid).value;
+      db.ref("users/" + targetUid + "/rank").set(newRank).then(() => {
+        showMsg("تم تحديث رتبة العضو إلى: " + newRank);
+      });
+    }
+
+    function toggleBanUser(targetUid, banState) {
+      if (!auth.currentUser || !isSuperAdmin(auth.currentUser.uid)) return;
+      if (banState) {
+        if (confirm("هل أنت متأكد من حظر هذا العضو وطرده من الموقع؟")) {
+          db.ref("banned/" + targetUid).set({ ts: Date.now() }).then(() => showMsg("تم حظر العضو بنجاح!"));
+        }
+      } else {
+        db.ref("banned/" + targetUid).remove().then(() => showMsg("تم رفع الحظر عن العضو."));
+      }
     }
   </script>
 </body>
