@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Four2 • الرئيسية</title>
+  <title>ملتقانا • الرئيسية</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
       padding: 0;
-      background: radial-gradient(circle at 20% 10%, #ffffff 0%, #eef3f9 45%, #e3ebf5 100%);
+      background: radial-gradient(circle at 20% 0%, #ffffff 0%, #f4f7f5 50%, #e7efec 100%);
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      color: #0b2447;
+      color: #1e293b;
       overflow-x: hidden;
     }
     a { text-decoration: none; color: inherit; }
@@ -24,323 +24,222 @@
       max-width: 480px;
       margin: 0 auto;
       min-height: 100vh;
-      padding-bottom: 88px;
+      padding-bottom: 92px;
     }
 
-    /* الهيدر العلوي الشفاف المطابق للصورة الثانية */
-    .p3d-top-header {
-      background: rgba(244, 248, 253, 0.85);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      padding: 10px 8px 6px 8px;
-      margin: 0 6px;
+    /* كبسولة البحث والشعار العائمة */
+    .p3d-top-pill {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(241, 245, 243, 0.96) 100%);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      border-top: 1.5px solid #FFFFFF;
+      border-left: 1.5px solid #FFFFFF;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1.5px solid #cbd5e1;
+      box-shadow: 4px 4px 12px rgba(15, 23, 42, 0.06), -4px -4px 12px #FFFFFF;
       position: sticky;
-      top: 0;
+      top: 6px;
       z-index: 200;
       text-align: center;
     }
 
-    .p3d-header-left-tools {
+    .p3d-pill-search {
       float: left;
-      font-size: 0;
-      padding-top: 6px;
-    }
-
-    .p3d-nav-icon {
-      display: inline-block;
-      position: relative;
-      width: 36px;
-      height: 36px;
-      line-height: 36px;
-      text-align: center;
-      color: #0b2447;
-      font-size: 20px;
-      margin-right: 8px;
-      cursor: pointer;
-      vertical-align: middle;
-    }
-    .p3d-nav-icon:active {
-      opacity: 0.7;
-    }
-
-    .p3d-red-badge {
-      position: absolute;
-      top: 1px;
-      right: 1px;
-      background: #e74c3c;
-      color: #FFFFFF;
-      font-size: 10px;
-      font-weight: bold;
-      padding: 1px 5px;
-      border-radius: 10px;
-      border: 1.5px solid #FFFFFF;
-      line-height: 1.2;
-    }
-
-    .p3d-brand-center {
-      display: inline-block;
-      line-height: 1.05;
-      vertical-align: middle;
-      cursor: pointer;
-      padding-top: 2px;
-    }
-    .p3d-brand-logo-wrap {
-      display: inline-block;
-      vertical-align: middle;
-      margin-left: 6px;
       width: 34px;
       height: 34px;
       line-height: 34px;
       border-radius: 6px;
-      background: linear-gradient(180deg, #163a70 0%, #0b2447 100%);
-      color: #FFFFFF;
-      font-size: 18px;
-      font-weight: 900;
-      box-shadow: 0 3px 8px rgba(11, 36, 71, 0.25);
+      background: #f1f5f4;
+      color: #0d9488;
+      font-size: 14px;
+      border: 1px solid #FFFFFF;
+      box-shadow: inset 2px 2px 4px rgba(148, 163, 184, 0.25);
     }
-    .p3d-brand-text-wrap {
+
+    .p3d-pill-brand {
       display: inline-block;
-      vertical-align: middle;
-      text-align: right;
-    }
-    .p3d-brand-main {
-      display: block;
-      font-size: 22px;
+      line-height: 34px;
+      font-size: 20px;
       font-weight: 900;
-      color: #0b2447;
-      letter-spacing: -0.5px;
+      color: #0f766e;
+      letter-spacing: -0.3px;
     }
-    .p3d-brand-sub {
-      display: block;
-      font-size: 8.5px;
-      font-weight: 800;
-      color: #0b2447;
-      letter-spacing: 3px;
-    }
-
-    .p3d-header-profile-wrap {
-      float: right;
-      position: relative;
-      width: 46px;
-      height: 46px;
-      cursor: pointer;
-    }
-    .p3d-header-profile-wrap img {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid #FFFFFF;
-      box-shadow: 0 3px 10px rgba(11, 36, 71, 0.16);
-      display: block;
-    }
-    .p3d-crown-badge {
-      position: absolute;
-      bottom: 0;
-      left: -2px;
-      width: 18px;
-      height: 18px;
-      line-height: 18px;
-      text-align: center;
-      border-radius: 50%;
-      background: linear-gradient(180deg, #e2c08d, #b88c4a);
+    .p3d-pill-brand span {
+      display: inline-block;
+      background: linear-gradient(180deg, #14b8a6 0%, #0d9488 100%);
       color: #FFFFFF;
-      font-size: 9px;
-      border: 1.5px solid #FFFFFF;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-right: 6px;
+      vertical-align: middle;
+      line-height: 1.3;
     }
 
-    /* القائمة الجانبية */
-    .p3d-drawer-bg {
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(11, 36, 71, 0.45);
-      z-index: 998;
-      display: none;
-    }
-    .p3d-drawer-panel {
-      position: fixed;
-      top: 0;
-      right: -285px;
-      width: 270px;
-      height: 100%;
-      background: #f4f7fb;
-      border-left: 1px solid #dce5f0;
-      z-index: 999;
-      padding: 8px;
-      overflow-y: auto;
-      transition: right 0.25s ease;
-      text-align: right;
-    }
-    .p3d-drawer-panel.open { right: 0; }
-    .p3d-drawer-link {
-      display: block;
-      background: #FFFFFF;
-      color: #0b2447;
-      padding: 8px;
-      margin: 6px 0;
-      border-radius: 6px;
-      font-size: 13.5px;
-      font-weight: bold;
-      border: 1px solid #e6edf5;
-      box-shadow: 0 2px 6px rgba(11, 36, 71, 0.04);
-    }
-    .p3d-drawer-link i {
+    .p3d-pill-menu-btn {
       float: right;
-      width: 24px;
-      text-align: center;
-      color: #0b2447;
-      margin-left: 8px;
-      line-height: 20px;
-    }
-
-    /* قائمة الإشعارات المنسدلة */
-    .p3d-notif-drop {
-      position: absolute;
-      top: 56px;
-      left: 6px;
-      right: 6px;
-      background: #FFFFFF;
+      width: 34px;
+      height: 34px;
+      line-height: 34px;
       border-radius: 6px;
-      padding: 8px;
-      border: 1px solid #dce5f0;
-      box-shadow: 0 12px 28px rgba(11, 36, 71, 0.14);
-      display: none;
-      z-index: 900;
-      text-align: right;
-    }
-    .p3d-notif-item {
-      padding: 8px;
-      margin: 6px 0;
-      border-radius: 6px;
-      background: #f4f7fb;
-      border: 1px solid #e6edf5;
+      background: #f1f5f4;
+      color: #0f766e;
+      font-size: 15px;
+      border: 1px solid #FFFFFF;
+      box-shadow: 2px 2px 5px rgba(148, 163, 184, 0.25), -2px -2px 5px #FFFFFF;
       cursor: pointer;
     }
-    .p3d-notif-item.unread {
-      background: #eaf2ff;
-      border-right: 4px solid #0b2447;
-    }
 
-    /* شريط القصص الدائرية الشفاف بدون كارت خارجي كما في الصورة الثانية */
-    .p3d-stories-wrap {
-      padding: 4px 6px;
-      margin: 4px 0 6px 0;
-    }
-    .p3d-stories-bar {
-      white-space: nowrap;
-      overflow-x: auto;
-      text-align: right;
-      padding: 2px;
+    /* مربعات البينتو الزجاجية 3D للأقسام الأربعة */
+    .p3d-bento-grid {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.75) 0%, rgba(235, 241, 239, 0.9) 100%);
+      border-radius: 6px;
+      padding: 8px 4px;
+      margin: 6px;
+      border: 1.5px solid #FFFFFF;
+      box-shadow: 5px 5px 14px rgba(148, 163, 184, 0.22), -5px -5px 14px #FFFFFF;
+      text-align: center;
       font-size: 0;
     }
-    .p3d-stories-bar::-webkit-scrollbar { display: none; }
-
-    .p3d-story-add-card {
+    .p3d-bento-tile {
       display: inline-block;
-      width: 72px;
-      height: 86px;
-      margin-left: 8px;
-      padding: 12px 4px 8px 4px;
+      width: 23.5%;
+      margin: 0 0.75%;
+      padding: 8px 4px;
       border-radius: 6px;
-      background: rgba(226, 235, 246, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      box-shadow: 0 3px 10px rgba(11, 36, 71, 0.05);
-      text-align: center;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f4 100%);
+      border-top: 1.5px solid #FFFFFF;
+      border-left: 1.5px solid #FFFFFF;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1.5px solid #cbd5e1;
+      box-shadow: 3px 3px 8px rgba(148, 163, 184, 0.25), -2px -2px 6px #FFFFFF;
       vertical-align: top;
-      cursor: pointer;
-    }
-    .p3d-story-add-plus {
-      display: block;
-      font-size: 20px;
-      color: #0b2447;
-      margin: 4px auto 8px auto;
-    }
-    .p3d-story-add-txt {
-      display: block;
-      font-size: 11px;
-      font-weight: 800;
-      color: #0b2447;
-      line-height: 1.25;
-      white-space: normal;
-    }
-
-    .p3d-story-node {
-      display: inline-block;
-      width: 72px;
-      margin-left: 8px;
-      padding: 2px;
       text-align: center;
-      vertical-align: top;
-      cursor: pointer;
     }
-    .p3d-story-ring {
-      position: relative;
-      width: 62px;
-      height: 62px;
-      border-radius: 50%;
-      padding: 2.5px;
+    .p3d-bento-tile:active {
+      box-shadow: inset 2px 2px 5px rgba(148, 163, 184, 0.35);
+    }
+    .p3d-bento-orb {
+      display: block;
+      width: 34px;
+      height: 34px;
+      line-height: 34px;
       margin: 0 auto 5px auto;
-      background: linear-gradient(180deg, #2563eb, #0b2447);
-      box-shadow: 0 3px 8px rgba(11, 36, 71, 0.14);
-      display: block;
-    }
-    .p3d-story-ring img {
-      width: 57px;
-      height: 57px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid #FFFFFF;
-      display: block;
-    }
-    .p3d-story-mini-plus {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 19px;
-      height: 19px;
-      line-height: 19px;
-      text-align: center;
-      border-radius: 50%;
-      background: #0b2447;
+      border-radius: 6px;
+      font-size: 15px;
       color: #FFFFFF;
-      font-size: 10px;
-      border: 2px solid #FFFFFF;
+      box-shadow: 0 3px 6px rgba(15, 23, 42, 0.14);
     }
-    .p3d-story-label {
+    .p3d-bento-label {
       display: block;
       font-size: 11.5px;
-      font-weight: 700;
+      font-weight: 800;
       color: #1e293b;
+    }
+    .p3d-bento-sub {
+      display: block;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #64748b;
+      margin-top: 1px;
+    }
+    .p3d-live-dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #22c55e;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 0 8px #22c55e;
+      vertical-align: middle;
+    }
+
+    /* شريط مشاركات مميزة اليوم (نمط المجلات الأفقي) */
+    .p3d-featured-wrap {
+      margin: 6px;
+      white-space: nowrap;
+      overflow-x: auto;
+      font-size: 0;
+      padding: 2px 0;
+    }
+    .p3d-featured-wrap::-webkit-scrollbar { display: none; }
+
+    .p3d-feat-card {
+      display: inline-block;
+      width: 225px;
+      height: 148px;
+      margin-left: 8px;
+      border-radius: 6px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      overflow: hidden;
+      border: 1.5px solid #FFFFFF;
+      box-shadow: 4px 4px 12px rgba(15, 23, 42, 0.14);
+      vertical-align: top;
+      text-align: right;
+    }
+    .p3d-feat-overlay {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 8px;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0) 0%, rgba(15, 23, 42, 0.84) 100%);
+      color: #FFFFFF;
+    }
+    .p3d-feat-tag {
+      display: inline-block;
+      background: #0d9488;
+      color: #FFFFFF;
+      font-size: 9.5px;
+      font-weight: bold;
+      padding: 2px 6px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+    .p3d-feat-title {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 800;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    .p3d-feat-author {
+      display: block;
+      font-size: 10px;
+      color: #e2e8f0;
+      margin-top: 2px;
+    }
 
-    /* البطاقة البيضاء الناعمة للمنشورات وصندوق النشر */
+    /* بطاقة نشر سريعة مدمجة */
     .p3d-glass-card {
-      background: rgba(255, 255, 255, 0.96);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(244, 247, 245, 0.96) 100%);
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
-      border: 1px solid #edf2f7;
-      box-shadow: 0 6px 20px rgba(11, 36, 71, 0.06);
+      border-top: 1.5px solid #FFFFFF;
+      border-left: 1.5px solid #FFFFFF;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1.5px solid #cbd5e1;
+      box-shadow: 4px 4px 12px rgba(148, 163, 184, 0.2), -4px -4px 12px #FFFFFF;
       text-align: right;
     }
 
-    /* صندوق النشر المطابق للصورة الثانية */
     .p3d-composer-top {
       position: relative;
-      height: 46px;
-      padding: 2px;
+      height: 42px;
     }
     .p3d-composer-av {
       float: right;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
+      width: 42px;
+      height: 42px;
+      border-radius: 6px;
       margin-left: 8px;
+      border: 1.5px solid #0d9488;
       overflow: hidden;
-      box-shadow: 0 2px 6px rgba(11, 36, 71, 0.12);
     }
     .p3d-composer-av img {
       width: 100%;
@@ -348,265 +247,187 @@
       object-fit: cover;
       display: block;
     }
-    .p3d-composer-pill-box {
-      overflow: hidden;
-      background: #eef3f9;
-      border-radius: 6px;
-      height: 44px;
-      padding: 5px 6px;
-    }
-    .p3d-publish-orb {
+    .p3d-publish-pill {
       float: left;
-      width: 34px;
-      height: 34px;
-      line-height: 34px;
-      border-radius: 50%;
-      background: #0b2447;
+      width: 60px;
+      height: 40px;
+      line-height: 38px;
+      margin-top: 1px;
+      background: linear-gradient(180deg, #14b8a6 0%, #0d9488 100%);
       color: #FFFFFF;
+      border-radius: 6px;
       text-align: center;
-      font-size: 13px;
-      box-shadow: 0 3px 8px rgba(11, 36, 71, 0.3);
+      font-size: 12.5px;
+      font-weight: bold;
+      border-top: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 2px 2px 6px rgba(13, 148, 136, 0.35);
       cursor: pointer;
-    }
-    .p3d-publish-orb:active {
-      transform: scale(0.95);
     }
     .p3d-composer-well {
       display: block;
-      width: calc(100% - 42px);
-      height: 34px;
-      background: transparent;
-      border: none;
-      padding: 7px 10px;
-      font-size: 13.5px;
+      width: calc(100% - 118px);
+      height: 40px;
+      margin-top: 1px;
+      background: #f1f5f4;
+      border: 1px solid #FFFFFF;
+      border-radius: 6px;
+      padding: 9px 10px;
+      font-size: 12.5px;
       font-weight: 600;
       font-family: inherit;
-      color: #0b2447;
+      color: #1e293b;
       text-align: right;
       unicode-bidi: plaintext;
       outline: none;
       resize: none;
       overflow: hidden;
-    }
-    .p3d-composer-well::placeholder {
-      color: #8496ad;
-      text-align: right;
-      unicode-bidi: plaintext;
+      box-shadow: inset 2px 2px 5px rgba(148, 163, 184, 0.25);
     }
 
     .p3d-composer-tools {
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px solid #f1f5f9;
+      margin-top: 6px;
       text-align: center;
       font-size: 0;
     }
     .p3d-tool-chip {
       display: inline-block;
-      width: 33.3%;
-      padding: 4px 2px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #0b2447;
-      cursor: pointer;
-      border-right: 1px solid #e2e8f0;
-    }
-    .p3d-tool-chip:first-child {
-      border-right: none;
-    }
-    .p3d-tool-chip i {
-      margin-left: 6px;
-      color: #0b2447;
-      font-size: 14px;
-      vertical-align: middle;
-    }
-
-    .prev-thumb-wrap {
-      display: inline-block;
-      position: relative;
-      margin: 4px;
-    }
-    .prev-thumb-img {
-      width: 56px;
-      height: 56px;
+      width: 32%;
+      margin: 0 0.6%;
+      padding: 5px 4px;
       border-radius: 6px;
-      object-fit: cover;
-      border: 1.5px solid #cbd5e1;
-    }
-    .prev-thumb-del {
-      position: absolute;
-      top: -5px;
-      right: -5px;
-      width: 18px;
-      height: 18px;
-      line-height: 18px;
-      text-align: center;
-      background: #e74c3c;
-      color: #FFFFFF;
-      border-radius: 50%;
+      background: #FFFFFF;
+      border: 1px solid #e2e8f0;
       font-size: 11px;
+      font-weight: bold;
+      color: #334155;
+      cursor: pointer;
+    }
+    .p3d-tool-chip i { margin-left: 4px; }
+
+    /* بطاقة النقاش/المنشور العصرية مع شريط كهرماني جانبي وكبسولات تفاعل عائمة */
+    .p3d-editorial-card {
+      position: relative;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(244, 247, 245, 0.98) 100%);
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px 6px 18px 6px;
+      border-top: 1.5px solid #FFFFFF;
+      border-left: 1.5px solid #FFFFFF;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1.5px solid #cbd5e1;
+      box-shadow: 5px 5px 14px rgba(148, 163, 184, 0.22), -4px -4px 10px #FFFFFF;
+      text-align: right;
+    }
+
+    .p3d-amber-tab {
+      float: left;
+      width: 26px;
+      height: 54px;
+      line-height: 54px;
+      text-align: center;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+      color: #FFFFFF;
+      font-size: 13px;
+      margin-right: 8px;
+      box-shadow: 2px 2px 6px rgba(245, 158, 11, 0.35);
       cursor: pointer;
     }
 
-    /* رأس المنشور */
-    .p3d-post-head {
+    .p3d-ed-head {
       margin-bottom: 6px;
-      padding: 2px;
     }
-    .p3d-post-av-ring {
+    .p3d-ed-av {
       float: right;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      margin-left: 10px;
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      margin-left: 8px;
+      border: 1.5px solid #0d9488;
       position: relative;
     }
-    .p3d-post-av-ring img {
+    .p3d-ed-av img {
       width: 100%;
       height: 100%;
-      border-radius: 50%;
+      border-radius: 5px;
       object-fit: cover;
       display: block;
     }
     .p3d-on-dot {
       position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 11px;
-      height: 11px;
+      bottom: -3px;
+      left: -3px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
       background: #22c55e;
       border: 2px solid #FFFFFF;
     }
-    .p3d-post-meta {
-      overflow: hidden;
-      padding-top: 2px;
-    }
-    .p3d-post-author {
-      display: inline-block;
-      font-size: 15px;
-      font-weight: 800;
-      color: #0b2447;
-      vertical-align: middle;
-    }
-    .p3d-verified-badge {
-      display: inline-block;
-      color: #1d9bf0;
-      font-size: 13.5px;
-      margin-right: 4px;
-      vertical-align: middle;
-    }
-    .p3d-post-sub {
+    .p3d-ed-author {
       display: block;
-      font-size: 11.5px;
-      color: #7c8da5;
-      font-weight: 600;
-      margin-top: 2px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #0f172a;
     }
-    .p3d-del-orb {
-      float: left;
-      width: 28px;
-      height: 28px;
-      line-height: 28px;
-      text-align: center;
-      color: #0b2447;
-      font-size: 15px;
-      cursor: pointer;
+    .p3d-ed-sub {
+      display: block;
+      font-size: 10.5px;
+      color: #64748b;
+      font-weight: 600;
     }
 
     .p3d-post-body {
-      font-size: 14px;
+      font-size: 13.5px;
       line-height: 1.65;
       color: #1e293b;
-      margin: 4px 2px 8px 2px;
+      margin: 6px 0 12px 0;
       font-weight: 600;
       word-wrap: break-word;
       unicode-bidi: plaintext;
     }
 
-    /* شبكة الصور */
     .p3d-media-grid {
-      margin-top: 6px;
+      margin: 6px 0 12px 0;
       font-size: 0;
       border-radius: 6px;
       overflow: hidden;
+      border: 1.5px solid #FFFFFF;
     }
-    .p3d-img-box {
-      background-size: cover;
-      background-position: center;
-      cursor: pointer;
-    }
-    .p3d-img-1 { width: 100%; height: 245px; display: block; }
-    .p3d-img-2 { width: 50%; height: 210px; display: inline-block; vertical-align: top; border-left: 2px solid #FFFFFF; }
-    .p3d-img-3-main { width: 65%; height: 240px; display: inline-block; vertical-align: top; border-left: 2px solid #FFFFFF; }
+    .p3d-img-box { background-size: cover; background-position: center; cursor: pointer; }
+    .p3d-img-1 { width: 100%; height: 220px; display: block; }
+    .p3d-img-2 { width: 50%; height: 190px; display: inline-block; vertical-align: top; border-left: 2px solid #FFFFFF; }
+    .p3d-img-3-main { width: 65%; height: 210px; display: inline-block; vertical-align: top; border-left: 2px solid #FFFFFF; }
     .p3d-img-3-side { width: 35%; display: inline-block; vertical-align: top; }
-    .p3d-img-3-sub { width: 100%; height: 119px; display: block; border-bottom: 2px solid #FFFFFF; }
+    .p3d-img-3-sub { width: 100%; height: 104px; display: block; border-bottom: 2px solid #FFFFFF; }
 
-    /* عدادات المنشور */
-    .p3d-stats-strip {
-      padding: 8px 4px;
-      margin-top: 4px;
-      border-bottom: 1px solid #edf2f7;
-      font-size: 12px;
-      font-weight: 700;
-      color: #475569;
-      cursor: pointer;
+    /* كبسولات التفاعل العائمة أسفل البطاقة كما في التصميم الجديد */
+    .p3d-floating-pills {
+      margin-bottom: -18px;
+      padding: 0 4px;
     }
-    .p3d-react-orb {
+    .p3d-react-capsule {
       display: inline-block;
-      width: 19px;
-      height: 19px;
-      line-height: 19px;
-      text-align: center;
-      border-radius: 50%;
-      color: #FFFFFF;
-      font-size: 9.5px;
-      vertical-align: middle;
-    }
-
-    /* أزرار التفاعل الأربعة النظيفة (مطابقة للصورة الثانية من اليمين لليسار) */
-    .p3d-actions-bar {
-      padding-top: 6px;
-      text-align: center;
-      font-size: 0;
-      white-space: nowrap;
-    }
-    .p3d-act-btn {
-      display: inline-block;
-      vertical-align: middle;
-      width: 25%;
-      padding: 7px 2px;
-      background: transparent;
-      color: #0b2447 !important;
-      font-size: 12.5px;
-      font-weight: 700;
-      border: none;
-      border-right: 1px solid #eef2f6;
-      cursor: pointer;
-    }
-    .p3d-act-btn:first-child {
-      border-right: none;
-    }
-    .p3d-act-btn:active {
-      background: #f1f5f9;
+      background: #FFFFFF;
+      border: 1px solid #e2e8f0;
       border-radius: 6px;
+      padding: 4px 10px;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.1);
+      font-size: 12px;
+      font-weight: 800;
+      color: #1e293b;
+      cursor: pointer;
     }
-    .p3d-act-btn.liked {
-      color: #1d4ed8 !important;
+    .p3d-react-capsule.liked {
+      background: #0d9488;
+      color: #FFFFFF;
+      border-color: #0d9488;
     }
-    .p3d-act-btn.saved {
-      color: #0284c7 !important;
-    }
-    .p3d-act-btn i {
-      margin-left: 5px;
-      font-size: 14px;
-      vertical-align: middle;
-    }
+    .p3d-react-capsule i { margin-left: 4px; }
 
     /* التعليقات */
     .p3d-comments-box {
       display: none;
-      margin-top: 8px;
+      margin-top: 22px;
       padding-top: 8px;
       border-top: 1px dashed #cbd5e1;
       text-align: right;
@@ -620,19 +441,19 @@
     }
     .p3d-com-av {
       float: right;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
       object-fit: cover;
       margin-left: 8px;
     }
     .p3d-com-input {
-      width: calc(100% - 68px);
-      background: #eef3f9;
-      border: 1px solid #dce5f0;
+      width: calc(100% - 66px);
+      background: #f1f5f4;
+      border: 1px solid #cbd5e1;
       border-radius: 6px;
-      padding: 8px 10px;
-      font-size: 12.5px;
+      padding: 7px 10px;
+      font-size: 12px;
       text-align: right;
       unicode-bidi: plaintext;
       outline: none;
@@ -640,10 +461,10 @@
     }
     .p3d-com-send {
       float: left;
-      width: 60px;
-      height: 34px;
-      line-height: 34px;
-      background: #0b2447;
+      width: 58px;
+      height: 32px;
+      line-height: 32px;
+      background: #0d9488;
       color: #FFFFFF;
       border-radius: 6px;
       text-align: center;
@@ -652,96 +473,144 @@
       cursor: pointer;
     }
 
-    /* شريط التنقل السفلي يتوسطه زر (+) الدائري البارز */
-    .p3d-bottom-dock {
+    /* كبسولة التنقل الزجاجية العائمة بالأسفل */
+    .p3d-floating-dock {
       position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      max-width: 480px;
-      margin: 0 auto;
-      background: #FFFFFF;
-      border-top: 1px solid #e6edf5;
-      box-shadow: 0 -6px 20px rgba(11, 36, 71, 0.08);
-      padding: 6px 4px 8px 4px;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 250px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 6px;
+      padding: 6px;
+      border-top: 1.5px solid #FFFFFF;
+      border-left: 1.5px solid #FFFFFF;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1.5px solid #cbd5e1;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
       z-index: 850;
       text-align: center;
       font-size: 0;
     }
-    .p3d-dock-tab {
+    .p3d-fdock-btn {
       display: inline-block;
-      width: 19%;
-      padding: 4px 2px;
-      color: #475569;
-      font-size: 11px;
-      font-weight: 700;
-      vertical-align: bottom;
+      position: relative;
+      width: 31%;
+      margin: 0 1.1%;
+      height: 38px;
+      line-height: 38px;
+      border-radius: 6px;
+      color: #64748b;
+      font-size: 16px;
+      vertical-align: middle;
     }
-    .p3d-dock-tab i {
-      display: block;
-      font-size: 18px;
-      margin-bottom: 4px;
+    .p3d-fdock-btn.active {
+      background: linear-gradient(180deg, #14b8a6 0%, #0d9488 100%);
+      color: #FFFFFF;
+      box-shadow: 0 3px 8px rgba(13, 148, 136, 0.35);
     }
-    .p3d-dock-tab.active {
-      color: #0b2447;
-    }
-    .p3d-dock-tab.active .p3d-active-bar {
-      display: block;
-      width: 34px;
-      height: 3px;
-      background: #0b2447;
-      border-radius: 3px;
-      margin: 4px auto 0 auto;
+    .p3d-red-badge {
+      position: absolute;
+      top: 2px;
+      right: 12px;
+      background: #e74c3c;
+      color: #FFFFFF;
+      font-size: 9px;
+      font-weight: bold;
+      padding: 1px 4px;
+      border-radius: 8px;
+      line-height: 1.2;
     }
 
-    .p3d-dock-center-wrap {
-      display: inline-block;
-      width: 22%;
-      vertical-align: bottom;
-      position: relative;
+    /* القائمة الجانبية */
+    .p3d-drawer-bg {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 998;
+      display: none;
     }
-    .p3d-dock-plus-orb {
+    .p3d-drawer-panel {
+      position: fixed;
+      top: 0;
+      right: -285px;
+      width: 270px;
+      height: 100%;
+      background: #f4f7f5;
+      border-left: 1px solid #cbd5e1;
+      z-index: 999;
+      padding: 8px;
+      overflow-y: auto;
+      transition: right 0.25s ease;
+      text-align: right;
+    }
+    .p3d-drawer-panel.open { right: 0; }
+    .p3d-drawer-link {
       display: block;
-      width: 54px;
-      height: 54px;
-      line-height: 48px;
-      margin: -26px auto 2px auto;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #163a70, #0b2447);
-      color: #FFFFFF;
-      font-size: 24px;
-      border: 4px solid #eef3f9;
-      box-shadow: 0 6px 16px rgba(11, 36, 71, 0.35);
+      background: #FFFFFF;
+      color: #1e293b;
+      padding: 8px;
+      margin: 6px 0;
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-weight: bold;
+      border: 1px solid #e2e8f0;
+    }
+    .p3d-drawer-link i {
+      float: right;
+      width: 24px;
+      text-align: center;
+      color: #0d9488;
+      margin-left: 8px;
+      line-height: 20px;
+    }
+
+    .p3d-notif-drop {
+      position: fixed;
+      bottom: 64px;
+      left: 6px;
+      right: 6px;
+      max-width: 468px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      border-radius: 6px;
+      padding: 8px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
+      display: none;
+      z-index: 900;
+      text-align: right;
+    }
+    .p3d-notif-item {
+      padding: 8px;
+      margin: 6px 0;
+      border-radius: 6px;
+      background: #f1f5f4;
+      border: 1px solid #e2e8f0;
       cursor: pointer;
     }
+    .p3d-notif-item.unread {
+      background: #ccfbf1;
+      border-right: 4px solid #0d9488;
+    }
+
+    .prev-thumb-wrap { display: inline-block; position: relative; margin: 4px; }
+    .prev-thumb-img { width: 52px; height: 52px; border-radius: 6px; object-fit: cover; border: 1.5px solid #0d9488; }
+    .prev-thumb-del { position: absolute; top: -5px; right: -5px; width: 17px; height: 17px; line-height: 17px; text-align: center; background: #e74c3c; color: #fff; border-radius: 50%; font-size: 10px; cursor: pointer; }
 
     .zoom-active {
-      position: fixed !important;
-      top: 0 !important;
-      left: 0 !important;
-      width: 100vw !important;
-      height: 100vh !important;
-      z-index: 9999 !important;
-      background-size: contain !important;
-      background-repeat: no-repeat !important;
-      background-color: rgba(0, 0, 0, 0.94) !important;
-      border-radius: 0 !important;
+      position: fixed !important; top: 0 !important; left: 0 !important;
+      width: 100vw !important; height: 100vh !important; z-index: 9999 !important;
+      background-size: contain !important; background-repeat: no-repeat !important;
+      background-color: rgba(0, 0, 0, 0.94) !important; border-radius: 0 !important;
     }
 
     .p3d-toast {
-      position: fixed;
-      bottom: 84px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #0b2447;
-      color: #FFFFFF;
-      padding: 8px 16px;
-      border-radius: 6px;
-      font-size: 12.5px;
-      font-weight: bold;
-      z-index: 99999;
-      display: none;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%);
+      background: #0f766e; color: #FFFFFF; padding: 8px 16px; border-radius: 6px;
+      font-size: 12.5px; font-weight: bold; z-index: 99999; display: none;
     }
   </style>
 </head>
@@ -752,18 +621,18 @@
   <div id="p3dDrawerBg" class="p3d-drawer-bg" onclick="toggleP3dMenu()"></div>
   <div id="p3dDrawerPanel" class="p3d-drawer-panel">
     <div style="margin-bottom:8px;">
-      <b style="font-size:18px; color:#0b2447;">قائمة Four2</b>
-      <span onclick="toggleP3dMenu()" class="p3d-nav-icon" style="float:left; margin-right:0;">
+      <b style="font-size:18px; color:#0f766e;">قائمة ملتقانا</b>
+      <span onclick="toggleP3dMenu()" class="p3d-pill-search" style="float:left; text-align:center; cursor:pointer;">
         <i class="fas fa-xmark"></i>
       </span>
       <div class="clear"></div>
     </div>
 
     <a href="profile.html" class="p3d-drawer-link">
-      <img id="drawerAv" src="https://i.imgur.com/3VuCLtW.png" style="float:right; width:40px; height:40px; border-radius:50%; object-fit:cover; margin-left:10px; border:1.5px solid #0b2447;" />
+      <img id="drawerAv" src="https://i.imgur.com/3VuCLtW.png" style="float:right; width:40px; height:40px; border-radius:6px; object-fit:cover; margin-left:10px; border:1.5px solid #0d9488;" />
       <div style="overflow:hidden;">
-        <div id="drawerName" style="font-size:14.5px; font-weight:bold;">زائر Four2</div>
-        <div id="drawerRank" style="font-size:11.5px; color:#1d4ed8;">عضو</div>
+        <div id="drawerName" style="font-size:14.5px; font-weight:bold;">زائر ملتقانا</div>
+        <div id="drawerRank" style="font-size:11.5px; color:#0d9488;">عضو</div>
       </div>
       <div class="clear"></div>
     </a>
@@ -782,110 +651,104 @@
     </a>
   </div>
 
-  <!-- الهيدر العلوي الشفاف المطابق للصورة الثانية -->
-  <div class="p3d-top-header">
-    <div class="p3d-header-left-tools">
-      <span class="p3d-nav-icon" onclick="toggleP3dNotifs(event)" title="الإشعارات">
-        <i class="fas fa-bell"></i>
-        <span id="p3dBellBadge" class="p3d-red-badge hidden">0</span>
-      </span>
-      <a href="chat.html" class="p3d-nav-icon" title="الدردشة"><i class="fas fa-comment-dots"></i></a>
-    </div>
-
-    <a href="index.html" class="p3d-brand-center">
-      <span class="p3d-brand-logo-wrap">F2</span><span class="p3d-brand-text-wrap">
-        <span class="p3d-brand-main">فور تو</span>
-        <span class="p3d-brand-sub">FOUR2</span>
-      </span>
-    </a>
-
-    <div class="p3d-header-profile-wrap" onclick="toggleP3dMenu()" title="القائمة وحسابي">
-      <img id="headerUserAv" src="https://i.imgur.com/3VuCLtW.png" />
-      <span class="p3d-crown-badge"><i class="fas fa-crown"></i></span>
-    </div>
+  <!-- كبسولة الشعار والبحث العائمة -->
+  <div class="p3d-top-pill">
+    <a href="users.html" class="p3d-pill-search" title="البحث والأعضاء"><i class="fas fa-magnifying-glass"></i></a>
+    <a href="index.html" class="p3d-pill-brand">ملتقانا <span>Four2</span></a>
+    <span class="p3d-pill-menu-btn" onclick="toggleP3dMenu()" title="القائمة"><i class="fas fa-bars"></i></span>
     <div class="clear"></div>
-
-    <!-- قائمة الإشعارات -->
-    <div id="p3dNotifDrop" class="p3d-notif-drop" onclick="event.stopPropagation()">
-      <div style="padding-bottom:6px; border-bottom:1px solid #e2e8f0; margin-bottom:6px;">
-        <b style="font-size:14px; color:#0b2447;">الإشعارات</b>
-        <span onclick="clearAllP3dNotifs()" style="float:left; font-size:11.5px; color:#e74c3c; font-weight:bold; cursor:pointer;">مسح الكل</span>
-        <div class="clear"></div>
-      </div>
-      <div id="p3dNotifList" style="max-height:240px; overflow-y:auto;">
-        <div style="text-align:center; color:#64748b; padding:10px; font-size:12.5px;">لا توجد إشعارات حالياً</div>
-      </div>
-    </div>
   </div>
 
-  <!-- شريط القصص الدائرية الشفاف -->
-  <div class="p3d-stories-wrap">
-    <div class="p3d-stories-bar" id="p3dStoriesBar">
-      <a href="pic.html" class="p3d-story-add-card">
-        <i class="fas fa-plus p3d-story-add-plus"></i>
-        <span class="p3d-story-add-txt">إضافة قصة</span>
-      </a>
-    </div>
+  <!-- مربعات البينتو الزجاجية للأقسام الأربعة -->
+  <div class="p3d-bento-grid">
+    <a href="forum.html" class="p3d-bento-tile">
+      <span class="p3d-bento-orb" style="background:linear-gradient(180deg,#14b8a6,#0f766e);"><i class="fas fa-comments"></i></span>
+      <span class="p3d-bento-label">المنتديات</span>
+      <span class="p3d-bento-sub">الأقسام</span>
+    </a><a href="chat.html" class="p3d-bento-tile">
+      <span class="p3d-bento-orb" style="background:linear-gradient(180deg,#fbbf24,#f59e0b);"><i class="fas fa-comment-dots"></i></span>
+      <span class="p3d-bento-label">الدردشة</span>
+      <span class="p3d-bento-sub">مباشر</span>
+    </a><a href="pic.html" class="p3d-bento-tile">
+      <span class="p3d-bento-orb" style="background:linear-gradient(180deg,#38bdf8,#0284c7);"><i class="fas fa-images"></i></span>
+      <span class="p3d-bento-label">الصور</span>
+      <span class="p3d-bento-sub">المعرض</span>
+    </a><a href="online.html" class="p3d-bento-tile">
+      <span class="p3d-bento-orb" style="background:#f1f5f4; border:1px solid #e2e8f0;"><span class="p3d-live-dot"></span></span>
+      <span class="p3d-bento-label">المتواجدون</span>
+      <span class="p3d-bento-sub"><b id="p3dOnlineCount" style="color:#0d9488;">0</b> متصل</span>
+    </a>
+  </div>
+
+  <!-- شريط مشاركات مميزة اليوم بنمط المجلات -->
+  <div class="p3d-featured-wrap" id="p3dFeaturedBar">
+    <a href="pic.html" class="p3d-feat-card" style="background:linear-gradient(135deg,#0d9488,#0f766e);">
+      <div class="p3d-feat-overlay">
+        <span class="p3d-feat-tag">معرض ملتقانا</span>
+        <span class="p3d-feat-title">أضف صورتك المميزة اليوم</span>
+        <span class="p3d-feat-author">اضغط للرفع والمشاركة</span>
+      </div>
+    </a>
   </div>
 
   <!-- بطاقة الدخول للزوار -->
   <div id="p3dGuestCard" class="p3d-glass-card" style="text-align:center;">
-    <div style="font-size:13.5px; font-weight:bold; color:#0b2447; margin-bottom:8px;">
-      مرحباً بك في Four2 • سجّل دخولك للتفاعل والنشر
+    <div style="font-size:13.5px; font-weight:bold; color:#0f766e; margin-bottom:8px;">
+      مرحباً بك في ملتقانا • سجّل دخولك للمشاركة والنشر
     </div>
-    <a href="sign-in.html" class="p3d-act-btn liked" style="width:45%; font-size:13px;">تسجيل الدخول</a>
-    <a href="sign-up.html" class="p3d-act-btn" style="width:45%; font-size:13px;">إنشاء حساب</a>
+    <a href="sign-in.html" class="p3d-react-capsule liked" style="width:45%; margin:0 1%;">تسجيل الدخول</a>
+    <a href="sign-up.html" class="p3d-react-capsule" style="width:45%; margin:0 1%;">إنشاء حساب</a>
   </div>
 
   <!-- صندوق النشر -->
   <div id="p3dComposerCard" class="p3d-glass-card hidden">
     <div class="p3d-composer-top">
       <div class="p3d-composer-av"><img id="composerAv" src="https://i.imgur.com/3VuCLtW.png" /></div>
-      <div class="p3d-composer-pill-box">
-        <span id="composerSendBtn" class="p3d-publish-orb" onclick="publishP3dPost()" title="نشر"><i class="fas fa-paper-plane"></i></span>
-        <textarea id="composerInput" class="p3d-composer-well" placeholder="ماذا يدور في ذهنك؟"></textarea>
-        <div class="clear"></div>
-      </div>
+      <span id="composerSendBtn" class="p3d-publish-pill" onclick="publishP3dPost()">نشر</span>
+      <textarea id="composerInput" class="p3d-composer-well" placeholder="شارك فكرتك في ملتقانا..."></textarea>
       <div class="clear"></div>
     </div>
 
-    <div id="composerPreview" style="margin-top:8px; text-align:right;" class="hidden"></div>
+    <div id="composerPreview" style="margin-top:6px; text-align:right;" class="hidden"></div>
     <input type="file" id="composerFiles" style="display:none;" accept="image/*" multiple onchange="uploadP3dImgs()" />
 
-    <!-- ترتيب الأدوات من اليمين لليسار كما في الصورة الثانية -->
     <div class="p3d-composer-tools">
-      <span class="p3d-tool-chip" onclick="addP3dEmoji()">
-        <i class="fas fa-face-smile"></i> سمايل
-      </span><span class="p3d-tool-chip" id="composerCamBtn" onclick="document.getElementById('composerFiles').click()">
-        <i class="fas fa-image"></i> صورة
-      </span><span class="p3d-tool-chip" onclick="document.getElementById('composerInput').focus()">
-        <i class="fas fa-pen-to-square"></i> منشور نصي
+      <span class="p3d-tool-chip" id="composerCamBtn" onclick="document.getElementById('composerFiles').click()">
+        <i class="fas fa-image" style="color:#0d9488;"></i> صورة
+      </span><span class="p3d-tool-chip" onclick="addP3dEmoji()">
+        <i class="fas fa-face-smile" style="color:#f59e0b;"></i> سمايل
+      </span><span class="p3d-tool-chip" onclick="addP3dBold()">
+        <i class="fas fa-bold" style="color:#0284c7;"></i> عريض
       </span>
     </div>
   </div>
 
-  <!-- ساحة المنشورات -->
+  <!-- ساحة المنشورات والنقاشات -->
   <div id="p3dFeedList">
-    <div class="p3d-glass-card" style="text-align:center; color:#64748b; font-size:13px;">جاري تحميل المنشورات...</div>
+    <div class="p3d-glass-card" style="text-align:center; color:#64748b; font-size:13px;">جاري تحميل المشاركات...</div>
   </div>
 
-  <!-- شريط التنقل السفلي يتوسطه زر (+) الدائري -->
-  <div class="p3d-bottom-dock">
-    <a href="profile.html" class="p3d-dock-tab">
-      <i class="far fa-user"></i>
-      حسابي
-    </a><a href="forum.html" class="p3d-dock-tab">
-      <i class="fas fa-user-group"></i>
-      المنتديات
-    </a><div class="p3d-dock-center-wrap">
-      <span class="p3d-dock-plus-orb" onclick="focusComposerOrLogin()" title="إضافة منشور"><i class="fas fa-plus"></i></span>
-    </div><a href="online.html" class="p3d-dock-tab">
-      <i class="far fa-compass"></i>
-      المتواجدين
-    </a><a href="index.html" class="p3d-dock-tab active">
+  <!-- قائمة الإشعارات العائمة -->
+  <div id="p3dNotifDrop" class="p3d-notif-drop" onclick="event.stopPropagation()">
+    <div style="padding-bottom:6px; border-bottom:1px solid #e2e8f0; margin-bottom:6px;">
+      <b style="font-size:14px; color:#0f766e;">إشعارات ملتقانا</b>
+      <span onclick="clearAllP3dNotifs()" style="float:left; font-size:11.5px; color:#e74c3c; font-weight:bold; cursor:pointer;">مسح الكل</span>
+      <div class="clear"></div>
+    </div>
+    <div id="p3dNotifList" style="max-height:240px; overflow-y:auto;">
+      <div style="text-align:center; color:#64748b; padding:10px; font-size:12.5px;">لا توجد إشعارات حالياً</div>
+    </div>
+  </div>
+
+  <!-- كبسولة التنقل الزجاجية العائمة بالأسفل -->
+  <div class="p3d-floating-dock">
+    <a href="profile.html" class="p3d-fdock-btn" title="حسابي">
+      <i class="fas fa-user"></i>
+    </a><span class="p3d-fdock-btn" onclick="toggleP3dNotifs(event)" title="الإشعارات">
+      <i class="fas fa-bell"></i>
+      <span id="p3dBellBadge" class="p3d-red-badge hidden">0</span>
+    </span><a href="index.html" class="p3d-fdock-btn active" title="الرئيسية">
       <i class="fas fa-home"></i>
-      الرئيسية
-      <span class="p3d-active-bar"></span>
     </a>
   </div>
 </div>
@@ -917,7 +780,6 @@
   let usersMap = {};
   let postsArr = [];
   let pendingImgs = [];
-  let savedPostsMap = JSON.parse(localStorage.getItem("f2_saved_posts") || "{}");
 
   function showP3dToast(txt) {
     const el = document.getElementById("p3dToast");
@@ -926,32 +788,14 @@
     setTimeout(() => { el.style.display = "none"; }, 3000);
   }
 
-  function focusComposerOrLogin() {
-    if (!auth.currentUser) {
-      window.location.href = "sign-in.html";
-      return;
-    }
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    setTimeout(() => {
-      const inp = document.getElementById("composerInput");
-      if (inp) inp.focus();
-    }, 300);
-  }
-
   function getRankNameStyle(rank) {
     const r = (rank || "").trim();
     if (r.includes("المؤسس")) return "color:#d97706;";
     if (r.includes("مشرف")) return "color:#c0392b;";
-    if (r.includes("مراقب")) return "color:#16a34a;";
+    if (r.includes("مراقب")) return "color:#0d9488;";
     if (r.includes("VIP")) return "color:#8e44ad;";
     if (r.includes("مصمم")) return "color:#0284c7;";
-    return "color:#0b2447;";
-  }
-
-  function isVerifiedRank(rank, uid) {
-    if (uid === ADMIN_UID) return true;
-    const r = (rank || "").trim();
-    return r.includes("المؤسس") || r.includes("مشرف") || r.includes("مراقب") || r.includes("VIP") || r.includes("مصمم");
+    return "color:#0f172a;";
   }
 
   function relTime(ts, fallback) {
@@ -1018,37 +862,42 @@
 
   db.ref("users").on("value", (s) => {
     usersMap = s.val() || {};
+    const now = Date.now();
+    let onlineCnt = 0;
+    Object.keys(usersMap).forEach((uid) => {
+      const u = usersMap[uid];
+      if (u && typeof u === "object" && u.lastSeen && (now - Number(u.lastSeen)) < 180000) onlineCnt++;
+    });
+    const cntEl = document.getElementById("p3dOnlineCount");
+    if (cntEl) cntEl.innerText = onlineCnt;
     if (postsArr.length) renderP3dFeed();
   });
 
-  db.ref("pics").limitToLast(12).on("value", (snap) => {
-    const bar = document.getElementById("p3dStoriesBar");
-    let html = `
-      <a href="pic.html" class="p3d-story-add-card">
-        <i class="fas fa-plus p3d-story-add-plus"></i>
-        <span class="p3d-story-add-txt">إضافة قصة</span>
-      </a>
-    `;
-
-    const stories = [];
+  db.ref("pics").limitToLast(10).on("value", (snap) => {
+    const bar = document.getElementById("p3dFeaturedBar");
+    const items = [];
     snap.forEach((c) => {
       const v = c.val();
       if (v && typeof v === "object" && (v.url || v.image)) {
-        stories.unshift({ id: c.key, ...v });
+        items.unshift({ id: c.key, ...v });
       }
     });
 
-    stories.forEach((st, idx) => {
+    if (!items.length) return;
+
+    let html = "";
+    items.forEach((st) => {
       const u = (st.uid && usersMap[st.uid]) || {};
       const imgUrl = st.url || st.image;
-      const uName = u.name || st.author || "عضو";
+      const uName = u.name || st.author || "عضو ملتقانا";
+      const caption = st.title || st.caption || "مشاركة مميزة اليوم";
       html += `
-        <a href="download-pic.html?id=${st.id}" class="p3d-story-node">
-          <div class="p3d-story-ring">
-            <img src="${imgUrl}" />
-            ${idx === 0 ? `<span class="p3d-story-mini-plus"><i class="fas fa-plus"></i></span>` : ""}
+        <a href="download-pic.html?id=${st.id}" class="p3d-feat-card" style="background-image:url('${imgUrl}');">
+          <div class="p3d-feat-overlay">
+            <span class="p3d-feat-tag">مشاركات مميزة</span>
+            <span class="p3d-feat-title">${caption}</span>
+            <span class="p3d-feat-author">بواسطة: ${uName}</span>
           </div>
-          <span class="p3d-story-label" style="${getRankNameStyle(u.rank)}">قصة ${uName}</span>
         </a>
       `;
     });
@@ -1061,7 +910,7 @@
       if (user.uid !== ADMIN_UID) {
         db.ref("banned/" + user.uid).on("value", (b) => {
           if (b.exists()) {
-            alert("تم حظرك وطردك من موقع Four2 من قبل الإدارة!");
+            alert("تم حظرك وطردك من موقع ملتقانا من قبل الإدارة!");
             db.ref("users/" + user.uid + "/lastSeen").set(0).finally(() => auth.signOut());
           }
         });
@@ -1076,14 +925,13 @@
       db.ref("users/" + user.uid).on("value", (s) => {
         const d = s.val() || {};
         const name = d.name || "عضو";
-        document.getElementById("composerInput").placeholder = "ماذا يدور في ذهنك؟";
+        document.getElementById("composerInput").placeholder = "شاركنا رأيك يا " + name + "...";
         document.getElementById("drawerName").innerText = name;
         document.getElementById("drawerName").style.cssText = "font-size:14.5px; font-weight:bold; " + getRankNameStyle(d.rank);
         document.getElementById("drawerRank").innerText = d.rank || "عضو";
         if (d.avatar) {
           document.getElementById("composerAv").src = d.avatar;
           document.getElementById("drawerAv").src = d.avatar;
-          document.getElementById("headerUserAv").src = d.avatar;
         }
       });
 
@@ -1115,7 +963,7 @@
             const fromU = (n.fromUid && usersMap[n.fromUid]) || {};
             h += `
               <div class="p3d-notif-item ${n.read ? '' : 'unread'}" onclick="openP3dNotif('${n.key}', '${n.link || "index.html"}')">
-                <img src="${fromU.avatar || DEFAULT_AVATAR}" style="float:right; width:36px; height:36px; border-radius:50%; object-fit:cover; margin-left:8px; border:1px solid #fff;" />
+                <img src="${fromU.avatar || DEFAULT_AVATAR}" style="float:right; width:34px; height:34px; border-radius:6px; object-fit:cover; margin-left:8px;" />
                 <div style="overflow:hidden; font-size:12.5px; line-height:1.4; font-weight:bold;">${n.title || "إشعار جديد"}</div>
                 <div class="clear"></div>
               </div>
@@ -1132,9 +980,16 @@
   });
 
   function addP3dEmoji() {
-    const list = ["💙", "😊", "🔥", "🌿", "👍", "👑", "✨", "🎉"];
+    const list = ["❤️", "😊", "🔥", "🌹", "👍", "👑", "✨", "🎉"];
     const inp = document.getElementById("composerInput");
     inp.value += " " + list[Math.floor(Math.random() * list.length)] + " ";
+    inp.focus();
+  }
+
+  function addP3dBold() {
+    const inp = document.getElementById("composerInput");
+    const s = inp.selectionStart, e = inp.selectionEnd;
+    inp.value = inp.value.substring(0, s) + "[b]" + inp.value.substring(s, e) + "[/b]" + inp.value.substring(e);
     inp.focus();
   }
 
@@ -1163,7 +1018,7 @@
     const files = Array.from(document.getElementById("composerFiles").files || []).slice(0, 3);
     if (!files.length) return;
     const btn = document.getElementById("composerCamBtn");
-    btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> جاري...`;
+    btn.innerHTML = `<i class="fas fa-spinner fa-spin" style="color:#0d9488;"></i> جاري...`;
 
     try {
       for (const f of files) {
@@ -1182,7 +1037,7 @@
       showP3dToast("فشل رفع الصورة");
     } finally {
       document.getElementById("composerFiles").value = "";
-      btn.innerHTML = `<i class="fas fa-image"></i> صورة`;
+      btn.innerHTML = `<i class="fas fa-image" style="color:#0d9488;"></i> صورة`;
     }
   }
 
@@ -1194,7 +1049,7 @@
     if (!txt && !pendingImgs.length) return showP3dToast("اكتب شيئاً أو أضف صورة!");
 
     const btn = document.getElementById("composerSendBtn");
-    btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i>`;
+    btn.innerText = "...";
 
     try {
       const me = usersMap[user.uid] || {};
@@ -1211,11 +1066,11 @@
       inp.value = "";
       pendingImgs = [];
       drawComposerPreviews();
-      showP3dToast("تم نشر منشورك بنجاح!");
+      showP3dToast("تم نشر مشاركتك في ملتقانا!");
     } catch (e) {
       showP3dToast("خطأ: " + e.message);
     } finally {
-      btn.innerHTML = `<i class="fas fa-paper-plane"></i>`;
+      btn.innerText = "نشر";
     }
   }
 
@@ -1257,7 +1112,7 @@
     return String(str || "")
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
       .replace(/\[img\](https?:\/\/[^\s\]]+)\[\/img\]/gi, "")
-      .replace(/\[b\]([\s\S]*?)\[\/b\]/gi, "<b style='color:#0b2447;'>$1</b>")
+      .replace(/\[b\]([\s\S]*?)\[\/b\]/gi, "<b style='color:#0f766e;'>$1</b>")
       .replace(/\n/g, "<br>");
   }
 
@@ -1276,7 +1131,7 @@
           const meName = (usersMap[user.uid] && usersMap[user.uid].name) || "عضو";
           db.ref("notifications/" + ownerUid).push({
             fromUid: user.uid,
-            title: `أعجب <b>${meName}</b> بمنشورك.`,
+            title: `أعجب <b>${meName}</b> بمشاركتك في ملتقانا.`,
             link: "index.html",
             read: false,
             ts: Date.now()
@@ -1284,18 +1139,6 @@
         }
       }
     });
-  }
-
-  function toggleP3dSave(key) {
-    if (savedPostsMap[key]) {
-      delete savedPostsMap[key];
-      showP3dToast("تمت إزالة المنشور من المحفوظات.");
-    } else {
-      savedPostsMap[key] = true;
-      showP3dToast("تم حفظ المنشور في قائمة محفوظاتك!");
-    }
-    localStorage.setItem("f2_saved_posts", JSON.stringify(savedPostsMap));
-    renderP3dFeed();
   }
 
   function toggleP3dComments(key) {
@@ -1341,13 +1184,13 @@
     db.ref("wall/" + key + "/shares").transaction((v) => (v || 0) + 1);
     if (navigator.clipboard) {
       navigator.clipboard.writeText(window.location.href);
-      showP3dToast("تم نسخ رابط المنشور للمشاركة!");
+      showP3dToast("تم نسخ رابط المشاركة!");
     }
   }
 
   function deleteP3dPost(key) {
-    if (confirm("حذف هذا المنشور؟")) {
-      db.ref("wall/" + key).remove().then(() => showP3dToast("تم حذف المنشور."));
+    if (confirm("حذف هذه المشاركة؟")) {
+      db.ref("wall/" + key).remove().then(() => showP3dToast("تم حذف المشاركة."));
     }
   }
 
@@ -1363,7 +1206,7 @@
   function renderP3dFeed() {
     const box = document.getElementById("p3dFeedList");
     if (!postsArr.length) {
-      box.innerHTML = `<div class="p3d-glass-card" style="text-align:center; color:#64748b;">لا توجد منشورات بعد، كن أول من ينشر!</div>`;
+      box.innerHTML = `<div class="p3d-glass-card" style="text-align:center; color:#64748b;">لا توجد مشاركات بعد، كن أول من يشارك في ملتقانا!</div>`;
       return;
     }
 
@@ -1381,7 +1224,6 @@
       const imgs = extractImgs(w);
       const canDel = activeUid && (activeUid === w.uid || activeUid === ADMIN_UID);
       const iLiked = activeUid && w.likedBy && w.likedBy[activeUid];
-      const iSaved = !!savedPostsMap[w.key];
 
       const comObj = w.comments || {};
       const comKeys = Object.keys(comObj);
@@ -1394,26 +1236,28 @@
           <div class="p3d-com-row">
             <img src="${cmU.avatar || cm.avatar || DEFAULT_AVATAR}" class="p3d-com-av" />
             <div style="overflow:hidden;">
-              <b style="font-size:12.5px; ${getRankNameStyle(cmU.rank)}">${cmU.name || cm.author || "عضو"}</b>
+              <b style="font-size:12px; ${getRankNameStyle(cmU.rank)}">${cmU.name || cm.author || "عضو"}</b>
               ${canDelCom ? `<span onclick="deleteP3dComment('${w.key}', '${ck}')" style="float:left; font-size:10.5px; color:#e74c3c; cursor:pointer;">حذف</span>` : ""}
-              <div style="font-size:13px; color:#1e293b; margin-top:2px;">${cm.text || ""}</div>
+              <div style="font-size:12.5px; color:#1e293b; margin-top:2px;">${cm.text || ""}</div>
             </div>
             <div class="clear"></div>
           </div>`;
       });
 
       html += `
-        <div class="p3d-glass-card">
-          <div class="p3d-post-head">
-            ${canDel ? `<span onclick="deleteP3dPost('${w.key}')" class="p3d-del-orb" title="حذف"><i class="fas fa-ellipsis"></i></span>` : ""}
-            <a href="profile.html?uid=${w.uid || ''}" class="p3d-post-av-ring">
+        <div class="p3d-editorial-card">
+          <span class="p3d-amber-tab" onclick="toggleP3dComments('${w.key}')" title="فتح التعليقات">
+            <i class="fas fa-chevron-left"></i>
+          </span>
+
+          <div class="p3d-ed-head">
+            <a href="profile.html?uid=${w.uid || ''}" class="p3d-ed-av">
               <img src="${av}" />
               ${isOnline ? `<span class="p3d-on-dot"></span>` : ""}
             </a>
-            <div class="p3d-post-meta">
-              ${isVerifiedRank(rankTxt, w.uid) ? `<i class="fas fa-circle-check p3d-verified-badge"></i>` : ""}
-              <a href="profile.html?uid=${w.uid || ''}" class="p3d-post-author" style="${nameStyle}">${author}</a>
-              <span class="p3d-post-sub">${relTime(w.ts, w.date)} &nbsp; <i class="fas fa-earth-americas" style="font-size:10.5px;"></i></span>
+            <div style="overflow:hidden;">
+              <a href="profile.html?uid=${w.uid || ''}" class="p3d-ed-author" style="${nameStyle}">${author}</a>
+              <span class="p3d-ed-sub">${rankTxt} • ${relTime(w.ts, w.date)}</span>
             </div>
             <div class="clear"></div>
           </div>
@@ -1422,34 +1266,26 @@
 
           ${renderP3dGrid(imgs)}
 
-          <div class="p3d-stats-strip" onclick="toggleP3dComments('${w.key}')">
-            <span style="float:right;">
-              <span style="margin-left:5px;">${w.likes || 0}</span>
-              <span class="p3d-react-orb" style="background:#2563eb;"><i class="fas fa-thumbs-up"></i></span>
-              <span class="p3d-react-orb" style="background:#ef4444; margin-right:-4px;"><i class="fas fa-heart"></i></span>
+          <div class="p3d-floating-pills">
+            <span class="p3d-react-capsule" style="float:left;" onclick="toggleP3dComments('${w.key}')">
+              <i class="fas fa-comment-dots" style="color:#0d9488;"></i> ${comKeys.length}
             </span>
-            <span style="float:left;">${comKeys.length} تعليقاً &bull; ${w.shares || 0} مشاركة</span>
-            <div class="clear"></div>
-          </div>
+            ${canDel ? `<span class="p3d-react-capsule" style="float:left; margin-left:6px; color:#e74c3c;" onclick="deleteP3dPost('${w.key}')"><i class="fas fa-trash"></i></span>` : ""}
 
-          <!-- ترتيب أزرار التفاعل الأربعة مطابق للصورة الثانية من اليمين لليسار -->
-          <div class="p3d-actions-bar">
-            <div class="p3d-act-btn ${iSaved ? 'saved' : ''}" onclick="toggleP3dSave('${w.key}')">
-              حفظ <i class="${iSaved ? 'fas' : 'far'} fa-bookmark"></i>
-            </div><div class="p3d-act-btn" onclick="shareP3dPost('${w.key}')">
-              مشاركة <i class="fas fa-arrow-up-from-bracket"></i>
-            </div><div class="p3d-act-btn" onclick="toggleP3dComments('${w.key}')">
-              تعليق <i class="far fa-comment-dots"></i>
-            </div><div class="p3d-act-btn ${iLiked ? 'liked' : ''}" onclick="toggleP3dLike('${w.key}', '${w.uid || ''}')">
-              أعجبني <i class="${iLiked ? 'fas' : 'far'} fa-thumbs-up"></i>
-            </div>
+            <span class="p3d-react-capsule ${iLiked ? 'liked' : ''}" style="float:right;" onclick="toggleP3dLike('${w.key}', '${w.uid || ''}')">
+              <i class="fas fa-heart" style="color:${iLiked ? '#fff' : '#ef4444'};"></i> ${w.likes || 0}
+            </span>
+            <span class="p3d-react-capsule" style="float:right; margin-right:6px;" onclick="shareP3dPost('${w.key}')">
+              <i class="fas fa-share" style="color:#f59e0b;"></i> ${w.shares || 0}
+            </span>
+            <div class="clear"></div>
           </div>
 
           <div id="p3d-com-box-${w.key}" class="p3d-comments-box" style="${comKeys.length ? 'display:block;' : ''}">
             ${comHtml}
             <div style="margin-top:6px;">
               <span class="p3d-com-send" onclick="sendP3dComment('${w.key}', '${w.uid || ''}')">إرسال</span>
-              <input type="text" id="p3d-com-inp-${w.key}" class="p3d-com-input" placeholder="اكتب تعليقاً..." />
+              <input type="text" id="p3d-com-inp-${w.key}" class="p3d-com-input" placeholder="اكتب ردك هنا..." />
               <div class="clear"></div>
             </div>
           </div>
