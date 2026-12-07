@@ -132,6 +132,16 @@
       border: 1.5px solid #FFFFFF;
     }
 
+    /* صندوق المراسلة العلوي */
+    .pm3d-composer-top {
+      background: rgba(248, 250, 252, 0.9);
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px 0;
+      border: 1px solid #e2e8f0;
+      box-shadow: 2px 2px 6px rgba(148, 163, 184, 0.15);
+    }
+
     /* ساحة المحادثة المباشرة */
     .pm3d-chat-stage {
       background: rgba(235, 241, 239, 0.85);
@@ -191,10 +201,10 @@
     }
 
     .pm3d-emoji-strip {
-      background: #f8fafc;
+      background: #ffffff;
       border-radius: 6px;
       padding: 4px;
-      margin: 6px 0;
+      margin: 0 0 6px 0;
       border: 1px solid #e2e8f0;
       text-align: center;
     }
@@ -205,7 +215,7 @@
       height: 29px;
       line-height: 29px;
       text-align: center;
-      background: #FFFFFF;
+      background: #f8fafc;
       border-radius: 6px;
       margin: 2px;
       font-size: 13.5px;
@@ -261,28 +271,30 @@
         <div class="clear"></div>
       </div>
 
-      <!-- ساحة الرسائل -->
+      <!-- صندوق المراسلة في الأعلى -->
+      <div class="pm3d-composer-top">
+        <div class="pm3d-emoji-strip">
+          <span class="pm3d-emoji-btn" onclick="addPmEmoji('😊')">😊</span>
+          <span class="pm3d-emoji-btn" onclick="addPmEmoji('❤️')">❤️</span>
+          <span class="pm3d-emoji-btn" onclick="addPmEmoji('🌹')">🌹</span>
+          <span class="pm3d-emoji-btn" onclick="addPmEmoji('👑')">👑</span>
+          <span class="pm3d-emoji-btn" onclick="addPmEmoji('🔥')">🔥</span>
+          <span class="pm3d-emoji-btn" onclick="addPmEmoji('👍')">👍</span>
+          <span class="pm3d-emoji-btn" onclick="addPmEmoji('✨')">✨</span>
+          <span class="pm3d-emoji-btn" onclick="addPmEmoji('🎉')">🎉</span>
+        </div>
+
+        <textarea id="pmBody" class="pm3d-textarea" placeholder="اكتب رسالتك هنا..."></textarea>
+
+        <button type="button" id="sendPmBtn" class="pm3d-btn-send" onclick="sendPmNow()">
+          <i class="fas fa-paper-plane"></i> إرسال الرسالة
+        </button>
+      </div>
+
+      <!-- ساحة الرسائل أسفل صندوق المراسلة -->
       <div class="pm3d-chat-stage" id="directMessagesStage">
         <div style="text-align:center; padding:12px; color:#64748b;">جاري تحميل الرسائل...</div>
       </div>
-
-      <!-- شريط السمايلات وصندوق الإرسال -->
-      <div class="pm3d-emoji-strip">
-        <span class="pm3d-emoji-btn" onclick="addPmEmoji('😊')">😊</span>
-        <span class="pm3d-emoji-btn" onclick="addPmEmoji('❤️')">❤️</span>
-        <span class="pm3d-emoji-btn" onclick="addPmEmoji('🌹')">🌹</span>
-        <span class="pm3d-emoji-btn" onclick="addPmEmoji('👑')">👑</span>
-        <span class="pm3d-emoji-btn" onclick="addPmEmoji('🔥')">🔥</span>
-        <span class="pm3d-emoji-btn" onclick="addPmEmoji('👍')">👍</span>
-        <span class="pm3d-emoji-btn" onclick="addPmEmoji('✨')">✨</span>
-        <span class="pm3d-emoji-btn" onclick="addPmEmoji('🎉')">🎉</span>
-      </div>
-
-      <textarea id="pmBody" class="pm3d-textarea" placeholder="اكتب رسالتك هنا..."></textarea>
-
-      <button type="button" id="sendPmBtn" class="pm3d-btn-send" onclick="sendPmNow()">
-        <i class="fas fa-paper-plane"></i> إرسال الرسالة
-      </button>
     </div>
 
     <div id="site-footer"></div>
