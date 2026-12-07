@@ -1,176 +1,333 @@
 <!DOCTYPE html>
-<html>
+<html lang="ar">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>إنشاء حساب جديد • Four2</title>
+  <title>إنشاء حساب • ملتقانا</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
       padding: 0;
-      background: radial-gradient(circle at center, #e6eef4 0%, #d1dbe5 100%);
+      background: radial-gradient(circle at 20% 0%, #ffffff 0%, #f4f7f5 50%, #e7efec 100%);
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      color: #32383e;
+      color: #1e293b;
       overflow-x: hidden;
     }
     a { text-decoration: none; color: inherit; }
     .clear { clear: both; }
 
-    .wrapper {
+    .auth-shell {
       width: 100%;
       max-width: 480px;
       margin: 0 auto;
       min-height: 100vh;
-      padding-bottom: 24px;
-    }
-
-    .auth3d-panel {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.76) 0%, rgba(224, 229, 236, 0.94) 100%);
-      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px;
-      border-top: 1.5px solid #FFFFFF;
-      border-left: 1.5px solid #FFFFFF;
-      border-right: 1px solid #B8BFC9;
-      border-bottom: 1.5px solid #B8BFC9;
-      box-shadow: 7px 7px 15px rgba(166, 180, 200, 0.6), -7px -7px 15px #FFFFFF;
+      padding: 12px 10px 30px 10px;
       text-align: right;
     }
 
-    .auth3d-bar {
-      background: linear-gradient(180deg, #5dade2 0%, #3498db 48%, #2980b9 52%, #2471a3 100%);
-      color: #FFFFFF;
-      padding: 8px;
-      border-radius: 6px;
-      font-size: 14px;
-      font-weight: bold;
-      border-top: 1px solid rgba(255, 255, 255, 0.85);
-      margin-bottom: 8px;
+    /* زر الرجوع العلوي البسيط مثل الصورة */
+    .auth-top-nav {
+      padding: 6px 0 14px 0;
     }
-    .auth3d-bar i {
-      float: right;
-      margin-left: 7px;
-      line-height: 20px;
+    .auth-back-link {
+      display: inline-block;
+      width: 36px;
+      height: 36px;
+      line-height: 36px;
+      text-align: center;
+      border-radius: 6px;
+      background: #FFFFFF;
+      color: #0f766e;
+      font-size: 16px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
     }
 
-    .auth3d-label {
+    /* العنوان الكبير الجريء */
+    .auth-hero-box {
+      padding: 6px 4px 18px 4px;
+    }
+    .auth-main-title {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 900;
+      color: #0f766e;
+      letter-spacing: -0.5px;
+    }
+    .auth-sub-title {
+      margin: 4px 0 0 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    /* حقول الإدخال البيضاء ذات التسمية العلوية المصغرة وعلامة الصح */
+    .auth-field-card {
+      position: relative;
+      background: #FFFFFF;
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin: 10px 0;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+      transition: border-color 0.2s ease;
+    }
+    .auth-field-card:focus-within {
+      border-color: #0d9488;
+      box-shadow: 0 6px 18px rgba(13, 148, 136, 0.12);
+    }
+
+    .auth-mini-lbl {
       display: block;
-      font-size: 12.5px;
-      font-weight: bold;
-      color: #2980b9;
-      margin: 6px 0 4px 0;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #94a3b8;
+      margin-bottom: 2px;
     }
 
-    .auth3d-input {
-      width: 100%;
-      padding: 8px 10px;
-      border-radius: 6px;
-      border: 1px solid #FFFFFF;
-      background: #E0E5EC;
-      color: #32383e;
-      font-size: 13.5px;
-      font-weight: bold;
+    .auth-clean-inp {
+      display: block;
+      width: calc(100% - 28px);
+      border: none;
+      background: transparent;
+      padding: 3px 0;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      color: #0f172a;
       text-align: right;
       unicode-bidi: plaintext;
       outline: none;
-      box-shadow: inset 3px 3px 6px rgba(166, 180, 200, 0.55), inset -3px -3px 6px #FFFFFF;
+    }
+    .auth-clean-inp::placeholder {
+      color: #cbd5e1;
+      font-weight: 600;
     }
 
-    .auth3d-btn {
+    .auth-check-mark {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      margin-top: -8px;
+      color: #10b981;
+      font-size: 15px;
+      display: none;
+    }
+    .auth-eye-btn {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      margin-top: -9px;
+      color: #94a3b8;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    /* رابط لديك حساب بالفعل */
+    .auth-switch-row {
+      padding: 6px 2px 16px 2px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #475569;
+    }
+    .auth-switch-row a {
+      color: #0d9488;
+    }
+    .auth-switch-row i {
+      color: #f59e0b;
+      margin-right: 4px;
+      font-size: 11px;
+    }
+
+    /* الزر الرئيسي العريض */
+    .auth-submit-btn {
       display: block;
       width: 100%;
-      padding: 8px;
-      margin-top: 10px;
+      padding: 13px 8px;
       border-radius: 6px;
       border: none;
-      border-top: 1.5px solid #FFFFFF;
-      background: linear-gradient(180deg, #5dade2 0%, #3498db 50%, #2980b9 100%);
+      background: linear-gradient(180deg, #14b8a6 0%, #0d9488 100%);
       color: #FFFFFF;
-      font-size: 14px;
-      font-weight: bold;
-      box-shadow: 4px 4px 8px rgba(166, 180, 200, 0.6);
+      font-size: 15px;
+      font-weight: 800;
+      font-family: inherit;
+      box-shadow: 0 8px 20px rgba(13, 148, 136, 0.3);
       cursor: pointer;
+      text-align: center;
+    }
+    .auth-submit-btn:active {
+      transform: scale(0.99);
+    }
+    .auth-submit-btn:disabled {
+      opacity: 0.7;
+      cursor: wait;
+    }
+
+    .auth-alert {
+      display: none;
+      padding: 8px;
+      margin: 8px 0;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: bold;
+      text-align: center;
+    }
+    .auth-alert.err { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+    .auth-alert.ok { background: #ccfbf1; color: #0f766e; border: 1px solid #99f6e4; }
+
+    /* قسم الروابط السريعة بالأسفل */
+    .auth-bottom-zone {
+      margin-top: 30px;
+      text-align: center;
+    }
+    .auth-bottom-hint {
+      font-size: 12px;
+      font-weight: 700;
+      color: #64748b;
+      margin-bottom: 12px;
+    }
+    .auth-quick-tile {
+      display: inline-block;
+      width: 68px;
+      height: 52px;
+      line-height: 50px;
+      margin: 0 6px;
+      border-radius: 6px;
+      background: #FFFFFF;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      font-size: 18px;
+      vertical-align: middle;
     }
   </style>
 </head>
 <body>
-  <div class="wrapper">
-    <div id="site-header"></div>
 
-    <div class="auth3d-panel">
-      <div class="auth3d-bar"><i class="fas fa-user-plus"></i> إنشاء حساب جديد في Four2<div class="clear"></div></div>
-
-      <label class="auth3d-label">الاسم المستعار:</label>
-      <input id="rName" class="auth3d-input" placeholder="أدخل اسمك بالموقع" type="text" />
-
-      <label class="auth3d-label">البريد الإلكتروني:</label>
-      <input id="rEmail" class="auth3d-input" placeholder="أدخل البريد الإلكتروني" type="email" />
-
-      <label class="auth3d-label">كلمة السر:</label>
-      <input id="rPass" class="auth3d-input" placeholder="أدخل كلمة السر" type="password" />
-
-      <label class="auth3d-label">الجنس:</label>
-      <select id="rGender" class="auth3d-input">
-        <option value="ذكر">ذكر</option>
-        <option value="أنثى">أنثى</option>
-      </select>
-
-      <label class="auth3d-label">الصورة الشخصية (اختياري):</label>
-      <input type="file" id="rImg" class="auth3d-input" accept="image/*" />
-
-      <button type="button" id="rBtn" class="auth3d-btn" onclick="doSignUp()">تسجــــيل</button>
-
-      <div style="margin-top:10px; text-align:center; font-size:13px; font-weight:bold;">
-        لديك حساب بالفعل؟ <a href="sign-in.html" style="color:#2980b9;">تسجيل الدخول</a>
-      </div>
-    </div>
-
-    <div id="site-footer"></div>
+<div class="auth-shell">
+  <div class="auth-top-nav">
+    <a href="index.html" class="auth-back-link" title="العودة للرئيسية">
+      <i class="fas fa-chevron-right"></i>
+    </a>
   </div>
 
-  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
-  <script src="layout.js?v=3"></script>
-  <script>
-    async function doSignUp() {
-      const name = document.getElementById("rName").value.trim();
-      const email = document.getElementById("rEmail").value.trim();
-      const pass = document.getElementById("rPass").value;
-      const gender = document.getElementById("rGender").value;
-      const file = document.getElementById("rImg").files[0];
-      const btn = document.getElementById("rBtn");
+  <div class="auth-hero-box">
+    <h1 class="auth-main-title">إنشاء حساب</h1>
+    <p class="auth-sub-title">انضم الآن إلى مجتمع ملتقانا</p>
+  </div>
 
-      if (!name || !email || !pass) return showMsg("يرجى ملء الاسم والإيميل وكلمة السر!", true);
-      btn.disabled = true;
-      btn.innerText = "جاري التسجيل...";
+  <div id="regStatusBox" class="auth-alert"></div>
 
-      try {
-        let avatar = DEFAULT_AVATAR;
-        if (file) avatar = await uploadToImgBB(file);
-        const cred = await auth.createUserWithEmailAndPassword(email, pass);
-        await db.ref("users/" + cred.user.uid).set({
-          name: name,
-          email: email,
-          gender: gender,
-          country: "العراق",
-          avatar: avatar,
-          cover: "https://img.wapka.org/00gyo6.png",
-          rank: "عضو",
-          bio: "أهلاً بكم في بروفايلي!",
-          joinedAt: new Date().toLocaleDateString("ar-IQ"),
-          lastSeen: Date.now()
-        });
-        window.location.href = "index.html";
-      } catch (e) {
-        showMsg("خطأ: " + e.message, true);
-        btn.disabled = false;
-        btn.innerText = "تسجــــيل";
-      }
+  <div class="auth-field-card">
+    <span class="auth-mini-lbl">الاسم المستعار</span>
+    <input type="text" id="regName" class="auth-clean-inp" placeholder="اكتب اسمك هنا..." oninput="validateRegFields()" />
+    <i id="nameCheckIcon" class="fas fa-check auth-check-mark"></i>
+  </div>
+
+  <div class="auth-field-card">
+    <span class="auth-mini-lbl">البريد الإلكتروني</span>
+    <input type="email" id="regEmail" class="auth-clean-inp" placeholder="name@example.com" oninput="validateRegFields()" />
+    <i id="emailCheckIcon" class="fas fa-check auth-check-mark"></i>
+  </div>
+
+  <div class="auth-field-card">
+    <span class="auth-mini-lbl">كلمة المرور</span>
+    <input type="password" id="regPass" class="auth-clean-inp" placeholder="6 أحرف أو أرقام على الأقل" />
+    <i class="far fa-eye auth-eye-btn" onclick="toggleRegPassView(this)"></i>
+  </div>
+
+  <div class="auth-switch-row">
+    <a href="sign-in.html">لديك حساب بالفعل؟ تسجيل الدخول <i class="fas fa-arrow-left"></i></a>
+  </div>
+
+  <button type="button" id="regBtn" class="auth-submit-btn" onclick="doRegister()">
+    تسجيل الحساب الآن
+  </button>
+
+  <div class="auth-bottom-zone">
+    <div class="auth-bottom-hint">أو تصفح أقسام ملتقانا مباشرة</div>
+    <a href="index.html" class="auth-quick-tile" style="color:#0d9488;" title="الرئيسية"><i class="fas fa-home"></i></a>
+    <a href="forum.html" class="auth-quick-tile" style="color:#f59e0b;" title="المنتديات"><i class="fas fa-comments"></i></a>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyAcWT6udXyxaO-NX85N1v-PFTzVJ9---NM",
+    authDomain: "onchat-ef657.firebaseapp.com",
+    databaseURL: "https://onchat-ef657-default-rtdb.firebaseio.com",
+    projectId: "onchat-ef657",
+    storageBucket: "onchat-ef657.appspot.com",
+    messagingSenderId: "633382463794",
+    appId: "1:633382463794:web:b400aefd8dc6c905390f2b"
+  };
+
+  if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+  const auth = firebase.auth();
+  const db = firebase.database();
+  const DEFAULT_AVATAR = "https://i.imgur.com/3VuCLtW.png";
+
+  function showRegAlert(txt, isErr) {
+    const b = document.getElementById("regStatusBox");
+    b.innerText = txt;
+    b.className = "auth-alert " + (isErr ? "err" : "ok");
+    b.style.display = "block";
+  }
+
+  function validateRegFields() {
+    const nm = document.getElementById("regName").value.trim();
+    const em = document.getElementById("regEmail").value.trim();
+    document.getElementById("nameCheckIcon").style.display = nm.length >= 2 ? "block" : "none";
+    document.getElementById("emailCheckIcon").style.display = (em.includes("@") && em.includes(".")) ? "block" : "none";
+  }
+
+  function toggleRegPassView(iconEl) {
+    const inp = document.getElementById("regPass");
+    if (inp.type === "password") {
+      inp.type = "text";
+      iconEl.className = "far fa-eye-slash auth-eye-btn";
+    } else {
+      inp.type = "password";
+      iconEl.className = "far fa-eye auth-eye-btn";
     }
-  </script>
+  }
+
+  async function doRegister() {
+    const name = document.getElementById("regName").value.trim();
+    const email = document.getElementById("regEmail").value.trim();
+    const pass = document.getElementById("regPass").value;
+    const btn = document.getElementById("regBtn");
+
+    if (name.length < 2) return showRegAlert("يرجى كتابة اسم مستعار لا يقل عن حرفين!", true);
+    if (!email.includes("@")) return showRegAlert("يرجى كتابة بريد إلكتروني صحيح!", true);
+    if (pass.length < 6) return showRegAlert("كلمة المرور يجب أن تكون 6 أحرف على الأقل!", true);
+
+    btn.disabled = true;
+    btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> جاري إنشاء الحساب...`;
+
+    try {
+      const cred = await auth.createUserWithEmailAndPassword(email, pass);
+      await db.ref("users/" + cred.user.uid).set({
+        name: name,
+        email: email,
+        rank: "عضو",
+        country: "العراق",
+        avatar: DEFAULT_AVATAR,
+        bio: "عضو جديد في مجتمع ملتقانا!",
+        lastSeen: Date.now()
+      });
+      showRegAlert("تم إنشاء حسابك بنجاح! جاري الدخول...", false);
+      setTimeout(() => { window.location.href = "index.html"; }, 700);
+    } catch (e) {
+      showRegAlert("تعذر التسجيل: " + e.message, true);
+      btn.disabled = false;
+      btn.innerText = "تسجيل الحساب الآن";
+    }
+  }
+</script>
 </body>
 </html>
