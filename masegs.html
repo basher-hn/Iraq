@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>الرسائل الخاصة الملكية • Four2</title>
+  <title>الرسائل الخاصة • ملتقانا</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
       padding: 0;
-      background: radial-gradient(circle at center, #e6eef4 0%, #d1dbe5 100%);
+      background: radial-gradient(circle at 20% 0%, #ffffff 0%, #f4f7f5 50%, #e7efec 100%);
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      color: #32383e;
+      color: #1e293b;
       overflow-x: hidden;
     }
     a { text-decoration: none; color: inherit; }
@@ -24,11 +24,11 @@
       max-width: 480px;
       margin: 0 auto;
       min-height: 100vh;
-      padding-bottom: 24px;
+      padding-bottom: 84px;
     }
 
     .pm3d-panel {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.8) 0%, rgba(224, 229, 236, 0.95) 100%);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(244, 247, 245, 0.98) 100%);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-radius: 6px;
@@ -36,22 +36,21 @@
       margin: 6px;
       border-top: 1.5px solid #FFFFFF;
       border-left: 1.5px solid #FFFFFF;
-      border-right: 1px solid #B8BFC9;
-      border-bottom: 1.5px solid #B8BFC9;
-      box-shadow: 7px 7px 15px rgba(166, 180, 200, 0.6), -7px -7px 15px #FFFFFF;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1.5px solid #cbd5e1;
+      box-shadow: 5px 5px 14px rgba(148, 163, 184, 0.22), -4px -4px 10px #FFFFFF;
       text-align: right;
     }
 
     .pm3d-gloss-bar {
-      background: linear-gradient(180deg, #5dade2 0%, #3498db 48%, #2980b9 52%, #2471a3 100%);
+      background: linear-gradient(180deg, #14b8a6 0%, #0f766e 100%);
       color: #FFFFFF;
       padding: 8px;
       border-radius: 6px;
       font-size: 13.5px;
       font-weight: bold;
       border-top: 1px solid rgba(255, 255, 255, 0.85);
-      border-bottom: 1px solid #1b4f72;
-      box-shadow: 0 4px 10px rgba(52, 152, 219, 0.35);
+      box-shadow: 0 3px 8px rgba(13, 148, 136, 0.28);
     }
 
     .pm3d-gloss-bar i.bar-ico {
@@ -73,19 +72,19 @@
 
     .pm3d-select, .pm3d-textarea {
       width: 100%;
-      background: #E0E5EC;
-      border: 1px solid #FFFFFF;
+      background: #f1f5f4;
+      border: 1px solid #cbd5e1;
       border-radius: 6px;
       padding: 8px;
       margin: 6px 0;
       font-size: 13px;
       font-weight: bold;
       font-family: inherit;
-      color: #32383e;
+      color: #1e293b;
       text-align: right;
       unicode-bidi: plaintext;
       outline: none;
-      box-shadow: inset 3px 3px 7px rgba(166, 180, 200, 0.6), inset -3px -3px 7px #FFFFFF;
+      box-shadow: inset 2px 2px 5px rgba(148, 163, 184, 0.25);
     }
 
     .pm3d-textarea {
@@ -94,58 +93,55 @@
       resize: vertical;
     }
 
-    /* بطاقة المحادثة في القائمة الرئيسية (اسم العضو مرة واحدة فقط) */
+    /* بطاقة المحادثة في القائمة الرئيسية */
     .conv-item-3d {
       display: block;
-      background: #E0E5EC;
+      background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
       margin: 6px 0;
       padding: 8px;
       border-radius: 6px;
-      border: 1px solid #FFFFFF;
-      box-shadow: 4px 4px 8px rgba(166, 180, 200, 0.6), -4px -4px 8px #FFFFFF;
+      border: 1px solid #e2e8f0;
+      border-right: 3px solid #0d9488;
+      box-shadow: 3px 3px 8px rgba(148, 163, 184, 0.18);
       cursor: pointer;
-    }
-    .conv-item-3d:active {
-      box-shadow: inset 2px 2px 5px rgba(166, 180, 200, 0.7);
     }
 
     .conv-av-box {
       position: relative;
       float: right;
-      width: 46px;
-      height: 46px;
+      width: 44px;
+      height: 44px;
       margin-left: 8px;
     }
     .conv-av-box img {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      border-radius: 6px;
       object-fit: cover;
-      border: 2px solid #FFFFFF;
-      box-shadow: 2px 2px 5px rgba(166, 180, 200, 0.6);
+      border: 1.5px solid #0d9488;
       display: block;
     }
     .conv-online-dot {
       position: absolute;
-      bottom: 1px;
-      right: 1px;
-      width: 11px;
-      height: 11px;
+      bottom: -2px;
+      right: -2px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
-      background: #2ecc71;
+      background: #22c55e;
       border: 1.5px solid #FFFFFF;
     }
 
-    /* ساحة المحادثة المباشرة (فقاعات نظيفة بدون تكرار الاسم) */
+    /* ساحة المحادثة المباشرة */
     .pm3d-chat-stage {
-      background: linear-gradient(145deg, rgba(215, 222, 231, 0.85), rgba(228, 233, 240, 0.94));
+      background: rgba(235, 241, 239, 0.85);
       border-radius: 6px;
       padding: 8px;
       margin: 6px 0;
       max-height: 390px;
       overflow-y: auto;
       border: 1.5px solid #FFFFFF;
-      box-shadow: inset 4px 4px 9px rgba(166, 180, 200, 0.55), inset -4px -4px 9px #FFFFFF;
+      box-shadow: inset 3px 3px 7px rgba(148, 163, 184, 0.25);
     }
 
     .pm-msg-row {
@@ -156,12 +152,12 @@
       float: right;
       max-width: 80%;
       min-width: 110px;
-      background: linear-gradient(160deg, #5dade2 0%, #3498db 52%, #2980b9 100%);
+      background: linear-gradient(160deg, #14b8a6 0%, #0f766e 100%);
       color: #FFFFFF;
       border-radius: 6px;
       padding: 8px;
       border: 1px solid rgba(255, 255, 255, 0.8);
-      box-shadow: 4px 4px 10px rgba(166, 180, 200, 0.6);
+      box-shadow: 4px 4px 10px rgba(13, 148, 136, 0.25);
       text-align: right;
     }
 
@@ -169,12 +165,12 @@
       float: left;
       max-width: 80%;
       min-width: 110px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(224, 229, 236, 0.98));
-      color: #32383e;
+      background: #FFFFFF;
+      color: #1e293b;
       border-radius: 6px;
       padding: 8px;
-      border: 1px solid #FFFFFF;
-      box-shadow: 4px 4px 10px rgba(166, 180, 200, 0.6);
+      border: 1px solid #e2e8f0;
+      box-shadow: 4px 4px 10px rgba(148, 163, 184, 0.2);
       text-align: right;
     }
 
@@ -195,12 +191,11 @@
     }
 
     .pm3d-emoji-strip {
-      background: rgba(255, 255, 255, 0.6);
+      background: #f8fafc;
       border-radius: 6px;
       padding: 4px;
       margin: 6px 0;
-      border: 1px solid #FFFFFF;
-      box-shadow: inset 2px 2px 5px rgba(166, 180, 200, 0.5);
+      border: 1px solid #e2e8f0;
       text-align: center;
     }
 
@@ -210,12 +205,11 @@
       height: 29px;
       line-height: 29px;
       text-align: center;
-      background: #E0E5EC;
+      background: #FFFFFF;
       border-radius: 6px;
       margin: 2px;
       font-size: 13.5px;
-      border: 1px solid #FFFFFF;
-      box-shadow: 2px 2px 4px rgba(166, 180, 200, 0.6);
+      border: 1px solid #cbd5e1;
       cursor: pointer;
     }
 
@@ -226,11 +220,11 @@
       border-radius: 6px;
       border: none;
       border-top: 1.5px solid #FFFFFF;
-      background: linear-gradient(180deg, #5dade2 0%, #3498db 50%, #2980b9 100%);
+      background: linear-gradient(180deg, #14b8a6 0%, #0d9488 100%);
       color: #FFFFFF;
       font-size: 13.5px;
       font-weight: bold;
-      box-shadow: 4px 4px 8px rgba(166, 180, 200, 0.6);
+      box-shadow: 3px 3px 8px rgba(13, 148, 136, 0.32);
       cursor: pointer;
     }
   </style>
@@ -239,12 +233,12 @@
   <div class="wrapper">
     <div id="site-header"></div>
 
-    <!-- الواجهة 1: قائمة المحادثات (كل عضو ببطاقة واحدة بدون تكرار الاسم) -->
+    <!-- الواجهة 1: قائمة المحادثات -->
     <div id="inboxOverviewPanel" class="pm3d-panel">
       <div class="pm3d-gloss-bar">
         <i class="fas fa-envelope bar-ico"></i>
-        <span>المحادثات الخاصة</span>
-        <span style="float:left; font-size:11px; opacity:0.9;">اختر محادثة</span>
+        <span>المحادثات الخاصة في ملتقانا</span>
+        <span style="float:left; font-size:11px; opacity:0.95;">اختر محادثة</span>
         <div class="clear"></div>
       </div>
 
@@ -254,22 +248,22 @@
       </select>
 
       <div id="conversationsListBox">
-        <div style="text-align:center; padding:12px; color:#5a7d9a; font-size:13px;">جاري تحميل المحادثات...</div>
+        <div style="text-align:center; padding:12px; color:#64748b; font-size:13px;">جاري تحميل المحادثات...</div>
       </div>
     </div>
 
     <!-- الواجهة 2: غرفة المحادثة الخاصة مع عضو محدد -->
     <div id="directChatPanel" class="pm3d-panel hidden">
       <div class="pm3d-gloss-bar">
-        <img id="partnerHeaderAv" src="https://i.imgur.com/3VuCLtW.png" style="float:right; width:26px; height:26px; border-radius:50%; object-fit:cover; margin-left:7px; border:1px solid #fff;" />
+        <img id="partnerHeaderAv" src="https://i.imgur.com/3VuCLtW.png" style="float:right; width:26px; height:26px; border-radius:6px; object-fit:cover; margin-left:7px; border:1px solid #fff;" />
         <a id="partnerHeaderName" href="profile.html" style="font-size:13.5px; line-height:26px;">العضو</a>
         <a href="masegs.html" class="pm3d-back-pill" style="margin-top:2px;">المحادثات »</a>
         <div class="clear"></div>
       </div>
 
-      <!-- ساحة الرسائل النظيفة -->
+      <!-- ساحة الرسائل -->
       <div class="pm3d-chat-stage" id="directMessagesStage">
-        <div style="text-align:center; padding:12px; color:#5a7d9a;">جاري تحميل الرسائل...</div>
+        <div style="text-align:center; padding:12px; color:#64748b;">جاري تحميل الرسائل...</div>
       </div>
 
       <!-- شريط السمايلات وصندوق الإرسال -->
@@ -297,7 +291,7 @@
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
-  <script src="layout.js?v=3"></script>
+  <script src="layout.js?v=4"></script>
   <script>
     const activePartnerUid = getParam("to") || getParam("uid");
     let meObj = null;
@@ -320,7 +314,6 @@
         return;
       }
 
-      // تصفير إشعارات الرسائل الخاصة عند فتح الصفحة
       db.ref("notifications/" + user.uid).once("value", (nSnap) => {
         nSnap.forEach((c) => {
           const v = c.val();
@@ -356,7 +349,7 @@
 
         if (activePartnerUid && activePartnerUid !== user.uid) {
           const pInfo = usersDir[activePartnerUid] || {};
-          document.getElementById("partnerHeaderName").innerText = pInfo.name || "عضو Four2";
+          document.getElementById("partnerHeaderName").innerText = pInfo.name || "عضو ملتقانا";
           document.getElementById("partnerHeaderName").href = "profile.html?uid=" + activePartnerUid;
           document.getElementById("partnerHeaderAv").src = pInfo.avatar || DEFAULT_AVATAR;
         }
@@ -386,7 +379,6 @@
       if (!meObj) return;
 
       if (activePartnerUid && activePartnerUid !== meObj.uid) {
-        // عرض المحادثة المباشرة مع هذا العضو فقط (بدون تكرار اسمه بكل رسالة)
         document.getElementById("inboxOverviewPanel").classList.add("hidden");
         document.getElementById("directChatPanel").classList.remove("hidden");
 
@@ -397,7 +389,7 @@
         );
 
         if (!thread.length) {
-          stage.innerHTML = `<div style="text-align:center; padding:14px; color:#5a7d9a; font-size:12.5px;">لا توجد رسائل سابقة مع هذا العضو، ابدأ المحادثة الآن!</div>`;
+          stage.innerHTML = `<div style="text-align:center; padding:14px; color:#64748b; font-size:12.5px;">لا توجد رسائل سابقة مع هذا العضو، ابدأ المحادثة الآن!</div>`;
           return;
         }
 
@@ -410,7 +402,7 @@
                 <div class="pm-b-body">${formatPmText(m.text)}</div>
                 <div class="pm-b-foot">
                   <span style="opacity:0.85;">${m.time || ""}</span>
-                  <a href="javascript:void(0)" onclick="deleteSinglePm('${m.key}')" style="float:left; margin-right:8px; color:${isMine ? '#fff' : '#e74c3c'};" title="حذف"><i class="fas fa-trash"></i></a>
+                  <a href="javascript:void(0)" onclick="deleteSinglePm('${m.key}')" style="float:left; margin-right:8px; color:${isMine ? '#fff' : '#dc2626'};" title="حذف"><i class="fas fa-trash"></i></a>
                   <div class="clear"></div>
                 </div>
               </div>
@@ -422,7 +414,6 @@
         stage.scrollTop = stage.scrollHeight;
 
       } else {
-        // عرض قائمة المحادثات (تجميع الرسائل حسب العضو بحيث يظهر اسمه مرة واحدة فقط)
         document.getElementById("inboxOverviewPanel").classList.remove("hidden");
         document.getElementById("directChatPanel").classList.add("hidden");
 
@@ -432,12 +423,12 @@
         myMessagesCache.forEach((m) => {
           const partnerId = (m.fromUid === meObj.uid) ? m.toUid : m.fromUid;
           if (!partnerId) return;
-          grouped[partnerId] = m; // يحتفظ بآخر رسالة بينكما
+          grouped[partnerId] = m;
         });
 
         const partnerIds = Object.keys(grouped).reverse();
         if (!partnerIds.length) {
-          listBox.innerHTML = `<div style="text-align:center; padding:14px; color:#5a7d9a; font-size:13px;">لا توجد محادثات خاصة بعد، اختر عضواً من القائمة أعلاه لمراسلته.</div>`;
+          listBox.innerHTML = `<div style="text-align:center; padding:14px; color:#64748b; font-size:13px;">لا توجد محادثات خاصة بعد، اختر عضواً من القائمة أعلاه لمراسلته.</div>`;
           return;
         }
 
@@ -459,9 +450,9 @@
                 ${isOnline ? `<span class="conv-online-dot"></span>` : ""}
               </div>
               <div style="overflow:hidden; padding-top:2px;">
-                <b style="font-size:14px; ${getUserNameStyle(pRank)}">${pName}</b>
-                <span style="float:left; font-size:10px; color:#5a7d9a;">${lastM.time || ""}</span>
-                <div style="font-size:12px; color:#5a7d9a; margin-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                <b style="font-size:14px; ${getUserNameStyle(pRank) || 'color:#0f172a;'}">${pName}</b>
+                <span style="float:left; font-size:10px; color:#64748b;">${lastM.time || ""}</span>
+                <div style="font-size:12px; color:#64748b; margin-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
                   ${prefix}${lastM.text || ""}
                 </div>
               </div>
