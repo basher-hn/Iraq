@@ -10,9 +10,9 @@
     body {
       margin: 0;
       padding: 0;
-      background: radial-gradient(circle at center, #e6eef4 0%, #d1dbe5 100%);
+      background: linear-gradient(180deg, #f3f6fa 0%, #e9eff6 100%);
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      color: #32383e;
+      color: #1e293b;
       overflow-x: hidden;
     }
     a { text-decoration: none; color: inherit; }
@@ -24,69 +24,56 @@
       max-width: 480px;
       margin: 0 auto;
       min-height: 100vh;
-      padding-bottom: 84px;
+      padding-bottom: 88px;
     }
 
-    /* الهيدر الزجاجي العلوي الموزون 100% */
+    /* الهيدر العلوي الفاتح بلمسة كحلية */
     .p3d-top-header {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.82) 0%, rgba(224, 229, 236, 0.96) 100%);
-      backdrop-filter: blur(15px);
-      -webkit-backdrop-filter: blur(15px);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
-      border-top: 1.5px solid #FFFFFF;
-      border-left: 1.5px solid #FFFFFF;
-      border-right: 1px solid #B8BFC9;
-      border-bottom: 1.5px solid #B8BFC9;
-      box-shadow: 6px 6px 14px rgba(166, 180, 200, 0.55), -6px -6px 14px #FFFFFF;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
       position: sticky;
       top: 6px;
       z-index: 200;
-      text-align: right;
+      text-align: center;
     }
 
-    .p3d-logo-left {
+    .p3d-header-left-tools {
       float: left;
-      font-size: 23px;
-      font-weight: 900;
-      color: #1f4e79;
-      line-height: 36px;
-      margin-left: 4px;
-      letter-spacing: -0.5px;
-      text-shadow: 0 1px 0 #FFFFFF;
-    }
-
-    .p3d-header-right-tools {
-      float: right;
       font-size: 0;
+      padding-top: 2px;
     }
 
-    .p3d-icon-orb {
+    .p3d-nav-icon {
       display: inline-block;
       position: relative;
       width: 36px;
       height: 36px;
       line-height: 36px;
       text-align: center;
-      border-radius: 50%;
-      background: #E0E5EC;
-      color: #2980b9;
-      font-size: 14px;
-      margin-left: 6px;
-      border: 1.5px solid #FFFFFF;
-      box-shadow: 3px 3px 7px rgba(166, 180, 200, 0.6), -3px -3px 7px #FFFFFF;
+      border-radius: 6px;
+      background: #f8fafc;
+      color: #0b2447;
+      font-size: 16px;
+      margin-right: 6px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.05);
       cursor: pointer;
       vertical-align: middle;
     }
-    .p3d-icon-orb:active {
-      box-shadow: inset 2px 2px 5px rgba(166, 180, 200, 0.7);
+    .p3d-nav-icon:active {
+      background: #e2e8f0;
     }
 
     .p3d-red-badge {
       position: absolute;
-      top: -3px;
-      right: -3px;
+      top: -4px;
+      right: -4px;
       background: #e74c3c;
       color: #FFFFFF;
       font-size: 10px;
@@ -97,11 +84,62 @@
       line-height: 1.2;
     }
 
-    /* القائمة الجانبية الزجاجية */
+    .p3d-brand-center {
+      display: inline-block;
+      line-height: 1.1;
+      vertical-align: middle;
+      cursor: pointer;
+    }
+    .p3d-brand-main {
+      display: block;
+      font-size: 20px;
+      font-weight: 900;
+      color: #0b2447;
+      letter-spacing: -0.5px;
+    }
+    .p3d-brand-sub {
+      display: block;
+      font-size: 9px;
+      font-weight: 800;
+      color: #3b82f6;
+      letter-spacing: 2.5px;
+    }
+
+    .p3d-header-profile-wrap {
+      float: right;
+      position: relative;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+    }
+    .p3d-header-profile-wrap img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #0b2447;
+      display: block;
+    }
+    .p3d-crown-badge {
+      position: absolute;
+      bottom: -2px;
+      left: -2px;
+      width: 16px;
+      height: 16px;
+      line-height: 16px;
+      text-align: center;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #facc15, #ca8a04);
+      color: #FFFFFF;
+      font-size: 8px;
+      border: 1.5px solid #FFFFFF;
+    }
+
+    /* القائمة الجانبية */
     .p3d-drawer-bg {
       position: fixed;
       top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(26, 42, 58, 0.45);
+      background: rgba(11, 36, 71, 0.45);
       z-index: 998;
       display: none;
     }
@@ -111,8 +149,8 @@
       right: -285px;
       width: 270px;
       height: 100%;
-      background: linear-gradient(165deg, rgba(224, 229, 236, 0.97) 0%, rgba(208, 220, 234, 0.98) 100%);
-      border-left: 1.5px solid #FFFFFF;
+      background: #f8fafc;
+      border-left: 1px solid #e2e8f0;
       z-index: 999;
       padding: 8px;
       overflow-y: auto;
@@ -122,21 +160,21 @@
     .p3d-drawer-panel.open { right: 0; }
     .p3d-drawer-link {
       display: block;
-      background: rgba(255, 255, 255, 0.88);
-      color: #32383e;
+      background: #FFFFFF;
+      color: #1e293b;
       padding: 8px;
       margin: 6px 0;
       border-radius: 6px;
       font-size: 13.5px;
       font-weight: bold;
-      border: 1px solid #FFFFFF;
-      box-shadow: 4px 4px 8px rgba(166, 180, 200, 0.5), -3px -3px 6px #FFFFFF;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.04);
     }
     .p3d-drawer-link i {
       float: right;
       width: 24px;
       text-align: center;
-      color: #2980b9;
+      color: #0b2447;
       margin-left: 8px;
       line-height: 20px;
     }
@@ -147,13 +185,11 @@
       top: 56px;
       left: 6px;
       right: 6px;
-      background: rgba(255, 255, 255, 0.97);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      background: #FFFFFF;
       border-radius: 6px;
       padding: 8px;
-      border: 1.5px solid #FFFFFF;
-      box-shadow: 8px 8px 20px rgba(166, 180, 200, 0.75);
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
       display: none;
       z-index: 900;
       text-align: right;
@@ -162,32 +198,27 @@
       padding: 8px;
       margin: 6px 0;
       border-radius: 6px;
-      background: #E0E5EC;
-      border: 1px solid #FFFFFF;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
       cursor: pointer;
     }
     .p3d-notif-item.unread {
-      background: rgba(255, 255, 255, 0.95);
-      border-right: 4px solid #2980b9;
+      background: #eff6ff;
+      border-right: 4px solid #0b2447;
     }
 
-    /* البطاقة الزجاجية 3D */
+    /* البطاقة البيضاء الناعمة */
     .p3d-glass-card {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.78) 0%, rgba(224, 229, 236, 0.94) 100%);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: #FFFFFF;
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
-      border-top: 1.5px solid #FFFFFF;
-      border-left: 1.5px solid #FFFFFF;
-      border-right: 1px solid #B8BFC9;
-      border-bottom: 1.5px solid #B8BFC9;
-      box-shadow: 6px 6px 14px rgba(166, 180, 200, 0.55), -6px -6px 14px #FFFFFF;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
       text-align: right;
     }
 
-    /* شريط القصص الدائرية المرتب */
+    /* شريط القصص الدائرية المطابق للصورة */
     .p3d-stories-bar {
       white-space: nowrap;
       overflow-x: auto;
@@ -197,237 +228,175 @@
     }
     .p3d-stories-bar::-webkit-scrollbar { display: none; }
 
+    .p3d-story-add-card {
+      display: inline-block;
+      width: 68px;
+      height: 82px;
+      margin-left: 6px;
+      padding: 8px 4px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      text-align: center;
+      vertical-align: top;
+      cursor: pointer;
+    }
+    .p3d-story-add-plus {
+      display: block;
+      font-size: 20px;
+      color: #0b2447;
+      margin: 6px auto 6px auto;
+    }
+    .p3d-story-add-txt {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      color: #0b2447;
+      line-height: 1.25;
+      white-space: normal;
+    }
+
     .p3d-story-node {
       display: inline-block;
-      width: 66px;
+      width: 68px;
       margin-left: 6px;
-      padding: 6px 3px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.52);
-      border: 1px solid #FFFFFF;
-      box-shadow: 2px 2px 5px rgba(166, 180, 200, 0.45);
+      padding: 2px;
       text-align: center;
       vertical-align: top;
       cursor: pointer;
     }
     .p3d-story-ring {
-      width: 48px;
-      height: 48px;
+      position: relative;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       padding: 2.5px;
       margin: 0 auto 4px auto;
-      background: linear-gradient(180deg, #5dade2, #1f4e79);
-      box-shadow: 3px 3px 6px rgba(166, 180, 200, 0.6);
+      background: linear-gradient(180deg, #1d4ed8, #0b2447);
       display: block;
     }
     .p3d-story-ring img {
-      width: 43px;
-      height: 43px;
+      width: 51px;
+      height: 51px;
       border-radius: 50%;
       object-fit: cover;
-      border: 1.5px solid #FFFFFF;
+      border: 2px solid #FFFFFF;
       display: block;
+    }
+    .p3d-story-mini-plus {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 17px;
+      height: 17px;
+      line-height: 17px;
+      text-align: center;
+      border-radius: 50%;
+      background: #0b2447;
+      color: #FFFFFF;
+      font-size: 9px;
+      border: 1.5px solid #FFFFFF;
     }
     .p3d-story-label {
       display: block;
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: bold;
-      color: #32383e;
+      color: #1e293b;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    /* بطاقة المنتديات الحية والمتواجدون */
-    .p3d-hub-head {
-      padding-bottom: 6px;
-      border-bottom: 1px dashed rgba(184, 191, 201, 0.55);
-      margin-bottom: 6px;
-    }
-    .p3d-hub-title {
-      float: right;
-      font-size: 13.5px;
-      font-weight: 900;
-      color: #1f4e79;
-    }
-    .p3d-online-pill {
-      float: left;
-      background: #E0E5EC;
-      border: 1px solid #FFFFFF;
-      border-radius: 6px;
-      padding: 3px 8px;
-      font-size: 11px;
-      font-weight: bold;
-      color: #1f4e79;
-      box-shadow: inset 2px 2px 4px rgba(166, 180, 200, 0.5), inset -2px -2px 4px #FFFFFF;
-    }
-    .p3d-pulse-dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #2ecc71;
-      margin-left: 4px;
-      box-shadow: 0 0 6px #2ecc71;
-    }
-    .p3d-online-strip {
-      padding: 4px 0 6px 0;
-      border-bottom: 1px dashed rgba(184, 191, 201, 0.45);
-      margin-bottom: 6px;
-      white-space: nowrap;
-      overflow-x: auto;
-      font-size: 0;
-    }
-    .p3d-online-strip::-webkit-scrollbar { display: none; }
-    .p3d-mini-online-av {
-      display: inline-block;
-      position: relative;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      padding: 1.5px;
-      background: linear-gradient(180deg, #5dade2, #1f4e79);
-      margin-left: 6px;
-      box-shadow: 2px 2px 5px rgba(166, 180, 200, 0.55);
-      vertical-align: middle;
-    }
-    .p3d-mini-online-av img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1px solid #FFFFFF;
-      display: block;
-    }
-    .p3d-mini-online-av span {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #2ecc71;
-      border: 1.5px solid #FFFFFF;
-    }
-    .p3d-topic-mini-row {
-      display: block;
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid #FFFFFF;
-      border-radius: 6px;
-      padding: 6px 8px;
-      margin: 6px 0;
-      box-shadow: 2px 2px 5px rgba(166, 180, 200, 0.45);
-      font-size: 12px;
-      font-weight: bold;
-      color: #32383e;
-    }
-    .p3d-topic-mini-row i {
-      float: right;
-      color: #2980b9;
-      margin-left: 6px;
-      line-height: 18px;
-    }
-    .p3d-topic-mini-arrow {
-      float: left;
-      color: #5a7d9a;
-      font-size: 11px;
-    }
-
-    /* صندوق النشر الموزون */
+    /* صندوق النشر المطابق للصورة */
     .p3d-composer-top {
       position: relative;
       height: 44px;
     }
     .p3d-composer-av {
       float: right;
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
-      padding: 2px;
-      background: linear-gradient(180deg, #5dade2, #1f4e79);
       margin-left: 8px;
-      box-shadow: 3px 3px 6px rgba(166, 180, 200, 0.6);
+      border: 1.5px solid #cbd5e1;
+      overflow: hidden;
     }
     .p3d-composer-av img {
       width: 100%;
       height: 100%;
-      border-radius: 50%;
       object-fit: cover;
-      border: 1.5px solid #FFFFFF;
       display: block;
     }
-    .p3d-publish-pill {
-      float: left;
-      width: 62px;
-      height: 42px;
-      line-height: 40px;
-      margin-top: 1px;
-      background: linear-gradient(180deg, #3498db 0%, #1f4e79 100%);
-      color: #FFFFFF;
+    .p3d-composer-pill-box {
+      overflow: hidden;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
       border-radius: 6px;
+      height: 42px;
+      padding: 4px;
+    }
+    .p3d-publish-orb {
+      float: left;
+      width: 32px;
+      height: 32px;
+      line-height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #163a70 0%, #0b2447 100%);
+      color: #FFFFFF;
       text-align: center;
       font-size: 13px;
-      font-weight: bold;
-      border-top: 1px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 3px 3px 7px rgba(31, 78, 121, 0.35), -2px -2px 5px #FFFFFF;
+      box-shadow: 0 2px 6px rgba(11, 36, 71, 0.35);
       cursor: pointer;
     }
-    .p3d-publish-pill:active {
-      box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.35);
+    .p3d-publish-orb:active {
+      transform: scale(0.95);
     }
     .p3d-composer-well {
       display: block;
-      width: calc(100% - 122px);
-      height: 42px;
-      margin-top: 1px;
-      background: #E0E5EC;
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      border-radius: 6px;
-      padding: 10px 12px;
+      width: calc(100% - 40px);
+      height: 32px;
+      background: transparent;
+      border: none;
+      padding: 6px 8px;
       font-size: 13px;
       font-weight: 600;
       font-family: inherit;
-      color: #32383e;
+      color: #1e293b;
       text-align: right;
       unicode-bidi: plaintext;
       outline: none;
       resize: none;
       overflow: hidden;
-      box-shadow: inset 3px 3px 7px rgba(166, 180, 200, 0.6), inset -3px -3px 7px #FFFFFF;
     }
     .p3d-composer-well::placeholder {
-      color: #5a7d9a;
+      color: #64748b;
       text-align: right;
       unicode-bidi: plaintext;
     }
 
-    /* شريط أدوات النشر الملموم والأنيق */
     .p3d-composer-tools {
       margin-top: 8px;
-      padding: 5px;
-      border-radius: 6px;
-      background: #E0E5EC;
-      border: 1px solid #FFFFFF;
-      box-shadow: inset 2px 2px 5px rgba(166, 180, 200, 0.5), inset -2px -2px 5px #FFFFFF;
+      padding-top: 6px;
+      border-top: 1px solid #f1f5f9;
       text-align: center;
       font-size: 0;
     }
     .p3d-tool-chip {
       display: inline-block;
-      width: 31.3%;
-      margin: 0 1%;
-      padding: 6px 4px;
-      border-radius: 6px;
-      background: linear-gradient(180deg, #ffffff 0%, #e7ecf2 100%);
-      border: 1px solid #FFFFFF;
-      box-shadow: 2px 2px 5px rgba(166, 180, 200, 0.5);
-      font-size: 11.5px;
+      width: 32.6%;
+      padding: 6px 2px;
+      font-size: 12px;
       font-weight: bold;
-      color: #32383e;
+      color: #1e293b;
       cursor: pointer;
+      border-left: 1px solid #e2e8f0;
+    }
+    .p3d-tool-chip:last-child {
+      border-left: none;
     }
     .p3d-tool-chip i {
       margin-left: 5px;
+      color: #0b2447;
       font-size: 13px;
     }
 
@@ -441,8 +410,7 @@
       height: 56px;
       border-radius: 6px;
       object-fit: cover;
-      border: 2px solid #FFFFFF;
-      box-shadow: 3px 3px 6px #B8BFC9;
+      border: 1.5px solid #cbd5e1;
     }
     .prev-thumb-del {
       position: absolute;
@@ -461,27 +429,22 @@
 
     /* رأس المنشور */
     .p3d-post-head {
-      padding-bottom: 6px;
-      border-bottom: 1px dashed rgba(184, 191, 201, 0.45);
       margin-bottom: 8px;
     }
     .p3d-post-av-ring {
       float: right;
-      width: 46px;
-      height: 46px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
-      padding: 2.5px;
-      background: linear-gradient(180deg, #5dade2, #1f4e79);
       margin-left: 10px;
-      box-shadow: 3px 3px 7px rgba(166, 180, 200, 0.6);
       position: relative;
+      border: 1.5px solid #e2e8f0;
     }
     .p3d-post-av-ring img {
       width: 100%;
       height: 100%;
       border-radius: 50%;
       object-fit: cover;
-      border: 1.5px solid #FFFFFF;
       display: block;
     }
     .p3d-on-dot {
@@ -491,7 +454,7 @@
       width: 11px;
       height: 11px;
       border-radius: 50%;
-      background: #2ecc71;
+      background: #22c55e;
       border: 2px solid #FFFFFF;
     }
     .p3d-post-meta {
@@ -499,92 +462,93 @@
       padding-top: 2px;
     }
     .p3d-post-author {
-      display: block;
+      display: inline-block;
       font-size: 14.5px;
       font-weight: 800;
-      color: #32383e;
+      color: #0f172a;
+      vertical-align: middle;
+    }
+    .p3d-verified-badge {
+      display: inline-block;
+      color: #1d9bf0;
+      font-size: 13px;
+      margin-right: 4px;
+      vertical-align: middle;
     }
     .p3d-post-sub {
       display: block;
       font-size: 11px;
-      color: #5a7d9a;
-      font-weight: bold;
+      color: #64748b;
+      font-weight: 600;
       margin-top: 2px;
     }
     .p3d-del-orb {
       float: left;
       width: 28px;
       height: 28px;
-      line-height: 26px;
+      line-height: 28px;
       text-align: center;
       border-radius: 6px;
-      background: #E0E5EC;
-      color: #e74c3c;
+      background: #f8fafc;
+      color: #64748b;
       font-size: 12px;
-      border: 1px solid #FFFFFF;
-      box-shadow: 2px 2px 5px rgba(166, 180, 200, 0.55);
       cursor: pointer;
     }
 
     .p3d-post-body {
       font-size: 14px;
       line-height: 1.65;
-      color: #32383e;
-      margin: 8px 0;
-      padding: 2px 4px;
+      color: #1e293b;
+      margin: 6px 0 8px 0;
       font-weight: 600;
       word-wrap: break-word;
       unicode-bidi: plaintext;
     }
 
-    /* شبكة الصور Grid 3D */
+    /* شبكة الصور */
     .p3d-media-grid {
       margin-top: 8px;
       font-size: 0;
       border-radius: 6px;
       overflow: hidden;
-      border: 1.5px solid #FFFFFF;
-      box-shadow: 4px 4px 10px rgba(166, 180, 200, 0.5);
+      border: 1px solid #e2e8f0;
     }
     .p3d-img-box {
       background-size: cover;
       background-position: center;
       cursor: pointer;
     }
-    .p3d-img-1 { width: 100%; height: 255px; display: block; }
-    .p3d-img-2 { width: 50%; height: 215px; display: inline-block; vertical-align: top; border-left: 2px solid #FFFFFF; }
-    .p3d-img-3-main { width: 65%; height: 245px; display: inline-block; vertical-align: top; border-left: 2px solid #FFFFFF; }
+    .p3d-img-1 { width: 100%; height: 245px; display: block; }
+    .p3d-img-2 { width: 50%; height: 210px; display: inline-block; vertical-align: top; border-left: 2px solid #FFFFFF; }
+    .p3d-img-3-main { width: 65%; height: 240px; display: inline-block; vertical-align: top; border-left: 2px solid #FFFFFF; }
     .p3d-img-3-side { width: 35%; display: inline-block; vertical-align: top; }
-    .p3d-img-3-sub { width: 100%; height: 121.5px; display: block; border-bottom: 2px solid #FFFFFF; }
+    .p3d-img-3-sub { width: 100%; height: 119px; display: block; border-bottom: 2px solid #FFFFFF; }
 
-    /* عدادات المنشور الموزونة */
+    /* عدادات المنشور */
     .p3d-stats-strip {
-      padding: 6px 4px;
+      padding: 8px 2px;
       margin-top: 6px;
-      border-top: 1px solid rgba(184, 191, 201, 0.35);
-      border-bottom: 1px solid rgba(184, 191, 201, 0.45);
+      border-bottom: 1px solid #f1f5f9;
       font-size: 11.5px;
       font-weight: bold;
-      color: #5a7d9a;
+      color: #64748b;
       cursor: pointer;
     }
-    .p3d-like-orb {
+    .p3d-react-orb {
       display: inline-block;
-      width: 19px;
-      height: 19px;
-      line-height: 19px;
+      width: 18px;
+      height: 18px;
+      line-height: 18px;
       text-align: center;
       border-radius: 50%;
-      background: linear-gradient(180deg, #5dade2, #1f4e79);
       color: #FFFFFF;
-      font-size: 9.5px;
-      margin-left: 4px;
+      font-size: 9px;
       vertical-align: middle;
     }
 
-    /* أزرار التفاعل السفلية - متناسقة ومتوازنة 100% */
+    /* أزرار التفاعل الأربعة (أعجبني، تعليق، مشاركة، حفظ) */
     .p3d-actions-bar {
-      padding-top: 8px;
+      padding-top: 6px;
       text-align: center;
       font-size: 0;
       white-space: nowrap;
@@ -592,30 +556,32 @@
     .p3d-act-btn {
       display: inline-block;
       vertical-align: middle;
-      width: 31.3%;
-      padding: 8px 4px;
-      margin: 0 1%;
+      width: 24.2%;
+      padding: 7px 2px;
+      margin: 0 0.4%;
       border-radius: 6px;
-      background: linear-gradient(180deg, #ffffff 0%, #e4e9f0 100%);
-      color: #32383e !important;
-      font-size: 12px;
+      background: #f8fafc;
+      color: #334155 !important;
+      font-size: 11.5px;
       font-weight: bold;
-      border: 1px solid #FFFFFF;
-      box-shadow: 3px 3px 7px rgba(166, 180, 200, 0.55), -3px -3px 6px #FFFFFF;
+      border: 1px solid #e2e8f0;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
     .p3d-act-btn:active {
-      box-shadow: inset 2px 2px 5px rgba(166, 180, 200, 0.65);
+      background: #e2e8f0;
     }
     .p3d-act-btn.liked {
-      background: linear-gradient(180deg, #5dade2 0%, #3498db 50%, #2980b9 100%);
+      background: #0b2447;
       color: #FFFFFF !important;
-      border-top: 1px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 3px 3px 7px rgba(41, 128, 185, 0.35), -2px -2px 5px #FFFFFF;
+      border-color: #0b2447;
+    }
+    .p3d-act-btn.saved {
+      background: #eff6ff;
+      color: #1d4ed8 !important;
+      border-color: #bfdbfe;
     }
     .p3d-act-btn i {
-      margin-left: 5px;
+      margin-left: 4px;
     }
 
     /* التعليقات */
@@ -623,30 +589,28 @@
       display: none;
       margin-top: 8px;
       padding-top: 8px;
-      border-top: 1px solid rgba(184, 191, 201, 0.45);
+      border-top: 1px solid #f1f5f9;
       text-align: right;
     }
     .p3d-com-row {
-      background: rgba(255, 255, 255, 0.72);
+      background: #f8fafc;
       border-radius: 6px;
       padding: 8px;
       margin: 6px 0;
-      border: 1px solid #FFFFFF;
-      box-shadow: 2px 2px 5px rgba(184, 191, 201, 0.45);
+      border: 1px solid #e2e8f0;
     }
     .p3d-com-av {
       float: right;
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       object-fit: cover;
       margin-left: 8px;
-      border: 1.5px solid #FFFFFF;
     }
     .p3d-com-input {
-      width: calc(100% - 70px);
-      background: #E0E5EC;
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      width: calc(100% - 68px);
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
       border-radius: 6px;
       padding: 8px 10px;
       font-size: 12.5px;
@@ -654,14 +618,13 @@
       unicode-bidi: plaintext;
       outline: none;
       vertical-align: middle;
-      box-shadow: inset 3px 3px 6px rgba(166, 180, 200, 0.5), inset -3px -3px 6px #FFFFFF;
     }
     .p3d-com-send {
       float: left;
-      width: 62px;
+      width: 60px;
       height: 34px;
       line-height: 34px;
-      background: linear-gradient(180deg, #3498db, #1f4e79);
+      background: #0b2447;
       color: #FFFFFF;
       border-radius: 6px;
       text-align: center;
@@ -670,63 +633,69 @@
       cursor: pointer;
     }
 
-    /* شريط التنقل السفلي الزجاجي 3D */
+    /* شريط التنقل السفلي يتوسطه زر (+) الدائري البارز */
     .p3d-bottom-dock {
       position: fixed;
-      bottom: 6px;
-      left: 6px;
-      right: 6px;
-      max-width: 468px;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      max-width: 480px;
       margin: 0 auto;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(224, 229, 236, 0.98) 100%);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-radius: 6px;
-      padding: 6px 4px;
-      border-top: 1.5px solid #FFFFFF;
-      border-left: 1.5px solid #FFFFFF;
-      border-right: 1px solid #B8BFC9;
-      border-bottom: 1.5px solid #B8BFC9;
-      box-shadow: 0 -4px 16px rgba(166, 180, 200, 0.55), 0 4px 12px rgba(166, 180, 200, 0.45);
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid #e2e8f0;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+      padding: 6px 4px 8px 4px;
       z-index: 850;
       text-align: center;
       font-size: 0;
     }
     .p3d-dock-tab {
       display: inline-block;
-      width: 19.2%;
-      margin: 0 0.4%;
-      padding: 5px 2px;
-      border-radius: 6px;
-      color: #5a7d9a;
+      width: 19%;
+      padding: 4px 2px;
+      color: #64748b;
       font-size: 10.5px;
       font-weight: bold;
-      vertical-align: middle;
-      transition: all 0.15s ease;
+      vertical-align: bottom;
     }
-    .p3d-dock-orb {
+    .p3d-dock-tab i {
       display: block;
-      width: 32px;
-      height: 32px;
-      line-height: 32px;
-      margin: 0 auto 3px auto;
-      border-radius: 50%;
-      background: #E0E5EC;
-      color: #2980b9;
-      font-size: 13px;
-      border: 1.5px solid #FFFFFF;
-      box-shadow: 2px 2px 5px rgba(166, 180, 200, 0.6), -2px -2px 5px #FFFFFF;
+      font-size: 17px;
+      margin-bottom: 3px;
     }
     .p3d-dock-tab.active {
-      background: rgba(255, 255, 255, 0.85);
-      color: #1f4e79;
-      border: 1px solid #FFFFFF;
-      box-shadow: inset 2px 2px 4px rgba(166, 180, 200, 0.45);
+      color: #0b2447;
     }
-    .p3d-dock-tab.active .p3d-dock-orb {
-      background: linear-gradient(180deg, #5dade2 0%, #2980b9 100%);
+    .p3d-dock-tab.active .p3d-active-bar {
+      display: block;
+      width: 28px;
+      height: 3px;
+      background: #0b2447;
+      border-radius: 3px;
+      margin: 3px auto 0 auto;
+    }
+
+    .p3d-dock-center-wrap {
+      display: inline-block;
+      width: 22%;
+      vertical-align: bottom;
+      position: relative;
+    }
+    .p3d-dock-plus-orb {
+      display: block;
+      width: 50px;
+      height: 50px;
+      line-height: 46px;
+      margin: -22px auto 2px auto;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #163a70 0%, #0b2447 100%);
       color: #FFFFFF;
-      box-shadow: 2px 2px 6px rgba(41, 128, 185, 0.45);
+      font-size: 22px;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 6px 14px rgba(11, 36, 71, 0.35);
+      cursor: pointer;
     }
 
     .zoom-active {
@@ -744,10 +713,10 @@
 
     .p3d-toast {
       position: fixed;
-      bottom: 78px;
+      bottom: 82px;
       left: 50%;
       transform: translateX(-50%);
-      background: #1f4e79;
+      background: #0b2447;
       color: #FFFFFF;
       padding: 8px 16px;
       border-radius: 6px;
@@ -762,22 +731,22 @@
 <body>
 
 <div class="p3d-shell">
-  <!-- القائمة الجانبية الزجاجية -->
+  <!-- القائمة الجانبية -->
   <div id="p3dDrawerBg" class="p3d-drawer-bg" onclick="toggleP3dMenu()"></div>
   <div id="p3dDrawerPanel" class="p3d-drawer-panel">
     <div style="margin-bottom:8px;">
-      <b style="font-size:18px; color:#1f4e79;">قائمة Four2</b>
-      <span onclick="toggleP3dMenu()" class="p3d-icon-orb" style="float:left; margin-left:0;">
+      <b style="font-size:18px; color:#0b2447;">قائمة Four2</b>
+      <span onclick="toggleP3dMenu()" class="p3d-nav-icon" style="float:left; margin-right:0;">
         <i class="fas fa-xmark"></i>
       </span>
       <div class="clear"></div>
     </div>
 
     <a href="profile.html" class="p3d-drawer-link">
-      <img id="drawerAv" src="https://i.imgur.com/3VuCLtW.png" style="float:right; width:40px; height:40px; border-radius:50%; object-fit:cover; margin-left:10px; border:1.5px solid #FFFFFF;" />
+      <img id="drawerAv" src="https://i.imgur.com/3VuCLtW.png" style="float:right; width:40px; height:40px; border-radius:50%; object-fit:cover; margin-left:10px; border:1.5px solid #0b2447;" />
       <div style="overflow:hidden;">
         <div id="drawerName" style="font-size:14.5px; font-weight:bold;">زائر Four2</div>
-        <div id="drawerRank" style="font-size:11.5px; color:#2980b9;">عضو</div>
+        <div id="drawerRank" style="font-size:11.5px; color:#1d4ed8;">عضو</div>
       </div>
       <div class="clear"></div>
     </a>
@@ -785,41 +754,47 @@
     <a href="index.html" class="p3d-drawer-link"><i class="fas fa-home"></i> الرئيسية<div class="clear"></div></a>
     <a href="profile.html" class="p3d-drawer-link"><i class="fas fa-user"></i> ملفي الشخصي<div class="clear"></div></a>
     <a href="edit-profile.html" class="p3d-drawer-link"><i class="fas fa-user-gear"></i> تعديل الحساب<div class="clear"></div></a>
-    <a href="users.html" class="p3d-drawer-link"><i class="fas fa-user-group"></i> الأصدقاء والأعضاء<div class="clear"></div></a>
+    <a href="users.html" class="p3d-drawer-link"><i class="fas fa-user-group"></i> الأعضاء والأصدقاء<div class="clear"></div></a>
     <a href="masegs.html" class="p3d-drawer-link"><i class="fas fa-envelope"></i> الرسائل الخاصة<div class="clear"></div></a>
     <a href="chat.html" class="p3d-drawer-link"><i class="fas fa-comment-dots"></i> غرفة الدردشة<div class="clear"></div></a>
     <a href="forum.html" class="p3d-drawer-link"><i class="fas fa-comments"></i> المنتديات<div class="clear"></div></a>
-    <a href="pic.html" class="p3d-drawer-link"><i class="fas fa-images"></i> معرض الصور 3D<div class="clear"></div></a>
-    <a href="online.html" class="p3d-drawer-link"><i class="fas fa-circle" style="color:#2ecc71;"></i> المتواجدون الآن<div class="clear"></div></a>
+    <a href="pic.html" class="p3d-drawer-link"><i class="fas fa-images"></i> معرض الصور<div class="clear"></div></a>
+    <a href="online.html" class="p3d-drawer-link"><i class="fas fa-circle" style="color:#22c55e;"></i> المتواجدون الآن<div class="clear"></div></a>
     <a href="javascript:void(0)" onclick="p3dLogout()" class="p3d-drawer-link" style="color:#e74c3c;">
       <i class="fas fa-right-from-bracket" style="color:#e74c3c;"></i> تسجيل الخروج<div class="clear"></div>
     </a>
   </div>
 
-  <!-- الهيدر الزجاجي العلوي الموزون -->
+  <!-- الهيدر العلوي المطابق للصورة -->
   <div class="p3d-top-header">
-    <a href="index.html" class="p3d-logo-left">Four2</a>
-
-    <div class="p3d-header-right-tools">
-      <a href="users.html" class="p3d-icon-orb" title="بحث والأعضاء"><i class="fas fa-magnifying-glass"></i></a>
-      <a href="chat.html" class="p3d-icon-orb" title="الدردشة"><i class="fas fa-comment-dots"></i></a>
-      <span class="p3d-icon-orb" onclick="toggleP3dNotifs(event)" title="الإشعارات">
+    <div class="p3d-header-left-tools">
+      <span class="p3d-nav-icon" onclick="toggleP3dNotifs(event)" title="الإشعارات">
         <i class="fas fa-bell"></i>
         <span id="p3dBellBadge" class="p3d-red-badge hidden">0</span>
       </span>
-      <span class="p3d-icon-orb" style="margin-left: 0;" onclick="toggleP3dMenu()" title="القائمة"><i class="fas fa-bars"></i></span>
+      <a href="chat.html" class="p3d-nav-icon" title="الدردشة"><i class="fas fa-comment-dots"></i></a>
+    </div>
+
+    <a href="index.html" class="p3d-brand-center">
+      <span class="p3d-brand-main">Four2</span>
+      <span class="p3d-brand-sub">COMMUNITY</span>
+    </a>
+
+    <div class="p3d-header-profile-wrap" onclick="toggleP3dMenu()" title="القائمة وحسابي">
+      <img id="headerUserAv" src="https://i.imgur.com/3VuCLtW.png" />
+      <span class="p3d-crown-badge"><i class="fas fa-crown"></i></span>
     </div>
     <div class="clear"></div>
 
     <!-- قائمة الإشعارات -->
     <div id="p3dNotifDrop" class="p3d-notif-drop" onclick="event.stopPropagation()">
-      <div style="padding-bottom:6px; border-bottom:1px solid #d5dde7; margin-bottom:6px;">
-        <b style="font-size:14px; color:#1f4e79;">الإشعارات</b>
+      <div style="padding-bottom:6px; border-bottom:1px solid #e2e8f0; margin-bottom:6px;">
+        <b style="font-size:14px; color:#0b2447;">الإشعارات</b>
         <span onclick="clearAllP3dNotifs()" style="float:left; font-size:11.5px; color:#e74c3c; font-weight:bold; cursor:pointer;">مسح الكل</span>
         <div class="clear"></div>
       </div>
       <div id="p3dNotifList" style="max-height:240px; overflow-y:auto;">
-        <div style="text-align:center; color:#5a7d9a; padding:10px; font-size:12.5px;">لا توجد إشعارات حالياً</div>
+        <div style="text-align:center; color:#64748b; padding:10px; font-size:12.5px;">لا توجد إشعارات حالياً</div>
       </div>
     </div>
   </div>
@@ -827,55 +802,31 @@
   <!-- شريط القصص الدائرية -->
   <div class="p3d-glass-card">
     <div class="p3d-stories-bar" id="p3dStoriesBar">
-      <a href="pic.html" class="p3d-story-node">
-        <div class="p3d-story-ring" style="background:linear-gradient(180deg,#5dade2,#1f4e79); text-align:center; line-height:43px; color:#fff; font-size:18px;">
-          <i class="fas fa-plus"></i>
-        </div>
-        <span class="p3d-story-label">إضافة قصة</span>
-      </a>
-    </div>
-  </div>
-
-  <!-- بطاقة المنتديات الحية والأعضاء المتصلين -->
-  <div class="p3d-glass-card">
-    <div class="p3d-hub-head">
-      <a href="forum.html" class="p3d-hub-title">
-        <i class="fas fa-comments" style="color:#2980b9; margin-left:5px;"></i> المنتديات الحية والمتواجدون
-      </a>
-      <a href="online.html" class="p3d-online-pill">
-        <span class="p3d-pulse-dot"></span> المتصلون: <b id="p3dOnlineCount">0</b>
-      </a>
-      <div class="clear"></div>
-    </div>
-
-    <div id="p3dOnlineStrip" class="p3d-online-strip">
-      <span style="font-size:11.5px; color:#5a7d9a; font-weight:bold;">جاري فحص المتصلين...</span>
-    </div>
-
-    <div id="p3dLatestTopics">
-      <a href="forum.html" class="p3d-topic-mini-row">
-        <i class="fas fa-fire"></i> تصفح أقسام المنتديات والمواضيع الجديدة
-        <span class="p3d-topic-mini-arrow">دخول &laquo;</span>
-        <div class="clear"></div>
+      <a href="pic.html" class="p3d-story-add-card">
+        <i class="fas fa-plus p3d-story-add-plus"></i>
+        <span class="p3d-story-add-txt">إضافة قصة</span>
       </a>
     </div>
   </div>
 
   <!-- بطاقة الدخول للزوار -->
   <div id="p3dGuestCard" class="p3d-glass-card" style="text-align:center;">
-    <div style="font-size:13.5px; font-weight:bold; color:#1f4e79; margin-bottom:8px;">
+    <div style="font-size:13.5px; font-weight:bold; color:#0b2447; margin-bottom:8px;">
       مرحباً بك في Four2 • سجّل دخولك للتفاعل والنشر
     </div>
     <a href="sign-in.html" class="p3d-act-btn liked" style="width:45%; font-size:13px;">تسجيل الدخول</a>
     <a href="sign-up.html" class="p3d-act-btn" style="width:45%; font-size:13px;">إنشاء حساب</a>
   </div>
 
-  <!-- صندوق النشر الزجاجي -->
+  <!-- صندوق النشر -->
   <div id="p3dComposerCard" class="p3d-glass-card hidden">
     <div class="p3d-composer-top">
       <div class="p3d-composer-av"><img id="composerAv" src="https://i.imgur.com/3VuCLtW.png" /></div>
-      <span id="composerSendBtn" class="p3d-publish-pill" onclick="publishP3dPost()">نشر</span>
-      <textarea id="composerInput" class="p3d-composer-well" placeholder="اكتب منشورك هنا..."></textarea>
+      <div class="p3d-composer-pill-box">
+        <span id="composerSendBtn" class="p3d-publish-orb" onclick="publishP3dPost()" title="نشر"><i class="fas fa-paper-plane"></i></span>
+        <textarea id="composerInput" class="p3d-composer-well" placeholder="ماذا يدور في ذهنك؟"></textarea>
+        <div class="clear"></div>
+      </div>
       <div class="clear"></div>
     </div>
 
@@ -883,38 +834,38 @@
     <input type="file" id="composerFiles" style="display:none;" accept="image/*" multiple onchange="uploadP3dImgs()" />
 
     <div class="p3d-composer-tools">
-      <span class="p3d-tool-chip" id="composerCamBtn" onclick="document.getElementById('composerFiles').click()">
-        <i class="fas fa-image" style="color:#2ecc71;"></i> صورة
+      <span class="p3d-tool-chip" onclick="document.getElementById('composerInput').focus()">
+        <i class="fas fa-pen-to-square"></i> منشور نصي
+      </span><span class="p3d-tool-chip" id="composerCamBtn" onclick="document.getElementById('composerFiles').click()">
+        <i class="fas fa-image"></i> صورة
       </span><span class="p3d-tool-chip" onclick="addP3dEmoji()">
-        <i class="fas fa-face-smile" style="color:#f39c12;"></i> سمايل
-      </span><span class="p3d-tool-chip" onclick="addP3dBold()">
-        <i class="fas fa-bold" style="color:#2980b9;"></i> عريض
+        <i class="fas fa-face-smile"></i> سمايل
       </span>
     </div>
   </div>
 
-  <!-- ساحة المنشورات الزجاجية -->
+  <!-- ساحة المنشورات -->
   <div id="p3dFeedList">
-    <div class="p3d-glass-card" style="text-align:center; color:#5a7d9a; font-size:13px;">جاري تحميل المنشورات...</div>
+    <div class="p3d-glass-card" style="text-align:center; color:#64748b; font-size:13px;">جاري تحميل المنشورات...</div>
   </div>
 
-  <!-- شريط التنقل السفلي الزجاجي الثابت -->
+  <!-- شريط التنقل السفلي يتوسطه زر (+) الدائري -->
   <div class="p3d-bottom-dock">
-    <a href="users.html" class="p3d-dock-tab">
-      <span class="p3d-dock-orb"><i class="fas fa-user-group"></i></span>
-      الأعضاء
+    <a href="profile.html" class="p3d-dock-tab">
+      <i class="fas fa-user"></i>
+      حسابي
     </a><a href="forum.html" class="p3d-dock-tab">
-      <span class="p3d-dock-orb"><i class="fas fa-comments"></i></span>
+      <i class="fas fa-comments"></i>
       المنتديات
-    </a><a href="chat.html" class="p3d-dock-tab">
-      <span class="p3d-dock-orb"><i class="fas fa-comment-dots"></i></span>
-      الدردشة
-    </a><a href="pic.html" class="p3d-dock-tab">
-      <span class="p3d-dock-orb"><i class="fas fa-camera"></i></span>
-      الصور
+    </a><div class="p3d-dock-center-wrap">
+      <span class="p3d-dock-plus-orb" onclick="focusComposerOrLogin()" title="إضافة منشور"><i class="fas fa-plus"></i></span>
+    </div><a href="online.html" class="p3d-dock-tab">
+      <i class="fas fa-compass"></i>
+      المتواجدين
     </a><a href="index.html" class="p3d-dock-tab active">
-      <span class="p3d-dock-orb"><i class="fas fa-home"></i></span>
+      <i class="fas fa-home"></i>
       الرئيسية
+      <span class="p3d-active-bar"></span>
     </a>
   </div>
 </div>
@@ -946,12 +897,25 @@
   let usersMap = {};
   let postsArr = [];
   let pendingImgs = [];
+  let savedPostsMap = JSON.parse(localStorage.getItem("f2_saved_posts") || "{}");
 
   function showP3dToast(txt) {
     const el = document.getElementById("p3dToast");
     el.innerText = txt;
     el.style.display = "block";
     setTimeout(() => { el.style.display = "none"; }, 3000);
+  }
+
+  function focusComposerOrLogin() {
+    if (!auth.currentUser) {
+      window.location.href = "sign-in.html";
+      return;
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    setTimeout(() => {
+      const inp = document.getElementById("composerInput");
+      if (inp) inp.focus();
+    }, 300);
   }
 
   function getRankNameStyle(rank) {
@@ -961,7 +925,13 @@
     if (r.includes("مراقب")) return "color:#16a34a;";
     if (r.includes("VIP")) return "color:#8e44ad;";
     if (r.includes("مصمم")) return "color:#0284c7;";
-    return "color:#32383e;";
+    return "color:#0f172a;";
+  }
+
+  function isVerifiedRank(rank, uid) {
+    if (uid === ADMIN_UID) return true;
+    const r = (rank || "").trim();
+    return r.includes("المؤسس") || r.includes("مشرف") || r.includes("مراقب") || r.includes("VIP") || r.includes("مصمم");
   }
 
   function relTime(ts, fallback) {
@@ -1026,87 +996,17 @@
     if (me) db.ref("notifications/" + me.uid).remove();
   }
 
-  function updateOnlineHub() {
-    const now = Date.now();
-    const onlineUsers = [];
-    Object.keys(usersMap).forEach((uid) => {
-      const u = usersMap[uid];
-      if (u && typeof u === "object" && u.lastSeen && (now - Number(u.lastSeen)) < 180000) {
-        onlineUsers.push({ uid, ...u });
-      }
-    });
-
-    const cntEl = document.getElementById("p3dOnlineCount");
-    const stripEl = document.getElementById("p3dOnlineStrip");
-    if (cntEl) cntEl.innerText = onlineUsers.length;
-
-    if (stripEl) {
-      if (!onlineUsers.length) {
-        stripEl.innerHTML = `<a href="online.html" style="font-size:11.5px; color:#5a7d9a; font-weight:bold;">لا يوجد أعضاء متصلون حالياً • عرض القائمة</a>`;
-      } else {
-        let h = "";
-        onlineUsers.slice(0, 12).forEach((ou) => {
-          h += `
-            <a href="profile.html?uid=${ou.uid}" class="p3d-mini-online-av" title="${ou.name || 'عضو'}">
-              <img src="${ou.avatar || DEFAULT_AVATAR}" />
-              <span></span>
-            </a>
-          `;
-        });
-        stripEl.innerHTML = h;
-      }
-    }
-  }
-
   db.ref("users").on("value", (s) => {
     usersMap = s.val() || {};
-    updateOnlineHub();
     if (postsArr.length) renderP3dFeed();
-  });
-
-  db.ref("topics").limitToLast(3).on("value", (snap) => {
-    const box = document.getElementById("p3dLatestTopics");
-    if (!box) return;
-    const list = [];
-    snap.forEach((c) => {
-      const v = c.val();
-      if (v && typeof v === "object" && v.title) {
-        list.unshift({ id: c.key, ...v });
-      }
-    });
-
-    if (!list.length) {
-      box.innerHTML = `
-        <a href="forum.html" class="p3d-topic-mini-row">
-          <i class="fas fa-comments"></i> تصفح أقسام المنتديات والمواضيع
-          <span class="p3d-topic-mini-arrow">دخول &laquo;</span>
-          <div class="clear"></div>
-        </a>`;
-      return;
-    }
-
-    let html = "";
-    list.forEach((tp) => {
-      html += `
-        <a href="topic.html?id=${tp.id}" class="p3d-topic-mini-row">
-          <i class="fas fa-file-lines"></i>
-          <span style="display:inline-block; max-width:75%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; vertical-align:middle;">${tp.title}</span>
-          <span class="p3d-topic-mini-arrow">قراءة &laquo;</span>
-          <div class="clear"></div>
-        </a>
-      `;
-    });
-    box.innerHTML = html;
   });
 
   db.ref("pics").limitToLast(12).on("value", (snap) => {
     const bar = document.getElementById("p3dStoriesBar");
     let html = `
-      <a href="pic.html" class="p3d-story-node">
-        <div class="p3d-story-ring" style="background:linear-gradient(180deg,#5dade2,#1f4e79); text-align:center; line-height:43px; color:#fff; font-size:18px;">
-          <i class="fas fa-plus"></i>
-        </div>
-        <span class="p3d-story-label">إضافة قصة</span>
+      <a href="pic.html" class="p3d-story-add-card">
+        <i class="fas fa-plus p3d-story-add-plus"></i>
+        <span class="p3d-story-add-txt">إضافة قصة</span>
       </a>
     `;
 
@@ -1118,14 +1018,17 @@
       }
     });
 
-    stories.forEach((st) => {
+    stories.forEach((st, idx) => {
       const u = (st.uid && usersMap[st.uid]) || {};
       const imgUrl = st.url || st.image;
       const uName = u.name || st.author || "عضو";
       html += `
         <a href="download-pic.html?id=${st.id}" class="p3d-story-node">
-          <div class="p3d-story-ring"><img src="${imgUrl}" /></div>
-          <span class="p3d-story-label" style="${getRankNameStyle(u.rank)}">${uName}</span>
+          <div class="p3d-story-ring">
+            <img src="${imgUrl}" />
+            ${idx === 0 ? `<span class="p3d-story-mini-plus"><i class="fas fa-plus"></i></span>` : ""}
+          </div>
+          <span class="p3d-story-label" style="${getRankNameStyle(u.rank)}">قصة ${uName}</span>
         </a>
       `;
     });
@@ -1153,13 +1056,14 @@
       db.ref("users/" + user.uid).on("value", (s) => {
         const d = s.val() || {};
         const name = d.name || "عضو";
-        document.getElementById("composerInput").placeholder = "بمَ تفكّر يا " + name + " ؟";
+        document.getElementById("composerInput").placeholder = "ماذا يدور في ذهنك يا " + name + "؟";
         document.getElementById("drawerName").innerText = name;
         document.getElementById("drawerName").style.cssText = "font-size:14.5px; font-weight:bold; " + getRankNameStyle(d.rank);
         document.getElementById("drawerRank").innerText = d.rank || "عضو";
         if (d.avatar) {
           document.getElementById("composerAv").src = d.avatar;
           document.getElementById("drawerAv").src = d.avatar;
+          document.getElementById("headerUserAv").src = d.avatar;
         }
       });
 
@@ -1184,7 +1088,7 @@
         }
 
         if (!list.length) {
-          listEl.innerHTML = `<div style="text-align:center; color:#5a7d9a; padding:10px; font-size:12.5px;">لا توجد إشعارات حالياً</div>`;
+          listEl.innerHTML = `<div style="text-align:center; color:#64748b; padding:10px; font-size:12.5px;">لا توجد إشعارات حالياً</div>`;
         } else {
           let h = "";
           list.slice(0, 20).forEach((n) => {
@@ -1208,16 +1112,9 @@
   });
 
   function addP3dEmoji() {
-    const list = ["❤️", "😊", "🔥", "🌹", "👍", "👑", "✨", "🎉"];
+    const list = ["💙", "😊", "🔥", "🌿", "👍", "👑", "✨", "🎉"];
     const inp = document.getElementById("composerInput");
     inp.value += " " + list[Math.floor(Math.random() * list.length)] + " ";
-    inp.focus();
-  }
-
-  function addP3dBold() {
-    const inp = document.getElementById("composerInput");
-    const s = inp.selectionStart, e = inp.selectionEnd;
-    inp.value = inp.value.substring(0, s) + "[b]" + inp.value.substring(s, e) + "[/b]" + inp.value.substring(e);
     inp.focus();
   }
 
@@ -1246,7 +1143,7 @@
     const files = Array.from(document.getElementById("composerFiles").files || []).slice(0, 3);
     if (!files.length) return;
     const btn = document.getElementById("composerCamBtn");
-    btn.innerHTML = `<i class="fas fa-spinner fa-spin" style="color:#2980b9;"></i> جاري...`;
+    btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> جاري...`;
 
     try {
       for (const f of files) {
@@ -1265,7 +1162,7 @@
       showP3dToast("فشل رفع الصورة");
     } finally {
       document.getElementById("composerFiles").value = "";
-      btn.innerHTML = `<i class="fas fa-image" style="color:#2ecc71;"></i> صورة`;
+      btn.innerHTML = `<i class="fas fa-image"></i> صورة`;
     }
   }
 
@@ -1277,7 +1174,7 @@
     if (!txt && !pendingImgs.length) return showP3dToast("اكتب شيئاً أو أضف صورة!");
 
     const btn = document.getElementById("composerSendBtn");
-    btn.innerText = "...";
+    btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i>`;
 
     try {
       const me = usersMap[user.uid] || {};
@@ -1298,7 +1195,7 @@
     } catch (e) {
       showP3dToast("خطأ: " + e.message);
     } finally {
-      btn.innerText = "نشر";
+      btn.innerHTML = `<i class="fas fa-paper-plane"></i>`;
     }
   }
 
@@ -1340,7 +1237,7 @@
     return String(str || "")
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
       .replace(/\[img\](https?:\/\/[^\s\]]+)\[\/img\]/gi, "")
-      .replace(/\[b\]([\s\S]*?)\[\/b\]/gi, "<b style='color:#1f4e79;'>$1</b>")
+      .replace(/\[b\]([\s\S]*?)\[\/b\]/gi, "<b style='color:#0b2447;'>$1</b>")
       .replace(/\n/g, "<br>");
   }
 
@@ -1367,6 +1264,18 @@
         }
       }
     });
+  }
+
+  function toggleP3dSave(key) {
+    if (savedPostsMap[key]) {
+      delete savedPostsMap[key];
+      showP3dToast("تمت إزالة المنشور من المحفوظات.");
+    } else {
+      savedPostsMap[key] = true;
+      showP3dToast("تم حفظ المنشور في قائمة محفوظاتك!");
+    }
+    localStorage.setItem("f2_saved_posts", JSON.stringify(savedPostsMap));
+    renderP3dFeed();
   }
 
   function toggleP3dComments(key) {
@@ -1434,7 +1343,7 @@
   function renderP3dFeed() {
     const box = document.getElementById("p3dFeedList");
     if (!postsArr.length) {
-      box.innerHTML = `<div class="p3d-glass-card" style="text-align:center; color:#5a7d9a;">لا توجد منشورات بعد، كن أول من ينشر!</div>`;
+      box.innerHTML = `<div class="p3d-glass-card" style="text-align:center; color:#64748b;">لا توجد منشورات بعد، كن أول من ينشر!</div>`;
       return;
     }
 
@@ -1452,6 +1361,7 @@
       const imgs = extractImgs(w);
       const canDel = activeUid && (activeUid === w.uid || activeUid === ADMIN_UID);
       const iLiked = activeUid && w.likedBy && w.likedBy[activeUid];
+      const iSaved = !!savedPostsMap[w.key];
 
       const comObj = w.comments || {};
       const comKeys = Object.keys(comObj);
@@ -1466,7 +1376,7 @@
             <div style="overflow:hidden;">
               <b style="font-size:12.5px; ${getRankNameStyle(cmU.rank)}">${cmU.name || cm.author || "عضو"}</b>
               ${canDelCom ? `<span onclick="deleteP3dComment('${w.key}', '${ck}')" style="float:left; font-size:10.5px; color:#e74c3c; cursor:pointer;">حذف</span>` : ""}
-              <div style="font-size:13px; color:#32383e; margin-top:2px;">${cm.text || ""}</div>
+              <div style="font-size:13px; color:#1e293b; margin-top:2px;">${cm.text || ""}</div>
             </div>
             <div class="clear"></div>
           </div>`;
@@ -1475,14 +1385,15 @@
       html += `
         <div class="p3d-glass-card">
           <div class="p3d-post-head">
-            ${canDel ? `<span onclick="deleteP3dPost('${w.key}')" class="p3d-del-orb" title="حذف"><i class="fas fa-trash"></i></span>` : ""}
+            ${canDel ? `<span onclick="deleteP3dPost('${w.key}')" class="p3d-del-orb" title="حذف"><i class="fas fa-ellipsis"></i></span>` : ""}
             <a href="profile.html?uid=${w.uid || ''}" class="p3d-post-av-ring">
               <img src="${av}" />
               ${isOnline ? `<span class="p3d-on-dot"></span>` : ""}
             </a>
             <div class="p3d-post-meta">
               <a href="profile.html?uid=${w.uid || ''}" class="p3d-post-author" style="${nameStyle}">${author}</a>
-              <span class="p3d-post-sub">${rankTxt} • ${relTime(w.ts, w.date)}</span>
+              ${isVerifiedRank(rankTxt, w.uid) ? `<i class="fas fa-circle-check p3d-verified-badge"></i>` : ""}
+              <span class="p3d-post-sub">${relTime(w.ts, w.date)} • <i class="fas fa-earth-americas" style="font-size:10px;"></i></span>
             </div>
             <div class="clear"></div>
           </div>
@@ -1492,8 +1403,12 @@
           ${renderP3dGrid(imgs)}
 
           <div class="p3d-stats-strip" onclick="toggleP3dComments('${w.key}')">
-            <span style="float:right;"><span class="p3d-like-orb"><i class="fas fa-thumbs-up"></i></span> ${w.likes || 0}</span>
-            <span style="float:left;">تعليقات ${comKeys.length} • مشاركات ${w.shares || 0}</span>
+            <span style="float:right;">
+              <span class="p3d-react-orb" style="background:#1d4ed8;"><i class="fas fa-thumbs-up"></i></span>
+              <span class="p3d-react-orb" style="background:#ef4444; margin-right:-4px;"><i class="fas fa-heart"></i></span>
+              <span style="margin-right:4px;">${w.likes || 0}</span>
+            </span>
+            <span style="float:left;">${comKeys.length} تعليقاً • ${w.shares || 0} مشاركة</span>
             <div class="clear"></div>
           </div>
 
@@ -1501,9 +1416,11 @@
             <div class="p3d-act-btn ${iLiked ? 'liked' : ''}" onclick="toggleP3dLike('${w.key}', '${w.uid || ''}')">
               <i class="${iLiked ? 'fas' : 'far'} fa-thumbs-up"></i> أعجبني
             </div><div class="p3d-act-btn" onclick="toggleP3dComments('${w.key}')">
-              <i class="far fa-comment"></i> تعليق
+              <i class="far fa-comment-dots"></i> تعليق
             </div><div class="p3d-act-btn" onclick="shareP3dPost('${w.key}')">
-              <i class="fas fa-share"></i> مشاركة
+              <i class="fas fa-arrow-up-from-bracket"></i> مشاركة
+            </div><div class="p3d-act-btn ${iSaved ? 'saved' : ''}" onclick="toggleP3dSave('${w.key}')">
+              <i class="${iSaved ? 'fas' : 'far'} fa-bookmark"></i> حفظ
             </div>
           </div>
 
