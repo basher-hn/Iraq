@@ -2,127 +2,180 @@
 <html lang="ar">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>المنتديات • Four2</title>
+  <link rel="stylesheet" href="styles.css?v=2" />
   <style>
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
-      margin: 0;
-      padding: 0;
-      background: radial-gradient(circle at center, #e6eef4 0%, #d1dbe5 100%);
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      color: #32383e;
-      overflow-x: hidden;
-    }
-    a { text-decoration: none; color: inherit; }
-    .clear { clear: both; }
-    .hidden { display: none !important; }
-    .wrapper {
-      width: 100%;
-      max-width: 480px;
-      margin: 0 auto;
-      min-height: 100vh;
-      padding-bottom: 24px;
-    }
-
-    .frm-panel {
-      margin: 6px;
-      padding: 8px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.8) 0%, rgba(224, 229, 236, 0.95) 100%);
+    .f3d-glass-panel {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.72) 0%, rgba(224, 229, 236, 0.94) 100%);
       border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
       border-top: 1.5px solid #FFFFFF;
       border-left: 1.5px solid #FFFFFF;
       border-right: 1px solid #B8BFC9;
       border-bottom: 1.5px solid #B8BFC9;
-      box-shadow: 6px 6px 14px rgba(166, 180, 200, 0.55), -6px -6px 14px #FFFFFF;
-      text-align: right;
+      box-shadow: 7px 7px 15px #B8BFC9, -7px -7px 15px #FFFFFF;
     }
 
-    .frm-head-bar {
-      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
-      color: #ffffff;
+    .f3d-gloss-header {
+      background: linear-gradient(180deg, #5dade2 0%, #3498db 48%, #2980b9 52%, #2471a3 100%);
+      color: #FFFFFF;
       padding: 8px;
       border-radius: 6px;
-      font-size: 13.5px;
-      font-weight: bold;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
-    }
-
-    .frm-inp, .frm-txt {
-      width: 100%;
-      padding: 8px;
-      margin: 6px 0;
-      border-radius: 6px;
-      border: 1px solid #FFFFFF;
-      background: #E0E5EC;
-      color: #2c3e50;
       font-size: 13px;
-      font-family: inherit;
-      text-align: right;
-      unicode-bidi: plaintext;
-      box-shadow: inset 3px 3px 6px #B8BFC9, inset -3px -3px 6px #FFFFFF;
-      outline: none;
+      font-weight: bold;
+      border-top: 1px solid rgba(255, 255, 255, 0.85);
+      border-bottom: 1px solid #1b4f72;
+      box-shadow: 0 4px 10px rgba(52, 152, 219, 0.35);
     }
 
-    .frm-txt { height: 95px; resize: vertical; }
-
-    .frm-btn-primary {
-      width: 100%;
+    .f3d-create-btn {
+      display: block;
+      background: linear-gradient(180deg, #5dade2 0%, #3498db 50%, #2980b9 100%);
+      color: #FFFFFF !important;
       padding: 8px;
-      margin: 6px 0 0 0;
+      margin: 6px;
       border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.75);
-      background: linear-gradient(145deg, #3498db, #2980b9);
-      color: #ffffff;
+      text-align: center;
       font-size: 13.5px;
       font-weight: bold;
+      border-top: 1.5px solid #FFFFFF;
+      box-shadow: 5px 5px 12px #B8BFC9, -5px -5px 12px #FFFFFF;
       cursor: pointer;
-      box-shadow: 4px 4px 8px #B8BFC9, -3px -3px 7px #FFFFFF;
     }
 
-    .topic-card {
+    .f3d-filter-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 6px 0;
+      margin-top: 6px;
+    }
+
+    .f3d-tab {
+      width: 50%;
       background: #E0E5EC;
-      margin: 6px 0;
-      padding: 8px;
+      color: #5a7d9a;
+      padding: 6px;
       border-radius: 6px;
-      border: 1px solid #FFFFFF;
-      box-shadow: 4px 4px 9px #B8BFC9, -4px -4px 9px #FFFFFF;
-    }
-
-    .topic-av {
-      float: right;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      object-fit: cover;
-      margin-left: 8px;
-      border: 1.5px solid #FFFFFF;
-    }
-
-    .topic-title {
-      display: block;
-      font-size: 14px;
+      text-align: center;
+      font-size: 12px;
       font-weight: bold;
-      color: #1f4e79;
+      border: 1px solid #FFFFFF;
+      box-shadow: 3px 3px 6px #B8BFC9, -3px -3px 6px #FFFFFF;
+      cursor: pointer;
+    }
+
+    .f3d-tab.active {
+      color: #3498db;
+      box-shadow: inset 3px 3px 6px #B8BFC9;
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .f3d-topic-row {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.78) 0%, rgba(224, 229, 236, 0.96) 100%);
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      border-top: 1.5px solid #FFFFFF;
+      border-left: 1.5px solid #FFFFFF;
+      border-right: 4px solid #3498db;
+      border-bottom: 1.5px solid #B8BFC9;
+      box-shadow: 5px 5px 10px #B8BFC9, -5px -5px 10px #FFFFFF;
+      text-align: right;
+    }
+
+    .f3d-avatar-frame {
+      width: 56px;
+      height: 56px;
+      padding: 2px;
+      background: #FFFFFF;
+      border-radius: 6px;
+      float: right;
+      margin-left: 8px;
+      box-shadow: 3px 3px 6px #B8BFC9;
+    }
+
+    .f3d-avatar-frame img {
+      width: 100%;
+      height: 100%;
+      border-radius: 6px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .f3d-topic-info {
+      overflow: hidden;
+      text-align: right;
+    }
+
+    .f3d-topic-link {
+      display: block;
+      font-size: 14.5px;
+      font-weight: bold;
+      color: #2980b9;
+      line-height: 1.35;
       margin-bottom: 3px;
     }
 
-    .topic-meta {
-      font-size: 11px;
-      color: #5a7d9a;
+    .f3d-detail-line {
+      font-size: 11.5px;
       font-weight: bold;
+      color: #5a7d9a;
+      line-height: 1.5;
     }
 
-    .topic-del-btn {
-      float: left;
-      color: #e74c3c;
-      padding: 4px 7px;
-      border-radius: 6px;
+    .f3d-detail-line span.lbl {
+      color: #32383e;
+    }
+
+    .f3d-bottom-strip {
+      margin-top: 6px;
+      padding-top: 5px;
+      border-top: 1px dashed rgba(184, 191, 201, 0.6);
+      text-align: right;
+    }
+
+    .f3d-stat-pill {
+      display: inline-block;
       background: #E0E5EC;
-      border: 1px solid #FFFFFF;
-      box-shadow: 2px 2px 5px #B8BFC9;
+      color: #455a64;
+      padding: 2px 8px;
+      border-radius: 6px;
       font-size: 11px;
-      cursor: pointer;
+      font-weight: bold;
+      border: 1px solid #FFFFFF;
+      box-shadow: inset 1.5px 1.5px 3px #B8BFC9;
+      margin-left: 4px;
+    }
+
+    .f3d-del-mini {
+      display: inline-block;
+      width: 26px;
+      height: 26px;
+      line-height: 26px;
+      text-align: center;
+      background: #E0E5EC;
+      color: #e74c3c !important;
+      border-radius: 6px;
+      font-size: 11px;
+      border: 1px solid #FFFFFF;
+      box-shadow: 2px 2px 4px #B8BFC9;
+      float: left;
+    }
+
+    .f3d-tool-btn {
+      display: inline-block;
+      width: 34px;
+      height: 34px;
+      line-height: 34px;
+      text-align: center;
+      background: #E0E5EC;
+      color: #3498db !important;
+      border-radius: 6px;
+      margin: 2px;
+      border: 1px solid #FFFFFF;
+      box-shadow: 3px 3px 6px #B8BFC9;
     }
   </style>
 </head>
@@ -130,31 +183,41 @@
   <div class="wrapper">
     <div id="site-header"></div>
 
-    <div class="frm-panel">
-      <div class="frm-head-bar">
-        <i class="fas fa-comments" style="margin-left:5px;"></i> منتديات Four2 العامة
-        <span id="topicsCount" style="float:left; background:rgba(255,255,255,0.2); padding:1px 7px; border-radius:6px; font-size:11px;">0</span>
-        <div class="clear"></div>
+    <div class="f3d-glass-panel">
+      <div class="f3d-gloss-header" style="margin-bottom:6px;">
+        <a href="index.html" style="color:#FFFFFF;"><i class="fas fa-home"></i></a> »
+        <span>منتديات Four2 (<span id="topicsTotalCnt">0</span>)</span>
       </div>
+      <input type="text" id="topicSearchInput" class="w-input" style="margin:4px 0;" placeholder="ابحث بعنوان الموضوع أو اسم الكاتب..." onkeyup="applyTopicFilter()" />
+      <table class="f3d-filter-table">
+        <tr>
+          <td id="tabNewest" class="f3d-tab active" onclick="setSortMode('newest')"><i class="fas fa-clock"></i> أحدث المواضيع</td>
+          <td id="tabPopular" class="f3d-tab" onclick="setSortMode('views')"><i class="fas fa-fire"></i> الأكثر مشاهدة</td>
+        </tr>
+      </table>
     </div>
 
-    <div id="newTopicBox" class="frm-panel hidden">
-      <b style="font-size:13px; color:#1f4e79;"><i class="fas fa-pen-to-square"></i> طرح موضوع جديد</b>
-      <input type="text" id="tTitle" class="frm-inp" placeholder="عنوان الموضوع..." />
-      <select id="tCat" class="frm-inp">
-        <option value="المنتدى العام">المنتدى العام</option>
-        <option value="التصميم والجرافيك">التصميم والجرافيك</option>
-        <option value="البرمجة والتطوير">البرمجة والتطوير</option>
-        <option value="الترحيب والمناسبات">الترحيب والمناسبات</option>
-      </select>
-      <textarea id="tBody" class="frm-txt" placeholder="اكتب محتوى الموضوع هنا..."></textarea>
-      <button type="button" id="pubTopicBtn" class="frm-btn-primary" onclick="publishTopic()">
-        <i class="fas fa-paper-plane"></i> نشر الموضوع
-      </button>
+    <a href="javascript:void(0)" id="toggleNewTopicBtn" class="f3d-create-btn hidden" onclick="document.getElementById('newTopicPanel').classList.toggle('hidden')">
+      <i class="fas fa-plus-circle"></i> إنشاء موضوع جديد
+    </a>
+
+    <div id="newTopicPanel" class="f3d-glass-panel hidden">
+      <div class="f3d-gloss-header" style="margin-bottom:8px;"><i class="fas fa-pen-nib"></i> إضافة موضوع جديد</div>
+      <input type="text" id="tTitle" class="w-input" placeholder="عنوان الموضوع..." />
+      <div style="text-align:center; margin:6px 0;">
+        <a href="javascript:addTag('[b]','[/b]')" class="f3d-tool-btn"><i class="fas fa-bold"></i></a>
+        <a href="javascript:addTag('[i]','[/i]')" class="f3d-tool-btn"><i class="fas fa-italic"></i></a>
+        <a href="javascript:addTag('[u]','[/u]')" class="f3d-tool-btn"><i class="fas fa-underline"></i></a>
+        <a href="javascript:addTag('[center]','[/center]')" class="f3d-tool-btn"><i class="fas fa-align-center"></i></a>
+        <a href="javascript:document.getElementById('tImgFile').click()" class="f3d-tool-btn" id="upIconBtn"><i class="fas fa-camera"></i></a>
+      </div>
+      <input type="file" id="tImgFile" style="display:none;" accept="image/*" onchange="uploadTopicImg()" />
+      <textarea id="tBody" class="w-textarea" style="height:120px;" placeholder="اكتب تفاصيل موضوعك هنا..."></textarea>
+      <button type="button" class="w-btn" id="publishBtn" onclick="createTopic()"><i class="fas fa-paper-plane"></i> نشر الموضوع</button>
     </div>
 
-    <div class="frm-panel" id="topicsListContainer">
-      <div style="text-align:center; padding:12px; color:#5a7d9a;">جاري تحميل المواضيع...</div>
+    <div id="topicsList">
+      <div class="f3d-glass-panel" style="text-align:center;">جاري تحميل المواضيع...</div>
     </div>
 
     <div id="site-footer"></div>
@@ -163,100 +226,192 @@
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
-  <script src="layout.js?v=3"></script>
+  <script src="layout.js?v=2"></script>
   <script>
-    let usersDir = {};
-    let topicsList = [];
+    let usersLiveMap = {};
+    let allTopicsCache = [];
+    let repliesCountMap = {};
+    let currentSort = "newest";
+
+    function formatRelativeTime(ts, fallbackDate) {
+      if (!ts || isNaN(ts)) return fallbackDate || "الآن";
+      const diff = Math.floor((Date.now() - Number(ts)) / 1000);
+      if (diff < 60) return "الآن";
+      const mins = Math.floor(diff / 60);
+      if (mins === 1) return "منذ دقيقة";
+      if (mins === 2) return "منذ دقيقتين";
+      if (mins <= 10) return `منذ ${mins} دقائق`;
+      if (mins < 60) return `منذ ${mins} دقيقة`;
+      const hours = Math.floor(mins / 60);
+      if (hours === 1) return "منذ ساعة";
+      if (hours === 2) return "منذ ساعتين";
+      if (hours <= 10) return `منذ ${hours} ساعات`;
+      if (hours < 24) return `منذ ${hours} ساعة`;
+      const days = Math.floor(hours / 24);
+      if (days === 1) return "منذ يوم";
+      if (days === 2) return "منذ يومين";
+      if (days <= 10) return `منذ ${days} أيام`;
+      return fallbackDate || `منذ ${days} يوم`;
+    }
 
     db.ref("users").on("value", (s) => {
-      usersDir = s.val() || {};
-      if (topicsList.length) renderTopics();
+      usersLiveMap = s.val() || {};
+      if (allTopicsCache.length) applyTopicFilter();
     });
 
-    auth.onAuthStateChanged((u) => {
-      const box = document.getElementById("newTopicBox");
-      if (u) box.classList.remove("hidden");
-      else box.classList.add("hidden");
-      if (topicsList.length) renderTopics();
+    auth.onAuthStateChanged((user) => {
+      if (user) document.getElementById("toggleNewTopicBtn").classList.remove("hidden");
+      else document.getElementById("toggleNewTopicBtn").classList.add("hidden");
     });
 
-    async function publishTopic() {
-      const me = auth.currentUser;
-      if (!me) return showMsg("يرجى تسجيل الدخول أولاً!", true);
-      const title = document.getElementById("tTitle").value.trim();
-      const cat = document.getElementById("tCat").value;
-      const body = document.getElementById("tBody").value.trim();
-      if (!title || !body) return showMsg("اكتب عنوان ومحتوى الموضوع!", true);
+    function setSortMode(mode) {
+      currentSort = mode;
+      document.getElementById("tabNewest").className = "f3d-tab" + (mode === "newest" ? " active" : "");
+      document.getElementById("tabPopular").className = "f3d-tab" + (mode === "views" ? " active" : "");
+      applyTopicFilter();
+    }
 
-      const btn = document.getElementById("pubTopicBtn");
-      btn.disabled = true;
+    function addTag(openTag, closeTag) {
+      const area = document.getElementById("tBody");
+      const start = area.selectionStart, end = area.selectionEnd;
+      area.value = area.value.substring(0, start) + openTag + area.value.substring(start, end) + closeTag + area.value.substring(end);
+      area.focus();
+    }
+
+    async function uploadTopicImg() {
+      const file = document.getElementById("tImgFile").files[0];
+      if (!file) return;
+      const iconBtn = document.getElementById("upIconBtn");
+      iconBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i>`;
       try {
-        const u = usersDir[me.uid] || {};
+        const url = await uploadToImgBB(file);
+        document.getElementById("tBody").value += `\n[img]${url}[/img]\n`;
+        showMsg("تم إرفاق الصورة في الموضوع!");
+      } catch (e) {
+        showMsg("فشل رفع الصورة!", true);
+      } finally {
+        iconBtn.innerHTML = `<i class="fas fa-camera"></i>`;
+      }
+    }
+
+    async function createTopic() {
+      const user = auth.currentUser;
+      if (!user) return showMsg("يرجى تسجيل الدخول أولاً!", true);
+      const title = document.getElementById("tTitle").value.trim();
+      const body = document.getElementById("tBody").value.trim();
+      const btn = document.getElementById("publishBtn");
+      if (!title || !body) return showMsg("يرجى كتابة العنوان ونص الموضوع!", true);
+
+      btn.disabled = true;
+      btn.innerText = "جاري النشر...";
+      try {
+        const me = usersLiveMap[user.uid] || {};
+        const now = new Date();
+        const dateStr = now.toLocaleDateString("ar-IQ") + " " + now.getHours().toString().padStart(2, "0") + ":" + now.getMinutes().toString().padStart(2, "0");
+
         await db.ref("topics").push({
-          uid: me.uid,
-          author: u.name || "عضو",
-          avatar: u.avatar || DEFAULT_AVATAR,
+          uid: user.uid,
+          author: me.name || "عضو",
+          avatar: me.avatar || DEFAULT_AVATAR,
+          rank: me.rank || "عضو",
           title: title,
-          category: cat,
           body: body,
-          date: new Date().toLocaleDateString("ar-IQ"),
+          createdAt: dateStr,
+          views: 0,
+          likes: 0,
           ts: Date.now()
         });
+
         document.getElementById("tTitle").value = "";
         document.getElementById("tBody").value = "";
-        showMsg("تم نشر موضوعك في المنتدى!");
+        document.getElementById("newTopicPanel").classList.add("hidden");
+        showMsg("تم نشر الموضوع بنجاح!");
       } catch (e) {
-        showMsg("خطأ: " + e.message, true);
+        showMsg("حدث خطأ أثناء النشر: " + e.message, true);
       } finally {
         btn.disabled = false;
+        btn.innerHTML = `<i class="fas fa-paper-plane"></i> نشر الموضوع`;
       }
     }
 
-    function deleteTopic(id) {
-      if (confirm("هل أنت متأكد من حذف هذا الموضوع نهائياً؟")) {
+    function deleteTopicFromList(id) {
+      if (confirm("متأكد من حذف هذا الموضوع نهائياً؟")) {
         db.ref("topics/" + id).remove();
         db.ref("replies/" + id).remove();
-        showMsg("تم حذف الموضوع.");
       }
     }
 
-    db.ref("topics").on("value", (snap) => {
-      topicsList = [];
-      snap.forEach((c) => {
-        const v = c.val();
-        if (v && typeof v === "object") topicsList.unshift({ id: c.key, ...v });
-      });
-      document.getElementById("topicsCount").innerText = topicsList.length;
-      renderTopics();
-    });
+    function applyTopicFilter() {
+      const box = document.getElementById("topicsList");
+      const q = (document.getElementById("topicSearchInput").value || "").trim().toLowerCase();
 
-    function renderTopics() {
-      const box = document.getElementById("topicsListContainer");
-      if (!topicsList.length) {
-        box.innerHTML = `<div style="text-align:center; padding:12px; color:#5a7d9a;">لا توجد مواضيع بعد</div>`;
+      let filtered = allTopicsCache.filter((t) => {
+        const liveU = (t.uid && usersLiveMap[t.uid]) || {};
+        const author = (liveU.name || t.author || "").toLowerCase();
+        const title = (t.title || t.subject || "").toLowerCase();
+        return title.includes(q) || author.includes(q);
+      });
+
+      if (currentSort === "views") filtered.sort((a, b) => (b.views || 0) - (a.views || 0));
+
+      if (!filtered.length) {
+        box.innerHTML = `<div class="f3d-glass-panel" style="text-align:center;">لا توجد مواضيع مطابقة للبحث</div>`;
         return;
       }
-      const meUid = auth.currentUser ? auth.currentUser.uid : null;
+
+      const activeUid = auth.currentUser ? auth.currentUser.uid : null;
       let html = "";
-      topicsList.forEach((t) => {
-        const u = (t.uid && usersDir[t.uid]) || {};
-        const canDel = meUid && (isSuperAdmin(meUid) || meUid === t.uid);
+
+      filtered.forEach((t) => {
+        const liveU = (t.uid && usersLiveMap[t.uid]) || {};
+        const liveAvatar = liveU.avatar || t.avatar || DEFAULT_AVATAR;
+        const liveAuthor = liveU.name || t.author || "عضو";
+        const canDel = activeUid && activeUid === t.uid;
+        const rCount = repliesCountMap[t.id] || 0;
+        const relTime = formatRelativeTime(t.ts, t.createdAt || t.date);
+
         html += `
-          <div class="topic-card">
-            ${canDel ? `<span onclick="deleteTopic('${t.id}')" class="topic-del-btn" title="حذف"><i class="fas fa-trash"></i></span>` : ""}
-            <img src="${u.avatar || t.avatar || DEFAULT_AVATAR}" class="topic-av" />
-            <div style="overflow:hidden;">
-              <a href="topic.html?id=${t.id}" class="topic-title">${t.title}</a>
-              <div class="topic-meta">
-                <span style="${getUserNameStyle(u.rank)}">${u.name || t.author || "عضو"}</span> • ${t.category || "عام"} • ${t.date || ""}
+          <div class="f3d-topic-row">
+            <div>
+              ${canDel ? `<a href="javascript:void(0)" onclick="deleteTopicFromList('${t.id}')" class="f3d-del-mini" title="حذف"><i class="fas fa-trash"></i></a>` : ""}
+              <a href="profile.html?uid=${t.uid || ''}" class="f3d-avatar-frame"><img src="${liveAvatar}" /></a>
+
+              <div class="f3d-topic-info">
+                <a href="topic.html?id=${t.id}" class="f3d-topic-link">${t.title || t.subject || "موضوع بدون عنوان"}</a>
+                <div class="f3d-detail-line">
+                  <a href="profile.html?uid=${t.uid || ''}" style="color:#2980b9;">${liveAuthor}</a>
               </div>
+                <div class="f3d-detail-line">
+                  <span class="lbl">الوقت :</span> <span>${relTime}</span>
+                </div>
+              </div>
+              <div class="clear"></div>
             </div>
-            <div class="clear"></div>
-          </div>
-        `;
+
+            <div class="f3d-bottom-strip">
+              <span class="f3d-stat-pill"><i class="fas fa-comments" style="color:#3498db;"></i> ${rCount}</span>
+              <span class="f3d-stat-pill"><i class="fas fa-eye" style="color:#3498db;"></i> ${t.views || 0}</span>
+            </div>
+          </div>`;
       });
       box.innerHTML = html;
     }
+
+    db.ref("replies").on("value", (snap) => {
+      repliesCountMap = {};
+      snap.forEach((c) => { repliesCountMap[c.key] = c.numChildren(); });
+      if (allTopicsCache.length) applyTopicFilter();
+    });
+
+    db.ref("topics").on("value", (snap) => {
+      allTopicsCache = [];
+      snap.forEach((c) => {
+        const val = c.val();
+        if (val && typeof val === "object") allTopicsCache.unshift({ id: c.key, ...val });
+      });
+      document.getElementById("topicsTotalCnt").innerText = allTopicsCache.length;
+      applyTopicFilter();
+    });
   </script>
 </body>
 </html>
