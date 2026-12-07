@@ -46,40 +46,26 @@ function getUserNameStyle(rank) {
       font-weight: 900 !important;
     }
 
-    /* الهيدر الزجاجي 3D الموزون */
+    /* الهيدر العلوي الفاتح بلمسة كحلية */
     .f2-glass-header {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.78) 0%, rgba(224, 229, 236, 0.94) 100%);
-      backdrop-filter: blur(15px);
-      -webkit-backdrop-filter: blur(15px);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
-      border-top: 1.5px solid #FFFFFF;
-      border-left: 1.5px solid #FFFFFF;
-      border-right: 1px solid #B8BFC9;
-      border-bottom: 1.5px solid #B8BFC9;
-      box-shadow: 6px 6px 14px rgba(166, 180, 200, 0.55), -6px -6px 14px #FFFFFF;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
       position: sticky;
       top: 6px;
       z-index: 900;
-      text-align: right;
+      text-align: center;
     }
 
-    .f2-logo-left {
+    .f2-left-tools {
       float: left;
-      font-size: 23px;
-      font-weight: 900;
-      color: #1f4e79 !important;
-      line-height: 36px;
-      margin-left: 4px;
-      letter-spacing: -0.5px;
-      text-shadow: 0 1px 0 #FFFFFF;
-      text-decoration: none;
-    }
-
-    .f2-right-tools {
-      float: right;
       font-size: 0;
+      padding-top: 2px;
     }
 
     .f2-orb-btn {
@@ -89,25 +75,76 @@ function getUserNameStyle(rank) {
       height: 36px;
       line-height: 36px;
       text-align: center;
-      border-radius: 50%;
-      background: #E0E5EC;
-      color: #2980b9 !important;
-      font-size: 14px;
-      margin-left: 6px;
-      border: 1.5px solid #FFFFFF;
-      box-shadow: 3px 3px 7px rgba(166, 180, 200, 0.6), -3px -3px 7px #FFFFFF;
+      border-radius: 6px;
+      background: #f8fafc;
+      color: #0b2447 !important;
+      font-size: 16px;
+      margin-right: 6px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.05);
       cursor: pointer;
       vertical-align: middle;
       text-decoration: none;
     }
     .f2-orb-btn:active {
-      box-shadow: inset 2px 2px 5px rgba(166, 180, 200, 0.7);
+      background: #e2e8f0;
+    }
+
+    .f2-brand-center {
+      display: inline-block;
+      line-height: 1.1;
+      vertical-align: middle;
+      text-decoration: none;
+    }
+    .f2-brand-main {
+      display: block;
+      font-size: 20px;
+      font-weight: 900;
+      color: #0b2447 !important;
+      letter-spacing: -0.5px;
+    }
+    .f2-brand-sub {
+      display: block;
+      font-size: 9px;
+      font-weight: 800;
+      color: #3b82f6;
+      letter-spacing: 2.5px;
+    }
+
+    .f2-header-profile-wrap {
+      float: right;
+      position: relative;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+    }
+    .f2-header-profile-wrap img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #0b2447;
+      display: block;
+    }
+    .f2-crown-badge {
+      position: absolute;
+      bottom: -2px;
+      left: -2px;
+      width: 16px;
+      height: 16px;
+      line-height: 16px;
+      text-align: center;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #facc15, #ca8a04);
+      color: #FFFFFF;
+      font-size: 8px;
+      border: 1.5px solid #FFFFFF;
     }
 
     .bell-red-badge {
       position: absolute;
-      top: -3px;
-      right: -3px;
+      top: -4px;
+      right: -4px;
       background: #e74c3c;
       color: #FFFFFF !important;
       border-radius: 10px;
@@ -119,11 +156,11 @@ function getUserNameStyle(rank) {
       z-index: 10;
     }
 
-    /* القائمة الجانبية الزجاجية */
+    /* القائمة الجانبية */
     .f2-drawer-backdrop {
       position: fixed;
       top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(26, 42, 58, 0.45);
+      background: rgba(11, 36, 71, 0.45);
       z-index: 9998;
       display: none;
     }
@@ -135,9 +172,9 @@ function getUserNameStyle(rank) {
       right: -285px;
       width: 268px;
       height: 100%;
-      background: linear-gradient(165deg, rgba(224, 229, 236, 0.97) 0%, rgba(208, 220, 234, 0.98) 100%);
-      border-left: 1.5px solid #FFFFFF;
-      box-shadow: -8px 0 22px rgba(0, 0, 0, 0.25);
+      background: #f8fafc;
+      border-left: 1px solid #e2e8f0;
+      box-shadow: -8px 0 22px rgba(0, 0, 0, 0.2);
       z-index: 9999;
       padding: 8px;
       box-sizing: border-box;
@@ -148,12 +185,12 @@ function getUserNameStyle(rank) {
     .f2-drawer-panel.open { right: 0; }
 
     .f2-drawer-user-box {
-      background: linear-gradient(180deg, #5dade2 0%, #3498db 48%, #2980b9 100%);
+      background: linear-gradient(180deg, #163a70 0%, #0b2447 100%);
       border-radius: 6px;
       padding: 8px;
       margin-bottom: 8px;
-      border: 1px solid #FFFFFF;
-      box-shadow: 0 4px 10px rgba(41, 128, 185, 0.35);
+      border: 1px solid #0b2447;
+      box-shadow: 0 4px 10px rgba(11, 36, 71, 0.25);
       color: #FFFFFF;
     }
 
@@ -169,21 +206,21 @@ function getUserNameStyle(rank) {
 
     .f2-drawer-link {
       display: block;
-      background: rgba(255, 255, 255, 0.88);
-      color: #32383e !important;
+      background: #FFFFFF;
+      color: #1e293b !important;
       padding: 8px;
       margin: 6px 0;
       border-radius: 6px;
       font-size: 13px;
       font-weight: bold;
-      border: 1px solid #FFFFFF;
-      box-shadow: 4px 4px 8px rgba(166, 180, 200, 0.55), -2px -2px 5px #FFFFFF;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.04);
       text-align: right;
       text-decoration: none;
     }
     .f2-drawer-link i {
       float: right;
-      color: #2980b9;
+      color: #0b2447;
       width: 24px;
       height: 20px;
       line-height: 20px;
@@ -193,34 +230,32 @@ function getUserNameStyle(rank) {
     }
 
     .live-alert-strip {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(224, 229, 236, 0.96));
+      background: #FFFFFF;
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
-      border: 1px solid #FFFFFF;
+      border: 1px solid #e2e8f0;
       border-right: 4px solid #e74c3c;
-      box-shadow: 5px 5px 10px rgba(166, 180, 200, 0.5), -5px -5px 10px #FFFFFF;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
       font-size: 12px;
       font-weight: bold;
-      color: #32383e;
+      color: #1e293b;
       cursor: pointer;
       text-align: right;
     }
 
     .notif-drop-panel {
-      background: rgba(255, 255, 255, 0.97);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: #FFFFFF;
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
-      border: 1.5px solid #FFFFFF;
-      box-shadow: 7px 7px 16px rgba(166, 180, 200, 0.7), -7px -7px 16px #FFFFFF;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
       text-align: right;
     }
 
     .notif-drop-head {
-      background: linear-gradient(180deg, #5dade2 0%, #2980b9 100%);
+      background: #0b2447;
       color: #FFFFFF;
       padding: 6px 8px;
       border-radius: 6px;
@@ -230,19 +265,19 @@ function getUserNameStyle(rank) {
     }
 
     .notif-row-card {
-      background: #E0E5EC;
+      background: #f1f5f9;
       border-radius: 6px;
       padding: 8px;
       margin: 6px 0;
-      border: 1px solid #FFFFFF;
+      border: 1px solid #e2e8f0;
       cursor: pointer;
       font-size: 12px;
       font-weight: bold;
-      color: #32383e;
+      color: #1e293b;
     }
     .notif-row-card.unread {
-      border-right: 4px solid #2980b9;
-      background: rgba(255, 255, 255, 0.95);
+      border-right: 4px solid #0b2447;
+      background: #eff6ff;
     }
 
     .msg-alert {
@@ -257,75 +292,82 @@ function getUserNameStyle(rank) {
     .msg-alert.ok { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
     .msg-alert.err { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
 
-    /* شريط التنقل السفلي الزجاجي الثابت */
+    /* شريط التنقل السفلي يتوسطه زر (+) الدائري البارز */
     .f2-bottom-dock {
       position: fixed;
-      bottom: 6px;
-      left: 6px;
-      right: 6px;
-      max-width: 468px;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      max-width: 480px;
       margin: 0 auto;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(224, 229, 236, 0.98) 100%);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-radius: 6px;
-      padding: 6px 4px;
-      border-top: 1.5px solid #FFFFFF;
-      border-left: 1.5px solid #FFFFFF;
-      border-right: 1px solid #B8BFC9;
-      border-bottom: 1.5px solid #B8BFC9;
-      box-shadow: 0 -4px 16px rgba(166, 180, 200, 0.55), 0 4px 12px rgba(166, 180, 200, 0.45);
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid #e2e8f0;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+      padding: 6px 4px 8px 4px;
       z-index: 880;
       text-align: center;
       font-size: 0;
     }
     .f2-dock-tab {
       display: inline-block;
-      width: 19.2%;
-      margin: 0 0.4%;
-      padding: 5px 2px;
-      border-radius: 6px;
-      color: #5a7d9a !important;
+      width: 19%;
+      padding: 4px 2px;
+      color: #64748b !important;
       font-size: 10.5px;
       font-weight: bold;
-      vertical-align: middle;
+      vertical-align: bottom;
       text-decoration: none;
       box-sizing: border-box;
     }
-    .f2-dock-orb {
+    .f2-dock-tab i {
       display: block;
-      width: 32px;
-      height: 32px;
-      line-height: 32px;
-      margin: 0 auto 3px auto;
-      border-radius: 50%;
-      background: #E0E5EC;
-      color: #2980b9;
-      font-size: 13px;
-      border: 1.5px solid #FFFFFF;
-      box-shadow: 2px 2px 5px rgba(166, 180, 200, 0.6), -2px -2px 5px #FFFFFF;
+      font-size: 17px;
+      margin-bottom: 3px;
     }
     .f2-dock-tab.active {
-      background: rgba(255, 255, 255, 0.85);
-      color: #1f4e79 !important;
-      border: 1px solid #FFFFFF;
-      box-shadow: inset 2px 2px 4px rgba(166, 180, 200, 0.45);
+      color: #0b2447 !important;
     }
-    .f2-dock-tab.active .f2-dock-orb {
-      background: linear-gradient(180deg, #5dade2 0%, #2980b9 100%);
-      color: #FFFFFF;
-      box-shadow: 2px 2px 6px rgba(41, 128, 185, 0.45);
+    .f2-dock-tab.active .f2-active-bar {
+      display: block;
+      width: 28px;
+      height: 3px;
+      background: #0b2447;
+      border-radius: 3px;
+      margin: 3px auto 0 auto;
+    }
+
+    .f2-dock-center-wrap {
+      display: inline-block;
+      width: 22%;
+      vertical-align: bottom;
+      position: relative;
+    }
+    .f2-dock-plus-orb {
+      display: block;
+      width: 50px;
+      height: 50px;
+      line-height: 46px;
+      margin: -22px auto 2px auto;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #163a70 0%, #0b2447 100%);
+      color: #FFFFFF !important;
+      font-size: 22px;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 6px 14px rgba(11, 36, 71, 0.35);
+      text-decoration: none;
     }
 
     .footer-box {
       text-align: center;
       font-size: 11.5px;
-      color: #5a7d9a;
-      padding: 10px 10px 78px 10px;
+      color: #64748b;
+      padding: 10px 10px 84px 10px;
       margin: 6px;
       font-weight: bold;
     }
-    .footer-box a { color: #2980b9; text-decoration: none; margin: 0 4px; }
+    .footer-box a { color: #0b2447; text-decoration: none; margin: 0 4px; }
   `;
   document.head.appendChild(st);
 })();
@@ -350,11 +392,10 @@ function logoutNow() {
 
 document.addEventListener("DOMContentLoaded", () => {
   const path = window.location.pathname.toLowerCase();
-  const isUsers = path.includes("users") || path.includes("online");
+  const isProfile = path.includes("profile") || path.includes("users");
   const isForum = path.includes("forum") || path.includes("topic");
-  const isChat = path.includes("chat") || path.includes("masegs");
-  const isPic = path.includes("pic");
-  const isHome = !isUsers && !isForum && !isChat && !isPic && (path.includes("index") || path.endsWith("/"));
+  const isOnline = path.includes("online") || path.includes("pic");
+  const isHome = !isProfile && !isForum && !isOnline && (path.includes("index") || path.endsWith("/"));
 
   const headerEl = document.getElementById("site-header");
   if (headerEl) {
@@ -362,8 +403,8 @@ document.addEventListener("DOMContentLoaded", () => {
       <div id="f2DrawerBackdrop" class="f2-drawer-backdrop" onclick="toggleSideDrawer()"></div>
       <div id="f2SideDrawer" class="f2-drawer-panel">
         <div style="margin-bottom:8px;">
-          <b style="font-size:17px; color:#1f4e79;">قائمة Four2</b>
-          <a href="javascript:void(0)" onclick="toggleSideDrawer()" class="f2-orb-btn" style="float:left; margin-left:0;">
+          <b style="font-size:17px; color:#0b2447;">قائمة Four2</b>
+          <a href="javascript:void(0)" onclick="toggleSideDrawer()" class="f2-orb-btn" style="float:left; margin-right:0;">
             <i class="fas fa-xmark"></i>
           </a>
           <div style="clear:both;"></div>
@@ -374,7 +415,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <div style="overflow:hidden; padding-top:4px;">
             <div id="drawerUserName" style="font-size:14.5px; font-weight:bold;">زائر Four2</div>
             <div style="margin-top:4px;">
-              <span id="drawerUserRank" style="background:#f1c40f; color:#1a2a3a; padding:2px 8px; border-radius:6px; font-size:10px; font-weight:bold;">عضو</span>
+              <span id="drawerUserRank" style="background:#facc15; color:#0b2447; padding:2px 8px; border-radius:6px; font-size:10px; font-weight:bold;">عضو</span>
             </div>
           </div>
           <div style="clear:both;"></div>
@@ -384,10 +425,10 @@ document.addEventListener("DOMContentLoaded", () => {
         <a href="profile.html" class="f2-drawer-link"><i class="fas fa-user"></i> ملفي الشخصي<div style="clear:both;"></div></a>
         <a href="edit-profile.html" class="f2-drawer-link"><i class="fas fa-pen"></i> تعديل ملفي<div style="clear:both;"></div></a>
         <a href="masegs.html" class="f2-drawer-link"><i class="fas fa-envelope"></i> الرسائل الخاصة<div style="clear:both;"></div></a>
-        <a href="users.html" class="f2-drawer-link"><i class="fas fa-user-group"></i> الأصدقاء والأعضاء<div style="clear:both;"></div></a>
+        <a href="users.html" class="f2-drawer-link"><i class="fas fa-user-group"></i> الأعضاء والأصدقاء<div style="clear:both;"></div></a>
         <a href="forum.html" class="f2-drawer-link"><i class="fas fa-comments"></i> المنتديات<div style="clear:both;"></div></a>
         <a href="chat.html" class="f2-drawer-link"><i class="fas fa-comment-dots"></i> غرفة الدردشة<div style="clear:both;"></div></a>
-        <a href="pic.html" class="f2-drawer-link"><i class="fas fa-image"></i> معرض الصور 3D<div style="clear:both;"></div></a>
+        <a href="pic.html" class="f2-drawer-link"><i class="fas fa-image"></i> معرض الصور<div style="clear:both;"></div></a>
         <a href="online.html" class="f2-drawer-link"><i class="fas fa-users"></i> المتواجدون<div style="clear:both;"></div></a>
         <a href="javascript:void(0)" onclick="logoutNow()" class="f2-drawer-link" style="color:#e74c3c !important;">
           <i class="fas fa-right-from-bracket" style="color:#e74c3c;"></i> تسجيل خروج<div style="clear:both;"></div>
@@ -395,18 +436,22 @@ document.addEventListener("DOMContentLoaded", () => {
       </div>
 
       <div class="f2-glass-header">
-        <a href="index.html" class="f2-logo-left">Four2</a>
-
-        <div class="f2-right-tools">
-          <a href="users.html" class="f2-orb-btn" title="بحث والأعضاء"><i class="fas fa-magnifying-glass"></i></a>
-          <a href="chat.html" class="f2-orb-btn" title="غرفة الدردشة"><i class="fas fa-comment-dots"></i></a>
+        <div class="f2-left-tools">
           <a href="javascript:void(0)" onclick="toggleNotifPanel()" class="f2-orb-btn" title="الإشعارات">
             <span id="navBellCountTop" class="bell-red-badge" style="display:none;">0</span>
             <i class="fas fa-bell"></i>
           </a>
-          <a href="javascript:void(0)" onclick="toggleSideDrawer()" class="f2-orb-btn" style="margin-left:0;" title="القائمة">
-            <i class="fas fa-bars"></i>
-          </a>
+          <a href="chat.html" class="f2-orb-btn" title="غرفة الدردشة"><i class="fas fa-comment-dots"></i></a>
+        </div>
+
+        <a href="index.html" class="f2-brand-center">
+          <span class="f2-brand-main">Four2</span>
+          <span class="f2-brand-sub">COMMUNITY</span>
+        </a>
+
+        <div class="f2-header-profile-wrap" onclick="toggleSideDrawer()" title="القائمة وحسابي">
+          <img id="headerTopAvatar" src="${DEFAULT_AVATAR}" />
+          <span class="f2-crown-badge"><i class="fas fa-crown"></i></span>
         </div>
         <div style="clear:both;"></div>
       </div>
@@ -421,7 +466,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <div style="clear:both;"></div>
         </div>
         <div id="globalNotifList" style="max-height:240px; overflow-y:auto;">
-          <div style="text-align:center; font-size:12px; color:#5a7d9a; padding:6px;">لا توجد إشعارات حالياً</div>
+          <div style="text-align:center; font-size:12px; color:#64748b; padding:6px;">لا توجد إشعارات حالياً</div>
         </div>
       </div>
 
@@ -449,21 +494,24 @@ document.addEventListener("DOMContentLoaded", () => {
     dock.id = "f2BottomDock";
     dock.className = "f2-bottom-dock";
     dock.innerHTML = `
-      <a href="users.html" class="f2-dock-tab ${isUsers ? 'active' : ''}">
-        <span class="f2-dock-orb"><i class="fas fa-user-group"></i></span>
-        الأعضاء
+      <a href="profile.html" class="f2-dock-tab ${isProfile ? 'active' : ''}">
+        <i class="fas fa-user"></i>
+        حسابي
+        ${isProfile ? '<span class="f2-active-bar"></span>' : ''}
       </a><a href="forum.html" class="f2-dock-tab ${isForum ? 'active' : ''}">
-        <span class="f2-dock-orb"><i class="fas fa-comments"></i></span>
+        <i class="fas fa-comments"></i>
         المنتديات
-      </a><a href="chat.html" class="f2-dock-tab ${isChat ? 'active' : ''}">
-        <span class="f2-dock-orb"><i class="fas fa-comment-dots"></i></span>
-        الدردشة
-      </a><a href="pic.html" class="f2-dock-tab ${isPic ? 'active' : ''}">
-        <span class="f2-dock-orb"><i class="fas fa-camera"></i></span>
-        الصور
+        ${isForum ? '<span class="f2-active-bar"></span>' : ''}
+      </a><div class="f2-dock-center-wrap">
+        <a href="index.html" class="f2-dock-plus-orb" title="إضافة منشور"><i class="fas fa-plus"></i></a>
+      </div><a href="online.html" class="f2-dock-tab ${isOnline ? 'active' : ''}">
+        <i class="fas fa-compass"></i>
+        المتواجدين
+        ${isOnline ? '<span class="f2-active-bar"></span>' : ''}
       </a><a href="index.html" class="f2-dock-tab ${isHome ? 'active' : ''}">
-        <span class="f2-dock-orb"><i class="fas fa-home"></i></span>
+        <i class="fas fa-home"></i>
         الرئيسية
+        ${isHome ? '<span class="f2-active-bar"></span>' : ''}
       </a>
     `;
     document.body.appendChild(dock);
@@ -580,7 +628,7 @@ function updateLiveAlertsUI() {
       banner.innerHTML = `
         <i class="fas fa-bell" style="color:#e74c3c; float:right; margin-left:6px; line-height:18px;"></i>
         <span>لديك: <span style="color:#e74c3c;">${parts.join(" و ")}</span></span>
-        <span style="float:left; color:#2980b9; font-size:11px;">عرض »</span>
+        <span style="float:left; color:#0b2447; font-size:11px;">عرض »</span>
         <div style="clear:both;"></div>
       `;
     } else {
@@ -607,9 +655,11 @@ auth.onAuthStateChanged((user) => {
       const d = s.val();
       if (!d) return;
       const dAv = document.getElementById("drawerUserAvatar");
+      const hAv = document.getElementById("headerTopAvatar");
       const dName = document.getElementById("drawerUserName");
       const dRank = document.getElementById("drawerUserRank");
       if (dAv && d.avatar) dAv.src = d.avatar;
+      if (hAv && d.avatar) hAv.src = d.avatar;
       if (dName && d.name) {
         dName.innerText = d.name;
         dName.style.cssText = "font-size:14.5px; font-weight:bold; " + getUserNameStyle(d.rank);
@@ -644,16 +694,16 @@ auth.onAuthStateChanged((user) => {
       const listBox = document.getElementById("globalNotifList");
       if (listBox) {
         if (!list.length) {
-          listBox.innerHTML = `<div style="text-align:center; font-size:12px; color:#5a7d9a; padding:6px;">لا توجد إشعارات حالياً</div>`;
+          listBox.innerHTML = `<div style="text-align:center; font-size:12px; color:#64748b; padding:6px;">لا توجد إشعارات حالياً</div>`;
         } else {
           let html = "";
           list.slice(0, 20).forEach((n) => {
             const timeStr = n.ts ? new Date(n.ts).toLocaleTimeString("ar-IQ", { hour: "2-digit", minute: "2-digit" }) : "";
             html += `
               <div class="notif-row-card ${n.read ? '' : 'unread'}" onclick="openSingleNotif('${n.key}', '${n.link || "index.html"}')">
-                <i class="${n.icon || 'fas fa-bell'}" style="color:#2980b9; float:right; margin-left:6px; line-height:18px;"></i>
+                <i class="${n.icon || 'fas fa-bell'}" style="color:#0b2447; float:right; margin-left:6px; line-height:18px;"></i>
                 <span>${n.title || "إشعار جديد"}</span>
-                <span style="float:left; font-size:10px; color:#5a7d9a;">${timeStr}</span>
+                <span style="float:left; font-size:10px; color:#64748b;">${timeStr}</span>
                 <div style="clear:both;"></div>
               </div>
             `;
