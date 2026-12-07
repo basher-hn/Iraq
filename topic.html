@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>عرض الموضوع الملكي • Four2</title>
+  <title>عرض الموضوع • ملتقانا</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
       padding: 0;
-      background: radial-gradient(circle at center, #e6eef4 0%, #d1dbe5 100%);
+      background: radial-gradient(circle at 20% 0%, #ffffff 0%, #f4f7f5 50%, #e7efec 100%);
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      color: #32383e;
+      color: #1e293b;
       overflow-x: hidden;
     }
     a { text-decoration: none; color: inherit; }
@@ -24,12 +24,12 @@
       max-width: 480px;
       margin: 0 auto;
       min-height: 100vh;
-      padding-bottom: 24px;
+      padding-bottom: 84px;
     }
 
     /* الحاوية الزجاجية 3D */
     .t3d-panel {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.82) 0%, rgba(224, 229, 236, 0.96) 100%);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(244, 247, 245, 0.98) 100%);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-radius: 6px;
@@ -37,50 +37,47 @@
       margin: 6px;
       border-top: 1.5px solid #FFFFFF;
       border-left: 1.5px solid #FFFFFF;
-      border-right: 1px solid #B8BFC9;
-      border-bottom: 1.5px solid #B8BFC9;
-      box-shadow: 7px 7px 15px rgba(166, 180, 200, 0.6), -7px -7px 15px #FFFFFF;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1.5px solid #cbd5e1;
+      box-shadow: 5px 5px 14px rgba(148, 163, 184, 0.22), -4px -4px 10px #FFFFFF;
       text-align: right;
     }
 
-    /* الشريط الأزرق الزجاجي اللامع */
+    /* الشريط الزمردي الزجاجي */
     .t3d-gloss-bar {
-      background: linear-gradient(180deg, #5dade2 0%, #3498db 48%, #2980b9 52%, #2471a3 100%);
+      background: linear-gradient(180deg, #14b8a6 0%, #0f766e 100%);
       color: #FFFFFF;
       padding: 8px;
       border-radius: 6px;
       font-size: 13.5px;
       font-weight: bold;
       border-top: 1px solid rgba(255, 255, 255, 0.85);
-      border-bottom: 1px solid #1b4f72;
-      box-shadow: 0 4px 10px rgba(52, 152, 219, 0.35);
+      box-shadow: 0 3px 8px rgba(13, 148, 136, 0.28);
     }
 
     /* بطاقة معلومات الكاتب */
     .t3d-author-box {
-      background: rgba(255, 255, 255, 0.62);
+      background: #f8fafc;
       border-radius: 6px;
       padding: 8px;
       margin: 6px 0;
-      border: 1px solid #FFFFFF;
-      box-shadow: 3px 3px 7px rgba(166, 180, 200, 0.55);
+      border: 1px solid #e2e8f0;
     }
 
     .t3d-avatar-frame {
-      width: 52px;
-      height: 52px;
+      width: 50px;
+      height: 50px;
       padding: 2px;
-      background: linear-gradient(145deg, #5dade2, #2980b9);
+      background: linear-gradient(145deg, #14b8a6, #0f766e);
       border-radius: 6px;
       float: right;
       margin-left: 8px;
-      box-shadow: 3px 3px 6px rgba(166, 180, 200, 0.65);
     }
 
     .t3d-avatar-frame img {
       width: 100%;
       height: 100%;
-      border-radius: 6px;
+      border-radius: 5px;
       object-fit: cover;
       border: 1.5px solid #FFFFFF;
       display: block;
@@ -88,27 +85,25 @@
 
     .t3d-rank-pill {
       display: inline-block;
-      background: #E0E5EC;
-      color: #2980b9;
+      background: #f1f5f4;
+      color: #0d9488;
       font-size: 10px;
       font-weight: bold;
       padding: 1px 7px;
       border-radius: 6px;
-      border: 1px solid #FFFFFF;
-      box-shadow: 1px 1px 3px rgba(166, 180, 200, 0.5);
+      border: 1px solid #cbd5e1;
     }
 
     /* حوض محتوى الموضوع والردود */
     .t3d-content-well {
-      background: #E0E5EC;
+      background: #f1f5f4;
       border-radius: 6px;
       padding: 8px;
       margin-top: 6px;
-      border: 1px solid #FFFFFF;
-      box-shadow: inset 3px 3px 7px rgba(166, 180, 200, 0.6), inset -3px -3px 7px #FFFFFF;
+      border: 1px solid #e2e8f0;
       font-size: 13.5px;
       font-weight: 600;
-      color: #32383e;
+      color: #1e293b;
       line-height: 1.75;
       word-wrap: break-word;
       unicode-bidi: plaintext;
@@ -120,19 +115,19 @@
       margin: 6px 0;
       display: block;
       border: 1.5px solid #FFFFFF;
-      box-shadow: 3px 3px 8px rgba(166, 180, 200, 0.6);
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.12);
       cursor: pointer;
     }
 
     .quote-block-3d {
-      background: rgba(255, 255, 255, 0.78);
-      border-right: 3px solid #3498db;
+      background: #FFFFFF;
+      border-right: 3px solid #f59e0b;
       border-radius: 6px;
       padding: 6px 8px;
       margin: 6px 0;
       font-size: 12px;
-      color: #5a7d9a;
-      box-shadow: 2px 2px 5px rgba(166, 180, 200, 0.5);
+      color: #475569;
+      border: 1px solid #e2e8f0;
     }
 
     /* أزرار التفاعل المتوازنة */
@@ -145,36 +140,35 @@
       display: inline-block;
       width: 32%;
       margin: 0 0.65%;
-      background: linear-gradient(180deg, #ffffff 0%, #e4e9f0 50%, #d5dde7 100%);
-      color: #2980b9;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f4 100%);
+      color: #0f766e;
       padding: 8px 4px;
       border-radius: 6px;
       text-align: center;
       font-size: 13px;
       font-weight: bold;
-      border: 1px solid #FFFFFF;
-      box-shadow: 4px 4px 8px rgba(166, 180, 200, 0.6), -3px -3px 6px #FFFFFF;
+      border: 1px solid #cbd5e1;
+      box-shadow: 2px 2px 6px rgba(148, 163, 184, 0.22);
       cursor: pointer;
     }
     .t3d-interact-btn:active {
-      box-shadow: inset 2px 2px 5px rgba(166, 180, 200, 0.7);
+      background: #e2e8f0;
     }
 
     .like-badge-num {
       font-size: 12px;
       margin-right: 4px;
-      color: #32383e;
+      color: #1e293b;
       vertical-align: middle;
     }
 
     /* شريط أدوات الرد وصندوق الكتابة */
     .t3d-toolbar-strip {
-      background: rgba(255, 255, 255, 0.6);
+      background: #f8fafc;
       border-radius: 6px;
       padding: 4px;
       margin: 6px 0;
-      border: 1px solid #FFFFFF;
-      box-shadow: inset 2px 2px 5px rgba(166, 180, 200, 0.5);
+      border: 1px solid #e2e8f0;
       text-align: center;
     }
 
@@ -184,33 +178,33 @@
       height: 34px;
       line-height: 34px;
       text-align: center;
-      background: #E0E5EC;
-      color: #2980b9 !important;
+      background: #FFFFFF;
+      color: #0d9488 !important;
       border-radius: 6px;
       margin: 2px;
-      border: 1px solid #FFFFFF;
-      box-shadow: 2px 2px 4px rgba(166, 180, 200, 0.6);
+      border: 1px solid #cbd5e1;
+      box-shadow: 2px 2px 4px rgba(148, 163, 184, 0.2);
       cursor: pointer;
     }
 
     .t3d-textarea {
       width: 100%;
       height: 95px;
-      background: #E0E5EC;
-      border: 1px solid #FFFFFF;
+      background: #f1f5f4;
+      border: 1px solid #cbd5e1;
       border-radius: 6px;
       padding: 8px;
       margin: 6px 0;
       font-size: 13.5px;
       font-weight: bold;
       font-family: inherit;
-      color: #32383e;
+      color: #1e293b;
       text-align: right;
       unicode-bidi: plaintext;
       outline: none;
       line-height: 1.6;
       resize: vertical;
-      box-shadow: inset 3px 3px 7px rgba(166, 180, 200, 0.6), inset -3px -3px 7px #FFFFFF;
+      box-shadow: inset 2px 2px 5px rgba(148, 163, 184, 0.25);
     }
 
     .t3d-btn-primary {
@@ -220,11 +214,11 @@
       border-radius: 6px;
       border: none;
       border-top: 1.5px solid #FFFFFF;
-      background: linear-gradient(180deg, #5dade2 0%, #3498db 50%, #2980b9 100%);
+      background: linear-gradient(180deg, #14b8a6 0%, #0d9488 100%);
       color: #FFFFFF;
       font-size: 13.5px;
       font-weight: bold;
-      box-shadow: 4px 4px 8px rgba(166, 180, 200, 0.6);
+      box-shadow: 3px 3px 8px rgba(13, 148, 136, 0.35);
       cursor: pointer;
     }
 
@@ -237,9 +231,8 @@
       border-radius: 6px;
       font-size: 11px;
       font-weight: bold;
-      background: #E0E5EC;
-      border: 1px solid #FFFFFF;
-      box-shadow: 2px 2px 5px rgba(166, 180, 200, 0.55);
+      background: #FFFFFF;
+      border: 1px solid #cbd5e1;
       margin-right: 4px;
       cursor: pointer;
     }
@@ -264,7 +257,7 @@
   <div class="wrapper">
     <div id="site-header"></div>
 
-    <!-- مسار التنقل الملكي -->
+    <!-- مسار التنقل -->
     <div class="t3d-panel">
       <div class="t3d-gloss-bar">
         <a href="index.html" style="color:#FFFFFF;"><i class="fas fa-home"></i></a> »
@@ -275,7 +268,7 @@
 
     <!-- بطاقة الموضوع الرئيسي -->
     <div id="topicCardArea">
-      <div class="t3d-panel" style="text-align:center; color:#5a7d9a;">جاري تحميل الموضوع...</div>
+      <div class="t3d-panel" style="text-align:center; color:#64748b;">جاري تحميل الموضوع...</div>
     </div>
 
     <!-- صندوق إضافة رد -->
@@ -313,7 +306,7 @@
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
-  <script src="layout.js?v=3"></script>
+  <script src="layout.js?v=4"></script>
   <script>
     const topicId = getParam("id");
     let usersLiveMap = {};
@@ -344,8 +337,8 @@
       if (!str) return "";
       return String(str)
         .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-        .replace(/\[quote\]([\s\S]*?)\[\/quote\]/gi, "<div class='quote-block-3d'><i class='fas fa-quote-right'></i> $1</div>")
-        .replace(/\[b\]([\s\S]*?)\[\/b\]/gi, "<b style='color:#1f4e79;'>$1</b>")
+        .replace(/\[quote\]([\s\S]*?)\[\/quote\]/gi, "<div class='quote-block-3d'><i class='fas fa-quote-right' style='color:#f59e0b;'></i> $1</div>")
+        .replace(/\[b\]([\s\S]*?)\[\/b\]/gi, "<b style='color:#0f766e;'>$1</b>")
         .replace(/\[i\]([\s\S]*?)\[\/i\]/gi, "<i>$1</i>")
         .replace(/\[u\]([\s\S]*?)\[\/u\]/gi, "<u>$1</u>")
         .replace(/\[center\]([\s\S]*?)\[\/center\]/gi, "<div style='text-align:center;'>$1</div>")
@@ -374,8 +367,8 @@
 
       let adminTools = canManage ? `
         <div style="float:left;">
-          ${isOwner ? `<a href="edit-topic.html?id=${topicId}" class="mini-pill-btn" style="color:#2980b9;" title="تعديل"><i class="fas fa-pen"></i></a>` : ""}
-          <a href="javascript:void(0)" onclick="deleteTopicNow()" class="mini-pill-btn" style="color:#dc2626; background:#fee2e2; border-color:#fca5a5;" title="حذف"><i class="fas fa-trash"></i></a>
+          ${isOwner ? `<a href="edit-topic.html?id=${topicId}" class="mini-pill-btn" style="color:#0d9488;" title="تعديل"><i class="fas fa-pen"></i></a>` : ""}
+          <a href="javascript:void(0)" onclick="deleteTopicNow()" class="mini-pill-btn" style="color:#dc2626; background:#fef2f2; border-color:#fecaca;" title="حذف"><i class="fas fa-trash"></i></a>
         </div>` : "";
 
       area.innerHTML = `
@@ -386,11 +379,11 @@
             ${adminTools}
             <a href="profile.html?uid=${t.uid || ''}" class="t3d-avatar-frame"><img src="${liveAvatar}" /></a>
             <div style="overflow:hidden; padding-top:2px;">
-              <a href="profile.html?uid=${t.uid || ''}" style="font-size:14.5px; font-weight:800; ${getUserNameStyle(liveRank) || 'color:#32383e;'}">${liveAuthor}</a>
+              <a href="profile.html?uid=${t.uid || ''}" style="font-size:14.5px; font-weight:800; ${getUserNameStyle(liveRank) || 'color:#0f172a;'}">${liveAuthor}</a>
               <div style="margin-top:4px;">
                 <span class="t3d-rank-pill">${liveRank}</span>
-                <span style="font-size:10.5px; color:#5a7d9a; font-weight:bold; margin-right:4px;">• ${t.createdAt || t.date || ""}</span>
-                <span style="font-size:10.5px; color:#2980b9; font-weight:bold; margin-right:4px;">• <i class="fas fa-eye"></i> ${t.views || 0}</span>
+                <span style="font-size:10.5px; color:#64748b; font-weight:bold; margin-right:4px;">• ${t.createdAt || t.date || ""}</span>
+                <span style="font-size:10.5px; color:#0d9488; font-weight:bold; margin-right:4px;">• <i class="fas fa-eye"></i> ${t.views || 0}</span>
               </div>
             </div>
             <div class="clear"></div>
@@ -403,11 +396,11 @@
 
           <div class="t3d-interact-row">
             <div class="t3d-interact-btn" onclick="likeTopicNow()">
-              <i class="fas fa-heart" style="color:#e74c3c;"></i> إعجاب <span class="like-badge-num">(${t.likes || 0})</span>
+              <i class="fas fa-heart" style="color:#ef4444;"></i> إعجاب <span class="like-badge-num">(${t.likes || 0})</span>
             </div><div class="t3d-interact-btn" onclick="quoteMainTopic()">
-              <i class="fas fa-quote-right"></i> اقتباس
+              <i class="fas fa-quote-right" style="color:#0d9488;"></i> اقتباس
             </div><div class="t3d-interact-btn" onclick="shareTopicNow()">
-              <i class="fas fa-share-nodes"></i> مشاركة
+              <i class="fas fa-share-nodes" style="color:#f59e0b;"></i> مشاركة
             </div>
           </div>
         </div>`;
@@ -438,7 +431,7 @@
 
     function shareTopicNow() {
       const shareUrl = window.location.href;
-      if (navigator.share) navigator.share({ title: (currentTopicData && currentTopicData.title) || "Four2", url: shareUrl }).catch(() => {});
+      if (navigator.share) navigator.share({ title: (currentTopicData && currentTopicData.title) || "ملتقانا", url: shareUrl }).catch(() => {});
       else if (navigator.clipboard) { navigator.clipboard.writeText(shareUrl); showMsg("تم نسخ رابط الموضوع!"); }
     }
 
@@ -525,7 +518,7 @@
           pushNotification(currentTopicData.uid, `ردّ ${me.name || "عضو"} على موضوعك: ${currentTopicData.title || ""}`, `topic.html?id=${topicId}`, "fas fa-reply");
         }
         inp.value = "";
-        showMsg("تم نشر ردك بنجاح!");
+        showMsg("تم نشر ردك في ملتقانا بنجاح!");
       }).finally(() => {
         btn.disabled = false;
         btn.innerHTML = `<i class="fas fa-paper-plane"></i> نشر الرد الآن`;
@@ -551,7 +544,7 @@
     function drawRepliesList() {
       const box = document.getElementById("repliesContainer");
       if (!repliesCache.length) {
-        box.innerHTML = `<div class="t3d-panel" style="text-align:center; color:#5a7d9a; font-weight:bold;">لا يوجد رد حتى الآن، كن أول من يشارك!</div>`;
+        box.innerHTML = `<div class="t3d-panel" style="text-align:center; color:#64748b; font-weight:bold;">لا يوجد رد حتى الآن، كن أول من يشارك!</div>`;
         return;
       }
 
@@ -569,17 +562,17 @@
         const safeAuthorEsc = liveAuthor.replace(/'/g, "\\'");
 
         html += `
-          <div class="t3d-panel" style="border-right: 3px solid #5dade2;">
+          <div class="t3d-panel" style="border-right: 3px solid #0d9488;">
             <div>
               <div style="float:left;">
-                <a href="javascript:void(0)" onclick="quoteReply('${safeAuthorEsc}','${encodedTxt}')" class="mini-pill-btn" style="color:#2980b9;" title="اقتباس الرد"><i class="fas fa-quote-right"></i></a>
-                ${canDel ? `<a href="javascript:void(0)" onclick="deleteReply('${r.key}')" class="mini-pill-btn" style="color:#dc2626; background:#fee2e2; border-color:#fca5a5;" title="حذف الرد"><i class="fas fa-trash"></i></a>` : ""}
+                <a href="javascript:void(0)" onclick="quoteReply('${safeAuthorEsc}','${encodedTxt}')" class="mini-pill-btn" style="color:#0d9488;" title="اقتباس الرد"><i class="fas fa-quote-right"></i></a>
+                ${canDel ? `<a href="javascript:void(0)" onclick="deleteReply('${r.key}')" class="mini-pill-btn" style="color:#dc2626; background:#fef2f2; border-color:#fecaca;" title="حذف الرد"><i class="fas fa-trash"></i></a>` : ""}
               </div>
               <a href="profile.html?uid=${r.uid || ''}" class="t3d-avatar-frame" style="width:42px; height:42px;"><img src="${liveAvatar}" /></a>
               <div style="overflow:hidden; padding-top:2px;">
-                <a href="profile.html?uid=${r.uid || ''}" style="font-size:13.5px; font-weight:800; ${getUserNameStyle(liveRank) || 'color:#32383e;'}">${liveAuthor}</a>
+                <a href="profile.html?uid=${r.uid || ''}" style="font-size:13.5px; font-weight:800; ${getUserNameStyle(liveRank) || 'color:#0f172a;'}">${liveAuthor}</a>
                 <span class="t3d-rank-pill" style="margin-right:4px;">${liveRank}</span>
-                <div style="font-size:10.5px; color:#5a7d9a; font-weight:bold; margin-top:2px;">${r.time || ""}</div>
+                <div style="font-size:10.5px; color:#64748b; font-weight:bold; margin-top:2px;">${r.time || ""}</div>
               </div>
               <div class="clear"></div>
             </div>
