@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html lang="ar">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>قائمة الأعضاء • Four2</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <title>الأعضاء والأصدقاء • Four2</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -13,146 +12,74 @@
       background: radial-gradient(circle at center, #e6eef4 0%, #d1dbe5 100%);
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       color: #32383e;
-      overflow-x: hidden;
     }
     a { text-decoration: none; color: inherit; }
     .clear { clear: both; }
+    .wrapper { width: 100%; max-width: 480px; margin: 0 auto; padding-bottom: 24px; }
 
-    .wrapper {
-      width: 100%;
-      max-width: 480px;
-      margin: 0 auto;
-      min-height: 100vh;
-      padding-bottom: 24px;
-    }
-
-    .u3d-panel {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.76) 0%, rgba(224, 229, 236, 0.94) 100%);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      border-radius: 6px;
-      padding: 8px;
+    .usr-panel {
       margin: 6px;
-      border-top: 1.5px solid #FFFFFF;
-      border-left: 1.5px solid #FFFFFF;
-      border-right: 1px solid #B8BFC9;
-      border-bottom: 1.5px solid #B8BFC9;
-      box-shadow: 7px 7px 15px rgba(166, 180, 200, 0.6), -7px -7px 15px #FFFFFF;
+      padding: 8px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.8), rgba(224, 229, 236, 0.95));
+      border-radius: 6px;
+      border: 1px solid #FFFFFF;
+      box-shadow: 6px 6px 14px rgba(166, 180, 200, 0.55), -6px -6px 14px #FFFFFF;
       text-align: right;
     }
 
-    .u3d-gloss-bar {
-      background: linear-gradient(180deg, #5dade2 0%, #3498db 48%, #2980b9 52%, #2471a3 100%);
-      color: #FFFFFF;
+    .usr-head {
+      background: linear-gradient(135deg, #3498db, #2980b9);
+      color: #fff;
       padding: 8px;
       border-radius: 6px;
       font-size: 13.5px;
       font-weight: bold;
-      border-top: 1px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 3px 8px rgba(52, 152, 219, 0.35);
-      margin-bottom: 6px;
-    }
-    .u3d-gloss-bar i {
-      float: right;
-      margin-left: 7px;
-      line-height: 19px;
+      margin-bottom: 8px;
     }
 
-    .u3d-input {
+    .usr-search {
       width: 100%;
-      padding: 8px 10px;
+      padding: 8px;
+      margin: 6px 0;
       border-radius: 6px;
       border: 1px solid #FFFFFF;
       background: #E0E5EC;
-      color: #32383e;
       font-size: 13px;
-      font-weight: bold;
       text-align: right;
-      unicode-bidi: plaintext;
+      box-shadow: inset 3px 3px 6px #B8BFC9, inset -3px -3px 6px #FFFFFF;
       outline: none;
-      box-shadow: inset 3px 3px 6px rgba(166, 180, 200, 0.55), inset -3px -3px 6px #FFFFFF;
     }
 
-    .u3d-member-card {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(224, 229, 236, 0.96));
-      border-radius: 6px;
+    .usr-card {
+      background: #E0E5EC;
+      margin: 6px 0;
       padding: 8px;
-      margin: 6px;
-      border: 1.5px solid #FFFFFF;
-      box-shadow: 5px 5px 10px rgba(166, 180, 200, 0.55), -5px -5px 10px #FFFFFF;
-      text-align: right;
+      border-radius: 6px;
+      border: 1px solid #FFFFFF;
+      box-shadow: 4px 4px 8px #B8BFC9, -4px -4px 8px #FFFFFF;
     }
 
-    .u3d-avatar-box {
-      position: relative;
-      width: 48px;
-      height: 48px;
-      padding: 2px;
-      background: #FFFFFF;
-      border-radius: 50%;
+    .usr-av {
       float: right;
-      margin-left: 10px;
-      box-shadow: 3px 3px 6px rgba(166, 180, 200, 0.6);
-    }
-    .u3d-avatar-box img {
-      width: 100%;
-      height: 100%;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       object-fit: cover;
-      display: block;
+      margin-left: 8px;
+      border: 1.5px solid #FFFFFF;
     }
 
-    .u3d-status-dot {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      border: 2px solid #FFFFFF;
-    }
-
-    .u3d-rank-badge {
-      display: inline-block;
-      background: #E0E5EC;
-      color: #2980b9;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 10.5px;
-      font-weight: bold;
-      border: 1px solid #FFFFFF;
-    }
-
-    .u3d-actions-wrap {
+    .usr-mini-btn {
       float: left;
-      margin-top: 7px;
-    }
-
-    .u3d-icon-btn {
-      display: inline-block;
-      width: 34px;
-      height: 34px;
-      line-height: 34px;
-      text-align: center;
-      border-radius: 6px;
-      font-size: 14px;
+      padding: 6px 9px;
       margin-right: 4px;
+      border-radius: 6px;
       border: 1px solid #FFFFFF;
-      box-shadow: 3px 3px 6px rgba(166, 180, 200, 0.6), -3px -3px 6px #FFFFFF;
-      cursor: pointer;
-    }
-
-    .u3d-icon-add {
-      background: linear-gradient(180deg, #5dade2 0%, #3498db 50%, #2980b9 100%);
-      color: #FFFFFF !important;
-    }
-    .u3d-icon-glass {
-      background: #E0E5EC;
-      color: #2980b9 !important;
-    }
-    .u3d-icon-done {
-      background: #E0E5EC;
-      color: #2ecc71 !important;
-      box-shadow: inset 2px 2px 5px rgba(166, 180, 200, 0.6);
+      background: linear-gradient(145deg, #3498db, #2980b9);
+      color: #fff !important;
+      font-size: 11px;
+      font-weight: bold;
+      box-shadow: 2px 2px 5px #B8BFC9;
     }
   </style>
 </head>
@@ -160,17 +87,14 @@
   <div class="wrapper">
     <div id="site-header"></div>
 
-    <div class="u3d-panel">
-      <div class="u3d-gloss-bar">
-        <i class="fas fa-users"></i>
-        <span>جميع الأعضاء المسجلين (<span id="allUsersCnt">0</span>)</span>
-        <div class="clear"></div>
+    <div class="usr-panel">
+      <div class="usr-head">
+        <i class="fas fa-users"></i> أعضاء مجتمع Four2 (<span id="totalUsersCnt">0</span>)
       </div>
-      <input type="text" id="memberSearch" class="u3d-input" placeholder="ابحث باسم العضو..." onkeyup="drawMembers()" />
-    </div>
-
-    <div id="membersListArea">
-      <div class="u3d-panel" style="text-align:center; font-size:13px; color:#5a7d9a;">جاري تحميل جميع الأعضاء...</div>
+      <input type="text" id="usrSearchInp" class="usr-search" placeholder="ابحث عن عضو بالاسم..." oninput="renderUsersList()" />
+      <div id="usersDirectoryList">
+        <div style="text-align:center; padding:12px; color:#5a7d9a;">جاري تحميل الأعضاء...</div>
+      </div>
     </div>
 
     <div id="site-footer"></div>
@@ -181,107 +105,41 @@
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
   <script src="layout.js?v=3"></script>
   <script>
-    let allUsersArr = [];
-    let currentMe = null;
-    let meProfile = { name: "عضو", avatar: DEFAULT_AVATAR };
-    let myFriendsMap = {};
-    let incomingReqsMap = {};
-    let outgoingReqsMap = {};
+    let allMembers = {};
 
-    auth.onAuthStateChanged((user) => {
-      currentMe = user;
-      if (user) {
-        db.ref("users/" + user.uid).on("value", (s) => {
-          if (s.val()) {
-            meProfile.name = s.val().name || "عضو";
-            meProfile.avatar = s.val().avatar || DEFAULT_AVATAR;
-          }
-        });
-        db.ref("friends/" + user.uid).on("value", (s) => {
-          myFriendsMap = s.val() || {};
-          drawMembers();
-        });
-        db.ref("friendRequests/" + user.uid).on("value", (s) => {
-          incomingReqsMap = s.val() || {};
-          drawMembers();
-        });
-        db.ref("friendRequests").on("value", (s) => {
-          outgoingReqsMap = {};
-          s.forEach((c) => { if (c.hasChild(user.uid)) outgoingReqsMap[c.key] = true; });
-          drawMembers();
-        });
-      } else {
-        myFriendsMap = {};
-        incomingReqsMap = {};
-        outgoingReqsMap = {};
-        drawMembers();
-      }
+    db.ref("users").on("value", (s) => {
+      allMembers = s.val() || {};
+      document.getElementById("totalUsersCnt").innerText = Object.keys(allMembers).length;
+      renderUsersList();
     });
 
-    db.ref("users").on("value", (snap) => {
-      allUsersArr = [];
-      snap.forEach((c) => {
-        const val = c.val();
-        if (val && typeof val === "object") {
-          allUsersArr.push({ uid: c.key, ...val });
-        }
-      });
-      document.getElementById("allUsersCnt").innerText = allUsersArr.length;
-      drawMembers();
-    });
-
-    function buildUserActionsHtml(u) {
-      if (!currentMe || currentMe.uid === u.uid) return "";
-
-      const safeMyName = (meProfile.name || "عضو").replace(/'/g, "");
-      const safeMyAv = (meProfile.avatar || DEFAULT_AVATAR).replace(/'/g, "");
-      const safeHisName = (u.name || "عضو").replace(/'/g, "");
-      const safeHisAv = (u.avatar || DEFAULT_AVATAR).replace(/'/g, "");
-
-      let friendBtn = "";
-      if (myFriendsMap[u.uid]) {
-        friendBtn = `<a href="javascript:void(0)" onclick="removeFriend('${u.uid}')" class="u3d-icon-btn u3d-icon-done" title="أصدقاء"><i class="fas fa-user-check"></i></a>`;
-      } else if (outgoingReqsMap[u.uid]) {
-        friendBtn = `<a href="javascript:void(0)" onclick="cancelFriendReq('${u.uid}')" class="u3d-icon-btn u3d-icon-glass" title="إلغاء الطلب"><i class="fas fa-clock"></i></a>`;
-      } else if (incomingReqsMap[u.uid]) {
-        friendBtn = `<a href="javascript:void(0)" onclick="acceptFriendReq('${u.uid}','${safeMyName}','${safeMyAv}','${safeHisName}','${safeHisAv}')" class="u3d-icon-btn u3d-icon-add" title="قبول الصداقة"><i class="fas fa-user-check"></i></a>`;
-      } else {
-        friendBtn = `<a href="javascript:void(0)" onclick="sendFriendReq('${u.uid}','${safeMyName}','${safeMyAv}')" class="u3d-icon-btn u3d-icon-add" title="إضافة صديق"><i class="fas fa-user-plus"></i></a>`;
-      }
-
-      return `<div class="u3d-actions-wrap"><a href="masegs.html?to=${u.uid}" class="u3d-icon-btn u3d-icon-glass" title="رسالة"><i class="fas fa-envelope"></i></a>${friendBtn}</div>`;
-    }
-
-    function drawMembers() {
-      const box = document.getElementById("membersListArea");
-      const q = (document.getElementById("memberSearch").value || "").trim().toLowerCase();
-      const filtered = q ? allUsersArr.filter((m) => (m.name || "").toLowerCase().includes(q)) : allUsersArr;
-
-      if (!filtered.length) {
-        box.innerHTML = `<div class="u3d-panel" style="text-align:center; font-size:13px; color:#5a7d9a;">لا يوجد أعضاء مطابقون</div>`;
-        return;
-      }
-
-      const now = Date.now();
+    function renderUsersList() {
+      const box = document.getElementById("usersDirectoryList");
+      const q = (document.getElementById("usrSearchInp").value || "").trim().toLowerCase();
+      const meUid = auth.currentUser ? auth.currentUser.uid : null;
       let html = "";
-      filtered.forEach((u) => {
-        const isOnline = u.lastSeen && (now - u.lastSeen) < 180000;
+
+      Object.keys(allMembers).forEach((uid) => {
+        const u = allMembers[uid];
+        if (!u || typeof u !== "object") return;
+        const name = u.name || "عضو";
+        if (q && !name.toLowerCase().includes(q)) return;
+
         html += `
-          <div class="u3d-member-card">
-            ${buildUserActionsHtml(u)}
-            <a href="profile.html?uid=${u.uid}" class="u3d-avatar-box">
-              <img src="${u.avatar || DEFAULT_AVATAR}" />
-              <span class="u3d-status-dot" style="background:${isOnline ? '#2ecc71' : '#94a3b8'};"></span>
-            </a>
-            <div style="overflow:hidden; padding-top:3px;">
-              <a href="profile.html?uid=${u.uid}" style="font-size:14.5px; font-weight:bold; ${getUserNameStyle(u.rank) || 'color:#32383e;'}">${u.name || "عضو مسجل"}</a>
-              <div style="margin-top:3px;"><span class="u3d-rank-badge">${u.rank || "عضو"}</span></div>
+          <div class="usr-card">
+            ${meUid && meUid !== uid ? `<a href="masegs.html?uid=${uid}" class="usr-mini-btn"><i class="fas fa-envelope"></i></a>` : ""}
+            <a href="profile.html?uid=${uid}" class="usr-mini-btn" style="background:#E0E5EC; color:#2980b9 !important;">الملف</a>
+            <img src="${u.avatar || DEFAULT_AVATAR}" class="usr-av" />
+            <div style="overflow:hidden; padding-top:2px;">
+              <a href="profile.html?uid=${uid}" style="font-size:14px; font-weight:bold; ${getUserNameStyle(u.rank)}">${name}</a>
+              <div style="font-size:11px; color:#5a7d9a; font-weight:bold; margin-top:2px;">${u.rank || "عضو"} • ${u.city || "العراق"}</div>
             </div>
             <div class="clear"></div>
           </div>
         `;
       });
-      box.innerHTML = html;
+
+      box.innerHTML = html || `<div style="text-align:center; padding:12px;">لا يوجد أعضاء مطابقون</div>`;
     }
   </script>
 </body>
