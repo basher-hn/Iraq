@@ -3,35 +3,56 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>تعديل الموضوع • صدفة حلوة</title>
+  <title>تعديل الموضوع • ملتقانا</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at 20% 0%, #ffffff 0%, #f4f7f5 50%, #e7efec 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
     .clear { clear: both; }
+    .hidden { display: none !important; }
 
+    .wrapper {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+
+    /* الحاوية الزجاجية 3D */
     .et3d-panel {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(241, 245, 249, 0.98) 100%);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(244, 247, 245, 0.98) 100%);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
-      border-top: 1.5px solid #ffffff;
-      border-left: 1.5px solid #ffffff;
+      border-top: 1.5px solid #FFFFFF;
+      border-left: 1.5px solid #FFFFFF;
       border-right: 1px solid #cbd5e1;
-      border-bottom: 2px solid #94a3b8;
-      box-shadow: 4px 4px 12px rgba(15, 23, 42, 0.12), -3px -3px 8px #ffffff;
+      border-bottom: 1.5px solid #cbd5e1;
+      box-shadow: 5px 5px 14px rgba(148, 163, 184, 0.22), -4px -4px 10px #FFFFFF;
       text-align: right;
     }
 
+    /* الشريط الزمردي الزجاجي */
     .et3d-gloss-bar {
-      background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
-      color: #ffffff;
+      background: linear-gradient(180deg, #14b8a6 0%, #0f766e 100%);
+      color: #FFFFFF;
       padding: 8px;
       border-radius: 6px;
       font-size: 13.5px;
       font-weight: bold;
-      border-top: 1px solid rgba(255, 255, 255, 0.65);
-      border-bottom: 2px solid #020617;
-      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.28);
+      border-top: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 3px 8px rgba(13, 148, 136, 0.28);
       margin-bottom: 8px;
     }
 
@@ -39,25 +60,26 @@
       display: block;
       font-size: 12.5px;
       font-weight: bold;
-      color: #1e3a8a;
+      color: #0f766e;
       margin: 6px 0 3px 0;
     }
 
+    /* حقول الإدخال المحفورة 3D */
     .et3d-input, .et3d-textarea {
       width: 100%;
-      background: #f1f5f9;
+      background: #f1f5f4;
       border: 1px solid #cbd5e1;
       border-radius: 6px;
       padding: 8px;
       margin: 4px 0 6px 0;
       font-size: 13.5px;
       font-weight: bold;
-      font-family: Tahoma, Arial, sans-serif;
-      color: #0f172a;
+      font-family: inherit;
+      color: #1e293b;
       text-align: right;
       unicode-bidi: plaintext;
       outline: none;
-      box-shadow: inset 2px 2px 5px rgba(148, 163, 184, 0.28);
+      box-shadow: inset 2px 2px 5px rgba(148, 163, 184, 0.25);
     }
 
     .et3d-textarea {
@@ -66,66 +88,32 @@
       resize: vertical;
     }
 
+    /* شريط أدوات التنسيق */
     .et3d-toolbar-strip {
       background: #f8fafc;
       border-radius: 6px;
-      padding: 6px;
+      padding: 4px;
       margin: 6px 0;
-      border: 1px solid #cbd5e1;
+      border: 1px solid #e2e8f0;
       text-align: center;
     }
 
     .et3d-tool-btn {
       display: inline-block;
-      position: relative;
       width: 34px;
       height: 34px;
-      line-height: 32px;
+      line-height: 34px;
       text-align: center;
-      background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
-      color: #1e3a8a !important;
+      background: #FFFFFF;
+      color: #0d9488 !important;
       border-radius: 6px;
       margin: 2px;
-      border: 1px solid #bae6fd;
-      border-bottom: 2px solid #7dd3fc;
-      box-shadow: 2px 2px 4px rgba(15, 23, 42, 0.08);
-      cursor: pointer;
-      vertical-align: middle;
-    }
-
-    .et3d-popup-box {
-      position: absolute;
-      bottom: 40px;
-      right: 0;
-      width: 186px;
-      background: #ffffff;
       border: 1px solid #cbd5e1;
-      border-bottom: 3px solid #1e3a8a;
-      border-radius: 6px;
-      padding: 8px;
-      z-index: 200;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
-      text-align: center;
-      line-height: normal;
-    }
-
-    .et3d-color-dot {
-      display: inline-block;
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      margin: 3px;
-      cursor: pointer;
-      border: 1px solid #cbd5e1;
-    }
-
-    .et3d-smiley-btn {
-      display: inline-block;
-      font-size: 16px;
-      padding: 3px;
+      box-shadow: 2px 2px 4px rgba(148, 163, 184, 0.2);
       cursor: pointer;
     }
 
+    /* أزرار الحفظ والإلغاء */
     .et3d-btn-primary {
       display: block;
       width: 100%;
@@ -133,14 +121,12 @@
       margin-top: 6px;
       border-radius: 6px;
       border: none;
-      border-top: 1.5px solid rgba(255, 255, 255, 0.7);
-      border-bottom: 3px solid #020617;
-      background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
-      color: #ffffff;
-      font-family: Tahoma, Arial, sans-serif;
+      border-top: 1.5px solid #FFFFFF;
+      background: linear-gradient(180deg, #14b8a6 0%, #0d9488 100%);
+      color: #FFFFFF;
       font-size: 13.5px;
       font-weight: bold;
-      box-shadow: 3px 3px 8px rgba(15, 23, 42, 0.28);
+      box-shadow: 3px 3px 8px rgba(13, 148, 136, 0.35);
       cursor: pointer;
       text-align: center;
     }
@@ -151,206 +137,128 @@
       padding: 8px;
       margin-top: 6px;
       border-radius: 6px;
-      border: 1px solid #bae6fd;
-      border-bottom: 2px solid #7dd3fc;
-      background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
-      color: #1e3a8a !important;
+      border: 1px solid #cbd5e1;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f4 100%);
+      color: #1e293b !important;
       font-size: 13px;
       font-weight: bold;
       text-align: center;
-      text-decoration: none;
       cursor: pointer;
     }
   </style>
 </head>
 <body>
-  <div class="site-wrapper">
-    <div id="layout-header"></div>
+  <div class="wrapper">
+    <div id="site-header"></div>
 
-    <div id="editTopicPanel" class="et3d-panel hidden">
+    <div class="et3d-panel">
       <div class="et3d-gloss-bar">
-        <i class="fa-solid fa-pen-to-square" style="margin-left:5px;"></i> تعديل الموضوع
-        <a href="forum.html" id="topBackLink" style="float:left; color:#ffffff; font-size:11.5px; text-decoration:none;">رجوع »</a>
+        <i class="fas fa-pen-to-square" style="margin-left:5px;"></i> تعديل الموضوع
+        <a href="forum.html" id="topBackLink" style="float:left; color:#FFFFFF; font-size:11.5px;">رجوع »</a>
         <div class="clear"></div>
       </div>
 
-      <label class="et3d-label"><i class="fa-solid fa-heading" style="margin-left:4px;"></i> عنوان الموضوع:</label>
+      <label class="et3d-label"><i class="fas fa-heading" style="margin-left:4px;"></i> عنوان الموضوع:</label>
       <input type="text" id="editTTitle" class="et3d-input" placeholder="عنوان الموضوع..." />
 
       <div class="et3d-toolbar-strip">
-        <a href="javascript:void(0)" onclick="eTag('[b]','[/b]')" class="et3d-tool-btn" title="عريض"><i class="fa-solid fa-bold"></i></a>
-        <a href="javascript:void(0)" onclick="eTag('[i]','[/i]')" class="et3d-tool-btn" title="مائل"><i class="fa-solid fa-italic"></i></a>
-        <a href="javascript:void(0)" onclick="eTag('[u]','[/u]')" class="et3d-tool-btn" title="تحته خط"><i class="fa-solid fa-underline"></i></a>
-        <a href="javascript:void(0)" onclick="eTag('[center]','[/center]')" class="et3d-tool-btn" title="توسيط"><i class="fa-solid fa-align-center"></i></a>
-
-        <div class="et3d-tool-btn" id="editColorTrigger" title="ألوان الخط">
-          <i class="fa-solid fa-palette"></i>
-          <div class="et3d-popup-box hidden" id="editColorBox">
-            <span class="et3d-color-dot" style="background:#0f172a;" onclick="pickEditColor('#0f172a')"></span>
-            <span class="et3d-color-dot" style="background:#1e3a8a;" onclick="pickEditColor('#1e3a8a')"></span>
-            <span class="et3d-color-dot" style="background:#0284c7;" onclick="pickEditColor('#0284c7')"></span>
-            <span class="et3d-color-dot" style="background:#0d9488;" onclick="pickEditColor('#0d9488')"></span>
-            <span class="et3d-color-dot" style="background:#059669;" onclick="pickEditColor('#059669')"></span>
-            <span class="et3d-color-dot" style="background:#e11d48;" onclick="pickEditColor('#e11d48')"></span>
-            <span class="et3d-color-dot" style="background:#7c3aed;" onclick="pickEditColor('#7c3aed')"></span>
-            <span class="et3d-color-dot" style="background:#9333ea;" onclick="pickEditColor('#9333ea')"></span>
-            <span class="et3d-color-dot" style="background:#d97706;" onclick="pickEditColor('#d97706')"></span>
-            <span class="et3d-color-dot" style="background:#475569;" onclick="pickEditColor('#475569')"></span>
-          </div>
-        </div>
-
-        <div class="et3d-tool-btn" id="editSmileyTrigger" title="سمايلات">
-          <i class="fa-regular fa-face-smile"></i>
-          <div class="et3d-popup-box hidden" id="editSmileyBox">
-            <span class="et3d-smiley-btn" onclick="addEditSmiley('😊')">😊</span>
-            <span class="et3d-smiley-btn" onclick="addEditSmiley('❤️')">❤️</span>
-            <span class="et3d-smiley-btn" onclick="addEditSmiley('🌹')">🌹</span>
-            <span class="et3d-smiley-btn" onclick="addEditSmiley('🌸')">🌸</span>
-            <span class="et3d-smiley-btn" onclick="addEditSmiley('✨')">✨</span>
-            <span class="et3d-smiley-btn" onclick="addEditSmiley('👍')">👍</span>
-            <span class="et3d-smiley-btn" onclick="addEditSmiley('🔥')">🔥</span>
-            <span class="et3d-smiley-btn" onclick="addEditSmiley('😂')">😂</span>
-            <span class="et3d-smiley-btn" onclick="addEditSmiley('😍')">😍</span>
-            <span class="et3d-smiley-btn" onclick="addEditSmiley('🕊️')">🕊️</span>
-            <span class="et3d-smiley-btn" onclick="addEditSmiley('☕')">☕</span>
-            <span class="et3d-smiley-btn" onclick="addEditSmiley('🎉')">🎉</span>
-          </div>
-        </div>
-
-        <a href="javascript:void(0)" onclick="document.getElementById('eImgFile').click()" id="eCamBtn" class="et3d-tool-btn" title="رفع صورة"><i class="fa-solid fa-camera"></i></a>
+        <a href="javascript:eTag('[b]','[/b]')" class="et3d-tool-btn" title="عريض"><i class="fas fa-bold"></i></a>
+        <a href="javascript:eTag('[i]','[/i]')" class="et3d-tool-btn" title="مائل"><i class="fas fa-italic"></i></a>
+        <a href="javascript:eTag('[u]','[/u]')" class="et3d-tool-btn" title="تحته خط"><i class="fas fa-underline"></i></a>
+        <a href="javascript:eTag('[center]','[/center]')" class="et3d-tool-btn" title="توسيط"><i class="fas fa-align-center"></i></a>
+        <a href="javascript:document.getElementById('eImgFile').click()" id="eCamBtn" class="et3d-tool-btn" title="رفع صورة"><i class="fas fa-camera"></i></a>
       </div>
 
-      <input type="file" id="eImgFile" class="hidden" accept="image/*" onchange="uploadEditImg()" />
+      <input type="file" id="eImgFile" style="display:none;" accept="image/*" onchange="uploadEditImg()" />
 
-      <label class="et3d-label"><i class="fa-solid fa-align-right" style="margin-left:4px;"></i> نص الموضوع:</label>
+      <label class="et3d-label"><i class="fas fa-align-right" style="margin-left:4px;"></i> نص الموضوع:</label>
       <textarea id="editTBody" class="et3d-textarea" placeholder="اكتب تفاصيل الموضوع هنا..."></textarea>
 
       <button type="button" id="saveEditBtn" class="et3d-btn-primary" onclick="saveTopicChanges()">
-        <i class="fa-solid fa-circle-check"></i> حفظ التعديلات
+        <i class="fas fa-check-circle"></i> حفظ التعديلات
       </button>
       <a href="forum.html" id="backTopicLink" class="et3d-btn-glass">
-        <i class="fa-solid fa-arrow-right"></i> إلغاء والعودة للموضوع
+        <i class="fas fa-arrow-right"></i> إلغاء والعودة للموضوع
       </a>
     </div>
 
-    <div id="layout-footer"></div>
+    <div id="site-footer"></div>
   </div>
 
-  <script type="module" src="layout.js"></script>
-  <script type="module">
-    const { ref, get, update } = SodfaLayout.dbRefs;
-
-    const params = new URLSearchParams(window.location.search);
-    const editId = params.get("id");
-    let selectedEditColor = "#0f172a";
-
-    if (!editId) window.location.replace("forum.html");
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+  <script src="layout.js?v=4"></script>
+  <script>
+    const editId = getParam("id");
+    if (!editId) window.location.href = "forum.html";
     document.getElementById("backTopicLink").href = "topic.html?id=" + editId;
     document.getElementById("topBackLink").href = "topic.html?id=" + editId;
 
-    SodfaLayout.init({
-      pageType: "app",
-      activePage: "forums",
-      onReady: async () => {
-        initEditToolbars();
-        const snap = await get(ref(SodfaLayout.db, "topics/" + editId));
+    function isOnlyFounder(uid) {
+      if (!uid) return false;
+      if (typeof isSuperAdmin === "function") return isSuperAdmin(uid);
+      if (typeof ADMIN_UID !== "undefined") return uid === ADMIN_UID;
+      return false;
+    }
+
+    auth.onAuthStateChanged((user) => {
+      if (!user) return window.location.href = "sign-in.html";
+      db.ref("topics/" + editId).once("value", (snap) => {
         const t = snap.val();
-        const ownerUid = t ? (t.authorUid || t.uid) : null;
-        if (!t || (ownerUid !== SodfaLayout.currentUser.uid && !SodfaLayout.isAdmin())) {
+        if (!t || (t.uid !== user.uid && !isOnlyFounder(user.uid))) {
           alert("لا تملك صلاحية تعديل هذا الموضوع!");
-          window.location.replace("forum.html");
+          window.location.href = "forum.html";
           return;
         }
         document.getElementById("editTTitle").value = t.title || t.subject || "";
-        document.getElementById("editTBody").value = t.content || t.body || t.text || "";
-        selectedEditColor = t.textColor || "#0f172a";
-        document.getElementById("editTBody").style.color = selectedEditColor;
-        document.getElementById("editTopicPanel").classList.remove("hidden");
-      }
+        document.getElementById("editTBody").value = t.body || t.text || "";
+      });
     });
 
-    function initEditToolbars() {
-      const cTrig = document.getElementById("editColorTrigger");
-      const cBox = document.getElementById("editColorBox");
-      const sTrig = document.getElementById("editSmileyTrigger");
-      const sBox = document.getElementById("editSmileyBox");
-
-      cTrig.onclick = (e) => {
-        e.stopPropagation();
-        cBox.classList.toggle("hidden");
-        sBox.classList.add("hidden");
-      };
-      sTrig.onclick = (e) => {
-        e.stopPropagation();
-        sBox.classList.toggle("hidden");
-        cBox.classList.add("hidden");
-      };
-      cBox.onclick = (e) => e.stopPropagation();
-      sBox.onclick = (e) => e.stopPropagation();
-
-      document.addEventListener("click", () => {
-        cBox.classList.add("hidden");
-        sBox.classList.add("hidden");
-      });
-    }
-
-    window.pickEditColor = (hex) => {
-      selectedEditColor = hex;
-      document.getElementById("editTBody").style.color = hex;
-      document.getElementById("editColorBox").classList.add("hidden");
-    };
-
-    window.addEditSmiley = (emoji) => {
-      document.getElementById("editTBody").value += emoji;
-      document.getElementById("editSmileyBox").classList.add("hidden");
-    };
-
-    window.eTag = (o, c) => {
+    function eTag(o, c) {
       const a = document.getElementById("editTBody");
       const s = a.selectionStart, e = a.selectionEnd;
       a.value = a.value.substring(0, s) + o + a.value.substring(s, e) + c + a.value.substring(e);
       a.focus();
-    };
+    }
 
-    window.uploadEditImg = async () => {
+    async function uploadEditImg() {
       const f = document.getElementById("eImgFile").files[0];
       if (!f) return;
       const btn = document.getElementById("eCamBtn");
-      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i>`;
+      btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i>`;
       try {
-        const url = await SodfaLayout.uploadToImgBB(f);
+        const url = await uploadToImgBB(f);
         document.getElementById("editTBody").value += `\n[img]${url}[/img]\n`;
+        showMsg("تم إرفاق الصورة في الموضوع!");
       } catch (e) {
-        alert("فشل رفع الصورة: " + e.message);
+        showMsg("فشل رفع الصورة!", true);
       } finally {
-        btn.innerHTML = `<i class="fa-solid fa-camera"></i>`;
+        btn.innerHTML = `<i class="fas fa-camera"></i>`;
       }
-    };
+    }
 
-    window.saveTopicChanges = async () => {
+    async function saveTopicChanges() {
       const title = document.getElementById("editTTitle").value.trim();
       const body = document.getElementById("editTBody").value.trim();
-      if (!title || !body) {
-        alert("العنوان والمحتوى مطلوبان!");
-        return;
-      }
+      if (!title || !body) return showMsg("العنوان والمحتوى مطلوبان!", true);
 
       const btn = document.getElementById("saveEditBtn");
       btn.disabled = true;
-      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> جاري الحفظ...`;
+      btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> جاري الحفظ...`;
       try {
-        await update(ref(SodfaLayout.db, "topics/" + editId), {
-          title: title,
-          content: body,
-          textColor: selectedEditColor
-        });
-        window.location.replace("topic.html?id=" + editId);
+        await db.ref("topics/" + editId).update({ title: title, body: body });
+        showMsg("تم حفظ التعديلات بنجاح!");
+        setTimeout(() => {
+          window.location.href = "topic.html?id=" + editId;
+        }, 600);
       } catch (e) {
-        alert("خطأ: " + e.message);
+        showMsg("خطأ: " + e.message, true);
         btn.disabled = false;
-        btn.innerHTML = `<i class="fa-solid fa-circle-check"></i> حفظ التعديلات`;
+        btn.innerHTML = `<i class="fas fa-check-circle"></i> حفظ التعديلات`;
       }
-    };
+    }
   </script>
 </body>
 </html>
